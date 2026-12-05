@@ -83,3 +83,10 @@ All of these additions remain uncompiled and untested in Unreal Editor. The weap
 Added `docs/COMBAT_VARIETY_AND_ENCOUNTER_DIRECTOR.md` and linked it from the core gameplay and Chapter 1 plans. This makes encounter freshness a core requirement: distinct enemy roles, varied objectives and arenas, changing threat directions, environmental interactions, fair telegraphs/counterplay, squad opportunities, and a future anti-repetition encounter director. Chapter 1 now has a deliberate rhythm of survival, moving rescue, squad firefight, evolving defense, mobile push, and carrier set piece.
 
 This is design documentation, not implemented gameplay. The current enemy class is still a basic pursuit/close-attack prototype; archetypes, encounter director, squad AI, cover, arenas, and boss mechanics remain future implementation work.
+
+
+## Environment art direction — 2026-12-05
+
+Added `docs/PHOTOREALISTIC_ENVIRONMENT_ART_DIRECTION.md` and linked its requirements into Chapter 1 planning. The target is a grounded, photorealistic contemporary Earth city visibly transformed by the invasion, with coherent structural damage, alien craft and troop arrivals, layered atmosphere, physically motivated lighting, environmental storytelling, readable combat spaces, modular Unreal environment production, and performance profiling.
+
+This is an art-direction specification only. No finished photorealistic environment, city map, alien craft assets, destruction effects, or playable environment has been created or verified yet.
