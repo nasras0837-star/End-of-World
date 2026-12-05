@@ -90,3 +90,10 @@ This is design documentation, not implemented gameplay. The current enemy class 
 Added `docs/PHOTOREALISTIC_ENVIRONMENT_ART_DIRECTION.md` and linked its requirements into Chapter 1 planning. The target is a grounded, photorealistic contemporary Earth city visibly transformed by the invasion, with coherent structural damage, alien craft and troop arrivals, layered atmosphere, physically motivated lighting, environmental storytelling, readable combat spaces, modular Unreal environment production, and performance profiling.
 
 This is an art-direction specification only. No finished photorealistic environment, city map, alien craft assets, destruction effects, or playable environment has been created or verified yet.
+
+
+## City environment foundation — 2026-12-05
+
+Added `AOWCityEnvironmentGenerator`, an editor-time C++ layout helper that instances designer-supplied road, sidewalk, building, rubble, wrecked-vehicle, and alien landing-structure meshes into a seeded street composition. Exposes street dimensions, building count, height variation, and debris/vehicle placement chances. Setup instructions are in `Source/EndOfWorld/README.md`; visual requirements are in `docs/PHOTOREALISTIC_ENVIRONMENT_ART_DIRECTION.md`.
+
+This is source-level tooling only. It has not been compiled or run in Unreal Editor. It does not include the meshes, textures, lighting, sky, destruction simulation, Niagara effects, or a finished playable city level.
