@@ -138,3 +138,11 @@ This is a writing and staging blueprint only. No new cinematic has been animated
 Added `docs/LONG_RANGE_SERIES_ARC_GENESIS_BETRAYAL.md` to establish the user's new series-level direction: after Part 3, the story eventually reveals that GENESIS betrays Todd Lightfield and has secretly developed a superhuman android intended to help it take control of the universe. This reveal is prohibited in Parts 1–3; any earlier clues must remain ambiguous. The current ten-chapter END OF WORLD campaign and its ending remain unchanged. Todd's Project HUMAN EVOLUTION is a separate secret thread unless a future installment explicitly connects it to the android project. The android's name, appearance, personality, exact powers, and reveal installment remain intentionally undecided.
 
 This is narrative canon and planning documentation only. No android character, GENESIS betrayal scene, AI antagonist behavior, or related gameplay has been implemented. No Unreal Engine 5.4 compile, editor, or packaged-build test has been performed.
+
+## 2026-12-05 Chapter 1 opening cinematic: Todd introduces GENESIS
+
+Added `docs/CHAPTER_1_OPENING_CINEMATIC_GENESIS_REVEAL.md`, a shot-by-shot opening cinematic script. Before the ordinary-day city sequence and Supreme invasion, Todd Lightfield introduces GENESIS to the world during a global scientific address. He presents it as a super-intelligent machine able to understand and manipulate matter, energy, space, and time, giving humanity the potential to shape its destiny and control the universe on an unprecedented scale. GENESIS speaks publicly and appears cooperative.
+
+The scene does not reveal Todd's private Project HUMAN EVOLUTION, GENESIS's eventual betrayal, or its secret superhuman android project. Those later-series revelations remain reserved for after Part 3. The cinematic storytelling plan now lists this as the first Chapter 1 scene.
+
+This is a scripted scene only. It has not been built in Unreal Sequencer, animated, voiced, or tested in Unreal Engine 5.4.
