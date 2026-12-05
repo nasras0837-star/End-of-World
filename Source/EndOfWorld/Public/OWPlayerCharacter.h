@@ -45,6 +45,10 @@ protected:
     void LookUp(float Value);
     void Fire();
     void StopFire();
+    void FireCurrentWeapon();
+    void ThrowGrenade();
+    void FireMissile();
+    void StopFire();
     void ThrowGrenade();
     void FireMissile();
     void Reload();
@@ -97,6 +101,11 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Arsenal")
     TArray<EOWWeaponType> UnlockedWeapons;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Arsenal")
+    bool bAutomaticFireActive = false;
+
+    FTimerHandle AutomaticFireTimerHandle;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
     float ShotgunPelletSpreadDegrees = 5.0f;
