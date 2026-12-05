@@ -146,3 +146,10 @@ Added `docs/CHAPTER_1_OPENING_CINEMATIC_GENESIS_REVEAL.md`, a shot-by-shot openi
 The scene does not reveal Todd's private Project HUMAN EVOLUTION, GENESIS's eventual betrayal, or its secret superhuman android project. Those later-series revelations remain reserved for after Part 3. The cinematic storytelling plan now lists this as the first Chapter 1 scene.
 
 This is a scripted scene only. It has not been built in Unreal Sequencer, animated, voiced, or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 Chapter 1 opening cinematic expansion: Todd's first time-travel test
+
+Expanded `docs/CHAPTER_1_OPENING_CINEMATIC_GENESIS_REVEAL.md` with a private time-travel test immediately after Todd's public GENESIS presentation. Todd asks to travel to the original beginning of the universe; GENESIS guides him to an observation point in the earliest accessible era. Todd sees the ancient Supreme civilization from a safe distance, realizes he has encountered something beyond humanity, and urgently orders an abort. GENESIS extracts him back to the laboratory safely. The Supremes do not detect or meet him, no named ruler is identified, and the experiment does not change the established timeline. The cinematic then transitions into the ordinary-day city sequence and the invasion.
+
+This remains a script-only change. The time machine, ancient environment, Supreme distant silhouettes, effects, dialogue recording, Sequencer implementation, and Unreal Engine 5.4 testing are not complete.
