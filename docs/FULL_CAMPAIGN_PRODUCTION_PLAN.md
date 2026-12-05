@@ -93,9 +93,11 @@ Build a complete, polished, single-player Windows PC third-person action shooter
 
 ### 7. The Brute
 
-**Purpose:** Face Brood, THE BRUTE, and demonstrate overwhelming physical force within a readable boss fight.
+**Purpose:** Face Brood, THE BRUTE, rescue Sofia, and demonstrate overwhelming physical force within a readable boss fight.
 
-**Mission flow:** Track Brood's destruction trail; cross a battered stronghold; survive escalating close-range pressure; fight Brood in a destructible arena; exploit recovery windows and arena geometry; continue the pursuit after the confrontation.
+**Mission flow:** Track Brood's destruction trail and follow evidence of Sofia's captivity; cross a battered stronghold; locate Sofia restrained in the boss arena; fight Brood through escalating close-range phases while protecting her from collateral attacks; use coordinated squad actions to create safe rescue windows; defeat Brood; then visibly free Sofia and reunite the full squad. Brood is defeated but never captured. The battlefield conversation follows the rescue.
+
+**Sofia rescue rules:** Sofia is not a passive prop or a source of unavoidable damage. Her restraints, position, and danger state are clearly communicated. The player can interrupt selected attacks aimed toward her by exploiting boss telegraphs and team support mechanics. Rescue is completed only after Brood's defeat, through a visible playable/cinematic interaction. Do not let the boss fight accidentally kill Sofia or create an unwinnable state.
 
 **Combat identity:** fists, grabs, charges, ground smashes, environmental destruction, and close-range positional counterplay. Brood uses no weapons and is not captured.
 
