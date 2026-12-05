@@ -111,3 +111,10 @@ This is a progression scaffold only: it does not create the level, spawn enemies
 Approved Chapter 1 requirement: show Supreme forces visibly destroying city buildings and recognizable fictional civic monuments while civilians are killed during the invasion. The art direction now calls for multiple staged landmark collapses, visible attack-to-impact causality, debris that changes combat routes, civilian evacuation behavior, non-graphic but unmistakable casualties, rescue opportunities, unavoidable scripted losses, and LETHAL squad reactions.
 
 This is a design requirement only. The repository does not yet contain authored destruction assets, a runtime building-destruction system, civilian crowd/evacuation AI, casualty sequences, or a playable city map. These events must be implemented and tested in Unreal Engine 5.4; they are not yet present in-game.
+
+
+## 2026-12-05 staged destruction source foundation
+
+Added `AOWStagedDestructionActor` for designer-authored city buildings, monuments, and large props. It exposes intact, damaged, and destroyed stages; configurable damage required to advance; a Blueprint-callable damage function; a reset function; collision/visibility switching between assigned mesh variants; a Blueprint-assignable stage-change delegate; and a Blueprint event for authored collapse presentation.
+
+This is a reusable source scaffold, not a finished destruction simulation. Designers must create Blueprint children, assign intact/damaged/destroyed meshes, and bind stage changes to authored animation, debris, dust, sound, camera response, civilian reactions, and mission logic. No fracture simulation, debris spawning, enemy targeting integration, or civilian casualty behavior is included yet. The code has not been compiled or tested in Unreal Engine 5.4.
