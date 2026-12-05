@@ -101,3 +101,36 @@ The first technical step is a graybox urban street generator, not a claim of fin
 ## Current implementation status
 
 This document defines the visual production target. The repository does not yet contain a finished city environment, photorealistic asset set, invasion craft art, destruction system, Niagara effects, or a playable Chapter 1 map. These are production tasks, not completed features.
+
+## Chapter 1 set piece — A city and its landmarks fall
+
+The invasion must visibly kill civilians and tear down recognizable city architecture while Mike is still fighting through the opening chapter. This is a core part of the invasion's scale and human cost, not merely distant background decoration.
+
+### Landmark destruction
+- Establish a fictional but believable city identity with a prominent civic monument or memorial plaza, a historic stone landmark, a modern glass-and-steel office tower, a high-rise residential block, and a major bridge or elevated transit structure. Keep the skyline and street geography consistent across the chapter.
+- Stage several clearly readable destruction events: a Supreme energy strike shears the upper floors from a tower; a dropship or heavy unit smashes into a landmark facade; a monument is struck and breaks apart across its plaza; a nearby building suffers progressive structural failure and partially collapses into the street; and the Invasion Carrier's later attack devastates a larger city block.
+- Show the cause before or during each collapse: targeting light, weapon charge-up, impact direction, structural cracking, glass failure, dust displacement, then falling sections and debris. Avoid arbitrary buildings simply disappearing.
+- Mix authored, controlled destruction for major landmarks with smaller reusable damage states for street-level buildings. Use staged fracture/destruction meshes, Niagara dust and debris, sound, lighting changes, and collision/nav updates. Do not assume every structure needs expensive real-time rigid-body simulation.
+- Keep a safe, readable player route. Major collapses can close a lane, expose a new route, create temporary cover, or trigger a short escape traversal, but must not randomly crush the player or softlock objectives.
+
+### Civilian casualties and rescue pressure
+- Populate streets, vehicles, shops, transit spaces, and the plaza with civilians visibly fleeing, helping one another, calling for help, sheltering, and evacuating as the attack spreads.
+- Show some civilians being killed by clearly attributable invasion events—energy strikes, dropship impacts, collapsing structures, falling debris, and attacks by Supreme forces. Depict deaths seriously and non-graphically: use distance, silhouettes, brief readable reactions, dust/smoke occlusion, sound, and aftermath rather than gore or lingering injury detail.
+- Include both rescue opportunities and losses Mike cannot prevent. A player may clear a path, hold off attackers, or reach trapped survivors, but the invasion should feel overwhelming and some scripted casualties should establish the stakes without implying the player failed.
+- Keep civilian behavior legible and humane: panic should not become comic crowd chaos; NPCs should seek cover, follow evacuation routes, assist the injured where possible, and react to nearby threats. Do not use civilians as target practice or reward violence against them.
+- Tie losses to the environment and story: emergency responders overwhelmed, abandoned family belongings, unanswered calls, damaged evacuation buses, memorial debris, and resistance radio reports. LETHAL reacts with urgency and anger, while maintaining combat clarity and the established character voices.
+
+### Sequence rhythm and implementation
+1. **First impact:** a distant strike hits a building behind the opening street, establishing scale without immediately blocking the player's route.
+2. **Civic plaza:** Mike sees a recognizable monument damaged and then collapse under a second attack while civilians scatter; the player can divert to help survivors on a side route.
+3. **Street canyon:** Supreme troops attack from the ground as a tower facade fails overhead; debris creates a new cover line and changes the combat lane.
+4. **Evacuation corridor:** civilians attempt to reach military transport; a dropship attack causes visible casualties and forces Mike to choose a viable rescue route under fire.
+5. **Carrier escalation:** the carrier's attacks trigger a larger, carefully staged skyline collapse as LETHAL advances. The set piece transitions directly into the carrier confrontation.
+
+### Acceptance checks
+- At least three distinct landmark/building destruction moments are visible from playable or player-controlled viewpoints.
+- Each major destruction event communicates its cause, direction, and consequence.
+- Civilian deaths are visible enough to communicate the human cost but remain non-graphic and respectful.
+- Rescue opportunities, unavoidable scripted losses, and squad reactions are clearly distinguished.
+- Destruction changes traversal or combat space without breaking navigation, objective completion, or performance budgets.
+- No destruction sequence or civilian casualty event is marked implemented until it is authored, run, and verified in Unreal Engine 5.4.
