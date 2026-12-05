@@ -127,3 +127,8 @@ The repository currently contains a basic player combat foundation, a simple pur
 ## LETHAL starting Nuke Thermal weapons
 
 LETHAL is armed from the opening playable sequence. Mike starts with a Nuke Thermal Assault Rifle and selectable Nuke Thermal Laser; teammates carry role-specific Nuke Thermal heavy, precision, support, or sidearm variants. The opening story establishes Captain Marshall's authorization for lethal force against confirmed Supreme invasion forces. Do not gate the first usable firearm behind a pickup. The laser must have a visibly distinct beam, impact, audio, and energy/heat feedback; the starting player prototype currently exposes a Blueprint firing event but still needs authored assets and a true beam implementation. Squad weapons must become functional through squad AI integration, not merely appear as props.
+
+
+## Unlimited ammunition for LETHAL
+
+Mike and all LETHAL squad members have unlimited ammunition throughout the campaign. Do not add ammo pickups, ammo-refill stations, reserve-ammo scarcity, or resupply objectives. Magazine reloads may remain as a combat rhythm mechanic, but they do not consume reserve ammunition. Squad AI can continue fighting without ammo depletion. Balance weapons through firing cadence, reload timing, heat/energy recovery, recoil, cooldowns, positioning, and enemy pressure.
