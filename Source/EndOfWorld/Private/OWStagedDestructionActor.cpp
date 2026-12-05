@@ -25,17 +25,21 @@ AOWStagedDestructionActor::AOWStagedDestructionActor()
     RefreshStagePresentation();
 }
 
-void AOWStagedDestructionActor::ApplyDestructionDamage()
+void AOWStagedDestructionActor::ApplyDestructionDamage(float Damage)
 {
-    AccumulatedDamage += DamageToAdvanceStage;
-
-    if (CurrentStage == EOWDestructionStage::Intact)
+    if (CurrentStage == EOWDestructionStage::Destroyed || Damage <= 0.0f)
     {
-        SetDestructionStage(EOWDestructionStage::Damaged);
+        return;
     }
-    else if (CurrentStage == EOWDestructionStage::Damaged)
+
+    AccumulatedDamage += Damage;
+    while (AccumulatedDamage >= DamageToAdvanceStage && CurrentStage != EOWDestructionStage::Destroyed)
     {
-        SetDestructionStage(EOWDestructionStage::Destroyed);
+        AccumulatedDamage -= DamageToAdvanceStage;
+        const EOWDestructionStage NextStage = CurrentStage == EOWDestructionStage::Intact
+            ? EOWDestructionStage::Damaged
+            : EOWDestructionStage::Destroyed;
+        SetDestructionStage(NextStage);
     }
 }
 
