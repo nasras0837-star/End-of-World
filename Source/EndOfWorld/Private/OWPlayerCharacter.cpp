@@ -89,14 +89,11 @@ void AOWPlayerCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 
 void AOWPlayerCharacter::Fire()
 {
-    if (!Controller || !GetWorld() || bIsReloading) return;
-    if (CurrentAmmo <= 0)
-    {
-        Reload();
-        return;
-    }
+    if (!Controller || !GetWorld()) return;
 
-    --CurrentAmmo;
+    // Unlimited-ammo campaign rule: weapons never consume ammunition and
+    // never block firing because a magazine or reserve pool is empty.
+    CurrentAmmo = MagazineSize;
     FVector ViewLocation;
     FRotator ViewRotation;
     Controller->GetPlayerViewPoint(ViewLocation, ViewRotation);
@@ -125,16 +122,16 @@ void AOWPlayerCharacter::Fire()
 
 void AOWPlayerCharacter::Reload()
 {
-    if (bIsReloading || CurrentAmmo >= MagazineSize || !GetWorld()) return;
-    bIsReloading = true;
-    GetWorldTimerManager().SetTimer(ReloadTimerHandle, this,
-        &AOWPlayerCharacter::CompleteReload, ReloadDuration, false);
+    // Reload input is retained for compatibility with existing input mappings,
+    // but unlimited-ammo weapons do not require magazine cycling or refills.
+    CurrentAmmo = MagazineSize;
+    bIsReloading = false;
+    GetWorldTimerManager().ClearTimer(ReloadTimerHandle);
 }
 
 void AOWPlayerCharacter::CompleteReload()
 {
-    // LETHAL has unlimited ammunition. Magazine cycling remains for weapon rhythm,
-    // but reloading never consumes a reserve pool or requires a pickup.
+    // Kept as a compatibility hook for existing Blueprint/input references.
     CurrentAmmo = MagazineSize;
     bIsReloading = false;
 }
