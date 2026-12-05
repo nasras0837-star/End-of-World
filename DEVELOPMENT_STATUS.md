@@ -160,3 +160,10 @@ This remains a script-only change. The time machine, ancient environment, Suprem
 Expanded the opening cinematic after Todd's emergency return to the GENESIS laboratory. Researchers and journalists ask what he saw during the time-travel test. Todd deliberately tells them he saw nothing and states that the universe began on its own through the Big Bang. The audience has already seen the distant Supreme civilization and understands Todd is concealing that discovery; the people in the room do not. GENESIS remains neutral and does not expose the observation. This establishes Todd's first deliberate public cover story without revealing Project HUMAN EVOLUTION or GENESIS's later betrayal.
 
 This is scripted dialogue and staging only. No press-room scene, voice recording, animation, Sequencer implementation, or Unreal Engine 5.4 test has been completed.
+
+
+## 2026-12-05 Chapter 1 opening: three-year time jump and invasion start
+
+Updated the opening cinematic to establish that the Supreme invasion occurs three years after Todd publicly introduces GENESIS and privately sees the ancient Supreme civilization. Added a “THREE YEARS LATER” title and a brief optimistic world montage showing GENESIS's public impact without exposing its future betrayal or android project. The montage transitions to an ordinary day in the city; the first Supreme craft appears, the invasion begins, and control passes quickly to the player as Chapter 1, “The Day Earth Fell,” starts. This fixes the campaign's opening chronology: Todd's discovery and cover story occur three years before the playable invasion.
+
+This is a script and staging update only. The montage, invasion sequence, transition, assets, voice, animation, and Sequencer implementation are not yet built or tested in Unreal Engine 5.4.
