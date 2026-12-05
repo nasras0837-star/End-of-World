@@ -63,6 +63,10 @@ Supreme infantry should have readable archetypes and behaviors. Planned behavior
 
 Specific enemy classes, weapons, health values, and behavior trees remain to be designed and balanced.
 
+## Combat variety and encounter freshness
+
+Combat variety is a core quality requirement. Consecutive encounters must not repeat the same enemy composition, entry pattern, arena geometry, and objective. Build fights around complementary enemy roles, changing threat directions, rescue/defense/push objectives, environmental hazards, elevation, destructible or shifting cover, squad opportunities, and distinct pacing. Enemies need readable telegraphs and counterplay. Difficulty should rise through new decisions and mechanics, not inflated health or endless identical waves. A future encounter director should track recent patterns, use authored spawn points, respect threat limits, and never spawn enemies unfairly behind the player. See `COMBAT_VARIETY_AND_ENCOUNTER_DIRECTOR.md` for the full design and Chapter 1 rhythm.
+
 ## Boss encounter principles
 
 - Every mini-boss and CHAOS boss fight must provide at least 10 minutes of active gameplay after tuning.
