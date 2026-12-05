@@ -90,3 +90,10 @@ Approved campaign requirements added:
 - Later helicopter/truck appearances must have distinct mission purposes and encounter structures.
 
 These are design requirements only at this point. No helicopter, drivable vehicle, mounted-gunner, vehicle combat, weapon pickup/inventory, or persistent arsenal system has been implemented or tested. They must be grayboxed and validated in Unreal Engine before being marked complete.
+
+
+## 2026-12-05 combat feel direction
+
+Approved design requirement: combine tactical third-person cover firefights and squad flanking with visceral close-range melee action. Mike must fluidly transition between firearms and weapon-assisted melee, with light/heavy strikes, combos, dodge, timed block/parry, counters, stagger, knockback, and contextual finishers. Cover should support contextual entry/exit, corner play, vaulting, repositioning, and flanking without taking control away. Enemy roles should pressure cover and create openings for close combat. Chapter 1 will teach these systems progressively and include hybrid ranged/melee encounters.
+
+This is a design requirement, not a completed feature. Current source only provides basic melee sweep, block, dodge, and ranged-fire foundations. A proper cover system, animation-driven hit windows, combo framework, parry/counter logic, hit reactions, weapon-specific melee, squad cover AI, and playtested encounters remain unimplemented/unverified.
