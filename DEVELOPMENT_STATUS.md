@@ -190,3 +190,27 @@ This is a partial source foundation, not a complete arsenal. Grenade/missile pro
 Added docs/ANIMATION_PRODUCTION_BIBLE.md, defining the full animation requirements for Mike, every LETHAL member, Supreme infantry, CHAOS commanders, bosses, creatures, civilians, military allies, helicopters, armored trucks, weapons, and major cinematics. It specifies locomotion, traversal, cover, weapon handling, melee combos, Nuke Thermal Blade executions, hit reactions, deaths, squad coordination, boss phases, facial/dialogue performance, Unreal Engine rig/retarget/Animation Blueprint architecture, naming conventions, and acceptance tests.
 
 This is a production specification only. Final skeletal animation assets, rigs, Animation Blueprints, motion-capture performances, and in-engine animation integration have not been created or verified. No Unreal Engine 5.4 build or animation playtest has been performed.
+
+
+## 2026-12-05 engineering continuation: source audit and LETHAL squad foundation
+
+A source audit identified and corrected three issues in the existing foundation:
+- Removed duplicate declarations of StopFire, ThrowGrenade, and FireMissile from OWPlayerCharacter.h.
+- Corrected Nuke Thermal firing feedback so the Blueprint event receives the actual hit flag and first impact point rather than always reporting a miss.
+- Changed the Chapter 1 beat-sequence Blueprint getter to return a value instead of a const array reference, avoiding a fragile reflected return signature.
+
+Added AOWLethalSquadMember as a first-pass role-driven squad AI character:
+- Roles: Andre breacher, Marcello hunter, Hank heavy support, Sofia precision, Marshall command, Nora strategist.
+- Commands: follow Mike, engage an explicitly assigned target, and hold position.
+- Follow formation offsets vary by role.
+- Members search for nearby AOWSupremeInfantry targets, move into role-specific combat range, and use line-of-sight point damage with role-specific damage/fire cadence.
+- Blueprint events expose squad weapon fire and command changes for authored weapon presentation, animation, sound, and tactical UI.
+- Squad members do not consume ammunition; this preserves the unlimited-ammunition campaign rule.
+
+Integration requirements and limitations:
+- Create character Blueprint children for each squad member, assign production skeletal meshes, animation Blueprints, weapon meshes, and role values.
+- Ensure the level has a NavMeshBoundsVolume and valid navigation data; place/spawn squad members and possess them with AI controllers.
+- The current prototype has simple target selection and direct line-trace attacks. It does not yet implement cover tactics, flanking coordination, revive/rescue logic, squad command UI, friendly-fire rules, formation path planning, weapon projectile classes, or persistent loadouts.
+- Marshall is command/support in the campaign; the role enum is a reusable technical option, not a requirement that he accompany the active field squad.
+- Nora's strategist role is for after her Chapter 6 alliance only; do not place her in the early-game squad.
+- No source change in this update has been compiled or run in Unreal Engine 5.4. These features remain unverified until editor integration and tests are completed.
