@@ -44,6 +44,8 @@ void AOWPlayerCharacter::BeginPlay()
     Super::BeginPlay();
     CurrentHealth = MaxHealth;
     CurrentAmmo = MagazineSize;
+    UnlockedWeapons = { EOWWeaponType::NukeThermalAssaultRifle, EOWWeaponType::NukeThermalLaser };
+    ActiveWeapon = EOWWeaponType::NukeThermalAssaultRifle;
 }
 
 void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -57,6 +59,9 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAxis("LookUp", this, &AOWPlayerCharacter::LookUp);
 
     PlayerInputComponent->BindAction("Fire", IE_Pressed, this, &AOWPlayerCharacter::Fire);
+    PlayerInputComponent->BindAction("Fire", IE_Released, this, &AOWPlayerCharacter::StopFire);
+    PlayerInputComponent->BindAction("ThrowGrenade", IE_Pressed, this, &AOWPlayerCharacter::ThrowGrenade);
+    PlayerInputComponent->BindAction("FireMissile", IE_Pressed, this, &AOWPlayerCharacter::FireMissile);
     PlayerInputComponent->BindAction("Reload", IE_Pressed, this, &AOWPlayerCharacter::Reload);
     PlayerInputComponent->BindAction("SwitchWeapon", IE_Pressed, this, &AOWPlayerCharacter::SwitchWeapon);
     PlayerInputComponent->BindAction("Melee", IE_Pressed, this, &AOWPlayerCharacter::Melee);
@@ -92,34 +97,91 @@ void AOWPlayerCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 void AOWPlayerCharacter::Fire()
 {
     if (!Controller || !GetWorld()) return;
-
-    // Unlimited-ammo campaign rule: weapons never consume ammunition and
-    // never block firing because a magazine or reserve pool is empty.
-    CurrentAmmo = MagazineSize;
-    FVector ViewLocation;
-    FRotator ViewRotation;
-    Controller->GetPlayerViewPoint(ViewLocation, ViewRotation);
-
-    ActiveNukeThermalWeapon = bUsingSecondaryWeapon
-        ? EOWNukeThermalWeapon::NukeThermalLaser
-        : EOWNukeThermalWeapon::NukeThermalAssaultRifle;
-    const float Range = bUsingSecondaryWeapon ? SecondaryWeaponRange : WeaponRange;
-    const FVector End = ViewLocation + ViewRotation.Vector() * Range;
-    FHitResult Hit;
-    FCollisionQueryParams Params(SCENE_QUERY_STAT(OWWeaponTrace), true, this);
-    Params.AddIgnoredActor(this);
-
-    const bool bHit = GetWorld()->LineTraceSingleByChannel(
-        Hit, ViewLocation, End, ECC_Visibility, Params);
-    if (bHit && IsValid(Hit.GetActor()))
+    CurrentAmmo = MagazineSize; // Unlimited-ammo campaign rule.
+    if (ActiveWeapon == EOWWeaponType::MissileLauncher) { FireMissile(); return; }
+    if (ActiveWeapon == EOWWeaponType::AutomaticMachineGun)
     {
-        const float Damage = bUsingSecondaryWeapon ? SecondaryWeaponDamage : WeaponDamage;
-        UGameplayStatics::ApplyPointDamage(Hit.GetActor(), Damage, ViewRotation.Vector(),
-            Hit, Controller, this, UDamageType::StaticClass());
+        if (!bAutomaticFireActive)
+        {
+            bAutomaticFireActive = true;
+            FireCurrentWeapon();
+            GetWorldTimerManager().SetTimer(AutomaticFireTimerHandle, this,
+                &AOWPlayerCharacter::FireCurrentWeapon, 0.09f, true);
+        }
+        return;
     }
+    FireCurrentWeapon();
+}
 
-    OnNukeThermalWeaponFired(ActiveNukeThermalWeapon, ViewLocation, End,
-        bHit, bHit ? Hit.ImpactPoint : End);
+void AOWPlayerCharacter::StopFire()
+{
+    bAutomaticFireActive = false;
+    GetWorldTimerManager().ClearTimer(AutomaticFireTimerHandle);
+}
+
+void AOWPlayerCharacter::FireCurrentWeapon()
+{
+    if (!Controller || !GetWorld()) return;
+    FVector Origin;
+    FRotator ViewRotation;
+    Controller->GetPlayerViewPoint(Origin, ViewRotation);
+    const FVector Direction = ViewRotation.Vector();
+    const float Range = ActiveWeapon == EOWWeaponType::SniperRifle ? 20000.0f :
+        (ActiveWeapon == EOWWeaponType::Shotgun ? 5500.0f : 12000.0f);
+    const int32 TraceCount = ActiveWeapon == EOWWeaponType::Shotgun ? FMath::Max(1, ShotgunPelletCount) : 1;
+    for (int32 i = 0; i < TraceCount; ++i)
+    {
+        FVector ShotDirection = Direction;
+        if (TraceCount > 1)
+            ShotDirection = FMath::VRandCone(Direction, FMath::DegreesToRadians(ShotgunPelletSpreadDegrees));
+        const FVector End = Origin + ShotDirection * Range;
+        FHitResult Hit;
+        FCollisionQueryParams Params(SCENE_QUERY_STAT(OWArsenalTrace), true, this);
+        Params.AddIgnoredActor(this);
+        const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, Origin, End, ECC_Visibility, Params);
+        if (bHit && IsValid(Hit.GetActor()))
+        {
+            float Damage = WeaponDamage;
+            switch (ActiveWeapon)
+            {
+            case EOWWeaponType::NukeThermalLaser: Damage = SecondaryWeaponDamage; break;
+            case EOWWeaponType::Shotgun: Damage = ShotgunDamagePerPellet; break;
+            case EOWWeaponType::SniperRifle: Damage = SniperDamage; break;
+            case EOWWeaponType::AutomaticMachineGun: Damage = MachineGunDamage; break;
+            default: break;
+            }
+            UGameplayStatics::ApplyPointDamage(Hit.GetActor(), Damage, ShotDirection,
+                Hit, Controller, this, UDamageType::StaticClass());
+        }
+    }
+    OnWeaponFired(ActiveWeapon, Origin, Direction);
+    if (ActiveWeapon == EOWWeaponType::NukeThermalAssaultRifle ||
+        ActiveWeapon == EOWWeaponType::NukeThermalLaser)
+    {
+        ActiveNukeThermalWeapon = ActiveWeapon == EOWWeaponType::NukeThermalLaser
+            ? EOWNukeThermalWeapon::NukeThermalLaser : EOWNukeThermalWeapon::NukeThermalAssaultRifle;
+        OnNukeThermalWeaponFired(ActiveNukeThermalWeapon, Origin,
+            Origin + Direction * Range, false, Origin + Direction * Range);
+    }
+}
+
+void AOWPlayerCharacter::ThrowGrenade()
+{
+    if (!Controller) return;
+    FVector Origin;
+    FRotator Rotation;
+    Controller->GetPlayerViewPoint(Origin, Rotation);
+    OnGrenadeThrowRequested(Origin, Rotation.Vector(), GrenadeDamage);
+}
+
+void AOWPlayerCharacter::FireMissile()
+{
+    if (!Controller) return;
+    FVector Origin;
+    FRotator Rotation;
+    Controller->GetPlayerViewPoint(Origin, Rotation);
+    OnExplosiveWeaponRequested(EOWWeaponType::MissileLauncher, Origin,
+        Rotation.Vector(), MissileDamage);
 }
 
 void AOWPlayerCharacter::Reload()
@@ -140,11 +202,24 @@ void AOWPlayerCharacter::CompleteReload()
 
 void AOWPlayerCharacter::SwitchWeapon()
 {
-    if (bIsReloading) return;
-    bUsingSecondaryWeapon = !bUsingSecondaryWeapon;
-    ActiveNukeThermalWeapon = bUsingSecondaryWeapon
-        ? EOWNukeThermalWeapon::NukeThermalLaser
-        : EOWNukeThermalWeapon::NukeThermalAssaultRifle;
+    if (bIsReloading || UnlockedWeapons.Num() == 0) return;
+    StopFire();
+    int32 Index = UnlockedWeapons.IndexOfByKey(ActiveWeapon);
+    Index = (Index + 1) % UnlockedWeapons.Num();
+    ActiveWeapon = UnlockedWeapons[Index];
+    bUsingSecondaryWeapon = ActiveWeapon == EOWWeaponType::NukeThermalLaser;
+    if (ActiveWeapon == EOWWeaponType::NukeThermalAssaultRifle ||
+        ActiveWeapon == EOWWeaponType::NukeThermalLaser)
+    {
+        ActiveNukeThermalWeapon = bUsingSecondaryWeapon
+            ? EOWNukeThermalWeapon::NukeThermalLaser
+            : EOWNukeThermalWeapon::NukeThermalAssaultRifle;
+    }
+}
+
+void AOWPlayerCharacter::UnlockWeapon(EOWWeaponType Weapon)
+{
+    if (!UnlockedWeapons.Contains(Weapon)) UnlockedWeapons.Add(Weapon);
 }
 
 void AOWPlayerCharacter::Melee()
