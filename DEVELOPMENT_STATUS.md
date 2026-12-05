@@ -230,3 +230,6 @@ Additional source foundations committed:
 Save-system limitations: one synchronous slot is implemented. It stores player/checkpoint progression data, not arbitrary world state, enemy states, squad positions, destruction states, or cinematic state. Blueprint integration and expanded world-state serialization remain required.
 
 Verification: source updates are committed but have not been compiled, launched, or played in Unreal Engine 5.4. The new SaveGame subsystem, reflected APIs, and gameplay changes require Unreal Header Tool and editor validation before they can be considered verified.
+
+
+Checkpoint actor integration: added `AOWCheckpointTrigger`, an authored box-overlap actor that accepts only Mike, calls the Game Instance save subsystem, and exposes a Blueprint success/failure event. Configure a unique checkpoint ID, chapter index, and completed objective IDs per placed trigger. The trigger retries if saving fails and saves once after success. It is not yet wired into a playable map.
