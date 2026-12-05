@@ -76,3 +76,10 @@ Additional source work on 2026-12-05:
 - Initialized the magazine from the configured magazine size at BeginPlay.
 
 All of these additions remain uncompiled and untested in Unreal Editor. The weapon toggle currently switches between two damage/range profiles; separate weapon meshes, animations, per-weapon ammunition inventories, recoil, and HUD feedback are not implemented.
+
+
+## Combat variety direction — 2026-12-05
+
+Added `docs/COMBAT_VARIETY_AND_ENCOUNTER_DIRECTOR.md` and linked it from the core gameplay and Chapter 1 plans. This makes encounter freshness a core requirement: distinct enemy roles, varied objectives and arenas, changing threat directions, environmental interactions, fair telegraphs/counterplay, squad opportunities, and a future anti-repetition encounter director. Chapter 1 now has a deliberate rhythm of survival, moving rescue, squad firefight, evolving defense, mobile push, and carrier set piece.
+
+This is design documentation, not implemented gameplay. The current enemy class is still a basic pursuit/close-attack prototype; archetypes, encounter director, squad AI, cover, arenas, and boss mechanics remain future implementation work.
