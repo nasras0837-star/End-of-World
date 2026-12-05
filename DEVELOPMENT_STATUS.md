@@ -97,3 +97,10 @@ These are design requirements only at this point. No helicopter, drivable vehicl
 Approved design requirement: combine tactical third-person cover firefights and squad flanking with visceral close-range melee action. Mike must fluidly transition between firearms and weapon-assisted melee, with light/heavy strikes, combos, dodge, timed block/parry, counters, stagger, knockback, and contextual finishers. Cover should support contextual entry/exit, corner play, vaulting, repositioning, and flanking without taking control away. Enemy roles should pressure cover and create openings for close combat. Chapter 1 will teach these systems progressively and include hybrid ranged/melee encounters.
 
 This is a design requirement, not a completed feature. Current source only provides basic melee sweep, block, dodge, and ranged-fire foundations. A proper cover system, animation-driven hit windows, combo framework, parry/counter logic, hit reactions, weapon-specific melee, squad cover AI, and playtested encounters remain unimplemented/unverified.
+
+
+## 2026-12-05 Chapter 1 progression source scaffold
+
+Added `AOWChapterOneDirector` as a Blueprint-bindable progression controller for the Chapter 1 graybox. It defines the ordered beats `CityInvasion`, `CivilianRescue`, `LethalAssembles`, `HoldTheLine`, `HelicopterFireSupport`, `ArmoredConvoy`, `CarrierApproach`, and `InvasionCarrierBoss`. It broadcasts beat-started/beat-completed events, rejects out-of-order completion IDs, and signals chapter completion after the final beat.
+
+This is a progression scaffold only: it does not create the level, spawn enemies, implement objectives, operate vehicles/helicopters, control squad AI, or implement the carrier boss. A level Blueprint must bind the events to actual content. The new C++ source has not been compiled or tested in Unreal Engine 5.4.
