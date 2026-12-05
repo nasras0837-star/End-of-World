@@ -134,3 +134,15 @@ The invasion must visibly kill civilians and tear down recognizable city archite
 - Rescue opportunities, unavoidable scripted losses, and squad reactions are clearly distinguished.
 - Destruction changes traversal or combat space without breaking navigation, objective completion, or performance budgets.
 - No destruction sequence or civilian casualty event is marked implemented until it is authored, run, and verified in Unreal Engine 5.4.
+
+
+## Staged destruction actor — first implementation hook
+
+The C++ actor `AOWStagedDestructionActor` provides a reusable three-state asset wrapper:
+- Assign intact, damaged, and destroyed static-mesh variants in a Blueprint child.
+- Call `ApplyDestructionDamage(Damage)` from an enemy attack, scripted strike, or mission event. Accumulated damage advances the asset from intact to damaged and then destroyed according to its configurable threshold.
+- The active mesh alone is visible and collision-enabled; the inactive variants are hidden and have collision disabled.
+- Bind `OnDestructionStageChanged` or implement the Blueprint event to play a staged collapse, spawn authored debris/dust, play structural audio, trigger nearby civilian reactions, and update routes/objectives.
+- Call `ResetDestruction()` for checkpoint restoration or editor/test resets.
+
+For landmark hero moments, use authored destruction sequences and controlled debris rather than assuming unrestricted physics fracture. The actor currently swaps pre-authored mesh variants; it does not itself create falling fragments, Niagara effects, sounds, structural simulation, or navigation updates. Those must be supplied and validated in the level.
