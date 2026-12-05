@@ -4,6 +4,13 @@
 #include "GameFramework/Character.h"
 #include "OWPlayerCharacter.generated.h"
 
+UENUM(BlueprintType)
+enum class EOWNukeThermalWeapon : uint8
+{
+    NukeThermalAssaultRifle UMETA(DisplayName="Nuke Thermal Assault Rifle"),
+    NukeThermalLaser UMETA(DisplayName="Nuke Thermal Laser")
+};
+
 class USpringArmComponent;
 class UCameraComponent;
 
@@ -69,6 +76,12 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
     bool bUsingSecondaryWeapon = false;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
+    EOWNukeThermalWeapon ActiveNukeThermalWeapon = EOWNukeThermalWeapon::NukeThermalAssaultRifle;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Ranged")
+    void OnNukeThermalWeaponFired(EOWNukeThermalWeapon Weapon, FVector TraceStart, FVector TraceEnd, bool bHit, FVector ImpactPoint);
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
     bool bIsReloading = false;
