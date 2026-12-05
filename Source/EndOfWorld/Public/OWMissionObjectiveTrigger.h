@@ -5,6 +5,7 @@
 #include "OWMissionObjectiveTrigger.generated.h"
 
 class UBoxComponent;
+class UPrimitiveComponent;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWObjectiveTriggered, FName, ObjectiveId);
 
