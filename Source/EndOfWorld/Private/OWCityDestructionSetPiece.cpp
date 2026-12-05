@@ -26,7 +26,6 @@ void AOWCityDestructionSetPiece::SetVariantVisible(AActor* Variant, bool bVisibl
 
     Variant->SetActorHiddenInGame(!bVisible);
     Variant->SetActorEnableCollision(bVisible);
-    Variant->SetActorTickEnabled(bVisible);
 }
 
 void AOWCityDestructionSetPiece::TriggerDestruction(FVector ImpactLocation)
