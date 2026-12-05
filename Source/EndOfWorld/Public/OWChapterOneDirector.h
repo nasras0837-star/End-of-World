@@ -46,7 +46,7 @@ public:
     bool IsChapterComplete() const { return bChapterComplete; }
 
     UFUNCTION(BlueprintPure, Category="Chapter 1|Progression")
-    const TArray<FName>& GetBeatSequence() const { return BeatSequence; }
+    TArray<FName> GetBeatSequence() const { return BeatSequence; }
 
 protected:
     virtual void BeginPlay() override;
