@@ -5,6 +5,17 @@
 #include "OWPlayerCharacter.generated.h"
 
 UENUM(BlueprintType)
+enum class EOWWeaponType : uint8
+{
+    NukeThermalAssaultRifle UMETA(DisplayName="Nuke Thermal Assault Rifle"),
+    NukeThermalLaser UMETA(DisplayName="Nuke Thermal Laser"),
+    Shotgun UMETA(DisplayName="Shotgun"),
+    SniperRifle UMETA(DisplayName="Sniper Rifle"),
+    AutomaticMachineGun UMETA(DisplayName="Automatic Machine Gun"),
+    MissileLauncher UMETA(DisplayName="Missile Launcher")
+};
+
+UENUM(BlueprintType)
 enum class EOWNukeThermalWeapon : uint8
 {
     NukeThermalAssaultRifle UMETA(DisplayName="Nuke Thermal Assault Rifle"),
@@ -33,6 +44,9 @@ protected:
     void Turn(float Value);
     void LookUp(float Value);
     void Fire();
+    void StopFire();
+    void ThrowGrenade();
+    void FireMissile();
     void Reload();
     void CompleteReload();
     void SwitchWeapon();
@@ -77,6 +91,45 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
     bool bUsingSecondaryWeapon = false;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Arsenal")
+    EOWWeaponType ActiveWeapon = EOWWeaponType::NukeThermalAssaultRifle;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Arsenal")
+    TArray<EOWWeaponType> UnlockedWeapons;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    float ShotgunPelletSpreadDegrees = 5.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    int32 ShotgunPelletCount = 8;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    float ShotgunDamagePerPellet = 12.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    float SniperDamage = 125.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    float MachineGunDamage = 13.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    float MissileDamage = 180.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    float GrenadeDamage = 150.0f;
+
+    UFUNCTION(BlueprintCallable, Category="Combat|Arsenal")
+    void UnlockWeapon(EOWWeaponType Weapon);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Arsenal")
+    void OnWeaponFired(EOWWeaponType Weapon, FVector Origin, FVector Direction);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Arsenal")
+    void OnExplosiveWeaponRequested(EOWWeaponType Weapon, FVector Origin, FVector Direction, float Damage);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Arsenal")
+    void OnGrenadeThrowRequested(FVector Origin, FVector Direction, float Damage);
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
     EOWNukeThermalWeapon ActiveNukeThermalWeapon = EOWNukeThermalWeapon::NukeThermalAssaultRifle;
