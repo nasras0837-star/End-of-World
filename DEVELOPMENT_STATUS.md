@@ -104,3 +104,12 @@ This is source-level tooling only. It has not been compiled or run in Unreal Edi
 Added `docs/FULL_CAMPAIGN_PRODUCTION_PLAN.md`, covering all ten chapters, shared gameplay/technical systems, canon guardrails, production gates, and release-candidate acceptance criteria. Updated the repository README to identify the ten-chapter campaign as the project target.
 
 This is campaign planning, not implementation of all ten chapters. The immediate engineering gate remains compiling and launching the UE5.4 project, then building and testing a contiguous Chapter 1 graybox vertical slice. No chapter is yet verified as complete or playable.
+
+
+## Brood and Sofia rescue gameplay foundation — 2026-12-05
+
+Added source-level C++ foundations:
+- `AOWBroodBoss`: configurable health and a one-time `OnBroodDefeated` event when damage reduces health to zero. It disables movement and collision on defeat.
+- `AOWSofiaRescueObjective`: waits for that exact boss defeat event, then allows Mike to activate a rescue trigger. Blueprint events expose rescue-ready, rescue-sequence-started, and rescue-completed hooks. The authored sequence calls `CompleteRescueSequence`; the objective then marks Sofia rescued and re-enables her actor collision.
+
+This is a real source-code step toward the Chapter 7 rescue, not a completed encounter. Brood has no implemented AI, attacks, phases, animation, or boss arena yet. Sofia's captive pose, restraint visuals, rescue animation/Level Sequence, dialogue, and return-to-squad behavior must be authored in Unreal Blueprints/content. The C++ source has not been compiled or tested in Unreal Engine 5.4. No playable Chapter 7 build exists.
