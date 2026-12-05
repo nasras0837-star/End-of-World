@@ -45,11 +45,23 @@ void AOWSofiaRescueObjective::HandleBroodDefeated(AOWBroodBoss* DefeatedBoss)
 
     bRescueAvailable = true;
     BP_OnSofiaRescueReady();
+
+    TArray<AActor*> OverlappingActors;
+    RescueTrigger->GetOverlappingActors(OverlappingActors, AOWPlayerCharacter::StaticClass());
+    if (!OverlappingActors.IsEmpty())
+    {
+        TryStartRescue(OverlappingActors[0]);
+    }
 }
 
 void AOWSofiaRescueObjective::HandleTriggerOverlap(UPrimitiveComponent* OverlappedComponent,
     AActor* OtherActor, UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex,
     bool bFromSweep, const FHitResult& SweepResult)
+{
+    TryStartRescue(OtherActor);
+}
+
+void AOWSofiaRescueObjective::TryStartRescue(AActor* OtherActor)
 {
     if (!bRescueAvailable || bRescueSequenceStarted || bSofiaRescued ||
         !Cast<AOWPlayerCharacter>(OtherActor))
