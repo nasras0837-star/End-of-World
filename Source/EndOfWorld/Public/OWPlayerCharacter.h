@@ -61,6 +61,8 @@ protected:
     void FireCurrentWeapon();
     void ThrowGrenade();
     void FireMissile();
+    void ResetGrenadeCooldown();
+    void ResetMissileCooldown();
     void Reload();
     void CompleteReload();
     void SwitchWeapon();
@@ -137,6 +139,17 @@ protected:
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
     float GrenadeDamage = 150.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    float GrenadeCooldown = 4.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Arsenal")
+    float MissileCooldown = 1.8f;
+
+    bool bCanThrowGrenade = true;
+    bool bCanFireMissile = true;
+    FTimerHandle GrenadeCooldownTimerHandle;
+    FTimerHandle MissileCooldownTimerHandle;
 
     UFUNCTION(BlueprintCallable, Category="Combat|Arsenal")
     void UnlockWeapon(EOWWeaponType Weapon);
