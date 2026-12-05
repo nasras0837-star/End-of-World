@@ -4,6 +4,13 @@
 #include "GameFramework/Character.h"
 #include "OWSupremeInfantry.generated.h"
 
+UENUM(BlueprintType)
+enum class EOWSupremeCombatRole : uint8
+{
+    MeleeAssault UMETA(DisplayName="Melee Assault"),
+    RangedSuppressor UMETA(DisplayName="Ranged Suppressor")
+};
+
 UCLASS()
 class ENDOFWORLD_API AOWSupremeInfantry : public ACharacter
 {
@@ -19,6 +26,11 @@ protected:
 
     void UpdateCombatBehavior();
     void TryAttackPlayer();
+    void ResolveAttack();
+    void ResetAttack();
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Supreme|Combat")
+    EOWSupremeCombatRole CombatRole = EOWSupremeCombatRole::MeleeAssault;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
     float MaxHealth = 100.0f;
@@ -33,12 +45,26 @@ protected:
     float AttackRange = 170.0f;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
-    float AttackCooldown = 1.4f;
+    float PreferredCombatRange = 850.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
+    float AttackCooldown = 1.8f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
+    float AttackWindup = 0.65f;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|AI")
     float ChaseRange = 2200.0f;
 
+    UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat")
+    void OnAttackTelegraph();
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat")
+    void OnAttackResolved(bool bHitPlayer);
+
     bool bCanAttack = true;
+    bool bAttackPending = false;
     FTimerHandle BehaviorTimer;
     FTimerHandle AttackTimer;
+    FTimerHandle AttackWindupTimer;
 };
