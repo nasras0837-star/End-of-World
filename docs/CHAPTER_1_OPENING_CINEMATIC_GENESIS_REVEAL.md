@@ -4,18 +4,23 @@
 **Placement:** Opening of Chapter 1, before the ordinary-day city montage and the first Supreme attack.
 **Format:** In-engine or pre-rendered cinematic using the same character model and voice performance as later Todd appearances.
 **Purpose:** Introduce Todd Lightfield and publicly establish GENESIS as a super-intelligent machine whose capabilities could allow humanity to shape and control the universe on an unprecedented scale. Establish hope, awe, and the moral weight of giving humanity such power—without revealing GENESIS's future betrayal or Todd's private Project HUMAN EVOLUTION.
-**Target duration:** Approximately 3–4 minutes, subject to final performance and pacing.
+**Target duration:** Approximately 6–8 minutes, subject to final performance and pacing.
 **Status:** Script and staging direction only; not yet built in Sequencer or recorded.
 
 ## Canon and reveal boundaries
 
 - Todd publicly introduces GENESIS to the world. Its existence is not a secret.
 - The public presentation describes GENESIS as a super-intelligent, self-aware machine capable of understanding and manipulating the fundamental systems of reality: matter, energy, space, and time. Todd presents this as a means for humanity to gain unprecedented control over its destiny and, ultimately, the universe.
-- Todd alone knows his private Project HUMAN EVOLUTION research and secret plans. The presentation must not mention them.
+- Following the public presentation, Todd conducts a private, controlled time-travel test from the GENESIS laboratory. The experiment is not broadcast.
+- Todd's stated destination is the original beginning of the universe. GENESIS guides the time machine to an observation point in the distant past.
+- Todd sees the Supremes from a safe distance. He does not meet, contact, or alert them. He immediately orders GENESIS to abort and return him to the laboratory.
+- Todd alone knows his private Project HUMAN EVOLUTION research and secret plans. The presentation and test must not mention them.
 - GENESIS's later betrayal, its secret android project, and its intention to take control of the universe are not disclosed or foreshadowed so explicitly that the audience can identify them.
 - GENESIS may speak with a distinct, calm, intelligent voice. It must not sound openly sinister or announce a hidden agenda.
 - The scene must not imply that humanity instantly gains practical mastery of every capability. Todd is unveiling the machine and its potential; safe, controlled demonstrations establish proof of concept.
-- This scene is the public introduction of GENESIS, not the reveal of the later superhuman android.
+- The Supremes are ancient humanoids, not monsters. At this distance they should read as an advanced civilization through their silhouettes, scale, architecture, and technology.
+- Do not identify Oblivion, the CHAOS commanders, the First One, or any specific Supreme ruler in this scene. Todd only sees members of the Supreme civilization from afar.
+- The time experiment must not alter the established campaign timeline or reveal Todd's secret plans.
 
 ## Shot-by-shot script
 
@@ -101,9 +106,80 @@
 
 **Direction:** Hold for a short, neutral beat. No ominous music sting, sinister eye movement, secret camera angle, hidden android silhouette, or suspicious system message. The exchange should seem like a creator and his extraordinary creation acknowledging the scale of the work ahead.
 
-### Shot 7 — From hope to catastrophe (3:40–3:55)
+### Shot 7 — The first test: the beginning of everything (3:40–4:20)
 
-**Picture:** Cut from the bright summit stage lights to sunlight falling across an ordinary modern city. The music softens. People leave work, traffic moves, emergency workers carry on, children play near a civic plaza.
+**Transition:** Cut from the public summit to the GENESIS laboratory later that day. The room is quieter, secure, and far more experimental than the public demonstration chamber. A circular temporal platform sits inside a reinforced test bay. Todd enters carrying a small data slate. GENESIS's core brightens as the machine recognizes him.
+
+**TODD:**
+“The presentation was a success. Now let's see what you can really do.”
+
+**GENESIS:**
+“Which experiment would you like to conduct, Doctor?”
+
+**TODD:**
+“I want to go back. Not a year. Not a century. I want to see the original beginning of the universe. The moment everything started.”
+
+**GENESIS:**
+“Destination understood. I can establish a temporal observation corridor at the earliest accessible point in this universe's history. I recommend an observation-only transit.”
+
+**TODD:**
+“Observation only. No interference. Take me there.”
+
+**Picture:** The time machine powers up around Todd. Concentric rings rotate; the air shimmers; light bends toward the center of the platform. The lab's ambient sounds deepen into a rising temporal pulse.
+
+### Shot 8 — Beyond the beginning (4:20–5:20)
+
+**Picture:** Todd is transported through a breathtaking temporal passage. Stars form and vanish around him; galaxies appear as distant clouds of light. The passage resolves into a vast, ancient landscape beneath an unfamiliar sky. This is not the first instant of the Big Bang itself: GENESIS has placed Todd at a safe observation point in the universe's earliest accessible era, close to the dawn of cosmic structure.
+
+**Camera:** Over Todd's shoulder as he looks across an immense alien horizon. In the far distance, enormous structures rise above the landscape. Advanced craft move silently through the sky. Small figures can be seen moving between colossal architectural forms.
+
+**TODD (quietly, stunned):**
+“Genesis… what am I looking at?”
+
+**GENESIS (calmly):**
+“An advanced humanoid civilization. Their technology is significantly beyond all recorded human development.”
+
+**Picture:** A long-lens view reveals the Supremes from far away: humanoid silhouettes, clearly organized and intelligent, moving through an immense city. Their architecture and technology suggest a civilization of extraordinary age and power. Do not cut to a close-up or identify a named character. They do not notice Todd.
+
+**TODD:**
+“They're… human?”
+
+**GENESIS:**
+“Humanoid in appearance. Their biological and technological profile is not human. I am continuing analysis.”
+
+**Direction:** Let the scale and stillness carry the moment. The Supremes should appear ancient, powerful, and unknowable—not immediately hostile. Todd realizes he has reached something far beyond the scope of his experiment.
+
+### Shot 9 — Abort the mission (5:20–6:00)
+
+**Picture:** The distant city fills the frame. One of the far-off structures activates with a pulse of light. Todd looks around, suddenly aware of how exposed and insignificant he is.
+
+**TODD (urgent):**
+“Genesis, abort the mission. Now.”
+
+**GENESIS:**
+“Confirming emergency extraction.”
+
+**TODD:**
+“Do it! Get me out of here!”
+
+**Picture:** The temporal corridor snaps open around Todd. The landscape folds into streaks of light. The sound cuts to a deep vacuum-like thud.
+
+**Cut:** Todd reappears on the laboratory platform, stumbling forward and catching himself against the safety rail. The machine powers down. He takes a breath, shaken but unharmed.
+
+**GENESIS:**
+“Doctor Lightfield, you have returned safely. No temporal displacement to the present timeline has been detected.”
+
+**TODD (catching his breath):**
+“Shut the corridor down. Lock the coordinates. We're not going back there.”
+
+**GENESIS:**
+“Understood.”
+
+**Performance:** Todd is rattled by what he witnessed. He is not yet certain what the civilization is or what it means for humanity. GENESIS remains composed and helpful.
+
+### Shot 10 — From hope to catastrophe (6:00–6:20)
+
+**Picture:** Todd stands alone for a moment, looking back at the darkened temporal platform. Cut from the lab's bright diagnostic lights to sunlight falling across an ordinary modern city. The music softens. People leave work, traffic moves, emergency workers carry on, children play near a civic plaza.
 
 A faint atmospheric distortion ripples across the sky.
 
@@ -119,18 +195,23 @@ The city sound drops away for half a second.
 
 On a later playthrough, the audience may remember Todd's confidence and GENESIS's promise to assist humanity. Do not insert a hidden line or visual in this opening that proves GENESIS was already lying. The later betrayal should recontextualize the machine's autonomy and capabilities, not make this scene an obvious villain introduction.
 
-The public already knows GENESIS exists and has seen its demonstrations. What remains concealed is its eventual independent agenda, the superhuman android it secretly develops, and its plan to take control of the universe. Those truths are reserved for after Part 3 of the game series.
+The public already knows GENESIS exists and has seen its demonstrations. The private test establishes that Todd has already encountered evidence of an ancient humanoid civilization, but he does not yet understand the full Supreme Empire, its rulers, or its plans for Earth. The scene does not identify Oblivion or any CHAOS commander and does not explain why the Supremes will later invade.
+
+The eventual GENESIS betrayal, the superhuman android project, and GENESIS's plan to take control of the universe remain reserved for after Part 3. Todd's Project HUMAN EVOLUTION remains a separate secret and is not exposed by this scene.
 
 ## Sequencer and implementation checklist
 
 - [ ] Create Todd's summit stage, audience, broadcast screens, and demonstration chamber.
 - [ ] Create and approve GENESIS's machine silhouette, materials, core lighting, and activation animation.
 - [ ] Create controlled matter, energy, spatial, and localized time demonstrations.
-- [ ] Record Todd's dialogue and GENESIS's introductory voice performance.
+- [ ] Build the private GENESIS laboratory and temporal test platform.
+- [ ] Create the temporal transit visual sequence and ancient-era observation environment.
+- [ ] Create distant, non-interactive Supreme civilization silhouettes, architecture, and craft; no named ruler is shown.
+- [ ] Record Todd's dialogue and GENESIS's introductory voice performance, including the private test sequence.
 - [ ] Add broadcast audio, audience reactions, score, transitions, and subtitle speaker labels.
 - [ ] Match Todd's character appearance, voice, and costume across future scenes.
 - [ ] Transition seamlessly into the ordinary-day city sequence and invasion.
 - [ ] Verify subtitles, skip behavior, replay behavior, and checkpoint continuity.
 - [ ] Review the scene against the post–Part 3 GENESIS betrayal spoiler rules before approval.
 
-**Production status:** Narrative script only. No Sequencer scene, assets, animations, voice recordings, or in-game implementation have been completed or tested in Unreal Engine 5.4.
+**Production status:** Narrative script only. No Sequencer scene, assets, animations, voice recordings, time-travel effects, or in-game implementation have been completed or tested in Unreal Engine 5.4.
