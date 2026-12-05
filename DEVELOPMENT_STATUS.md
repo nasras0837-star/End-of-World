@@ -79,3 +79,14 @@ The release acceptance gate is explicit: after all campaign content and systems 
 ## 2026-12-05 unlimited ammunition implementation
 
 The player source now implements unlimited Nuke Thermal firing: shots do not consume ammunition, firing never stops for an empty magazine, and reload input does not initiate a timed reload or require a pickup. The campaign rule applies to Mike and every LETHAL teammate; teammate weapon/ammo behavior remains to be implemented with squad AI. This source change has not been compiled or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 weapon discovery and vehicle set-piece direction
+
+Approved campaign requirements added:
+- Mike starts with the Nuke Thermal Assault Rifle and selectable Nuke Thermal Laser; additional distinct weapons are discovered/recovered/issued as the campaign progresses and added to his persistent selectable arsenal.
+- Every acquired weapon follows unlimited ammunition for Mike and LETHAL; weapon discoveries never act as ammo pickups.
+- Chapter 1 is planned to include an interactive helicopter fire-support sequence with Mike and LETHAL aboard and shooting at distant invasion forces, plus an armored-truck convoy sequence through contested city streets with combat, ambushes/roadblocks, and a transition to on-foot action.
+- Later helicopter/truck appearances must have distinct mission purposes and encounter structures.
+
+These are design requirements only at this point. No helicopter, drivable vehicle, mounted-gunner, vehicle combat, weapon pickup/inventory, or persistent arsenal system has been implemented or tested. They must be grayboxed and validated in Unreal Engine before being marked complete.
