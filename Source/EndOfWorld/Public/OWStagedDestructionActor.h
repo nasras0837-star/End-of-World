@@ -32,7 +32,7 @@ public:
     AOWStagedDestructionActor();
 
     UFUNCTION(BlueprintCallable, Category="Destruction")
-    void ApplyDestructionDamage();
+    void ApplyDestructionDamage(float Damage);
 
     UFUNCTION(BlueprintCallable, Category="Destruction")
     void SetDestructionStage(EOWDestructionStage NewStage);
