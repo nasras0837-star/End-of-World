@@ -22,8 +22,8 @@ Last updated: 2026-12-05
 ### M0 — Repository and project foundation
 - [x] Create and connect the private repository.
 - [x] Establish project scope and initial development documentation.
-- [ ] Import the UE5 starter project and verify project structure.
-- [ ] Open and compile in the selected Unreal Engine version.
+- [x] Add UE5.4 project descriptor, game/editor targets, module, configuration, and initial C++ player/game-mode source on the development branch.
+- [ ] Open and compile in Unreal Engine 5.4; resolve any compiler or reflection errors.
 - [ ] Record engine version, plugins, build instructions, and test status.
 
 ### M1 — Chapter 1 graybox vertical slice
@@ -52,3 +52,9 @@ Last updated: 2026-12-05
 ## Working rule
 
 Do not mark a feature complete because it is designed or documented. Mark it complete only after implementation and an appropriate test.
+
+## 2026-12-05 implementation update
+
+A first Unreal Engine 5.4 C++ foundation has been committed on branch `development/chapter-1-foundation`. It includes the project descriptor, module and targets, initial player character, game mode, keyboard/mouse mappings, and engine configuration.
+
+The player code currently provides camera-relative movement, mouse look, sprint, hitscan firing, melee sphere sweep, directional dodge with cooldown, block damage reduction, and a basic health value. This is source implementation only: it has not been compiled or run in Unreal Editor. There is no authored map or playable packaged build yet.
