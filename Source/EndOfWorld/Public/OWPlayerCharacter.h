@@ -48,9 +48,6 @@ protected:
     void FireCurrentWeapon();
     void ThrowGrenade();
     void FireMissile();
-    void StopFire();
-    void ThrowGrenade();
-    void FireMissile();
     void Reload();
     void CompleteReload();
     void SwitchWeapon();
