@@ -18,6 +18,8 @@ The infantry pursuit behavior uses Unreal navigation. Add a Nav Mesh Bounds Volu
 | W / A / S / D | Move |
 | Mouse | Look |
 | Left mouse | Fire |
+| R | Reload |
+| Q | Switch weapon profile (prototype) |
 | F | Melee |
 | Space | Dodge |
 | Right mouse (hold) | Block |
