@@ -9,6 +9,8 @@ Target: Windows PC
 - `AOWPlayerCharacter`: third-person spring-arm camera, camera-relative movement, mouse look, sprint, hitscan fire, melee sphere sweep, directional dodge with cooldown, block damage reduction, and basic health.
 - `AOWGameMode`: selects the player character as the default pawn.
 
+The infantry pursuit behavior uses Unreal navigation. Add a Nav Mesh Bounds Volume covering the test arena and build navigation data in the editor before expecting enemies to path toward the player.
+
 ## Input map
 
 | Input | Action |
