@@ -106,3 +106,16 @@ Difficulty levels, remappable controls, subtitles, dialogue volume, camera sensi
 ## Combat implementation status
 
 The separately created UE5 C++ starter prototype includes a basic third-person character scaffold, spring-arm camera, configurable hitscan firing, melee sphere sweep, directional dodge impulse with cooldown, hold-to-block damage reduction, and a basic pursuing enemy pawn with contact attacks. It has not been compiled or run in Unreal Engine. It does not yet establish a production-ready cover system, squad AI, animation system, HUD, complete weapons, or finished combat feel.
+
+
+## Persistent LETHAL field squad and physical assistance
+
+Andre Johnson, Marcello Sanchez, Hank Wilson, and Sofia Bella physically accompany Mike through all ten chapters after assembling in Chapter 1. They are active gameplay participants, not radio-only companions. They navigate the same mission spaces, fight enemies, use cover, reposition, communicate, assist civilians, perform contextual traversal, and contribute to boss mechanics. A teammate may temporarily separate for a clearly staged tactical task, but the game must show the reason and a credible rejoin route. No unexplained disappearance or long stretches of off-screen support.
+
+Each member has a distinct support role: Andre anchors the frontline, draws pressure, breaches obstacles, and protects/extracts teammates; Marcello scouts, tracks, marks priority threats, and calls flank routes; Hank supplies suppressive heavy fire, ammunition/equipment support, and technical interaction; Sofia provides reconnaissance, precision fire, stealth support, and civilian protection. These roles create tactical openings for Mike without playing the mission for him.
+
+Add contextual physical assistance: squadmates revive a downed Mike when reachable and when the area can be secured; Mike can help a wounded teammate to cover; Andre can shield or pull Mike from selected lethal telegraphs; teammates can help one another over obstacles, open jammed routes, operate field equipment, and escort/drag civilians during authored rescue beats. These actions require visible animations, gameplay states, cooldowns, interruption rules, and fair failure conditions.
+
+Captain Marshall is physically present at the resistance command point and selected forward command scenes. When not in the frontline space, he directs operations over comms and appears at the next credible rendezvous. Nora becomes an allied field combatant only after she voluntarily joins LETHAL in Chapter 6; she does not assist in her own boss encounter retroactively.
+
+See `LETHAL_DIALOGUE_AND_SQUAD_SUPPORT.md` for character voice direction, chapter-by-chapter dialogue drafts, reusable combat barks, physical assistance requirements, and implementation checklist. This is a design requirement; squad AI, animation, dialogue VO, and assistance mechanics remain unimplemented until built and tested.
