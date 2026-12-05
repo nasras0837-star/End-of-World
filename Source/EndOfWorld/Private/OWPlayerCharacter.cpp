@@ -55,6 +55,8 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAxis("LookUp", this, &AOWPlayerCharacter::LookUp);
 
     PlayerInputComponent->BindAction("Fire", IE_Pressed, this, &AOWPlayerCharacter::Fire);
+    PlayerInputComponent->BindAction("Reload", IE_Pressed, this, &AOWPlayerCharacter::Reload);
+    PlayerInputComponent->BindAction("SwitchWeapon", IE_Pressed, this, &AOWPlayerCharacter::SwitchWeapon);
     PlayerInputComponent->BindAction("Melee", IE_Pressed, this, &AOWPlayerCharacter::Melee);
     PlayerInputComponent->BindAction("Dodge", IE_Pressed, this, &AOWPlayerCharacter::Dodge);
     PlayerInputComponent->BindAction("Block", IE_Pressed, this, &AOWPlayerCharacter::StartBlock);
@@ -86,22 +88,48 @@ void AOWPlayerCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 
 void AOWPlayerCharacter::Fire()
 {
-    if (!Controller || !GetWorld()) return;
+    if (!Controller || !GetWorld() || bIsReloading || CurrentAmmo <= 0) return;
 
+    --CurrentAmmo;
     FVector ViewLocation;
     FRotator ViewRotation;
     Controller->GetPlayerViewPoint(ViewLocation, ViewRotation);
 
-    const FVector End = ViewLocation + ViewRotation.Vector() * WeaponRange;
+    const float Range = bUsingSecondaryWeapon ? SecondaryWeaponRange : WeaponRange;
+    const FVector End = ViewLocation + ViewRotation.Vector() * Range;
     FHitResult Hit;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(OWWeaponTrace), true, this);
     Params.AddIgnoredActor(this);
 
     if (GetWorld()->LineTraceSingleByChannel(Hit, ViewLocation, End, ECC_Visibility, Params))
     {
-        UGameplayStatics::ApplyPointDamage(Hit.GetActor(), WeaponDamage, ViewRotation.Vector(),
+        const float Damage = bUsingSecondaryWeapon ? SecondaryWeaponDamage : WeaponDamage;
+        UGameplayStatics::ApplyPointDamage(Hit.GetActor(), Damage, ViewRotation.Vector(),
             Hit, Controller, this, UDamageType::StaticClass());
     }
+}
+
+void AOWPlayerCharacter::Reload()
+{
+    if (bIsReloading || CurrentAmmo >= MagazineSize || ReserveAmmo <= 0 || !GetWorld()) return;
+    bIsReloading = true;
+    GetWorldTimerManager().SetTimer(ReloadTimerHandle, this,
+        &AOWPlayerCharacter::CompleteReload, ReloadDuration, false);
+}
+
+void AOWPlayerCharacter::CompleteReload()
+{
+    const int32 Needed = MagazineSize - CurrentAmmo;
+    const int32 Loaded = FMath::Min(Needed, ReserveAmmo);
+    CurrentAmmo += Loaded;
+    ReserveAmmo -= Loaded;
+    bIsReloading = false;
+}
+
+void AOWPlayerCharacter::SwitchWeapon()
+{
+    if (bIsReloading) return;
+    bUsingSecondaryWeapon = !bUsingSecondaryWeapon;
 }
 
 void AOWPlayerCharacter::Melee()
