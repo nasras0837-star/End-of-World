@@ -122,3 +122,8 @@ Boss-specific identities remain governed by the campaign and boss design documen
 ## Current implementation status
 
 The repository currently contains a basic player combat foundation, a simple pursuing Supreme infantry class, and a one-shot objective trigger on the development branch. It does not yet contain the archetype framework, cover, squad AI, encounter director, enemy animation sets, finished weapons, or authored Chapter 1 arenas. The design above is a production target, not a claim that these systems are already playable.
+
+
+## LETHAL starting Nuke Thermal weapons
+
+LETHAL is armed from the opening playable sequence. Mike starts with a Nuke Thermal Assault Rifle and selectable Nuke Thermal Laser; teammates carry role-specific Nuke Thermal heavy, precision, support, or sidearm variants. The opening story establishes Captain Marshall's authorization for lethal force against confirmed Supreme invasion forces. Do not gate the first usable firearm behind a pickup. The laser must have a visibly distinct beam, impact, audio, and energy/heat feedback; the starting player prototype currently exposes a Blueprint firing event but still needs authored assets and a true beam implementation. Squad weapons must become functional through squad AI integration, not merely appear as props.
