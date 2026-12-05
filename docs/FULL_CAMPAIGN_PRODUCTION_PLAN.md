@@ -51,9 +51,11 @@ Build a complete, polished, single-player Windows PC third-person action shooter
 
 ### 3. War Machine
 
-**Purpose:** Infiltrate a weapons facility and uncover autonomous Supreme combat technology searching for something.
+**Purpose:** Infiltrate a weapons facility, uncover autonomous Supreme combat technology searching for something, and deliver a major story reversal through Brood's ambush and Sofia's kidnapping.
 
-**Mission flow:** Enter through a contested service route; disable security and power subsystems; move through manufacturing and test areas; fight adaptive autonomous machines; use facility machinery and power routing; confront the Supreme War Machine; recover evidence of its search directive.
+**Mission flow:** Enter through a contested service route; disable security and power subsystems; move through manufacturing and test areas; fight adaptive autonomous machines; use facility machinery and power routing; confront the Supreme War Machine; recover evidence of its search directive. During the mission's late-stage transition, Brood ambushes LETHAL, breaks their formation, and kidnaps Sofia. The squad cannot safely pursue without risking a total wipeout and the destruction of the facility. Brood escapes with her; Mike commits to bringing her home.
+
+**Squad continuity:** Sofia is physically absent from active squad gameplay after the Chapter 3 kidnapping until she is rescued in Chapter 7. The game must show her captivity in story scenes and maintain contact/trace clues where narratively plausible. The other LETHAL members remain physically with Mike and actively support him.
 
 **Combat identity:** machine enemy coordination, target prioritization, weak components, changing weapon modes, environmental machinery, and mixed-range engagements. Smaller machines support and alter the main machine's behavior.
 
