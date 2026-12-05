@@ -1,4 +1,5 @@
 #include "OWLethalSquadMember.h"
+#include "OWSupremeInfantry.h"
 
 #include "AIController.h"
 #include "Engine/World.h"
@@ -123,6 +124,12 @@ void AOWLethalSquadMember::FindCombatTarget()
 void AOWLethalSquadMember::FireAtTarget()
 {
     if (!IsValid(CurrentTarget) || !GetWorld())
+    {
+        GetWorldTimerManager().ClearTimer(FireTimer);
+        return;
+    }
+
+    if (FVector::Dist(GetActorLocation(), CurrentTarget->GetActorLocation()) > CombatRange)
     {
         GetWorldTimerManager().ClearTimer(FireTimer);
         return;
