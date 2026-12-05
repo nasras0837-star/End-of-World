@@ -1,4 +1,5 @@
 #include "OWPlayerCharacter.h"
+#include "OWSupremeInfantry.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -59,6 +60,7 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("Reload", IE_Pressed, this, &AOWPlayerCharacter::Reload);
     PlayerInputComponent->BindAction("SwitchWeapon", IE_Pressed, this, &AOWPlayerCharacter::SwitchWeapon);
     PlayerInputComponent->BindAction("Melee", IE_Pressed, this, &AOWPlayerCharacter::Melee);
+    PlayerInputComponent->BindAction("NukeThermalExecution", IE_Pressed, this, &AOWPlayerCharacter::TryNukeThermalBladeExecution);
     PlayerInputComponent->BindAction("Dodge", IE_Pressed, this, &AOWPlayerCharacter::Dodge);
     PlayerInputComponent->BindAction("Block", IE_Pressed, this, &AOWPlayerCharacter::StartBlock);
     PlayerInputComponent->BindAction("Block", IE_Released, this, &AOWPlayerCharacter::StopBlock);
@@ -172,6 +174,53 @@ void AOWPlayerCharacter::Melee()
             }
         }
     }
+}
+
+void AOWPlayerCharacter::TryNukeThermalBladeExecution()
+{
+    if (bNukeThermalExecutionPending || !GetWorld()) return;
+    const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 55.0f);
+    const FVector Forward = GetActorForwardVector();
+    const FVector End = Start + Forward * NukeThermalExecutionRange;
+    TArray<FHitResult> Hits;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(OWNukeThermalExecution), false, this);
+    Params.AddIgnoredActor(this);
+    if (!GetWorld()->SweepMultiByChannel(Hits, Start, End, FQuat::Identity,
+        ECC_Pawn, FCollisionShape::MakeSphere(72.0f), Params)) return;
+
+    AOWSupremeInfantry* BestTarget = nullptr;
+    float BestDistance = TNumericLimits<float>::Max();
+    for (const FHitResult& Hit : Hits)
+    {
+        AOWSupremeInfantry* Enemy = Cast<AOWSupremeInfantry>(Hit.GetActor());
+        if (!IsValid(Enemy) || Enemy->IsExecutionPending() ||
+            Enemy->GetHealthFraction() > NukeThermalExecutionHealthThreshold) continue;
+        const FVector ToTarget = (Enemy->GetActorLocation() - GetActorLocation()).GetSafeNormal();
+        if (FVector::DotProduct(Forward, ToTarget) < 0.45f) continue;
+        const float Distance = FVector::DistSquared(GetActorLocation(), Enemy->GetActorLocation());
+        if (Distance < BestDistance) { BestDistance = Distance; BestTarget = Enemy; }
+    }
+    if (IsValid(BestTarget))
+    {
+        bNukeThermalExecutionPending = true;
+        PendingNukeThermalExecutionTarget = BestTarget;
+        OnNukeThermalBladeExecutionStarted(BestTarget);
+    }
+}
+
+void AOWPlayerCharacter::CompleteNukeThermalBladeExecution()
+{
+    if (!bNukeThermalExecutionPending) return;
+    bNukeThermalExecutionPending = false;
+    if (IsValid(PendingNukeThermalExecutionTarget))
+        PendingNukeThermalExecutionTarget->ExecuteNukeThermalBlade();
+    PendingNukeThermalExecutionTarget = nullptr;
+}
+
+void AOWPlayerCharacter::CancelNukeThermalBladeExecution()
+{
+    bNukeThermalExecutionPending = false;
+    PendingNukeThermalExecutionTarget = nullptr;
 }
 
 void AOWPlayerCharacter::Dodge()
