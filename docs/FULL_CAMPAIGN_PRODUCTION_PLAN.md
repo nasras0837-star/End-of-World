@@ -25,6 +25,12 @@ Build a complete, polished, single-player Windows PC third-person action shooter
 - Pinnacle is the Supreme homeworld/capital, 100 times Earth's size, and its gravitational role is essential to cosmic equilibrium.
 - The Supremes are ancient humanoids, not monstrous by default; they are vastly superior to humanity but nearly immortal, not invincible.
 
+## Long-range series canon: GENESIS betrayal after Part 3
+
+The future series arc is maintained in `docs/LONG_RANGE_SERIES_ARC_GENESIS_BETRAYAL.md`. The key rule is that GENESIS eventually betrays Todd Lightfeld and secretly develops a superhuman android intended to help it take control of the universe, but this truth is discovered only **after Part 3**. Parts 1–3 must not disclose the betrayal, android project, or GENESIS's universe-takeover agenda. Any foreshadowing must remain ambiguous and have plausible alternative interpretations.
+
+This future twist does not change the current ten-chapter campaign or its ending. The Supremes remain genuine antagonists. Todd's secret Project HUMAN EVOLUTION remains separate from GENESIS's android project unless a future installment explicitly connects them. Mike, Marshall, LETHAL, and Nora remain unaware of Todd's secret plans through the current campaign and ending. Do not make Nora or the Supreme rulers secretly aware of GENESIS's future betrayal without a separately approved story development.
+
 ## Ten-chapter campaign
 
 ### 1. The Day Earth Fell
