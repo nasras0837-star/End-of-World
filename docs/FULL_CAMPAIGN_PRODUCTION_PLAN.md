@@ -1,0 +1,223 @@
+# END OF WORLD — Full Campaign Production Plan
+
+## Production objective
+
+Build a complete, polished, single-player Windows PC third-person action shooter in Unreal Engine 5.4. The campaign contains ten chapters and preserves the established story canon. Chapter 1 is the first playable vertical slice, but all ten chapters are planned as one connected production rather than isolated prototypes.
+
+## Production rules
+
+- A feature is not complete because it is described, stubbed, or committed. Completion requires implementation, an appropriate test, and recorded evidence.
+- Do not claim a playable build until the project compiles, launches, and the relevant mission can be completed in a packaged Windows build.
+- Preserve campaign continuity: character motivations, reveals, locations, boss identities, and secret-knowledge boundaries must not drift.
+- Keep combat varied and fair. Do not pad boss duration with health refills or make difficulty depend only on inflated health.
+- Use modular environment kits and reusable gameplay systems, while giving each chapter a distinct visual identity and encounter rhythm.
+- Protect performance with profiling on representative target hardware before locking final effects and world density.
+
+## Campaign canon guardrails
+
+- Official game title: END OF WORLD. Chapter 1 is The Day Earth Fell.
+- Mike Fate leads LETHAL. Captain Marshall directs the human resistance.
+- Nora is the only CHAOS commander captured; after her confrontation with Mike, she voluntarily allies with LETHAL.
+- Brood, Artemis, Hel, and Cruel are not captured.
+- Todd Lightfeld alone knows Project HUMAN EVOLUTION and his secret plans involving GENESIS. Mike, Marshall, every LETHAL member, and Nora remain unaware through the campaign and ending.
+- Nora's knowledge is limited to Supreme history, the future timeline the Supremes witnessed, Oblivion, Pinnacle, the other Supreme rulers, and the anti-GENESIS threat.
+- Oblivion is one of many Supreme rulers, not the sole ruler. The First One predates and stands above the other rulers. SHE is his female counterpart/companion.
+- Pinnacle is the Supreme homeworld/capital, 100 times Earth's size, and its gravitational role is essential to cosmic equilibrium.
+- The Supremes are ancient humanoids, not monstrous by default; they are vastly superior to humanity but nearly immortal, not invincible.
+
+## Ten-chapter campaign
+
+### 1. The Day Earth Fell
+
+**Purpose:** Establish Mike, LETHAL, the invasion, and the human cost. The player survives the opening attack, rescues civilians, assembles the squad, holds an evacuation position, reaches Marshall, and confronts the Supreme Invasion Carrier.
+
+**Playable beats:** Invasion Begins; Rally the Survivors; LETHAL Assembles; Hold the Line; Reach Marshall; The Invasion Carrier; Chapter Finale.
+
+**Encounter identities:** immediate survival under collapsing infrastructure; moving rescue through connected streets and interiors; coordinated squad firefight; defense with shifting attack lanes; mobile push through a command zone; multi-stage carrier spectacle with missile danger zones, shield windows, exposed systems, troop deployments, and evolving cover.
+
+**Environment:** recognizable contemporary urban district, emergency response, abandoned vehicles, damaged storefronts, broken utilities, smoke, distant craft, visible troop drops, and causally consistent destruction.
+
+**Exit condition:** Carrier deployment capability is stopped and the invasion is revealed to be much larger. The carrier encounter must reach its target duration through mechanics and phase variety, not artificial health resets.
+
+### 2. The Colossus
+
+**Purpose:** Show that the invasion includes enormous biological weapons and that Earth was deliberately selected.
+
+**Mission flow:** Reach a besieged military defensive line; traverse a damaged industrial/perimeter district; evacuate trapped personnel; identify the creature's behavior; coordinate attacks on exposed weak points; survive its arena-changing attacks; defeat it and recover evidence that Earth was specifically targeted.
+
+**Combat identity:** large-scale threat reading, weak-point exposure, traversal between safe zones, suppression of supporting infantry, and environmental hazards. The creature changes the arena and attack pattern as its systems are damaged.
+
+**Environment:** military perimeter, industrial outskirts, damaged overpasses, defensive emplacements, creature-scale destruction, and a distinct final arena.
+
+### 3. War Machine
+
+**Purpose:** Infiltrate a weapons facility and uncover autonomous Supreme combat technology searching for something.
+
+**Mission flow:** Enter through a contested service route; disable security and power subsystems; move through manufacturing and test areas; fight adaptive autonomous machines; use facility machinery and power routing; confront the Supreme War Machine; recover evidence of its search directive.
+
+**Combat identity:** machine enemy coordination, target prioritization, weak components, changing weapon modes, environmental machinery, and mixed-range engagements. Smaller machines support and alter the main machine's behavior.
+
+**Environment:** high-security weapons complex, fabrication floor, test chambers, power core, maintenance tunnels, and machine assembly spaces.
+
+### 4. The Dreadnought
+
+**Purpose:** Strike a huge aerial warship and move the resistance closer to Supreme command intelligence.
+
+**Mission flow:** Assemble at an assault staging point; advance under aerial pressure; disable deployment systems; board the warship; fight through troop bays and control spaces; sabotage critical systems; escape amid a changing ship environment; recover intelligence pointing toward Supreme command.
+
+**Combat identity:** vertical traversal, exposed and enclosed combat, timed movement between ship sections, troop deployment disruption, and moving-platform/set-piece encounters.
+
+**Environment:** military staging ground, dropship insertion zone, enormous alien warship interior, deployment hangars, command spine, and escape route.
+
+### 5. The Abomination
+
+**Purpose:** Discover a hidden Supreme experimentation complex and confront an engineered hybrid.
+
+**Mission flow:** Trace a signal to a concealed facility; investigate containment and research spaces; discover evidence of Supreme experimentation; survive containment failures; track the escaped hybrid through connected zones; fight the Abomination as it adapts and regenerates; reveal how the experiments support the invasion plan.
+
+**Combat identity:** changing attack patterns, readable regeneration windows, environmental traps, pursuit pressure, and counterplay based on observing behavior rather than simply increasing damage.
+
+**Environment:** concealed research complex, containment sectors, laboratories, specimen chambers, damaged service infrastructure, and a distinct containment arena.
+
+### 6. The Queen
+
+**Purpose:** Confront Nora and reveal the Supremes' fear of a possible future in which humanity evolves into a superhuman civilization.
+
+**Mission flow:** Follow evidence of a CHAOS operation; enter a controlled alien stronghold; fight through defenses; confront Nora in a multi-phase battle; use dialogue and combat pauses to establish her perspective; Nora is the only CHAOS commander captured; her conversations with Mike lead to a voluntary alliance with LETHAL.
+
+**Combat identity:** precision, mobility, command of the arena, and deliberate tests of the player's defensive and offensive timing. Her defeat must not be portrayed as capture by force; her later alliance is voluntary.
+
+**Canon boundary:** Nora does not learn Todd's Project HUMAN EVOLUTION or secret GENESIS plans. Her knowledge is confined to established Supreme history, the witnessed future timeline, Oblivion, Pinnacle, other rulers, and the anti-GENESIS threat.
+
+### 7. The Brute
+
+**Purpose:** Face Brood, THE BRUTE, and demonstrate overwhelming physical force within a readable boss fight.
+
+**Mission flow:** Track Brood's destruction trail; cross a battered stronghold; survive escalating close-range pressure; fight Brood in a destructible arena; exploit recovery windows and arena geometry; continue the pursuit after the confrontation.
+
+**Combat identity:** fists, grabs, charges, ground smashes, environmental destruction, and close-range positional counterplay. Brood uses no weapons and is not captured.
+
+### 8. The Warrior
+
+**Purpose:** Face Artemis and uncover strategic clues, temporal relays, and routes toward Pinnacle and GENESIS.
+
+**Mission flow:** Infiltrate a temporal relay installation; navigate changing security routes; disable relay support; confront Artemis; survive advanced weapon and close-combat combinations; use relay information to establish the next campaign direction.
+
+**Combat identity:** tactical ranged pressure mixed with advanced close combat, controlled arena transitions, and punish windows earned by reading attack sequences. Artemis is not captured.
+
+### 9. The Torturer and The Executioner
+
+**Purpose:** Defeat Hel and Cruel in separate boss encounters and expose more of Oblivion's strategy.
+
+**Mission flow:** Enter a Supreme control/operations complex; confront Hel in his own arena; pursue the revealed information about Pinnacle's gravitational role and hints of Oblivion's GENESIS plan; transition to a separate Cruel encounter; defeat Cruel and uncover the final strategic threat.
+
+**Combat identity:** Hel uses deliberate intimidation, traps, precision attacks, and arena control. Cruel uses aggressive pursuit, pressure, and a distinct attack language. They are separate fights, neither is captured.
+
+**Canon boundary:** Hel may reveal Pinnacle's importance and hint at Oblivion's GENESIS plan, but no character may expose Todd's secret HUMAN EVOLUTION project.
+
+### 10. Oblivion
+
+**Purpose:** Deliver the campaign's major confrontation and reveal that the conflict extends far beyond the current invasion.
+
+**Mission flow:** Enter the final Supreme stronghold; face Oblivion across three distinct stages; use GENESIS as a central element of survival and counterplay; defeat Oblivion, who escapes with survivors; deliver his vow to return stronger and reveal the existence of many Supreme rulers and a secret weapon intended to counter GENESIS; Nora reveals the First One and warns that Earth has seen only a fraction of what is coming.
+
+**Combat identity:** at least 15 minutes of active boss gameplay across three mechanically distinct stages. Each stage must introduce new threats, arena changes, and counter opportunities; no health-bar refill padding.
+
+**Ending guardrail:** Todd's HUMAN EVOLUTION project and secret GENESIS plans remain undisclosed. LETHAL and Nora remain unaware. The First One is revealed as the first Supreme, older and physically larger than all other rulers; SHE is his female counterpart/companion.
+
+## Shared gameplay and technical systems
+
+### Player combat
+
+- Third-person movement, camera, aiming, sprint, dodge, block, counter, melee combos, ranged weapons, reload, weapon switching, hit reactions, stagger, finishers, and contextual traversal.
+- Weapon inventory with distinct weapon assets, animations, recoil, audio, ammunition, reload rules, and upgrade data; the current two-profile toggle is only a prototype.
+- Consistent combat readability: telegraphs, impact feedback, hit reactions, damage direction, target priority, and clear counter opportunities.
+
+### Enemy and encounter framework
+
+- Data-driven enemy archetypes: rifle pressure, suppressor, flanker, bulwark, skirmisher, disruptor, heavy gunner, commander/support, engineered creature, and elite hunter.
+- Each archetype needs a distinct silhouette, movement, weapon/attack pattern, telegraph, vulnerability, and tactical role.
+- Encounter Director selects authored encounter templates and spawn points, tracks recent role/pattern use, respects threat budgets, telegraphs reinforcements, and avoids spawning enemies unfairly in view or behind the player.
+- Difficulty tuning emphasizes positioning, threat combinations, objectives, and timing rather than inflated health.
+
+### LETHAL squad framework
+
+- Follow/formation, navigation recovery, combat roles, target selection, cover use, suppression, revive/downed behavior where appropriate, command callouts, and player-issued tactical orders.
+- Each squad member must retain a distinct gameplay contribution and personality. Squad AI must not obstruct player movement or steal control from the player.
+
+### Mission, save, and presentation framework
+
+- Data-driven mission and objective state, objective triggers, checkpoints, save/load, chapter selection/unlock rules, mission restart, and reliable transition handling.
+- Dialogue/cinematic sequencing with subtitle support, skip rules, camera staging, audio cues, and continuity checks.
+- HUD for health, ammo, squad status, objective, interaction prompts, boss phase/weak-point feedback, and accessibility settings.
+
+### World and presentation
+
+- Modular environment kits with intact/damaged/destroyed variants, material instances, decals, debris, and controlled destruction.
+- Niagara effects for smoke, dust, fire, sparks, alien energy, impacts, and explosions; audio layers for ambience, combat, VO, weapons, creatures, and cinematic events.
+- Distinct lighting, architecture, palette, atmosphere, and navigation language per chapter while maintaining coherent world geography.
+- Performance budgets, scalable settings, LOD/HLOD/instancing, streaming, memory profiling, and packaged-build tests.
+
+## Production gates
+
+### Gate 0 — Project integrity
+
+- Confirm the Unreal Engine version and required plugins.
+- Compile Development Editor and Development Game targets.
+- Resolve UHT/reflection, module, include, and linker errors.
+- Launch the editor and run a minimal test map.
+- Record exact build steps and test results.
+
+### Gate 1 — Chapter 1 vertical slice
+
+- Complete a contiguous playable segment with Mike movement, core combat, one enemy role, one squad interaction, one objective, one checkpoint, and a representative city block.
+- Add graybox collision, navigation, cover, spawn points, and mission flow.
+- Verify restart and save behavior; profile a representative combat encounter.
+
+### Gate 2 — Chapter 1 complete
+
+- Implement the full Chapter 1 mission chain and Invasion Carrier mechanics.
+- Integrate LETHAL support, cinematics, dialogue, audio, effects, HUD, and accessibility.
+- Playtest from opening to ending; remove progression blockers; package and verify a Windows build.
+
+### Gate 3 — Reusable campaign framework
+
+- Stabilize data-driven chapter/mission flow, enemy archetypes, encounter director, squad AI, boss framework, save system, dialogue/cinematic framework, and content validation.
+- Build representative boss and environment prototypes before scaling production to all chapters.
+
+### Gate 4 — Chapters 2–5
+
+- Deliver each chapter as a playable mission sequence with its unique environment, combat identity, mini-boss mechanics, narrative beats, and tested progression.
+
+### Gate 5 — Chapters 6–9
+
+- Deliver Nora, Brood, Artemis, Hel, and Cruel encounters with their canon-specific outcomes and dialogue boundaries.
+- Verify Nora's voluntary alliance and that no forbidden secret is revealed.
+
+### Gate 6 — Chapter 10 and campaign completion
+
+- Deliver the three-stage Oblivion encounter, escape, ending cinematics, First One reveal, and sequel hook.
+- Verify all campaign flags, save migration, chapter transitions, and secret-knowledge boundaries.
+
+### Gate 7 — Release candidate
+
+- Full campaign playthroughs on packaged Windows builds.
+- Fix critical/high defects, softlocks, crashes, save corruption, progression breaks, audio/subtitle issues, and performance bottlenecks.
+- Validate input remapping, accessibility, graphics scalability, controller support if included, and recovery after interruption.
+- Only then call the campaign complete.
+
+## Current verified status (2026-12-05)
+
+- The repository contains a UE5.4 C++ starter project and source foundations for Mike's movement/combat, basic Supreme infantry, an objective trigger, and a modular city layout generator.
+- Combat variety and photorealistic environment requirements are documented.
+- The C++ project has not been compiled or run in Unreal Editor.
+- No finished playable chapter, authored campaign maps, production character/weapon assets, animation sets, squad AI, complete mission/save/HUD systems, boss fights, cinematics, or packaged Windows build have been verified.
+- This plan is the campaign production blueprint, not evidence that the chapters are already implemented.
+
+## Immediate next work
+
+1. Establish a reproducible UE5.4 compile and editor-launch baseline.
+2. Build a graybox Chapter 1 city block using placeholder meshes and verify generator behavior in-editor.
+3. Implement a data-driven mission/objective manager and checkpoint/save foundation.
+4. Expand combat into testable enemy roles and a basic LETHAL squad support loop.
+5. Build the first contiguous playable Chapter 1 segment before expanding content breadth.
