@@ -36,6 +36,7 @@ The official title is **END OF WORLD**. The game is an original intellectual pro
 ## Design documentation
 
 - [Full Campaign Production Plan](docs/FULL_CAMPAIGN_PRODUCTION_PLAN.md)
+- [LETHAL Dialogue and Squad Support](docs/LETHAL_DIALOGUE_AND_SQUAD_SUPPORT.md)
 - [Game Design Document](docs/GAME_DESIGN_DOCUMENT.md)
 - [Story and 10-Chapter Campaign](docs/STORY_AND_CAMPAIGN.md)
 - [Characters and Factions](docs/CHARACTERS_AND_FACTIONS.md)
