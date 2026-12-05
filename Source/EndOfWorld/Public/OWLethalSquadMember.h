@@ -1,0 +1,95 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "OWLethalSquadMember.generated.h"
+
+UENUM(BlueprintType)
+enum class EOWLethalRole : uint8
+{
+    AndreBreacher UMETA(DisplayName="Andre - Breacher"),
+    MarcelloHunter UMETA(DisplayName="Marcello - Hunter"),
+    HankHeavySupport UMETA(DisplayName="Hank - Heavy Support"),
+    SofiaPrecision UMETA(DisplayName="Sofia - Precision"),
+    MarshallCommand UMETA(DisplayName="Marshall - Command"),
+    NoraStrategist UMETA(DisplayName="Nora - Strategist")
+};
+
+UENUM(BlueprintType)
+enum class EOWSquadCommand : uint8
+{
+    FollowPlayer UMETA(DisplayName="Follow Mike"),
+    EngageTarget UMETA(DisplayName="Engage Target"),
+    HoldPosition UMETA(DisplayName="Hold Position")
+};
+
+/**
+ * First-pass LETHAL squad AI foundation. Requires a placed/spawned character
+ * Blueprint with a mesh, animation, navigation, and a configured combat role.
+ * Weapon presentation and authored animations are Blueprint responsibilities.
+ */
+UCLASS()
+class ENDOFWORLD_API AOWLethalSquadMember : public ACharacter
+{
+    GENERATED_BODY()
+
+public:
+    AOWLethalSquadMember();
+
+    UFUNCTION(BlueprintCallable, Category="LETHAL|Squad")
+    void SetSquadCommand(EOWSquadCommand NewCommand, AActor* NewTarget = nullptr);
+
+    UFUNCTION(BlueprintCallable, Category="LETHAL|Squad")
+    void SetRole(EOWLethalRole NewRole);
+
+    UFUNCTION(BlueprintPure, Category="LETHAL|Squad")
+    EOWLethalRole GetRole() const { return SquadRole; }
+
+    UFUNCTION(BlueprintPure, Category="LETHAL|Squad")
+    EOWSquadCommand GetSquadCommand() const { return SquadCommand; }
+
+    UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Combat")
+    void OnSquadWeaponFired(AActor* Target, FVector ImpactPoint, bool bHit);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Squad")
+    void OnSquadCommandChanged(EOWSquadCommand NewCommand);
+
+protected:
+    virtual void BeginPlay() override;
+
+private:
+    void UpdateSquadBehavior();
+    void FindCombatTarget();
+    void FireAtTarget();
+    FVector GetFollowOffset() const;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
+    EOWLethalRole SquadRole = EOWLethalRole::AndreBreacher;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
+    EOWSquadCommand SquadCommand = EOWSquadCommand::FollowPlayer;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
+    float FollowDistance = 260.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Combat", meta=(AllowPrivateAccess="true"))
+    float CombatRange = 1800.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Combat", meta=(AllowPrivateAccess="true"))
+    float WeaponDamage = 18.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Combat", meta=(AllowPrivateAccess="true"))
+    float FireInterval = 0.8f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Combat", meta=(AllowPrivateAccess="true"))
+    float TargetSearchRadius = 2600.0f;
+
+    UPROPERTY(Transient)
+    TObjectPtr<AActor> ExplicitTarget;
+
+    UPROPERTY(Transient)
+    TObjectPtr<AActor> CurrentTarget;
+
+    FTimerHandle BehaviorTimer;
+    FTimerHandle FireTimer;
+};
