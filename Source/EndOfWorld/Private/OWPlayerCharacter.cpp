@@ -197,21 +197,37 @@ void AOWPlayerCharacter::FireCurrentWeapon()
 
 void AOWPlayerCharacter::ThrowGrenade()
 {
-    if (!Controller) return;
+    if (!Controller || !bCanThrowGrenade) return;
     FVector Origin;
     FRotator Rotation;
     Controller->GetPlayerViewPoint(Origin, Rotation);
+    bCanThrowGrenade = false;
     OnGrenadeThrowRequested(Origin, Rotation.Vector(), GrenadeDamage);
+    GetWorldTimerManager().SetTimer(GrenadeCooldownTimerHandle, this,
+        &AOWPlayerCharacter::ResetGrenadeCooldown, FMath::Max(0.1f, GrenadeCooldown), false);
 }
 
 void AOWPlayerCharacter::FireMissile()
 {
-    if (!Controller) return;
+    if (!Controller || !bCanFireMissile || ActiveWeapon != EOWWeaponType::MissileLauncher) return;
     FVector Origin;
     FRotator Rotation;
     Controller->GetPlayerViewPoint(Origin, Rotation);
+    bCanFireMissile = false;
     OnExplosiveWeaponRequested(EOWWeaponType::MissileLauncher, Origin,
         Rotation.Vector(), MissileDamage);
+    GetWorldTimerManager().SetTimer(MissileCooldownTimerHandle, this,
+        &AOWPlayerCharacter::ResetMissileCooldown, FMath::Max(0.1f, MissileCooldown), false);
+}
+
+void AOWPlayerCharacter::ResetGrenadeCooldown()
+{
+    bCanThrowGrenade = true;
+}
+
+void AOWPlayerCharacter::ResetMissileCooldown()
+{
+    bCanFireMissile = true;
 }
 
 void AOWPlayerCharacter::Reload()
