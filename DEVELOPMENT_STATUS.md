@@ -214,3 +214,19 @@ Integration requirements and limitations:
 - Marshall is command/support in the campaign; the role enum is a reusable technical option, not a requirement that he accompany the active field squad.
 - Nora's strategist role is for after her Chapter 6 alliance only; do not place her in the early-game squad.
 - No source change in this update has been compiled or run in Unreal Engine 5.4. These features remain unverified until editor integration and tests are completed.
+
+
+## 2026-12-05 continuation: checkpoint persistence, weapon cadence, and editor handoff
+
+Additional source foundations committed:
+- Added `UOWCampaignSaveGame`, a versioned SaveGame data object for chapter/checkpoint identity, player transform and health, unlocked/active weapons, and completed objective IDs.
+- Added `UOWCampaignSaveSubsystem` with Blueprint-callable save, load, and checkpoint-existence functions using a single campaign slot. Loading restores Mike's transform and campaign weapon/health state.
+- Added player save-state accessors and a restoration function. Restore preserves the campaign's starting Nuke Thermal Rifle and Laser and validates the selected unlocked weapon.
+- Added grenade recharge and missile cadence cooldowns. Grenades remain unlimited; cooldown is not an ammunition count. Missile requests require Missile Launcher to be selected.
+- Added legacy input bindings: G for grenade and E for Nuke Thermal Blade execution.
+- Added an explicit capsule component include to Supreme infantry source and corrected squad Hold Position to stop its firing timer.
+- Added `docs/CHAPTER_1_UNREAL_INTEGRATION_CHECKLIST.md` covering project setup, player/weapon Blueprint integration, squad setup, enemy/encounter integration, eight Chapter 1 progression beats, checkpoint integration, cinematics, and the verification gate.
+
+Save-system limitations: one synchronous slot is implemented. It stores player/checkpoint progression data, not arbitrary world state, enemy states, squad positions, destruction states, or cinematic state. Blueprint integration and expanded world-state serialization remain required.
+
+Verification: source updates are committed but have not been compiled, launched, or played in Unreal Engine 5.4. The new SaveGame subsystem, reflected APIs, and gameplay changes require Unreal Header Tool and editor validation before they can be considered verified.
