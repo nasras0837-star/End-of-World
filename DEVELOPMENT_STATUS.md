@@ -118,3 +118,10 @@ This is a design requirement only. The repository does not yet contain authored 
 Added `AOWStagedDestructionActor` for designer-authored city buildings, monuments, and large props. It exposes intact, damaged, and destroyed stages; configurable damage required to advance; a Blueprint-callable damage function; a reset function; collision/visibility switching between assigned mesh variants; a Blueprint-assignable stage-change delegate; and a Blueprint event for authored collapse presentation.
 
 This is a reusable source scaffold, not a finished destruction simulation. Designers must create Blueprint children, assign intact/damaged/destroyed meshes, and bind stage changes to authored animation, debris, dust, sound, camera response, civilian reactions, and mission logic. No fracture simulation, debris spawning, enemy targeting integration, or civilian casualty behavior is included yet. The code has not been compiled or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 authored landmark destruction sequence scaffold
+
+Added `AOWCityDestructionSetPiece`, a Blueprint-callable actor for staged hero destruction moments such as a monument strike or tower collapse. Designers assign intact, impacted, and collapsed actor variants, then call `TriggerDestruction(ImpactLocation)`. The actor swaps visibility and collision, optionally spawns assigned Niagara impact/collapse systems and sounds, broadcasts stage changes, and completes the collapse after a configurable delay. `ResetDestruction()` restores the intact variant.
+
+The existing `AOWStagedDestructionActor` remains the damage-driven three-state prop/building foundation. Use it for repeated combat damage; use `AOWCityDestructionSetPiece` for authored, timed landmark events. Neither actor generates destruction meshes or debris automatically. The Niagara module dependency has been added. No Niagara assets, building/monument meshes, civilian AI/casualty sequences, navigation rebuild logic, or playable level content are included. These C++ changes have not been compiled or tested in Unreal Engine 5.4.
