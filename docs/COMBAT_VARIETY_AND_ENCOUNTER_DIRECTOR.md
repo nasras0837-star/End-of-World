@@ -146,3 +146,51 @@ Later chapters may reuse helicopters and armored vehicles only with a different 
 ## Weapon discovery as campaign progression
 
 Keep Mike's starting Nuke Thermal Assault Rifle and selectable Nuke Thermal Laser from the opening. Add new weapons through authored discoveries, captured enemy technology, resistance armories, and mission rewards. Discoveries expand the persistent selectable arsenal; they are not ammunition rewards. Mike and LETHAL retain unlimited ammunition for every acquired weapon. Balance each weapon through role, cadence, recoil, reload rhythm if used, heat/energy recovery, cooldown, range, and situational effectiveness. Avoid random loot clutter or upgrades that make earlier weapons obsolete. A new weapon should create a new tactical option, not simply higher damage.
+
+
+## Combat feel: tactical cover shooting fused with visceral close-quarters action
+
+The requested feel is a deliberate blend of two broad genre strengths: tense squad-based third-person firefights with meaningful cover and flanking, combined with intimate, weighty melee combat where every strike, block, dodge, and weapon impact feels physical. The game must remain original in its characters, animation language, arenas, UI, weapons, camera work, and encounter choreography; do not reproduce signature scenes, moves, assets, sounds, or proprietary designs from other games.
+
+### Ranged combat and cover
+
+- Use a responsive over-the-shoulder camera with clear aiming, shoulder swap, readable reticle, controlled recoil, and strong hit feedback.
+- Build contextual cover around believable city and alien architecture: waist-high barriers, vehicle wrecks, concrete corners, pillars, damaged walls, and temporary deployable protection.
+- Cover should support snap-to-cover or context-sensitive entry/exit, blind/aimed fire where appropriate, corner peeking, vaulting, quick repositioning, and deliberate flanking. Never glue Mike to cover or remove control for long periods.
+- Enemies coordinate pressure: suppressors pin a position, flankers move to side lanes, melee attackers force the player out, and disruptors deny safe zones. Telegraph flanks and heavy attacks fairly.
+- Make cover destructible or degradable in selected encounters. A collapsing barrier changes the tactical problem; it should not randomly kill the player without warning.
+- Squadmates use complementary firing lanes and cover positions. Andre anchors/breaches, Marcello scouts and marks targets, Hank lays heavy support fire, Sofia uses precision/flanking, and Nora later provides Supreme tactical insight. Squad AI is not yet implemented.
+
+### Close melee and weapon integration
+
+- Seamlessly transition from ranged fire into close combat when enemies rush, the player closes distance, or a tactical opening appears. No forced mode switch.
+- Core verbs: light/heavy attacks, directional or contextual combos, dodge, timed block/parry, counter, stagger, launcher/knockback, contextual finisher, and disengage back to firearms.
+- Melee must work with the equipped weapon where appropriate: rifle-butt strikes, weapon-assisted heavy blows, energy-blade/thermal edge variants if authored, and close-range firearm follow-ups. Keep moves original and readable.
+- Give each weapon class its own melee handling and weight. A heavy cannon should feel cumbersome but devastating; a compact sidearm allows fast evasive follow-ups; a precision rifle has a deliberate close-range strike.
+- Enemies have distinct readable states: wind-up, active strike, recovery, stagger, guard, exposed weak point, and defeat. Strong enemies require timing, positioning, or team coordination rather than repeated button mashing.
+- Defensive play is active: perfect-timing defense creates a short punish window; ordinary block reduces only appropriate attacks; unblockable/heavy attacks require a dodge or reposition. Show clear visual/audio cues.
+- Finishers are brief, context-sensitive, interruptible only where appropriate, and never required to complete ordinary encounters. Avoid repetitive canned executions; vary by enemy state and available space.
+- Preserve player agency and camera readability in crowded fights. Use cinematic camera emphasis sparingly so it never hides incoming threats.
+
+### Encounter rhythm and hybrid arenas
+
+Mix ranged lanes and melee pressure within the same encounter: a suppressor controls a long street, a flanker pushes around wreckage, and a melee elite forces Mike to leave cover. Later, break line of sight and let the player close distance for a counter or finish. Alternate this with deliberate close-quarters interiors, open vehicle/convoy battles, helicopter fire-support, and boss arenas. Do not make every fight a cover-shooting gallery or every fight a melee arena.
+
+### First Chapter 1 combat tutorialization
+
+1. Opening street: teach camera, aim, Nuke Thermal rifle fire, and movement under pressure.
+2. First melee rush: a Supreme attacker closes distance, teaching dodge and a weapon-assisted strike.
+3. Rally/rescue route: introduce cover, flanking, and a short reposition/vault opportunity.
+4. LETHAL assembles: demonstrate squad crossfire and role-based support.
+5. Mixed-lane defense: combine suppressive ranged enemies, a flanker, and a melee attacker; allow cover destruction to force movement.
+6. Vehicle sequences: helicopter distant-target shooting and armored convoy passenger/mounted fire break up the foot-combat rhythm.
+7. Carrier approach: combine ranged weak-point targeting with close-range infantry pressure and arena movement.
+
+### Combat implementation and acceptance tests
+
+- Implement a cover component/system with enter/exit, corner transitions, vaulting, aim/fire constraints, and navigation-aware squad cover selection.
+- Implement a melee state/attack framework with hit windows, traces, hit reactions, stagger, block/parry timing, dodge invulnerability rules, counters, and weapon-specific strike profiles.
+- Implement clear animation notify/state boundaries; never apply damage merely because an attack animation started.
+- Validate controller and keyboard/mouse response, camera collision, target lock/soft aim if included, accessibility timing options, and crowded encounter readability.
+- Test at least three hybrid encounters: cover-to-melee street fight, interior close-quarters breach, and mixed ranged/melee defense. Measure input latency, hit registration, camera obstruction, enemy telegraph fairness, animation interruption, and exploit loops.
+- All items above are production requirements. The current source prototype has basic melee sweep and block/dodge foundations but no finished cover system, combo framework, parry/counter system, melee animation set, or integrated weapon-specific melee. These are not yet verified in Unreal Engine.
