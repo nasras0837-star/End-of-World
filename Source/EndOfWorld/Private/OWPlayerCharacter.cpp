@@ -39,6 +39,32 @@ AOWPlayerCharacter::AOWPlayerCharacter()
     FollowCamera->bUsePawnControlRotation = false;
 }
 
+void AOWPlayerCharacter::RestoreCampaignState(float SavedHealth,
+    const TArray<EOWWeaponType>& SavedWeapons, EOWWeaponType SavedActiveWeapon)
+{
+    CurrentHealth = FMath::Clamp(SavedHealth, 1.0f, MaxHealth);
+    UnlockedWeapons = SavedWeapons;
+    if (!UnlockedWeapons.Contains(EOWWeaponType::NukeThermalAssaultRifle))
+        UnlockedWeapons.Insert(EOWWeaponType::NukeThermalAssaultRifle, 0);
+    if (!UnlockedWeapons.Contains(EOWWeaponType::NukeThermalLaser))
+        UnlockedWeapons.Add(EOWWeaponType::NukeThermalLaser);
+
+    ActiveWeapon = UnlockedWeapons.Contains(SavedActiveWeapon)
+        ? SavedActiveWeapon : EOWWeaponType::NukeThermalAssaultRifle;
+    bUsingSecondaryWeapon = ActiveWeapon == EOWWeaponType::NukeThermalLaser;
+    if (ActiveWeapon == EOWWeaponType::NukeThermalAssaultRifle ||
+        ActiveWeapon == EOWWeaponType::NukeThermalLaser)
+    {
+        ActiveNukeThermalWeapon = bUsingSecondaryWeapon
+            ? EOWNukeThermalWeapon::NukeThermalLaser
+            : EOWNukeThermalWeapon::NukeThermalAssaultRifle;
+    }
+    CurrentAmmo = MagazineSize;
+    bIsReloading = false;
+    bNukeThermalExecutionPending = false;
+    PendingNukeThermalExecutionTarget = nullptr;
+}
+
 void AOWPlayerCharacter::BeginPlay()
 {
     Super::BeginPlay();
