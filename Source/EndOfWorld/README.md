@@ -6,7 +6,7 @@ Target: Windows PC
 
 ## Current code foundation
 
-- `AOWPlayerCharacter`: third-person spring-arm camera, camera-relative movement, mouse look, sprint, hitscan fire, melee sphere sweep, directional dodge with cooldown, block damage reduction, health, magazine/reserve ammo, timed reload, and two configurable weapon damage/range profiles.
+- `AOWPlayerCharacter`: third-person spring-arm camera, camera-relative movement, mouse look, sprint, hitscan fire, melee sphere sweep, directional dodge with cooldown, block damage reduction, health, unlimited reserve ammunition with magazine cycling, timed reload, and two configurable weapon damage/range profiles.
 - `AOWGameMode`: selects the player character as the default pawn.
 - `AOWSupremeInfantry`: navigation pursuit with two selectable combat roles. Melee Assault closes distance and performs a telegraphed close attack; Ranged Suppressor attempts to hold a configurable firing distance and uses a line trace after a telegraphed windup. Blueprint events expose attack telegraph and hit/miss results for animation, audio, and VFX integration.
 - `AOWMissionObjectiveTrigger`: one-shot objective trigger that broadcasts a designer-assigned objective identifier.
@@ -66,3 +66,8 @@ These classes are source scaffolding only. Brood AI, attacks, phases, animations
 ## Starting Nuke Thermal loadout
 
 Mike's starting weapon profiles are the Nuke Thermal Assault Rifle and Nuke Thermal Laser. Q switches between them; neither is a later unlock. `OnNukeThermalWeaponFired` is a Blueprint event for weapon-specific muzzle/beam/impact effects and audio. In this prototype both profiles currently use a line trace with separate damage/range tuning. A true continuous laser/beam presentation, weapon meshes, animations, heat/energy behavior, and squadmate weapon logic still need to be implemented and tested.
+
+
+## Unlimited ammunition
+
+Mike has unlimited ammunition. Magazines still cycle through a timed reload for combat pacing, but there is no finite reserve pool and no ammunition pickup/refill requirement. Empty magazines trigger the reload when the player fires. Implement squad AI with the same unlimited-ammunition rule; do not make teammates stop firing due to reserve depletion.
