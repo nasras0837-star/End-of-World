@@ -8,7 +8,7 @@ class USpringArmComponent;
 class UCameraComponent;
 
 UCLASS()
-class ENDOfWORLD_API AOWPlayerCharacter : public ACharacter
+class ENDOFWORLD_API AOWPlayerCharacter : public ACharacter
 {
     GENERATED_BODY()
 
