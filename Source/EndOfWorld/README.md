@@ -62,3 +62,7 @@ New C++ classes:
 - `AOWSofiaRescueObjective`: listens for the assigned Brood boss defeat event, then allows Mike to activate the rescue trigger. It exposes Blueprint events for the rescue-ready state, rescue animation/cinematic start, and completed rescue. The authored Blueprint sequence must call `CompleteRescueSequence` at its end; only then is Sofia marked rescued and her actor collision re-enabled.
 
 These classes are source scaffolding only. Brood AI, attacks, phases, animations, Sofia's captive pose and restraint visuals, the rescue Level Sequence, dialogue, and return-to-squad behavior remain to be authored and tested in Unreal Editor.
+
+## Starting Nuke Thermal loadout
+
+Mike's starting weapon profiles are the Nuke Thermal Assault Rifle and Nuke Thermal Laser. Q switches between them; neither is a later unlock. `OnNukeThermalWeaponFired` is a Blueprint event for weapon-specific muzzle/beam/impact effects and audio. In this prototype both profiles currently use a line trace with separate damage/range tuning. A true continuous laser/beam presentation, weapon meshes, animations, heat/energy behavior, and squadmate weapon logic still need to be implemented and tested.
