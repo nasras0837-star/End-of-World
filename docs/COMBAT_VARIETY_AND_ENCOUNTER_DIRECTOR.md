@@ -215,3 +215,38 @@ The same Nuke Thermal Blade is part of every LETHAL member's close-combat identi
 
 ### Production requirements
 Create unique animation montages and blade socket/VFX/audio sets, target split presentation, camera treatment, input prompt, accessibility option to reduce camera shake, and cancel/recovery windows. Test eligibility, facing, occlusion, animation-notify timing, target cleanup, interruption, boss immunity, and squad AI selection. This is an original END OF WORLD mechanic, not a reproduction of another game's animation or assets.
+
+
+## LETHAL expanded arsenal and weapon roles
+
+Mike and every LETHAL member can use a broad arsenal, with weapon access expanded as the campaign progresses. Weapon discovery means acquiring a new weapon type and adding it to the persistent selectable arsenal—not collecting ammunition.
+
+### Weapon families
+- **Nuke Thermal Blade:** close-combat weapon and contextual execution system; not a ranged inventory slot.
+- **Nuke Thermal Assault Rifle:** reliable all-purpose automatic rifle and starting primary.
+- **Nuke Thermal Laser:** high-energy precision beam/shot weapon and starting secondary.
+- **Shotgun:** devastating at close range, weaker at distance; rewards aggressive pushes and close-quarters breaches.
+- **Sniper Rifle:** long-range precision, weak-point and priority-target weapon; slow cadence and high impact.
+- **Automatic Machine Gun:** sustained suppressive fire, large firing lanes, slower handling and recoil control.
+- **Grenades:** throwable area-denial/explosive equipment with clear throw arc, fuse, blast radius, and friendly-fire rules.
+- **Missile Launcher:** heavy anti-armor and anti-structure weapon for carriers, vehicles, shielded units, and major threats; balance through reload/cooldown and handling, never ammunition scarcity.
+
+### Campaign and squad rules
+- Mike begins with the Nuke Thermal Assault Rifle, Nuke Thermal Laser, and Nuke Thermal Blade.
+- Shotguns, sniper rifles, automatic machine guns, grenades, and missile launchers are introduced through story discoveries, recovered technology, mission rewards, or squad armory assignments.
+- Once unlocked, each weapon is permanently available in the campaign arsenal and can be selected at appropriate weapon stations/loadout moments.
+- **Unlimited ammunition remains a permanent rule for Mike and all LETHAL members.** Do not use ammo pickups, reserve-ammo depletion, or ammunition scarcity. Balance weapons through handling, range, recoil, firing cadence, reload animation time, heat/cooldown, blast risk, and tactical role.
+- Grenades may use a short recharge/cooldown for encounter balance, not a finite ammo pickup economy.
+- Explosives must communicate blast radius and friendly-fire risk. Missile impacts should have readable travel time, aim requirements, and strong impact feedback.
+
+### Squad specialties and flexibility
+- **Mike Fate:** adaptable frontline leader; can equip any unlocked weapon and use the Nuke Thermal Blade.
+- **Andre Johnson:** favors shotgun, automatic machine gun, and missile launcher for breaching and heavy pressure; can still use other unlocked weapons.
+- **Marcello Sanchez:** favors sniper rifle and precision Nuke Thermal weapons for target marking and elimination.
+- **Hank Wilson:** favors automatic machine gun, missile launcher, and technical explosive support.
+- **Sofia Bella:** favors sniper rifle, laser, and shotgun for precision and close-range transitions.
+- Squad members are not permanently locked to one weapon class. Loadouts can be changed at mission preparation/armory points, and AI chooses context-appropriate weapons from its assigned loadout.
+- Squad weapon selection, weapon discovery persistence, AI firing behavior, animation sets, and individual loadout UI remain future implementation.
+
+### Implementation boundary
+The current player C++ prototype adds weapon-type enumeration and a selectable unlock list. It starts with the two Nuke Thermal ranged weapons and exposes Blueprint events for weapon presentation, grenade throws, and missile launches. Shotgun uses multiple spread traces, sniper and machine gun have distinct damage profiles, and the machine gun repeats while fire is held. Grenade and missile projectile actors, impact explosions, visuals, sounds, meshes, animations, UI, persistent save integration, and LETHAL squad AI/loadouts still require implementation.
