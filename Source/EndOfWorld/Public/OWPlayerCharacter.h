@@ -33,6 +33,19 @@ class ENDOFWORLD_API AOWPlayerCharacter : public ACharacter
 public:
     AOWPlayerCharacter();
 
+    UFUNCTION(BlueprintPure, Category="Campaign|Save")
+    TArray<EOWWeaponType> GetUnlockedWeaponsForSave() const { return UnlockedWeapons; }
+
+    UFUNCTION(BlueprintPure, Category="Campaign|Save")
+    float GetCurrentHealthForSave() const { return CurrentHealth; }
+
+    UFUNCTION(BlueprintPure, Category="Campaign|Save")
+    EOWWeaponType GetActiveWeaponForSave() const { return ActiveWeapon; }
+
+    UFUNCTION(BlueprintCallable, Category="Campaign|Save")
+    void RestoreCampaignState(float SavedHealth, const TArray<EOWWeaponType>& SavedWeapons,
+        EOWWeaponType SavedActiveWeapon);
+
 protected:
     virtual void BeginPlay() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
