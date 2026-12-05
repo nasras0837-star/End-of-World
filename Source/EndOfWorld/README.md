@@ -25,6 +25,17 @@ The infantry pursuit behavior uses Unreal navigation. Add a Nav Mesh Bounds Volu
 | Right mouse (hold) | Block |
 | Left Shift (hold) | Sprint |
 
+## City generator setup
+
+1. Compile the project in Unreal Engine 5.4.
+2. Create a Blueprint child of `OWCityEnvironmentGenerator`.
+3. Assign modular meshes for the road, sidewalk, building, rubble, wrecked vehicle, and optional alien landing structure.
+4. Use mesh pivots at the center of the ground plane; the generator treats assigned meshes as authored modules and does not resize them to fit tile dimensions.
+5. Place the Blueprint in a graybox level and tune street length, width, building depth, building count, rubble chance, and vehicle chance.
+6. Verify collision and navigation; add a Nav Mesh Bounds Volume and check that generated streets remain traversable.
+
+This is a repeatable layout tool, not a finished photorealistic city. Final art assets, damage variants, lighting, sky, smoke, debris effects, distant invasion craft, and set dressing still need to be authored and integrated.
+
 ## Build notes
 
 Generate project files by right-clicking `END_OF_WORLD.uproject` and choosing **Generate Visual Studio project files**, then open the generated solution and build the Editor target. Open the project in Unreal Engine 5.4.
