@@ -78,4 +78,4 @@ The release acceptance gate is explicit: after all campaign content and systems 
 
 ## 2026-12-05 unlimited ammunition implementation
 
-The player source now uses unlimited ammunition: the finite reserve-ammo pool has been removed, firing no longer requires reserve stock, and a completed magazine reload restores the full magazine without consuming reserve ammunition. When the magazine is empty, attempting to fire initiates the normal reload. The campaign rule applies to Mike and every LETHAL teammate; squad AI ammunition behavior remains to be implemented with squad AI. This source change has not been compiled or tested in Unreal Engine 5.4.
+The player source now implements unlimited Nuke Thermal firing: shots do not consume ammunition, firing never stops for an empty magazine, and reload input does not initiate a timed reload or require a pickup. The campaign rule applies to Mike and every LETHAL teammate; teammate weapon/ammo behavior remains to be implemented with squad AI. This source change has not been compiled or tested in Unreal Engine 5.4.
