@@ -241,7 +241,7 @@ LETHAL begins the game already equipped with its Nuke Thermal weapons. This is s
 - **Mike Fate:** Nuke Thermal Assault Rifle as primary; Nuke Thermal Laser as selectable secondary. Both are available from the opening mission. The rifle is the versatile rapid-fire option; the laser is a precise, high-impact beam weapon with a distinct firing sound, beam visual, impact effect, and heat/energy feedback once the weapon framework supports it.
 - **Andre Johnson:** heavy Nuke Thermal rotary cannon or assault cannon for frontline suppression and breaching; compact thermal sidearm as backup.
 - **Marcello Sanchez:** precision Nuke Thermal marksman rifle and compact thermal sidearm, supporting target marking and controlled long-range fire.
-- **Hank Wilson:** heavy Nuke Thermal support gun and a specialized thermal launcher for armored targets and machinery; ammunition and reload management are part of his support role.
+- **Hank Wilson:** heavy Nuke Thermal support gun and a specialized thermal launcher for armored targets and machinery; he supplies technical and tactical support, not ammunition resupply.
 - **Sofia Bella:** Nuke Thermal precision rifle and compact laser sidearm, supporting stealth, overwatch, and weak-point shots.
 - **Captain Marshall:** command-grade Nuke Thermal rifle for forward command scenes; his primary role remains command and coordination.
 
@@ -252,3 +252,8 @@ Nuke Thermal is the LETHAL weapons platform designation. Its firearms use a fict
 
 ### Implementation status
 The player C++ prototype now identifies its two selectable firing profiles as the Nuke Thermal Assault Rifle and Nuke Thermal Laser and exposes a Blueprint event after each shot so weapon-specific beam/muzzle/impact presentation can be authored. The underlying prototype still uses a line trace for both profiles; it does not yet provide a true continuous laser, weapon meshes, animations, VFX, audio, heat management, or squadmate weapon AI. Those remain required production work and must be tested in Unreal Engine before being marked complete.
+
+
+## Unlimited ammunition rule
+
+Mike and every LETHAL teammate have unlimited ammunition for the entire campaign. There are no ammunition pickups, reserve-ammo limits, supply-crate refills, or resupply objectives. The player may still reload a magazine for weapon rhythm and tactical pacing; reloading simply restores the magazine and never consumes reserve ammunition. If a magazine reaches zero, firing initiates the normal reload rather than leaving the player without ammunition. Squad AI never stops firing because an ammunition pool is depleted. Weapon balance comes from firing cadence, reload duration, heat/energy recovery where designed, recoil, cooldowns, positioning, and enemy pressure—not scarcity of ammunition.
