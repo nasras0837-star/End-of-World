@@ -1,6 +1,7 @@
 #include "OWSupremeInfantry.h"
 
 #include "AIController.h"
+#include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "OWPlayerCharacter.h"
@@ -18,17 +19,15 @@ void AOWSupremeInfantry::BeginPlay()
 {
     Super::BeginPlay();
     CurrentHealth = MaxHealth;
-
     GetWorldTimerManager().SetTimer(
-        BehaviorTimer, this, &AOWSupremeInfantry::UpdateCombatBehavior, 0.35f, true);
+        BehaviorTimer, this, &AOWSupremeInfantry::UpdateCombatBehavior, 0.3f, true);
 }
 
 void AOWSupremeInfantry::UpdateCombatBehavior()
 {
     AOWPlayerCharacter* Player = Cast<AOWPlayerCharacter>(
         UGameplayStatics::GetPlayerCharacter(this, 0));
-
-    if (!IsValid(Player) || !GetController())
+    if (!IsValid(Player) || !GetController() || bAttackPending)
     {
         return;
     }
@@ -43,42 +42,98 @@ void AOWSupremeInfantry::UpdateCombatBehavior()
         return;
     }
 
+    const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor;
+    const float DesiredRange = bRanged ? PreferredCombatRange : AttackRange * 0.8f;
     if (AAIController* AI = Cast<AAIController>(GetController()))
     {
-        if (Distance > AttackRange * 0.85f)
+        if (Distance > DesiredRange)
         {
-            AI->MoveToActor(Player, AttackRange * 0.75f);
+            AI->MoveToActor(Player, DesiredRange * 0.8f);
         }
-        else
+        else if (bRanged || Distance <= AttackRange)
         {
             AI->StopMovement();
             TryAttackPlayer();
+        }
+        else
+        {
+            AI->MoveToActor(Player, AttackRange * 0.8f);
         }
     }
 }
 
 void AOWSupremeInfantry::TryAttackPlayer()
 {
-    if (!bCanAttack)
+    if (!bCanAttack || bAttackPending || !GetWorld())
     {
         return;
     }
 
     AOWPlayerCharacter* Player = Cast<AOWPlayerCharacter>(
         UGameplayStatics::GetPlayerCharacter(this, 0));
+    if (!IsValid(Player))
+    {
+        return;
+    }
 
-    if (!IsValid(Player) ||
-        FVector::Dist(GetActorLocation(), Player->GetActorLocation()) > AttackRange)
+    const float Distance = FVector::Dist(GetActorLocation(), Player->GetActorLocation());
+    const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor;
+    if ((!bRanged && Distance > AttackRange) || (bRanged && Distance > PreferredCombatRange * 1.25f))
     {
         return;
     }
 
     bCanAttack = false;
-    UGameplayStatics::ApplyDamage(Player, AttackDamage, GetController(), this,
-        UDamageType::StaticClass());
+    bAttackPending = true;
+    OnAttackTelegraph();
+    GetWorldTimerManager().SetTimer(AttackWindupTimer, this,
+        &AOWSupremeInfantry::ResolveAttack, FMath::Max(0.1f, AttackWindup), false);
+}
 
-    GetWorldTimerManager().SetTimer(
-        AttackTimer, [this]() { bCanAttack = true; }, AttackCooldown, false);
+void AOWSupremeInfantry::ResolveAttack()
+{
+    bAttackPending = false;
+    AOWPlayerCharacter* Player = Cast<AOWPlayerCharacter>(
+        UGameplayStatics::GetPlayerCharacter(this, 0));
+    bool bHitPlayer = false;
+
+    if (IsValid(Player))
+    {
+        const float Distance = FVector::Dist(GetActorLocation(), Player->GetActorLocation());
+        if (CombatRole == EOWSupremeCombatRole::MeleeAssault)
+        {
+            if (Distance <= AttackRange)
+            {
+                UGameplayStatics::ApplyDamage(Player, AttackDamage, GetController(), this,
+                    UDamageType::StaticClass());
+                bHitPlayer = true;
+            }
+        }
+        else if (Distance <= PreferredCombatRange * 1.25f && GetWorld())
+        {
+            const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
+            const FVector End = Player->GetActorLocation() + FVector(0.0f, 0.0f, 60.0f);
+            FHitResult Hit;
+            FCollisionQueryParams Params(SCENE_QUERY_STAT(SupremeRangedAttack), true, this);
+            Params.AddIgnoredActor(this);
+            if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)
+                && Hit.GetActor() == Player)
+            {
+                UGameplayStatics::ApplyDamage(Player, AttackDamage, GetController(), this,
+                    UDamageType::StaticClass());
+                bHitPlayer = true;
+            }
+        }
+    }
+
+    OnAttackResolved(bHitPlayer);
+    GetWorldTimerManager().SetTimer(AttackTimer, this,
+        &AOWSupremeInfantry::ResetAttack, AttackCooldown, false);
+}
+
+void AOWSupremeInfantry::ResetAttack()
+{
+    bCanAttack = true;
 }
 
 float AOWSupremeInfantry::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
@@ -86,14 +141,13 @@ float AOWSupremeInfantry::TakeDamage(float DamageAmount, FDamageEvent const& Dam
 {
     const float AppliedDamage = Super::TakeDamage(
         DamageAmount, DamageEvent, EventInstigator, DamageCauser);
-
     CurrentHealth = FMath::Clamp(CurrentHealth - AppliedDamage, 0.0f, MaxHealth);
     if (CurrentHealth <= 0.0f)
     {
         GetWorldTimerManager().ClearTimer(BehaviorTimer);
         GetWorldTimerManager().ClearTimer(AttackTimer);
+        GetWorldTimerManager().ClearTimer(AttackWindupTimer);
         Destroy();
     }
-
     return AppliedDamage;
 }
