@@ -37,6 +37,7 @@ protected:
     void CompleteReload();
     void SwitchWeapon();
     void Melee();
+    void TryNukeThermalBladeExecution();
     void Dodge();
     void StartBlock();
     void StopBlock();
@@ -93,6 +94,27 @@ protected:
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Melee")
     float MeleeRange = 190.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Melee|Nuke Thermal Blade")
+    float NukeThermalExecutionRange = 210.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Melee|Nuke Thermal Blade", meta=(ClampMin="0.0", ClampMax="1.0"))
+    float NukeThermalExecutionHealthThreshold = 0.45f;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Melee|Nuke Thermal Blade")
+    bool bNukeThermalExecutionPending = false;
+
+    UPROPERTY(Transient)
+    TObjectPtr<class AOWSupremeInfantry> PendingNukeThermalExecutionTarget;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Melee|Nuke Thermal Blade")
+    void OnNukeThermalBladeExecutionStarted(AActor* Target);
+
+    UFUNCTION(BlueprintCallable, Category="Combat|Melee|Nuke Thermal Blade")
+    void CompleteNukeThermalBladeExecution();
+
+    UFUNCTION(BlueprintCallable, Category="Combat|Melee|Nuke Thermal Blade")
+    void CancelNukeThermalBladeExecution();
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Defense")
     float BlockDamageMultiplier = 0.25f;
