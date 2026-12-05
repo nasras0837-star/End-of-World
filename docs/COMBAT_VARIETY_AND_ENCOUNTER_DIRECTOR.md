@@ -1,0 +1,124 @@
+# END OF WORLD — Combat Variety and Encounter Director
+
+## Creative mandate
+
+Combat must feel exciting, energetic, readable, and constantly evolving. The player should rarely solve two consecutive encounters in exactly the same way. Variety must come from meaningful changes in enemy composition, battlefield geometry, objectives, hazards, pacing, squad opportunities, and enemy tactics—not merely larger health pools or more enemies.
+
+The player fantasy is a capable frontline commander in a desperate science-fiction war: Mike Fate can shoot, reposition, use close combat, defend, exploit openings, and coordinate with LETHAL. Combat should reward aggression, awareness, smart positioning, and improvisation.
+
+## The anti-repetition rules
+
+1. Do not repeat the same enemy lineup, entry pattern, arena shape, and objective in back-to-back combat encounters.
+2. Avoid long waves of identical enemies standing in the open and trading shots.
+3. Every substantial encounter needs a tactical identity: a reason to move, prioritize a target, protect something, exploit terrain, or change approach.
+4. Enemy archetypes must have distinct silhouettes, weapons, movement, telegraphs, vulnerabilities, and battlefield roles.
+5. Reuse core enemies only when their role changes through combinations, terrain, pressure, or a new objective.
+6. Escalate through new decisions and mechanics—not inflated health, unavoidable damage, or endless reinforcements.
+7. Give players recovery and mastery moments between intense sequences: traversal, brief dialogue, discovery, rescue, or a changed combat rhythm.
+8. Keep attacks readable and fair. Telegraph heavy attacks, flanks, grenades, missiles, and area hazards with sound, animation, and visual cues.
+9. Allow multiple viable solutions: aggressive close-range pressure, precision targeting, defensive counterplay, flanking, and squad-supported tactics.
+10. Playtest encounter pacing and tune enemy count, damage, accuracy, reaction time, and reinforcement timing for fun rather than raw difficulty.
+
+## Enemy role families
+
+These are design roles, not final locked character names or final art. They should be implemented as data-driven archetypes that can be combined into encounter compositions.
+
+- **Rifle pressure unit:** advances in short bursts, fires controlled volleys, and forces the player to respect open ground.
+- **Suppressor:** pins the player's current position with sustained fire; its firing lane is clearly telegraphed and can be broken by flanking, cover changes, or disabling the unit.
+- **Flanker:** uses side routes and cover to attack exposed angles. It should announce its reposition with squad callouts or readable movement.
+- **Bulwark:** carries frontal protection and advances slowly. The player can flank it, stagger it with melee, target exposed joints, or use a heavy weapon.
+- **Skirmisher:** moves quickly between positions, uses short attacks, and punishes tunnel vision. It is vulnerable during recovery.
+- **Disruptor:** uses area denial, temporary energy fields, or equipment disruption to make the player relocate. Effects must be short, readable, and counterable.
+- **Heavy gunner:** anchors a firing lane with a powerful weapon, but has a visible wind-up and vulnerable recovery.
+- **Commander/support unit:** improves nearby coordination or calls reinforcements. Prioritizing it changes the encounter's pressure.
+- **Beast/engineered creature:** uses charges, leaps, grabs, and environmental destruction rather than firearm exchanges.
+- **Elite hunter:** a scarce, high-skill opponent that reads predictable player behavior and forces a change in rhythm. Never make it omniscient or unfair.
+
+The first Chapter 1 implementation should start with a small, polished subset. More archetypes are added only after their behaviors are reliable and clearly distinguishable.
+
+## Encounter variation toolkit
+
+Build encounters from a mix of these ingredients. Do not use every ingredient every time.
+
+- **Composition:** combine two or three complementary enemy roles; introduce a new role with a clear first-use moment.
+- **Geometry:** alternate open streets, narrow interiors, multi-level ruins, broken transit areas, rooftops, courtyards, and defensive positions.
+- **Objective pressure:** rescue civilians, escort evacuees, hold a breach, disable a beacon, protect an engineer, destroy a deployment device, or reach an extraction point.
+- **Threat direction:** front assault, crossfire, elevated fire, side flanks, rear pressure, or enemies arriving from a carrier drop.
+- **Environmental interaction:** collapsing facades, burning vehicles, electrical hazards, unstable platforms, destructible cover, moving wreckage, or temporary safe zones.
+- **Timing:** short ambushes, sustained defense, mobile pushes, elite duels, quiet traversal, and multi-stage set pieces.
+- **Player choice:** alternate routes, optional high-risk weapon caches, a choice of which threat to neutralize first, or a route opened by destroying a target.
+- **Squad play:** Andre draws heavy attention, Marcello identifies or pressures priority targets, Hank provides sustained support, and Sofia uses precision/flanking opportunities. These roles are intended design goals; squad AI is not yet implemented.
+- **Combat rewards:** expose weak points, interrupt an enemy wind-up, break a shield, stagger a heavy, or create a temporary team-fire opportunity.
+
+## Dynamic encounter director
+
+A future encounter director should select from authored encounter patterns using controlled variation. It must not randomly overwhelm the player or spawn enemies behind the camera without warning.
+
+The director should consider:
+- Current mission beat and intended dramatic pacing.
+- Recent enemy roles and patterns, to avoid immediate repetition.
+- Player health and ammunition as broad pacing signals, not as a reason to secretly invalidate skill.
+- Current squad availability and squad health.
+- Arena lanes, cover, traversal routes, and valid spawn locations.
+- Active objective state and civilians or allies that need protection.
+- Difficulty setting and playtest data.
+
+Director rules:
+- Use authored spawn points, entrances, dropships, doors, and breach locations.
+- Never spawn an enemy inside the player's immediate view or inside blocking geometry.
+- Telegraph reinforcements through audio, lights, dropship approach, or visible arrival.
+- Set limits on simultaneous threats and off-screen attackers.
+- Provide a clear counterplay route for every high-pressure situation.
+- Avoid repeating the same encounter template within a short stretch.
+- Use hand-authored set pieces for major story moments; use controlled variation for supporting skirmishes.
+- Make randomization deterministic within a save/checkpoint when needed so retries remain learnable and fair.
+
+## Chapter 1 encounter rhythm
+
+Chapter 1, **The Day Earth Fell**, should use a deliberate action rhythm:
+
+1. **The Invasion Begins — shock and immediate survival.** A short, intense opening fight introduces basic movement and shooting amid a sudden attack. Use a small, readable enemy group and environmental chaos; do not bury new players under every mechanic at once.
+2. **Rally the Survivors — moving rescue encounter.** The player advances through connected streets and interiors, rescues civilians, and faces a changing mix of rifle pressure and flankers. Protecting civilians changes the route or available resources.
+3. **LETHAL Assembles — coordinated squad firefight.** The first full squad encounter introduces complementary enemy positions and lets each teammate demonstrate a clear combat role. The player remains the decisive combatant.
+4. **Hold the Line — objective defense with evolving lanes.** Enemies attack from multiple clearly signaled directions. A suppressor pins one lane, flankers use side routes, and a heavier unit threatens the barricade. The player can reposition, interrupt deployment, or use squad support. Change the battlefield during the defense rather than repeating identical waves.
+5. **Reach Marshall — mobile push and interruption.** The squad pushes through a changing urban route, with brief close-quarters fights, an elevated threat, and a short traversal or rescue beat. Let the player regain resources before the boss.
+6. **The Invasion Carrier — multi-stage spectacle.** The carrier changes the battlefield through missile danger zones, shield windows, exposed systems, troop drops, and environmental destruction. Each phase changes the player's task and creates a new tactical problem. Squad-assisted opportunities should be earned through play, not automatic damage.
+7. **Chapter Finale — release and reveal.** End the action with a clear victory condition and a cinematic reveal. Do not append an unnecessary final wave after the carrier objective is complete.
+
+## Boss and elite combat variety
+
+Every boss should have a unique combat grammar:
+- Distinct attack cadence and telegraphs.
+- A reason to move and reposition.
+- At least one player skill test beyond dealing damage.
+- Phase changes that add a mechanic or alter the arena.
+- Clear punish windows for successful defense or target prioritization.
+- No artificial health-bar refill to extend duration.
+
+Boss-specific identities remain governed by the campaign and boss design documents. The Carrier should feel like a huge mobile weapons platform, not a humanoid boss with a large health bar. CHAOS commanders must retain their individual combat identities.
+
+## Feedback and feel requirements
+
+- Strong but responsive weapon impact, enemy hit reactions, stagger, and readable weak-point feedback.
+- Distinct audio signatures for enemy roles and major threats.
+- Camera effects used selectively; never obscure aiming or incoming attack cues.
+- Clear hit confirmation without excessive screen clutter.
+- Melee should feel weighty and useful, with meaningful interruption and counter opportunities.
+- Dodge and block should have distinct tactical purposes; some heavy attacks must be avoided rather than blocked.
+- Keep control response immediate. Avoid animation locks that remove agency except for deliberate, brief cinematic finishers.
+- Use varied enemy barks and squad callouts without repeating the same line constantly.
+
+## Implementation and test plan
+
+1. Build a small enemy archetype framework with data-driven health, movement, attack range, damage, cooldown, role, and behavior configuration.
+2. Implement and test three initial enemy roles: rifle pressure, flanker, and bulwark. Add suppressor only after the first three are readable and reliable.
+3. Build one graybox arena that supports multiple routes, elevations, and cover positions.
+4. Author three encounters in the same test space with different objectives and enemy compositions; verify they require different tactics.
+5. Add squad combat support and callouts after basic enemy navigation and player combat are stable.
+6. Prototype a lightweight encounter director with authored spawn points, role composition limits, and anti-repeat tracking.
+7. Playtest with new and returning players. Track deaths, time spent stationary, time-to-kill, ammo starvation, unused mechanics, repeated attack patterns, and objective clarity.
+8. Tune for excitement and clarity. A challenging encounter is successful when players understand why they won or lost and want to try again.
+
+## Current implementation status
+
+The repository currently contains a basic player combat foundation, a simple pursuing Supreme infantry class, and a one-shot objective trigger on the development branch. It does not yet contain the archetype framework, cover, squad AI, encounter director, enemy animation sets, finished weapons, or authored Chapter 1 arenas. The design above is a production target, not a claim that these systems are already playable.
