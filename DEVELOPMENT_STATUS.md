@@ -132,3 +132,9 @@ The existing `AOWStagedDestructionActor` remains the damage-driven three-state p
 Added `docs/CINEMATIC_STORYTELLING_PLAN.md` with a campaign-wide narrative presentation plan and more than thirty planned major cinematic scenes across all ten chapters, plus optional squad conversations and environmental storytelling. It establishes the player-witness/interpret/act/reflect/recontextualize rhythm, continuity and knowledge-boundary rules, scene purposes and beats, character-arc progression, evidence trail, accessibility requirements, and Unreal Sequencer/voice/subtitle/save-state production checklist.
 
 This is a writing and staging blueprint only. No new cinematic has been animated, voiced, recorded, or integrated into Unreal Engine. Chapter 1's opening, landmark destruction/rescue, LETHAL assembly, helicopter, convoy, carrier reveal, and aftermath are the first implementation targets. The project remains uncompiled and untested in Unreal Engine 5.4.
+
+## 2026-12-05 long-range series canon: GENESIS betrayal
+
+Added `docs/LONG_RANGE_SERIES_ARC_GENESIS_BETRAYAL.md` to establish the user's new series-level direction: after Part 3, the story eventually reveals that GENESIS betrays Todd Lightfield and has secretly developed a superhuman android intended to help it take control of the universe. This reveal is prohibited in Parts 1–3; any earlier clues must remain ambiguous. The current ten-chapter END OF WORLD campaign and its ending remain unchanged. Todd's Project HUMAN EVOLUTION is a separate secret thread unless a future installment explicitly connects it to the android project. The android's name, appearance, personality, exact powers, and reveal installment remain intentionally undecided.
+
+This is narrative canon and planning documentation only. No android character, GENESIS betrayal scene, AI antagonist behavior, or related gameplay has been implemented. No Unreal Engine 5.4 compile, editor, or packaged-build test has been performed.
