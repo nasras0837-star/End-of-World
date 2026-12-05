@@ -42,6 +42,7 @@ void AOWPlayerCharacter::BeginPlay()
 {
     Super::BeginPlay();
     CurrentHealth = MaxHealth;
+    CurrentAmmo = MagazineSize;
 }
 
 void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
