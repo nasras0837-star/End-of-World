@@ -1,0 +1,36 @@
+# Unreal Engine generated files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.opensdf
+*.sdf
+*.tmp
+*.log
+*.pdb
+*.dll
+*.exe
+*.app
+*.dSYM/
+*.ipa
+*.apk
+*.obb
+*.pak
+*.ucas
+*.utoc
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+
+# Keep source assets and project configuration in version control.

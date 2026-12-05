@@ -1,0 +1,85 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "OWSupremeInfantry.generated.h"
+
+UENUM(BlueprintType)
+enum class EOWSupremeCombatRole : uint8
+{
+    MeleeAssault UMETA(DisplayName="Melee Assault"),
+    RangedSuppressor UMETA(DisplayName="Ranged Suppressor")
+};
+
+UCLASS()
+class ENDOFWORLD_API AOWSupremeInfantry : public ACharacter
+{
+    GENERATED_BODY()
+
+public:
+    AOWSupremeInfantry();
+
+    UFUNCTION(BlueprintCallable, Category="Supreme|Combat|Nuke Thermal Blade")
+    float GetHealthFraction() const { return MaxHealth > 0.0f ? CurrentHealth / MaxHealth : 0.0f; }
+
+    UFUNCTION(BlueprintCallable, Category="Supreme|Combat|Nuke Thermal Blade")
+    bool IsExecutionPending() const { return bExecutionPending; }
+
+    UFUNCTION(BlueprintCallable, Category="Supreme|Combat|Nuke Thermal Blade")
+    void ExecuteNukeThermalBlade();
+
+protected:
+    virtual void BeginPlay() override;
+    virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
+        AController* EventInstigator, AActor* DamageCauser) override;
+
+    void UpdateCombatBehavior();
+    void TryAttackPlayer();
+    void ResolveAttack();
+    void ResetAttack();
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Supreme|Combat")
+    EOWSupremeCombatRole CombatRole = EOWSupremeCombatRole::MeleeAssault;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
+    float MaxHealth = 100.0f;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Supreme|Combat")
+    float CurrentHealth = 100.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
+    float AttackDamage = 12.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
+    float AttackRange = 170.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
+    float PreferredCombatRange = 850.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
+    float AttackCooldown = 1.8f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|Combat")
+    float AttackWindup = 0.65f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|AI")
+    float ChaseRange = 2200.0f;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat")
+    void OnAttackTelegraph();
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat")
+    void OnAttackResolved(bool bHitPlayer);
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Supreme|Combat|Nuke Thermal Blade")
+    bool bExecutionPending = false;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat|Nuke Thermal Blade")
+    void OnNukeThermalBladeExecuted();
+
+    bool bCanAttack = true;
+    bool bAttackPending = false;
+    FTimerHandle BehaviorTimer;
+    FTimerHandle AttackTimer;
+    FTimerHandle AttackWindupTimer;
+};

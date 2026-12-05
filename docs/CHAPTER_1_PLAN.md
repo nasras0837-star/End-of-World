@@ -34,6 +34,15 @@ Target at least 10 minutes of active boss gameplay after tuning and playtesting.
 ### 7. Chapter Finale
 Disable or destroy the carrier's deployment systems. Deliver a cinematic reveal that the carrier is only one element of a much larger invasion.
 
+## Encounter variety requirements
+
+Chapter 1 must avoid repetitive enemy waves. Each mission beat has a different combat identity: survival under sudden attack, a moving civilian rescue, a squad-coordinated firefight, a defense with shifting attack lanes, a mobile push through varied spaces, and a multi-phase carrier set piece. Enemy roles should combine in small readable groups and force the player to reposition, prioritize threats, protect objectives, and exploit openings. Use environmental destruction and changing routes where they serve the fight. Telegraph reinforcements and hazards; never spawn threats unfairly behind the player. The full encounter rhythm and enemy-role framework are specified in `COMBAT_VARIETY_AND_ENCOUNTER_DIRECTOR.md`.
+
+
+## Environmental realism requirements
+
+Chapter 1's city must look like a believable contemporary Earth location transformed by an active alien invasion. Use recognizable architecture and infrastructure, coherent destruction, distant invasion craft, visible troop deployments, layered smoke and dust, emergency response details, physically grounded lighting, and environmental storytelling. Destruction must have causes and spatial continuity; combat lanes, enemies, cover, and objectives must remain readable. The full visual target, Unreal Engine production guidance, and acceptance checklist are in `PHOTOREALISTIC_ENVIRONMENT_ART_DIRECTION.md`.
+
 ## Required gameplay systems
 
 - Third-person movement, aiming, shooting, reloading, and weapon switching.

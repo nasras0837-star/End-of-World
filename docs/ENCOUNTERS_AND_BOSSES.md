@@ -49,7 +49,10 @@ A Supreme-engineered hybrid monster in a hidden experimentation complex. Regener
 - Boss scale: 150%.
 - No weapons; fights with fists, grabs, charges, and ground-smashing attacks.
 - A close-range powerhouse whose size and force change how the player uses space.
-- Never captured. Following defeat, LETHAL speaks with him in a battlefield cinematic at the fight location.
+- Chapter 3 story event: Brood ambushes LETHAL during the War Machine facility mission, breaks their formation, and kidnaps Sofia. His escape is staged around collapsing facility infrastructure and a tactical separation, not a failure by the team to care about her. The rest of LETHAL retreats only because the route collapses and the facility is about to fail; Mike immediately commits to rescuing her.
+- Chapter 7 boss arena: Sofia is visibly held captive within the arena. Brood uses her as leverage, but her danger state must be readable and the encounter must remain fair. Boss phases include attacks that threaten her platform; the player and squad interrupt these attacks through telegraphed counter windows and coordinated support. The restraint field cannot be disabled while Brood remains active. After Brood is defeated, Hank drops the restraint field and Mike physically frees Sofia in a playable/cinematic rescue. Sofia rejoins the active squad immediately afterward.
+- Sofia must not be killed by unavoidable boss damage, and the encounter must never become unwinnable due to incidental collateral. Provide clear fail/retry handling if a player-created hazard can endanger her.
+- Brood is never captured. Following Sofia's rescue, LETHAL speaks with him in a battlefield cinematic at the fight location.
 
 ### Artemis — THE WARRIOR
 - Boss scale: 115%.

@@ -23,8 +23,10 @@ The Supreme invasion begins. Mike Fate leads LETHAL through a devastated city, r
 A giant alien creature attacks human military defenses. LETHAL fights the creature, identifies and exploits its weak points, and discovers evidence that Earth was deliberately targeted rather than being caught in a random expansion campaign.
 
 ### Chapter 3 — War Machine
-LETHAL infiltrates a Supreme weapons facility and confronts an autonomous combat machine. The team discovers Supreme technology searching for or tracking something important, expanding the mystery around the invasion's true objective.
+LETHAL infiltrates a Supreme weapons facility and confronts an autonomous combat machine. The team discovers Supreme technology searching for or tracking something important, expanding the mystery around the invasion's true objective. During the mission, Brood ambushes LETHAL in a violent, close-quarters assault. His attack is a deliberate operation, not a random encounter: he overwhelms the team's formation, uses the facility's collapsing machinery to separate them, and kidnaps Sofia. Mike and the others attempt to stop him but are forced to choose between pursuing Brood into a lethal trap and preventing the facility from destroying everyone. Brood escapes with Sofia. The chapter ends with Mike refusing to abandon her and Marshall ordering the team to regroup and plan a rescue.
 
+### Chapter 7 — The Brute
+LETHAL tracks Brood to his stronghold and discovers Sofia held captive in the boss arena. The team must fight Brood while protecting Sofia from his attacks and the arena's hazards. Brood uses her as leverage, moving her between secured positions and threatening to harm her if Mike advances recklessly. LETHAL creates openings through coordinated support actions; Mike remains the decisive fighter. Once Brood is defeated, the team immediately frees Sofia in a visible rescue sequence and reunites the full squad. Brood is not captured; the post-boss battlefield scene follows the established story direction, with Brood defeated but not taken prisoner.
 ### Chapter 4 — The Dreadnought
 LETHAL assaults a huge aerial warship, disables its deployment systems, and recovers navigation and intelligence data pointing toward Supreme command structures.
 

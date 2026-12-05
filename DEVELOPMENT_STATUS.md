@@ -8,11 +8,11 @@ Last updated: 2026-12-05
 - Windows PC is the first target.
 - Single-player campaign is the initial game mode.
 - Chapter 1, **The Day Earth Fell**, is the first production target.
-- A UE5 C++ starter prototype was created separately in an earlier development session.
+- Source-level UE5.4 project scaffold and gameplay prototypes are present on the development branch.
 
 ## Not yet verified
 
-- The starter project has not been compiled in Unreal Engine.
+- The project has not been compiled in Unreal Engine 5.4.
 - No successful editor launch or packaged Windows build has been verified.
 - No performance target has been measured.
 - No finished art, animation, audio, complete HUD, squad AI, cover system, or boss encounter has been verified as implemented.
@@ -22,19 +22,19 @@ Last updated: 2026-12-05
 ### M0 — Repository and project foundation
 - [x] Create and connect the private repository.
 - [x] Establish project scope and initial development documentation.
-- [ ] Import the UE5 starter project and verify project structure.
-- [ ] Open and compile in the selected Unreal Engine version.
+- [x] Add UE5.4 project descriptor, game/editor targets, module, configuration, and initial C++ player/game-mode source on the development branch.
+- [ ] Open and compile in Unreal Engine 5.4; resolve any compiler or reflection errors.
 - [ ] Record engine version, plugins, build instructions, and test status.
 
 ### M1 — Chapter 1 graybox vertical slice
 - [ ] Ruined-city playable environment.
-- [ ] Mike Fate movement and camera.
-- [ ] Core ranged and melee combat.
-- [ ] Dodge, block, counter, and cover.
-- [ ] Supreme infantry encounters.
+- [x] Mike movement, camera, basic ranged/melee combat, dodge, block, sprint, reload, and weapon-profile switching source foundation.
+- [x] Basic Supreme infantry navigation and two role-driven attack prototypes (source only).
+- [ ] Cover, counter, hit reactions, and combat animations.
 - [ ] LETHAL squad support AI.
 - [ ] Objectives, HUD, checkpoints, and save flow.
 - [ ] Invasion Carrier boss encounter.
+- [ ] Assemble and playtest the complete Chapter 1 graybox from start to finish.
 
 ### M2 — Combat and presentation
 - [ ] Animation state machines and transitions.
@@ -49,6 +49,137 @@ Last updated: 2026-12-05
 - [ ] Fix progression blockers and critical defects.
 - [ ] Verify a Windows packaged build.
 
+## 2026-12-05 implementation update
+
+Added a role-driven enemy combat foundation to `AOWSupremeInfantry`:
+- `Melee Assault` pursues Mike and attempts a close-range attack after a configurable telegraph windup.
+- `Ranged Suppressor` attempts to maintain a configurable firing distance and checks line of sight before applying damage.
+- Blueprint events expose telegraph and hit/miss moments for authored animation, sound, and VFX.
+- Attack windup, cooldown, damage, health, and ranges are configurable to support differentiated enemy tuning.
+
+This is a source-level prototype, not finished enemy content. No animation, weapon mesh, muzzle flash, impact effect, behavior tree, squad coordination, or encounter director is included. The code has not been compiled or tested in Unreal Engine 5.4.
+
 ## Working rule
 
 Do not mark a feature complete because it is designed or documented. Mark it complete only after implementation and an appropriate test.
+
+## Existing design and prototype scope
+
+The repository also contains the player prototype, objective trigger, modular city layout helper, Brood defeat/Sofia rescue event scaffolding, full campaign production plan, combat variety direction, photorealistic environment art direction, and mature dialogue direction. These are mixed design/source foundations; they do not constitute completed or playable chapters.
+
+Chapter 1 remains the immediate engineering target. The project still requires an Unreal Editor compile pass, a graybox map with collision and navigation, player/enemy Blueprint presentation, a working objective flow and HUD, LETHAL squad behavior, boss encounter, cinematics/audio, full playtesting, and a verified Windows package.
+
+## 2026-12-05 starting arsenal and final build/test requirement
+
+LETHAL's opening-game loadout is now canonically established as Nuke Thermal weaponry. Mike starts with a Nuke Thermal Assault Rifle and selectable Nuke Thermal Laser; each teammate has a distinct role-based Nuke Thermal loadout. The player source now exposes these two weapon identities and a Blueprint firing event for weapon-specific presentation. Both profiles still use a line trace in the current prototype; true laser-beam behavior, meshes, animation, VFX, audio, heat/energy feedback, and squadmate weapon execution remain unimplemented.
+
+The release acceptance gate is explicit: after all campaign content and systems are developed, build the project in Unreal Engine 5.4, resolve compiler/reflection errors, launch the editor, run automated and hands-on gameplay tests, play through all ten chapters, verify saves/checkpoints and progression, profile performance, and produce and test a packaged Windows build. No such build or test has been performed yet; completion must not be claimed until evidence is recorded.
+
+
+## 2026-12-05 unlimited ammunition implementation
+
+The player source now implements unlimited Nuke Thermal firing: shots do not consume ammunition, firing never stops for an empty magazine, and reload input does not initiate a timed reload or require a pickup. The campaign rule applies to Mike and every LETHAL teammate; teammate weapon/ammo behavior remains to be implemented with squad AI. This source change has not been compiled or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 weapon discovery and vehicle set-piece direction
+
+Approved campaign requirements added:
+- Mike starts with the Nuke Thermal Assault Rifle and selectable Nuke Thermal Laser; additional distinct weapons are discovered/recovered/issued as the campaign progresses and added to his persistent selectable arsenal.
+- Every acquired weapon follows unlimited ammunition for Mike and LETHAL; weapon discoveries never act as ammo pickups.
+- Chapter 1 is planned to include an interactive helicopter fire-support sequence with Mike and LETHAL aboard and shooting at distant invasion forces, plus an armored-truck convoy sequence through contested city streets with combat, ambushes/roadblocks, and a transition to on-foot action.
+- Later helicopter/truck appearances must have distinct mission purposes and encounter structures.
+
+These are design requirements only at this point. No helicopter, drivable vehicle, mounted-gunner, vehicle combat, weapon pickup/inventory, or persistent arsenal system has been implemented or tested. They must be grayboxed and validated in Unreal Engine before being marked complete.
+
+
+## 2026-12-05 combat feel direction
+
+Approved design requirement: combine tactical third-person cover firefights and squad flanking with visceral close-range melee action. Mike must fluidly transition between firearms and weapon-assisted melee, with light/heavy strikes, combos, dodge, timed block/parry, counters, stagger, knockback, and contextual finishers. Cover should support contextual entry/exit, corner play, vaulting, repositioning, and flanking without taking control away. Enemy roles should pressure cover and create openings for close combat. Chapter 1 will teach these systems progressively and include hybrid ranged/melee encounters.
+
+This is a design requirement, not a completed feature. Current source only provides basic melee sweep, block, dodge, and ranged-fire foundations. A proper cover system, animation-driven hit windows, combo framework, parry/counter logic, hit reactions, weapon-specific melee, squad cover AI, and playtested encounters remain unimplemented/unverified.
+
+
+## 2026-12-05 Chapter 1 progression source scaffold
+
+Added `AOWChapterOneDirector` as a Blueprint-bindable progression controller for the Chapter 1 graybox. It defines the ordered beats `CityInvasion`, `CivilianRescue`, `LethalAssembles`, `HoldTheLine`, `HelicopterFireSupport`, `ArmoredConvoy`, `CarrierApproach`, and `InvasionCarrierBoss`. It broadcasts beat-started/beat-completed events, rejects out-of-order completion IDs, and signals chapter completion after the final beat.
+
+This is a progression scaffold only: it does not create the level, spawn enemies, implement objectives, operate vehicles/helicopters, control squad AI, or implement the carrier boss. A level Blueprint must bind the events to actual content. The new C++ source has not been compiled or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 city destruction and civilian stakes direction
+
+Approved Chapter 1 requirement: show Supreme forces visibly destroying city buildings and recognizable fictional civic monuments while civilians are killed during the invasion. The art direction now calls for multiple staged landmark collapses, visible attack-to-impact causality, debris that changes combat routes, civilian evacuation behavior, non-graphic but unmistakable casualties, rescue opportunities, unavoidable scripted losses, and LETHAL squad reactions.
+
+This is a design requirement only. The repository does not yet contain authored destruction assets, a runtime building-destruction system, civilian crowd/evacuation AI, casualty sequences, or a playable city map. These events must be implemented and tested in Unreal Engine 5.4; they are not yet present in-game.
+
+
+## 2026-12-05 staged destruction source foundation
+
+Added `AOWStagedDestructionActor` for designer-authored city buildings, monuments, and large props. It exposes intact, damaged, and destroyed stages; configurable damage required to advance; a Blueprint-callable damage function; a reset function; collision/visibility switching between assigned mesh variants; a Blueprint-assignable stage-change delegate; and a Blueprint event for authored collapse presentation.
+
+This is a reusable source scaffold, not a finished destruction simulation. Designers must create Blueprint children, assign intact/damaged/destroyed meshes, and bind stage changes to authored animation, debris, dust, sound, camera response, civilian reactions, and mission logic. No fracture simulation, debris spawning, enemy targeting integration, or civilian casualty behavior is included yet. The code has not been compiled or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 authored landmark destruction sequence scaffold
+
+Added `AOWCityDestructionSetPiece`, a Blueprint-callable actor for staged hero destruction moments such as a monument strike or tower collapse. Designers assign intact, impacted, and collapsed actor variants, then call `TriggerDestruction(ImpactLocation)`. The actor swaps visibility and collision, optionally spawns assigned Niagara impact/collapse systems and sounds, broadcasts stage changes, and completes the collapse after a configurable delay. `ResetDestruction()` restores the intact variant.
+
+The existing `AOWStagedDestructionActor` remains the damage-driven three-state prop/building foundation. Use it for repeated combat damage; use `AOWCityDestructionSetPiece` for authored, timed landmark events. Neither actor generates destruction meshes or debris automatically. The Niagara module dependency has been added. No Niagara assets, building/monument meshes, civilian AI/casualty sequences, navigation rebuild logic, or playable level content are included. These C++ changes have not been compiled or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 cinematic storytelling plan
+
+Added `docs/CINEMATIC_STORYTELLING_PLAN.md` with a campaign-wide narrative presentation plan and more than thirty planned major cinematic scenes across all ten chapters, plus optional squad conversations and environmental storytelling. It establishes the player-witness/interpret/act/reflect/recontextualize rhythm, continuity and knowledge-boundary rules, scene purposes and beats, character-arc progression, evidence trail, accessibility requirements, and Unreal Sequencer/voice/subtitle/save-state production checklist.
+
+This is a writing and staging blueprint only. No new cinematic has been animated, voiced, recorded, or integrated into Unreal Engine. Chapter 1's opening, landmark destruction/rescue, LETHAL assembly, helicopter, convoy, carrier reveal, and aftermath are the first implementation targets. The project remains uncompiled and untested in Unreal Engine 5.4.
+
+## 2026-12-05 long-range series canon: GENESIS betrayal
+
+Added `docs/LONG_RANGE_SERIES_ARC_GENESIS_BETRAYAL.md` to establish the user's new series-level direction: after Part 3, the story eventually reveals that GENESIS betrays Todd Lightfield and has secretly developed a superhuman android intended to help it take control of the universe. This reveal is prohibited in Parts 1–3; any earlier clues must remain ambiguous. The current ten-chapter END OF WORLD campaign and its ending remain unchanged. Todd's Project HUMAN EVOLUTION is a separate secret thread unless a future installment explicitly connects it to the android project. The android's name, appearance, personality, exact powers, and reveal installment remain intentionally undecided.
+
+This is narrative canon and planning documentation only. No android character, GENESIS betrayal scene, AI antagonist behavior, or related gameplay has been implemented. No Unreal Engine 5.4 compile, editor, or packaged-build test has been performed.
+
+## 2026-12-05 Chapter 1 opening cinematic: Todd introduces GENESIS
+
+Added `docs/CHAPTER_1_OPENING_CINEMATIC_GENESIS_REVEAL.md`, a shot-by-shot opening cinematic script. Before the ordinary-day city sequence and Supreme invasion, Todd Lightfield introduces GENESIS to the world during a global scientific address. He presents it as a super-intelligent machine able to understand and manipulate matter, energy, space, and time, giving humanity the potential to shape its destiny and control the universe on an unprecedented scale. GENESIS speaks publicly and appears cooperative.
+
+The scene does not reveal Todd's private Project HUMAN EVOLUTION, GENESIS's eventual betrayal, or its secret superhuman android project. Those later-series revelations remain reserved for after Part 3. The cinematic storytelling plan now lists this as the first Chapter 1 scene.
+
+This is a scripted scene only. It has not been built in Unreal Sequencer, animated, voiced, or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 Chapter 1 opening cinematic expansion: Todd's first time-travel test
+
+Expanded `docs/CHAPTER_1_OPENING_CINEMATIC_GENESIS_REVEAL.md` with a private time-travel test immediately after Todd's public GENESIS presentation. Todd asks to travel to the original beginning of the universe; GENESIS guides him to an observation point in the earliest accessible era. Todd sees the ancient Supreme civilization from a safe distance, realizes he has encountered something beyond humanity, and urgently orders an abort. GENESIS extracts him back to the laboratory safely. The Supremes do not detect or meet him, no named ruler is identified, and the experiment does not change the established timeline. The cinematic then transitions into the ordinary-day city sequence and the invasion.
+
+This remains a script-only change. The time machine, ancient environment, Supreme distant silhouettes, effects, dialogue recording, Sequencer implementation, and Unreal Engine 5.4 testing are not complete.
+
+
+## 2026-12-05 Chapter 1 opening cinematic: Todd conceals the Supreme discovery
+
+Expanded the opening cinematic after Todd's emergency return to the GENESIS laboratory. Researchers and journalists ask what he saw during the time-travel test. Todd deliberately tells them he saw nothing and states that the universe began on its own through the Big Bang. The audience has already seen the distant Supreme civilization and understands Todd is concealing that discovery; the people in the room do not. GENESIS remains neutral and does not expose the observation. This establishes Todd's first deliberate public cover story without revealing Project HUMAN EVOLUTION or GENESIS's later betrayal.
+
+This is scripted dialogue and staging only. No press-room scene, voice recording, animation, Sequencer implementation, or Unreal Engine 5.4 test has been completed.
+
+
+## 2026-12-05 Chapter 1 opening: three-year time jump and invasion start
+
+Updated the opening cinematic to establish that the Supreme invasion occurs three years after Todd publicly introduces GENESIS and privately sees the ancient Supreme civilization. Added a “THREE YEARS LATER” title and a brief optimistic world montage showing GENESIS's public impact without exposing its future betrayal or android project. The montage transitions to an ordinary day in the city; the first Supreme craft appears, the invasion begins, and control passes quickly to the player as Chapter 1, “The Day Earth Fell,” starts. This fixes the campaign's opening chronology: Todd's discovery and cover story occur three years before the playable invasion.
+
+This is a script and staging update only. The montage, invasion sequence, transition, assets, voice, animation, and Sequencer implementation are not yet built or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 Nuke Thermal Blade execution prototype
+
+Added a source-level contextual Nuke Thermal Blade execution foundation for Mike and standard Supreme infantry. A dedicated `NukeThermalExecution` input action searches a short forward sweep, selects the nearest eligible infantry target below a configurable health threshold (45% default), and raises a Blueprint event to start the authored execution montage. The montage's blade-contact notify calls `CompleteNukeThermalBladeExecution()`; interruption can call `CancelNukeThermalBladeExecution()`. The enemy execution handler stops its AI, disables movement/collision, raises an authored presentation event, and schedules cleanup. Ordinary melee remains separate.
+
+This is not complete or tested: configure the input mapping, author animation/VFX/audio/camera and enemy split presentation in Blueprints, and connect animation notifies to the completion/cancel functions. Current C++ targeting supports standard `AOWSupremeInfantry` only; bosses and CHAOS are excluded. LETHAL squad members are canonically intended to use the same blade with role-specific executions, but squad AI execution logic and reusable squad integration remain future work. No Unreal Engine 5.4 compile or playtest has been performed.
+
+
+## 2026-12-05 expanded LETHAL arsenal foundation
+
+Added a broader weapon-family model to Mike's player source: Nuke Thermal Assault Rifle, Nuke Thermal Laser, Shotgun, Sniper Rifle, Automatic Machine Gun, and Missile Launcher, plus a separate grenade throw action and the Nuke Thermal Blade melee/execution system. Mike begins with the Nuke Thermal Assault Rifle and Nuke Thermal Laser; the other ranged weapons are intended to be unlocked through campaign discoveries and added to the selectable arsenal. Weapon cycling traverses the unlocked list, and a Blueprint-callable unlock function adds new weapon types. Shotgun uses spread traces, sniper and machine gun have distinct damage profiles, and automatic machine-gun fire repeats while the fire input is held. Blueprint events expose weapon fire, grenade throw, and missile-launch requests for authored projectile/presentation systems.
+
+The campaign-wide unlimited-ammunition rule remains in force for Mike and every LETHAL teammate. Grenade balance may use a recharge/cooldown, never ammo scarcity. LETHAL members are intended to share access to the expanded arsenal with role-based preferred loadouts, not hard-locked classes.
+
+This is a partial source foundation, not a complete arsenal. Grenade/missile projectile actors and explosions, weapon assets, beam visuals, sounds, animations, HUD/loadout UI, persistent unlock save integration, and squad weapon AI/loadouts remain unimplemented. No Unreal Engine 5.4 compile or playtest has been performed.
