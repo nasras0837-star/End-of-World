@@ -48,3 +48,8 @@ The official title is **END OF WORLD**. The game is an original intellectual pro
 - [Development Status](DEVELOPMENT_STATUS.md)
 
 These documents distinguish confirmed canon from proposed encounter mechanics and unimplemented production goals.
+
+
+## Unreal Engine project
+
+The initial UE5.4 C++ foundation is on the `development/chapter-1-foundation` branch. See [Source/EndOfWorld/README.md](Source/EndOfWorld/README.md) for controls and build notes. The source is not yet compiled or editor-tested; the next gate is a local Unreal Engine 5.4 build and a graybox test level.
