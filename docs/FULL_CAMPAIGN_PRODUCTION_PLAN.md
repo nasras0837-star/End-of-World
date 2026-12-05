@@ -131,6 +131,11 @@ Build a complete, polished, single-player Windows PC third-person action shooter
 
 **Ending guardrail:** Todd's HUMAN EVOLUTION project and secret GENESIS plans remain undisclosed. LETHAL and Nora remain unaware. The First One is revealed as the first Supreme, older and physically larger than all other rulers; SHE is his female counterpart/companion.
 
+
+### Dialogue tone and mature language
+
+The campaign uses a mature, hard-edged action tone. LETHAL, Marshall, Nora, the Supremes, and civilians may use natural profanity when fear, anger, pain, shock, dark humor, or battlefield pressure makes it believable. Profanity intensity is character-specific: Andre is the most openly blunt; Mike uses it selectively under pressure; Hank uses frustrated technical sarcasm; Sofia is direct; Marcello is restrained; Marshall is usually disciplined; Nora begins formal and gradually loosens; the villains use distinct forms of contempt and menace. Do not force profanity into every line, and never obscure tactical callouts, objectives, or story clarity. Avoid slurs and identity-based insults. The detailed voice rules and revised sample lines are maintained in `docs/LETHAL_DIALOGUE_AND_SQUAD_SUPPORT.md`.
+
 ## Shared gameplay and technical systems
 
 ### Player combat
