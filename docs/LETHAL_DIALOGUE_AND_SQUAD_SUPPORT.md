@@ -248,6 +248,46 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Mike:** Copy everything. We leave with answers.
 
+**Brood ambush — late mission**
+
+**Marcello:** Hold. That impact wasn't machinery. Something just came through the upper gantry.
+
+**Andre:** Contact! Big one—moving fast!
+
+**Sofia:** That's no infantry unit. Mike, he's coming straight for—
+
+**Brood:** The small one sees well. She will be useful.
+
+**Mike:** Brood! Let her go!
+
+**Sofia:** Don't come closer! He's trying to split us up!
+
+**Hank:** The gantry supports are failing! If we keep pushing, the whole platform comes down!
+
+**Andre:** I can get to her!
+
+**Marcello:** No! He's baiting you. The floor between you is gone!
+
+**Mike:** Sofia, hold on! LETHAL, find another way around!
+
+**Brood:** You will have your chance, human. Come find her.
+
+**Sofia:** Mike! Don't let him—
+
+**Mike:** SOFIA!
+
+**Marshall (comms):** Fate, your position is collapsing. Fall back now! We will find her.
+
+**Mike:** I'm not leaving her.
+
+**Marshall:** I know. But if you die here, nobody brings her home.
+
+**Andre:** We regroup, we track him, and we get her back. That's an order from me.
+
+**Marcello:** I found a trace on the facility's outer sensors. He went east. I'll keep the trail.
+
+**Hank:** I'll pull every camera and power log I can recover. We are not losing her.
+
 ### Chapter 4 — The Dreadnought
 
 **Marshall:** Once you're aboard, the ship's deployment network is your priority. Every launch bay you disable means fewer troops on the ground.
@@ -346,21 +386,69 @@ These are original production dialogue drafts. They establish voice and interact
 
 ### Chapter 7 — The Brute
 
-**Andre:** That's Brood? He's built like a siege engine.
+**Approach to the arena**
 
-**Marcello:** Watch the shoulders. Every charge starts there.
+**Marcello:** I have her signal. It's inside the structure, below the main platform.
 
-**Hank:** I have a very technical suggestion. Don't get hit.
+**Mike:** Sofia, if you can hear me, we're coming.
 
-**Mike:** Andre, keep him turned. Sofia, watch for the ground strike. Marcello, call his recovery.
+**Hank:** Restraint field is tied into the arena power grid. I can weaken it, but I need time at the control station.
 
-**During the fight**
+**Andre:** Then nobody gets near Hank.
 
-**Andre:** He's on me! Mike, move!
+**Brood (over the arena):** You came all this way for one soldier. You should have stayed away.
 
-**Sofia:** Ground impact in three—two—MOVE!
+**Mike:** You took one of my people. I'm taking her home.
 
-**Marcello:** He's overcommitted! That's your window!
+**Sofia:** Mike! Don't let him use me to control the fight!
+
+**Mike:** We're getting you out. Stay clear of the platform!
+
+**Boss fight — phase one**
+
+**Andre:** He's watching you, Mike! I'll pull his attention!
+
+**Marcello:** Shoulder drop—charge incoming! Clear the lane!
+
+**Hank:** I'm at the restraint controls. The field is shielded while Brood is active!
+
+**Sofia:** I can move, but the restraints are anchored. Don't risk yourselves trying to reach me!
+
+**Boss fight — phase two**
+
+**Brood:** Look at them. Every move you make puts her closer to the ground.
+
+**Mike:** You're the one putting her in danger. This ends now.
+
+**Marcello:** He's turning toward Sofia's platform! Mike, interrupt that charge!
+
+**Andre:** Brood! Eyes on me!
+
+**Sofia:** His footing—he's overcommitted! Mike, now!
+
+**Hank:** The restraint field is flickering! One more overload when he's down!
+
+**Boss defeat and rescue**
+
+**Brood:** You think this changes anything? The war is larger than you can understand.
+
+**Mike:** Maybe. But you don't get to keep her.
+
+**Hank:** Field is down! Mike, get to her!
+
+**Mike:** Sofia! I've got you. Can you stand?
+
+**Sofia:** I've been waiting to hear you say that. I'm okay. Just get me out of these restraints.
+
+**Andre:** Easy. I've got the platform secured.
+
+**Marcello:** Route out is clear. No movement on the upper levels.
+
+**Sofia:** You came back for me.
+
+**Mike:** There was never another option.
+
+**Sofia:** I knew you'd come. Now let's finish this together.
 
 **After Brood's defeat — battlefield conversation**
 
