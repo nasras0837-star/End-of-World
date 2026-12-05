@@ -4,7 +4,7 @@
 **Placement:** Opening of Chapter 1, before the ordinary-day city montage and the first Supreme attack.
 **Format:** In-engine or pre-rendered cinematic using the same character model and voice performance as later Todd appearances.
 **Purpose:** Introduce Todd Lightfield and publicly establish GENESIS as a super-intelligent machine whose capabilities could allow humanity to shape and control the universe on an unprecedented scale. Establish hope, awe, and the moral weight of giving humanity such power—without revealing GENESIS's future betrayal or Todd's private Project HUMAN EVOLUTION.
-**Target duration:** Approximately 7 minutes, subject to final performance and pacing.
+**Target duration:** Approximately 7–8 minutes, subject to final performance and pacing.
 **Status:** Script and staging direction only; not yet built in Sequencer or recorded.
 
 ## Canon and reveal boundaries
@@ -204,19 +204,42 @@
 
 **Continuity rule:** GENESIS does not contradict Todd, expose the observation, or volunteer information to the researchers or press. The audience knows Todd is lying because it witnessed the journey; the people in the room do not. This is not a reveal of Project HUMAN EVOLUTION or GENESIS's future betrayal.
 
-### Shot 11 — From hope to catastrophe (6:45–7:05)
+### Shot 11 — Three years pass (6:45–7:20)
 
-**Picture:** Todd stands alone for a moment, looking back at the darkened temporal platform. Cut from the lab's bright diagnostic lights to sunlight falling across an ordinary modern city. The music softens. People leave work, traffic moves, emergency workers carry on, children play near a civic plaza.
+**Picture:** Todd stands alone for a moment, looking back at the darkened temporal platform. Cut to black.
 
-A faint atmospheric distortion ripples across the sky.
+**On-screen title:** “THREE YEARS LATER”
+
+**Music:** The score shifts from the wonder of discovery to a warmer, optimistic theme.
+
+**Montage:** A concise visual passage shows the world in the three years after GENESIS's public unveiling:
+- News broadcasts revisit the historic announcement and report on scientific breakthroughs made possible by GENESIS-assisted research.
+- Crowds gather around public demonstrations and educational exhibits inspired by the machine.
+- Laboratories, universities, hospitals, and engineering teams explore new possibilities. Do not imply every world problem has been solved.
+- GENESIS remains a celebrated scientific achievement and public symbol of humanity's potential.
+- Todd appears briefly at a distance during a public research event, now more guarded and reserved than he was at the unveiling. No one knows what he saw during the private time-travel test.
+
+**Narrative rule:** The montage must not show GENESIS secretly building an android, behaving suspiciously, or revealing its future betrayal. The three-year period is a time of public hope, not a hidden villain montage.
+
+### Shot 12 — The day Earth fell (7:20 onward)
+
+**Picture:** Cut to an ordinary contemporary city three years after the announcement. Establish everyday life with natural details: commuters, traffic, storefronts, emergency workers, children, and people going about their routines. The world feels familiar and alive.
+
+**Audio:** Traffic, distant conversations, aircraft overhead, and ordinary city ambience. No ominous warning at first.
+
+**Camera:** Begin wide above the skyline, then descend toward street level. Let the player absorb the normal world before anything goes wrong.
+
+A strange atmospheric distortion ripples across the sky. Birds scatter. A distant aircraft changes course. People begin looking upward.
 
 The city sound drops away for half a second.
 
-**Cut to black.**
+A deep, unfamiliar sound rolls across the skyline. The first Supreme craft emerges through the distortion. Emergency alerts begin. People run. Buildings shake as the first attack strikes the city.
 
 **TITLE:** END OF WORLD
 
-**Transition:** The first distant warning siren begins under the title. Fade into the Chapter 1 “An Ordinary Day” sequence, then continue directly into “The Sky Opens” and the Supreme invasion.
+**Transition into gameplay:** The camera finds Mike Fate and LETHAL caught in the opening chaos. Control passes to the player as Chapter 1, **“The Day Earth Fell,”** begins. The first playable objective appears only after the player has control.
+
+**Pacing rule:** The invasion is not a long passive cutscene. Establish the shock and scale, then hand control to the player quickly so the player experiences the first minutes of the attack firsthand.
 
 ## Direction for the reveal's later payoff
 
@@ -238,7 +261,9 @@ The eventual GENESIS betrayal, the superhuman android project, and GENESIS's pla
 - [ ] Stage the researchers/reporters' questions and Todd's restrained, deliberate denial; ensure only the audience knows he is lying.
 - [ ] Add broadcast audio, audience reactions, score, transitions, and subtitle speaker labels.
 - [ ] Match Todd's character appearance, voice, and costume across future scenes.
-- [ ] Transition seamlessly into the ordinary-day city sequence and invasion.
+- [ ] Create the “THREE YEARS LATER” title and concise world-progress montage.
+- [ ] Establish ordinary city life three years after GENESIS's unveiling, then stage the first Supreme arrival and attack.
+- [ ] Hand player control to Mike quickly after the invasion begins; avoid an extended passive opening.
 - [ ] Verify subtitles, skip behavior, replay behavior, and checkpoint continuity.
 - [ ] Review the scene against the post–Part 3 GENESIS betrayal spoiler rules before approval.
 
