@@ -25,7 +25,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOWCityDestructionCompleted);
  * them in stages and broadcasts events for civilian reactions, objectives,
  * camera work, audio, and navigation updates.
  */
-UCLASS()
+UCLASS(Blueprintable)
 class ENDOFWORLD_API AOWCityDestructionSetPiece : public AActor
 {
     GENERATED_BODY()
