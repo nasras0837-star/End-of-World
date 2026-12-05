@@ -652,3 +652,69 @@ These are original production dialogue drafts. They establish voice and interact
 ## Current implementation status
 
 This document provides dialogue drafts and a production specification. It does not mean the squad AI, animations, voiced dialogue, cinematic scenes, or physical assistance mechanics are implemented. Those systems must be built, integrated, and tested in Unreal Engine.
+
+## Cinematic — The Question of GENESIS (Chapter 3, after Sofia's kidnapping)
+
+**Placement:** After Brood escapes with Sofia at the end of the Chapter 3 ambush. This is a captive-scene interlude before the Chapter 7 rescue. It establishes that Oblivion is personally overseeing the search for GENESIS, while keeping the location and Todd Lightfeld's secret plans unknown to Sofia and LETHAL.
+
+**Setting and visual direction:** A vast Supreme command chamber carved into dark alien architecture. Sofia is secured upright in a magnetic restraint frame at the center of the room. Her armor is scuffed and damaged, but she is alert and defiant. Brood stands close by, towering over her. Oblivion is physically present at the far end of the chamber, still and imposing. Red light from the chamber's systems moves across his dark armor. No graphic torture is shown; the threat comes from scale, silence, intimidation, and the power imbalance.
+
+**BROOD:** You have fought beside the human who leads them. You have seen their command structure. Tell me where GENESIS is hidden.
+
+**SOFIA:** I don't know what you're talking about.
+
+**BROOD:** Do not insult me. Your people crossed half a city to protect one another. You know what they protect.
+
+**SOFIA:** I know what we fight for. That's not the same as knowing your secrets.
+
+Brood steps closer. The restraint frame groans as he grips its outer support. Sofia keeps her eyes on him, refusing to look away.
+
+**BROOD:** GENESIS. The machine. Where is it?
+
+**SOFIA:** If you already know its name, you know more than I do.
+
+Oblivion raises one hand. Brood immediately stops. The chamber falls silent.
+
+**OBLIVION:** You mistake proximity for knowledge, Brood. She is a soldier, not the architect of her species' greatest invention.
+
+**BROOD:** She is part of Fate's inner circle. He would tell her.
+
+**SOFIA:** Mike doesn't share things because someone demands them. And I wouldn't give you anything even if I knew.
+
+Oblivion slowly approaches. The camera holds on Sofia's face, then cuts to his red eyes reflected in the restraint field.
+
+**OBLIVION:** You believe loyalty makes you strong. It makes you predictable. Your leader will come for you. He will expose the path to GENESIS to do it.
+
+**SOFIA:** No. He'll come for me because I'm his teammate. He won't trade the world for one person.
+
+**OBLIVION:** We shall discover which matters more to him.
+
+Brood turns toward Oblivion, impatient.
+
+**BROOD:** Give me time. She will speak.
+
+**OBLIVION:** You will not break her for information she does not possess. Keep her alive. The human response will reveal more than this interrogation.
+
+Oblivion turns away. A massive sealed door opens without visible machinery. Before leaving, he looks back once.
+
+**OBLIVION:** When Fate arrives, do not kill him. I want to see what he knows about GENESIS.
+
+**SOFIA:** He knows enough to stop you.
+
+Oblivion pauses, but does not answer. He exits. Brood remains, staring down at Sofia.
+
+**BROOD:** Then we will see how long your faith in him survives.
+
+**SOFIA:** Longer than your empire.
+
+Brood slams his fist into the floor beside the restraint frame. The impact shakes the chamber. Cut to black.
+
+**Transition:** A brief, non-interactive shot shows Brood's guards sealing the chamber. Cut to Mike, Andre, Marcello, and Hank regrouping after the ambush and beginning to trace Brood's route. Do not reveal Sofia's exact location to the player here; the Chapter 7 search must earn that discovery.
+
+**Canon and continuity safeguards:**
+- Sofia genuinely does not know GENESIS's location or Todd Lightfeld's secret Project HUMAN EVOLUTION.
+- Brood and Oblivion must not learn Todd's secret from this scene. They are searching for GENESIS, not the undisclosed project.
+- Oblivion is present in person, not merely a hologram, making the scene a rare direct encounter with the Supreme ruler.
+- Sofia remains defiant and intelligent; she does not disclose false coordinates or implausibly know Supreme secrets.
+- The scene must not depict graphic torture. Tension is built through dialogue, staging, restraint, threat, and character resolve.
+- This scene does not change Brood's Chapter 7 boss outcome: he is defeated but never captured; Sofia is freed only after the boss fight.
