@@ -104,3 +104,10 @@ This is a design requirement, not a completed feature. Current source only provi
 Added `AOWChapterOneDirector` as a Blueprint-bindable progression controller for the Chapter 1 graybox. It defines the ordered beats `CityInvasion`, `CivilianRescue`, `LethalAssembles`, `HoldTheLine`, `HelicopterFireSupport`, `ArmoredConvoy`, `CarrierApproach`, and `InvasionCarrierBoss`. It broadcasts beat-started/beat-completed events, rejects out-of-order completion IDs, and signals chapter completion after the final beat.
 
 This is a progression scaffold only: it does not create the level, spawn enemies, implement objectives, operate vehicles/helicopters, control squad AI, or implement the carrier boss. A level Blueprint must bind the events to actual content. The new C++ source has not been compiled or tested in Unreal Engine 5.4.
+
+
+## 2026-12-05 city destruction and civilian stakes direction
+
+Approved Chapter 1 requirement: show Supreme forces visibly destroying city buildings and recognizable fictional civic monuments while civilians are killed during the invasion. The art direction now calls for multiple staged landmark collapses, visible attack-to-impact causality, debris that changes combat routes, civilian evacuation behavior, non-graphic but unmistakable casualties, rescue opportunities, unavoidable scripted losses, and LETHAL squad reactions.
+
+This is a design requirement only. The repository does not yet contain authored destruction assets, a runtime building-destruction system, civilian crowd/evacuation AI, casualty sequences, or a playable city map. These events must be implemented and tested in Unreal Engine 5.4; they are not yet present in-game.
