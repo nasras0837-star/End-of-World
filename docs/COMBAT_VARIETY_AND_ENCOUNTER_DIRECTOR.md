@@ -132,3 +132,17 @@ LETHAL is armed from the opening playable sequence. Mike starts with a Nuke Ther
 ## Unlimited ammunition for LETHAL
 
 Mike and all LETHAL squad members have unlimited ammunition throughout the campaign. Do not add ammo pickups, ammo-refill stations, reserve-ammo scarcity, or resupply objectives. Magazine reloads may remain as a combat rhythm mechanic, but they do not consume reserve ammunition. Squad AI can continue fighting without ammo depletion. Balance weapons through firing cadence, reload timing, heat/energy recovery, recoil, cooldowns, positioning, and enemy pressure.
+
+
+## Vehicle-based combat and traversal variation
+
+Vehicle sequences are a deliberate way to break up foot combat, not a replacement for it. Chapter 1 should include two distinct beats:
+
+1. **Helicopter fire support:** LETHAL rides aboard a military helicopter while Mike actively fires from a side-door/designated seat at distant Supreme forces, dropships, and threats attacking the route. The player prioritizes targets and supports the aircraft/ground column. Use moving landmarks, altitude, smoke layers, collapsing structures, evasive maneuvers, and changing target distances to make this encounter unlike a normal street firefight. Keep it interactive and concise; avoid a long passive shooting gallery.
+2. **Armored convoy through the city:** LETHAL rides in armored trucks through a contested urban route. The player fires from a passenger/mounted position where appropriate, handles ambushes and roadblocks, then dismounts when the route is blocked or a vehicle is disabled. Shift to on-foot combat and objective play so the sequence has a clear beginning, escalation, and resolution.
+
+Later chapters may reuse helicopters and armored vehicles only with a different objective and tactical structure (e.g., extraction under pressure, convoy escort, pursuit, or rescue). Vary route geometry, target placement, squad roles, vehicle damage, and player agency. Vehicle transitions must preserve squad continuity and never trap the player in an unresponsive scripted sequence.
+
+## Weapon discovery as campaign progression
+
+Keep Mike's starting Nuke Thermal Assault Rifle and selectable Nuke Thermal Laser from the opening. Add new weapons through authored discoveries, captured enemy technology, resistance armories, and mission rewards. Discoveries expand the persistent selectable arsenal; they are not ammunition rewards. Mike and LETHAL retain unlimited ammunition for every acquired weapon. Balance each weapon through role, cadence, recoil, reload rhythm if used, heat/energy recovery, cooldown, range, and situational effectiveness. Avoid random loot clutter or upgrades that make earlier weapons obsolete. A new weapon should create a new tactical option, not simply higher damage.
