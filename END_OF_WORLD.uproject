@@ -1,0 +1,9 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "END OF WORLD - single-player third-person sci-fi action shooter",
+  "Modules": [
+    { "Name": "EndOfWorld", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
