@@ -41,3 +41,23 @@ This is a repeatable layout tool, not a finished photorealistic city. Final art 
 Generate project files by right-clicking `END_OF_WORLD.uproject` and choosing **Generate Visual Studio project files**, then open the generated solution and build the Editor target. Open the project in Unreal Engine 5.4.
 
 This source has been committed to GitHub but has not yet been compiled or tested in Unreal Editor. A playable level, character assets, animations, weapon meshes, enemy AI, HUD, cover, squad support, and mission content are still required.
+
+
+## Brood defeat and Sofia rescue source foundation
+
+New C++ classes:
+- `AOWBroodBoss`: damageable character with configurable health. When health reaches zero, it disables movement/collision and broadcasts `OnBroodDefeated` exactly once.
+- `AOWSofiaRescueObjective`: listens for the assigned Brood boss defeat, then allows Mike to activate the rescue trigger. It exposes Blueprint events for the rescue-ready state, rescue animation/cinematic start, and completed rescue. The authored Blueprint sequence must call `CompleteRescueSequence` at its end; only then is Sofia marked rescued and her actor collision re-enabled.
+
+### Unreal Editor wiring
+
+1. Compile the C++ project and create a Blueprint child of `OWBroodBoss`. Assign Brood's skeletal mesh, animation blueprint, capsule dimensions, and boss presentation.
+2. Implement Brood's actual movement, attacks, telegraphs, phase logic, hit reactions, and defeat animation in the Blueprint/AI layer. The C++ base currently supplies health and the defeat event only; it is not a complete boss AI.
+3. Place the Brood Blueprint in the Chapter 7 arena.
+4. Place an `OWSofiaRescueObjective` actor in the rescue area. Assign its `BroodBoss` reference to that placed boss and its `SofiaActor` reference to the captive Sofia actor.
+5. Keep Sofia visible in her captive pose while restrained, but disable her movement and gameplay collision in the level/Blueprint until the rescue sequence finishes.
+6. Implement `On Sofia Rescue Became Available` to communicate the unlocked rescue state; implement `On Sofia Rescue Sequence Started` to play the Mike/Sofia rescue animation or Level Sequence; call `CompleteRescueSequence` from the end of that sequence.
+7. Implement `On Sofia Rescue Completed` to return Sofia to the active squad, restore her movement/AI and follow behavior, and trigger the reunion dialogue.
+8. Test both cases: Mike enters the trigger after Brood is defeated, and Mike is already inside the trigger when Brood is defeated.
+
+The rescue actor deliberately does not invent character meshes, animations, dialogue audio, or squad AI. Those are Blueprint/content tasks still required in Unreal Editor.
