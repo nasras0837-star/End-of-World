@@ -23,11 +23,26 @@ void AOWSupremeInfantry::BeginPlay()
         BehaviorTimer, this, &AOWSupremeInfantry::UpdateCombatBehavior, 0.3f, true);
 }
 
+void AOWSupremeInfantry::ExecuteNukeThermalBlade()
+{
+    if (bExecutionPending || CurrentHealth <= 0.0f) return;
+    bExecutionPending = true;
+    CurrentHealth = 0.0f;
+    GetWorldTimerManager().ClearTimer(BehaviorTimer);
+    GetWorldTimerManager().ClearTimer(AttackTimer);
+    GetWorldTimerManager().ClearTimer(AttackWindupTimer);
+    if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+    GetCharacterMovement()->DisableMovement();
+    GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    OnNukeThermalBladeExecuted();
+    SetLifeSpan(3.0f);
+}
+
 void AOWSupremeInfantry::UpdateCombatBehavior()
 {
     AOWPlayerCharacter* Player = Cast<AOWPlayerCharacter>(
         UGameplayStatics::GetPlayerCharacter(this, 0));
-    if (!IsValid(Player) || !GetController() || bAttackPending)
+    if (!IsValid(Player) || !GetController() || bAttackPending || bExecutionPending)
     {
         return;
     }
@@ -139,6 +154,7 @@ void AOWSupremeInfantry::ResetAttack()
 float AOWSupremeInfantry::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
     AController* EventInstigator, AActor* DamageCauser)
 {
+    if (bExecutionPending) return 0.0f;
     const float AppliedDamage = Super::TakeDamage(
         DamageAmount, DamageEvent, EventInstigator, DamageCauser);
     CurrentHealth = FMath::Clamp(CurrentHealth - AppliedDamage, 0.0f, MaxHealth);
