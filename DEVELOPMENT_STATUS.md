@@ -58,3 +58,12 @@ Do not mark a feature complete because it is designed or documented. Mark it com
 A first Unreal Engine 5.4 C++ foundation has been committed on branch `development/chapter-1-foundation`. It includes the project descriptor, module and targets, initial player character, game mode, keyboard/mouse mappings, and engine configuration.
 
 The player code currently provides camera-relative movement, mouse look, sprint, hitscan firing, melee sphere sweep, directional dodge with cooldown, block damage reduction, and a basic health value. This is source implementation only: it has not been compiled or run in Unreal Editor. There is no authored map or playable packaged build yet.
+
+
+## 2026-12-05 follow-up implementation
+
+Added two more source-level building blocks on the Chapter 1 development branch:
+- `AOWSupremeInfantry`: basic AI-controlled infantry that pursues the player using Unreal navigation, attacks at close range, receives damage, and is removed at zero health.
+- `AOWMissionObjectiveTrigger`: a one-shot box trigger that broadcasts a designer-assigned objective identifier when the player enters.
+
+These classes are source additions only and have not been compiled or tested. The infantry requires a Nav Mesh Bounds Volume and generated navigation data in a test level. No objective manager, HUD objective display, authored level, squad AI, or packaged build exists yet.
