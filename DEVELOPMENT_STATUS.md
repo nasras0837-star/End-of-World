@@ -74,3 +74,8 @@ Chapter 1 remains the immediate engineering target. The project still requires a
 LETHAL's opening-game loadout is now canonically established as Nuke Thermal weaponry. Mike starts with a Nuke Thermal Assault Rifle and selectable Nuke Thermal Laser; each teammate has a distinct role-based Nuke Thermal loadout. The player source now exposes these two weapon identities and a Blueprint firing event for weapon-specific presentation. Both profiles still use a line trace in the current prototype; true laser-beam behavior, meshes, animation, VFX, audio, heat/energy feedback, and squadmate weapon execution remain unimplemented.
 
 The release acceptance gate is explicit: after all campaign content and systems are developed, build the project in Unreal Engine 5.4, resolve compiler/reflection errors, launch the editor, run automated and hands-on gameplay tests, play through all ten chapters, verify saves/checkpoints and progression, profile performance, and produce and test a packaged Windows build. No such build or test has been performed yet; completion must not be claimed until evidence is recorded.
+
+
+## 2026-12-05 unlimited ammunition implementation
+
+The player source now uses unlimited ammunition: the finite reserve-ammo pool has been removed, firing no longer requires reserve stock, and a completed magazine reload restores the full magazine without consuming reserve ammunition. When the magazine is empty, attempting to fire initiates the normal reload. The campaign rule applies to Mike and every LETHAL teammate; squad AI ammunition behavior remains to be implemented with squad AI. This source change has not been compiled or tested in Unreal Engine 5.4.
