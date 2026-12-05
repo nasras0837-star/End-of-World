@@ -129,6 +129,8 @@ void AOWPlayerCharacter::FireCurrentWeapon()
     const float Range = ActiveWeapon == EOWWeaponType::SniperRifle ? 20000.0f :
         (ActiveWeapon == EOWWeaponType::Shotgun ? 5500.0f : 12000.0f);
     const int32 TraceCount = ActiveWeapon == EOWWeaponType::Shotgun ? FMath::Max(1, ShotgunPelletCount) : 1;
+    bool bAnyHit = false;
+    FVector FirstImpactPoint = Origin + Direction * Range;
     for (int32 i = 0; i < TraceCount; ++i)
     {
         FVector ShotDirection = Direction;
@@ -141,6 +143,8 @@ void AOWPlayerCharacter::FireCurrentWeapon()
         const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, Origin, End, ECC_Visibility, Params);
         if (bHit && IsValid(Hit.GetActor()))
         {
+            if (!bAnyHit) FirstImpactPoint = Hit.ImpactPoint;
+            bAnyHit = true;
             float Damage = WeaponDamage;
             switch (ActiveWeapon)
             {
@@ -161,7 +165,7 @@ void AOWPlayerCharacter::FireCurrentWeapon()
         ActiveNukeThermalWeapon = ActiveWeapon == EOWWeaponType::NukeThermalLaser
             ? EOWNukeThermalWeapon::NukeThermalLaser : EOWNukeThermalWeapon::NukeThermalAssaultRifle;
         OnNukeThermalWeaponFired(ActiveNukeThermalWeapon, Origin,
-            Origin + Direction * Range, false, Origin + Direction * Range);
+            Origin + Direction * Range, bAnyHit, FirstImpactPoint);
     }
 }
 
