@@ -232,3 +232,23 @@ The campaign uses a mature, hard-edged action tone. LETHAL, Marshall, Nora, the 
 3. Implement a data-driven mission/objective manager and checkpoint/save foundation.
 4. Expand combat into testable enemy roles and a basic LETHAL squad support loop.
 5. Build the first contiguous playable Chapter 1 segment before expanding content breadth.
+
+## Starting Nuke Thermal arsenal — Chapter 1 onward
+
+LETHAL begins the game already equipped with its Nuke Thermal weapons. This is starting equipment, not a later unlock. The opening invasion sequence establishes that the threat has escalated beyond conventional law-enforcement or crowd-control responses; Captain Marshall authorizes lethal engagement against confirmed hostile Supreme forces. The player must have a functioning firearm from the first playable combat beat.
+
+### Standard starting loadouts
+- **Mike Fate:** Nuke Thermal Assault Rifle as primary; Nuke Thermal Laser as selectable secondary. Both are available from the opening mission. The rifle is the versatile rapid-fire option; the laser is a precise, high-impact beam weapon with a distinct firing sound, beam visual, impact effect, and heat/energy feedback once the weapon framework supports it.
+- **Andre Johnson:** heavy Nuke Thermal rotary cannon or assault cannon for frontline suppression and breaching; compact thermal sidearm as backup.
+- **Marcello Sanchez:** precision Nuke Thermal marksman rifle and compact thermal sidearm, supporting target marking and controlled long-range fire.
+- **Hank Wilson:** heavy Nuke Thermal support gun and a specialized thermal launcher for armored targets and machinery; ammunition and reload management are part of his support role.
+- **Sofia Bella:** Nuke Thermal precision rifle and compact laser sidearm, supporting stealth, overwatch, and weak-point shots.
+- **Captain Marshall:** command-grade Nuke Thermal rifle for forward command scenes; his primary role remains command and coordination.
+
+The team carries this arsenal at the start of Chapter 1 and retains it across the campaign, with upgrades, variants, and mission-specific equipment earned later. Do not make the player complete an unarmed tutorial or wait for a pickup before the first hostile encounter. The first combat beat teaches the rifle; the laser is introduced as an immediately available weapon switch. Squad weapons must be visible on character models and used by squad AI when those systems are implemented.
+
+### Weapon identity and presentation
+Nuke Thermal is the LETHAL weapons platform designation. Its firearms use a fictional high-energy thermal discharge, with clear differences between ballistic-feeling rapid pulses, precision beams, heavy sustained fire, and explosive anti-armor output. Avoid presenting these as real-world nuclear devices. Every weapon needs readable muzzle/beam effects, impact response, heat glow, audio signature, recoil/handling, ammo or energy feedback, and enemy reaction. The laser should read unmistakably as a coherent energy beam rather than a conventional bullet tracer.
+
+### Implementation status
+The player C++ prototype now identifies its two selectable firing profiles as the Nuke Thermal Assault Rifle and Nuke Thermal Laser and exposes a Blueprint event after each shot so weapon-specific beam/muzzle/impact presentation can be authored. The underlying prototype still uses a line trace for both profiles; it does not yet provide a true continuous laser, weapon meshes, animations, VFX, audio, heat management, or squadmate weapon AI. Those remain required production work and must be tested in Unreal Engine before being marked complete.
