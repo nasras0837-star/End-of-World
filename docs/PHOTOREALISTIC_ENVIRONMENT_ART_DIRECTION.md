@@ -146,3 +146,8 @@ The C++ actor `AOWStagedDestructionActor` provides a reusable three-state asset 
 - Call `ResetDestruction()` for checkpoint restoration or editor/test resets.
 
 For landmark hero moments, use authored destruction sequences and controlled debris rather than assuming unrestricted physics fracture. The actor currently swaps pre-authored mesh variants; it does not itself create falling fragments, Niagara effects, sounds, structural simulation, or navigation updates. Those must be supplied and validated in the level.
+
+
+## Timed landmark event actor
+
+`AOWCityDestructionSetPiece` complements the damage-driven `AOWStagedDestructionActor`. Assign three actor variants (intact, impacted, collapsed), optional Niagara systems and sounds, and a collapse delay. A level Blueprint or enemy attack event calls `TriggerDestruction(ImpactLocation)` to begin the impact stage; the actor later swaps to the collapsed variant and broadcasts completion. Bind the stage events to civilian panic/evacuation reactions, scripted casualties, debris cues, route changes, and squad dialogue. This is deterministic staged presentation, not a general-purpose physics destruction simulation. All variants, effects, audio, and gameplay reactions remain designer-authored and require in-editor validation.
