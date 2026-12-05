@@ -89,7 +89,12 @@ void AOWPlayerCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 
 void AOWPlayerCharacter::Fire()
 {
-    if (!Controller || !GetWorld() || bIsReloading || CurrentAmmo <= 0) return;
+    if (!Controller || !GetWorld() || bIsReloading) return;
+    if (CurrentAmmo <= 0)
+    {
+        Reload();
+        return;
+    }
 
     --CurrentAmmo;
     FVector ViewLocation;
@@ -120,7 +125,7 @@ void AOWPlayerCharacter::Fire()
 
 void AOWPlayerCharacter::Reload()
 {
-    if (bIsReloading || CurrentAmmo >= MagazineSize || ReserveAmmo <= 0 || !GetWorld()) return;
+    if (bIsReloading || CurrentAmmo >= MagazineSize || !GetWorld()) return;
     bIsReloading = true;
     GetWorldTimerManager().SetTimer(ReloadTimerHandle, this,
         &AOWPlayerCharacter::CompleteReload, ReloadDuration, false);
@@ -128,10 +133,9 @@ void AOWPlayerCharacter::Reload()
 
 void AOWPlayerCharacter::CompleteReload()
 {
-    const int32 Needed = MagazineSize - CurrentAmmo;
-    const int32 Loaded = FMath::Min(Needed, ReserveAmmo);
-    CurrentAmmo += Loaded;
-    ReserveAmmo -= Loaded;
+    // LETHAL has unlimited ammunition. Magazine cycling remains for weapon rhythm,
+    // but reloading never consumes a reserve pool or requires a pickup.
+    CurrentAmmo = MagazineSize;
     bIsReloading = false;
 }
 
