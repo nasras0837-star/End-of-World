@@ -4,7 +4,7 @@
 **Placement:** Opening of Chapter 1, before the ordinary-day city montage and the first Supreme attack.
 **Format:** In-engine or pre-rendered cinematic using the same character model and voice performance as later Todd appearances.
 **Purpose:** Introduce Todd Lightfield and publicly establish GENESIS as a super-intelligent machine whose capabilities could allow humanity to shape and control the universe on an unprecedented scale. Establish hope, awe, and the moral weight of giving humanity such power—without revealing GENESIS's future betrayal or Todd's private Project HUMAN EVOLUTION.
-**Target duration:** Approximately 6–8 minutes, subject to final performance and pacing.
+**Target duration:** Approximately 7 minutes, subject to final performance and pacing.
 **Status:** Script and staging direction only; not yet built in Sequencer or recorded.
 
 ## Canon and reveal boundaries
@@ -177,7 +177,34 @@
 
 **Performance:** Todd is rattled by what he witnessed. He is not yet certain what the civilization is or what it means for humanity. GENESIS remains composed and helpful.
 
-### Shot 10 — From hope to catastrophe (6:00–6:20)
+### Shot 10 — The answer the world hears (6:00–6:45)
+
+**Transition:** After the temporal platform is secured, Todd leaves the restricted test bay and enters the adjoining laboratory briefing area. A small group of senior researchers, technicians, and waiting journalists have gathered. They know he conducted a test, but they did not travel with him and have no visual record of what he saw. A camera feed and a few microphones are already live.
+
+**RESEARCHER:**  
+“Doctor Lightfield, what did you see? Did you actually reach the beginning of the universe?”
+
+**REPORTER:**  
+“Was there anything there? Any sign of life? Any evidence that we aren't alone?”
+
+**Picture:** Todd pauses. For a fraction of a second, the image of the distant Supreme city flashes through his memory. He steadies himself, looks directly at the gathered people, and deliberately conceals what he witnessed.
+
+**TODD:**  
+“There was nothing. No civilization. No evidence of anyone being there. The universe began on its own with the Big Bang. That's what the evidence tells us.”
+
+**RESEARCHER:**  
+“So there's nothing beyond the Big Bang? Nothing we need to be concerned about?”
+
+**TODD:**  
+“Nothing that changes what we understand today. The experiment is over. We're not discussing the results any further until we've completed our analysis.”
+
+**Direction:** Todd's answer is a deliberate lie, but play it quietly and convincingly—not as a theatrical confession. He is concealing the Supreme civilization because he does not understand what he encountered or what revealing it could mean. The camera holds on his face for a beat after the questions stop. No one in the room challenges him or learns the truth.
+
+**GENESIS:** From a nearby console, in its usual neutral tone: “The temporal system is secured, Doctor.”
+
+**Continuity rule:** GENESIS does not contradict Todd, expose the observation, or volunteer information to the researchers or press. The audience knows Todd is lying because it witnessed the journey; the people in the room do not. This is not a reveal of Project HUMAN EVOLUTION or GENESIS's future betrayal.
+
+### Shot 11 — From hope to catastrophe (6:45–7:05)
 
 **Picture:** Todd stands alone for a moment, looking back at the darkened temporal platform. Cut from the lab's bright diagnostic lights to sunlight falling across an ordinary modern city. The music softens. People leave work, traffic moves, emergency workers carry on, children play near a civic plaza.
 
@@ -195,7 +222,7 @@ The city sound drops away for half a second.
 
 On a later playthrough, the audience may remember Todd's confidence and GENESIS's promise to assist humanity. Do not insert a hidden line or visual in this opening that proves GENESIS was already lying. The later betrayal should recontextualize the machine's autonomy and capabilities, not make this scene an obvious villain introduction.
 
-The public already knows GENESIS exists and has seen its demonstrations. The private test establishes that Todd has already encountered evidence of an ancient humanoid civilization, but he does not yet understand the full Supreme Empire, its rulers, or its plans for Earth. The scene does not identify Oblivion or any CHAOS commander and does not explain why the Supremes will later invade.
+The public already knows GENESIS exists and has seen its demonstrations. The private test establishes that Todd has already encountered evidence of an ancient humanoid civilization. When researchers and journalists ask what he saw, he publicly claims there was nothing and attributes the universe's origin to the Big Bang. This is a deliberate cover story: the audience knows he is lying, but the people around him do not. Todd still does not understand the full Supreme Empire, its rulers, or its plans for Earth. The scene does not identify Oblivion or any CHAOS commander and does not explain why the Supremes will later invade.
 
 The eventual GENESIS betrayal, the superhuman android project, and GENESIS's plan to take control of the universe remain reserved for after Part 3. Todd's Project HUMAN EVOLUTION remains a separate secret and is not exposed by this scene.
 
@@ -207,7 +234,8 @@ The eventual GENESIS betrayal, the superhuman android project, and GENESIS's pla
 - [ ] Build the private GENESIS laboratory and temporal test platform.
 - [ ] Create the temporal transit visual sequence and ancient-era observation environment.
 - [ ] Create distant, non-interactive Supreme civilization silhouettes, architecture, and craft; no named ruler is shown.
-- [ ] Record Todd's dialogue and GENESIS's introductory voice performance, including the private test sequence.
+- [ ] Record Todd's dialogue and GENESIS's introductory voice performance, including the private test and Todd's public cover story.
+- [ ] Stage the researchers/reporters' questions and Todd's restrained, deliberate denial; ensure only the audience knows he is lying.
 - [ ] Add broadcast audio, audience reactions, score, transitions, and subtitle speaker labels.
 - [ ] Match Todd's character appearance, voice, and costume across future scenes.
 - [ ] Transition seamlessly into the ordinary-day city sequence and invasion.
