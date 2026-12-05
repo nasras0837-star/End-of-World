@@ -67,6 +67,7 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
 
     if (SquadCommand == EOWSquadCommand::HoldPosition)
     {
+        GetWorldTimerManager().ClearTimer(FireTimer);
         AI->StopMovement();
         return;
     }
