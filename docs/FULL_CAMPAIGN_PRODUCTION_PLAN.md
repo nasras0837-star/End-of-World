@@ -57,6 +57,8 @@ Build a complete, polished, single-player Windows PC third-person action shooter
 
 **Squad continuity:** Sofia is physically absent from active squad gameplay after the Chapter 3 kidnapping until she is rescued in Chapter 7. The game must show her captivity in story scenes and maintain contact/trace clues where narratively plausible. The other LETHAL members remain physically with Mike and actively support him.
 
+**Captivity cinematic:** After the kidnapping, include a cinematic in which Brood interrogates Sofia about GENESIS with Oblivion physically present. Sofia does not know GENESIS's location and refuses to cooperate. Oblivion recognizes that she is not the source of the information, orders Brood to keep her alive, and intends to use Mike's rescue attempt to learn more. The scene must not reveal Todd Lightfeld's secret Project HUMAN EVOLUTION or give Sofia knowledge she does not possess.
+
 **Combat identity:** machine enemy coordination, target prioritization, weak components, changing weapon modes, environmental machinery, and mixed-range engagements. Smaller machines support and alter the main machine's behavior.
 
 **Environment:** high-security weapons complex, fabrication floor, test chambers, power core, maintenance tunnels, and machine assembly spaces.
