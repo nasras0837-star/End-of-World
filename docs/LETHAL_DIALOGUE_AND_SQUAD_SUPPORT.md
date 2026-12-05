@@ -1,0 +1,566 @@
+# END OF WORLD — LETHAL Dialogue and Squad Support
+
+## Creative direction
+
+LETHAL is a real combat team, not a set of radio voices or decorative followers. Mike Fate is the field leader, but Andre, Marcello, Hank, and Sofia physically fight beside him throughout all ten chapters. They move through the same mission spaces, take positions, cover one another, assist civilians, help solve combat problems, and visibly contribute to boss encounters. Captain Marshall directs the wider operation, appears in person at forward command locations and major story beats, and remains in tactical communication with Mike when separated.
+
+Dialogue should sound like experienced teammates under pressure: direct, personal, occasionally funny, emotionally honest, and never a constant stream of exposition. Each character has a recognizable voice. Banter must never obscure urgent gameplay information, and repeated lines need contextual variation and cooldowns.
+
+## Core squad roster and voice direction
+
+### Mike Fate — field leader
+
+Calm under pressure, decisive, protective of civilians, and willing to take responsibility. Mike gives concise orders, checks on his people, and does not treat the squad as expendable. His dialogue should show the burden of leadership without turning every scene into a speech.
+
+### Captain Marshall — commanding officer
+
+Authoritative, strategic, experienced, and protective of the resistance. He gives clear mission context and tactical direction, but trusts Mike to make field decisions. In person, he is a grounded human leader, not an all-knowing narrator. When away from Mike, he communicates over the squad channel and coordinates other resistance units.
+
+### Andre Johnson — THE TANK
+
+Frontline anchor. Direct, fearless, protective, and occasionally dryly humorous. He takes the dangerous lane, holds doors and choke points, draws enemy attention, breaks obstacles, and physically shields or extracts teammates when needed. His dialogue is short and forceful.
+
+### Marcello Sanchez — THE HUNTER
+
+Observant tracker and combat specialist. Controlled, alert, perceptive, and quietly confident. He reads enemy movement, marks threats, scouts routes, identifies weak points, and calls out flanking paths. His dialogue is precise rather than boastful.
+
+### Hank Wilson — THE MACHINE
+
+Heavy-weapons and technical specialist. Practical, inventive, energetic under pressure, with a dry sense of humor. He handles heavy fire, ammunition and equipment support, field repairs, power systems, weapon stations, and technical breaches. He explains machinery in plain language.
+
+### Sofia Bella — THE SHADOW
+
+Stealth and precision specialist. Focused, quick-thinking, disciplined, and empathetic. She scouts, suppresses priority targets, infiltrates side routes, protects civilians, and performs precise shots or synchronized takedowns. Her confidence is quiet, not cold.
+
+### Nora — THE QUEEN (joins after Chapter 6)
+
+Initially guarded and formal, with a precise understanding of Supreme history. Her voice gradually becomes more open as trust develops. After voluntarily joining LETHAL, she supports the team as a combatant and specialist in Supreme tactics. She must not know Todd's Project HUMAN EVOLUTION or secret GENESIS plans.
+
+## Persistent physical squad rule
+
+Andre, Marcello, Hank, and Sofia are Mike's active field squad from their Chapter 1 assembly through the campaign finale. They are physically present in mission spaces and participate in gameplay, not merely represented by radio chatter. Nora becomes an additional field ally after her voluntary alliance in Chapter 6. Mission-specific staging may temporarily separate a teammate for a believable tactical task, but the game must show where that teammate went, why, and how they rejoin; avoid unexplained disappearance or prolonged off-screen support.
+
+Captain Marshall is physically present at the resistance command point and at selected forward command scenes. During missions where he is not physically alongside Mike, he remains in command over communications and appears at the next credible rendezvous. Do not imply he is sprinting through every frontline encounter.
+
+## Physical assistance gameplay
+
+### Squad locomotion and formation
+
+- Squadmates navigate the same connected spaces as Mike, use authored formation slots, avoid blocking doorways and the camera, and recover from navigation failures.
+- They react to sprinting, crouching/stealth where supported, combat alert, traversal, elevators, dropships, and mission transitions.
+- Teammates use contextual traversal animations: vaulting low obstacles, helping each other over barriers, opening jammed doors, crossing gaps with a hand assist, and taking cover.
+- If the route requires a teammate to hold a position or operate a mechanism, show the action and provide a clear rejoin route.
+
+### Combat support
+
+- Andre draws fire, holds a breach, staggers heavy infantry, breaks weak barricades, and can physically pull Mike behind cover when a scripted heavy attack would otherwise incapacitate him.
+- Marcello identifies and marks priority enemies, calls flank routes, covers long sightlines, and performs synchronized takedowns when Mike creates an opening.
+- Hank provides suppressive heavy fire, deploys or activates mission-authored support equipment, restores a disabled field device, and supplies ammunition at authored resupply moments.
+- Sofia scouts ahead, silently removes or distracts selected threats, covers civilians and exposed teammates, and disables marked weak points with precision fire.
+- Squad members can revive a downed Mike in a short, interruptible rescue sequence when a teammate can physically reach him. The rescue has a cooldown and can fail if the area is unsafe; it must not make death meaningless.
+- Mike can help a wounded squadmate to cover. Squadmates can drag or carry civilians to safety in authored rescue sequences.
+- Squadmates use cover, reposition, reload, react to suppression, avoid boss telegraphs, and can be downed or temporarily pinned. They must not be invulnerable props.
+
+### Player commands
+
+Keep commands simple and readable: regroup on Mike, hold position, focus marked target, suppress an area, move to a marked position, interact with the current objective, and execute a contextual team action. Commands should be remappable and have clear HUD/audio confirmation. Do not overload the player with micromanagement.
+
+### Boss and set-piece cooperation
+
+- Carrier: Marcello marks exposed systems; Sofia takes precision shots at exposed components; Hank operates/overloads a field weapon or power relay; Andre protects the team during the carrier's ground assault. Mike performs the core attack and timing decisions.
+- Colossus: Marcello calls weak-point exposure; Sofia hits a precision target to interrupt a major attack; Hank activates heavy equipment; Andre draws the creature's attention and creates a safe attack window.
+- War Machine: Hank handles technical countermeasures; Marcello identifies component changes; Sofia attacks exposed sensors; Andre interrupts close-range threats.
+- Dreadnought: team members physically board, secure, and traverse the ship with Mike. Andre holds deployment lanes, Marcello scouts ahead, Hank sabotages deployment systems, and Sofia covers exposed crossings.
+- Abomination: squadmates protect one another during containment failures, lure it away from trapped civilians, and exploit its recovery windows through coordinated actions.
+- Nora: before her alliance, LETHAL fights her as an enemy. After the alliance, she never assists in her own boss fight retroactively. In later chapters she can identify Supreme tactics and counter selected enemy systems.
+- Brood: Andre can briefly hold or redirect Brood during specific telegraphed recovery windows, but cannot overpower him. The rest of the team creates the opening for Mike.
+- Artemis: Marcello reads his attack rhythm, Sofia interrupts a ranged setup, Hank disrupts a weapon system, and Andre protects Mike during a close-range recovery window.
+- Hel: squadmates help one another escape traps and restraints; no character is left silently isolated. Each rescue must be a visible physical action.
+- Cruel: Sofia and Marcello coordinate precision/flank pressure, Hank provides suppressive fire, and Andre holds the advancing lane.
+- Oblivion: all surviving allies contribute to distinct phase mechanics and rescue actions, but Mike remains the decisive player. GENESIS assists within established story logic; no ally learns Todd's secret project.
+
+## Dialogue implementation principles
+
+- Use event-driven dialogue tags: combat_start, enemy_marked, flank_detected, reload, low_ammo, wounded, revive, objective_update, civilian_rescue, boss_phase, boss_weakpoint, squadmate_down, regroup, and extraction.
+- Use contextual line pools with speaker priority. Critical objective and threat callouts interrupt banter; banter never interrupts cinematics or urgent player feedback.
+- Avoid repeating the same bark in close succession. Track recent lines per speaker and situation; add cooldowns and alternate responses.
+- Use subtitles, speaker labels, accessibility settings, and separate dialogue/ambience/combat volume controls.
+- Dialogue should acknowledge chapter events and the player's actions without falsely claiming a teammate performed an action that did not occur.
+- Keep Todd's secret entirely out of LETHAL and Nora dialogue. GENESIS may communicate about its known capabilities and Oblivion's threat, but it must not expose Todd's hidden project.
+
+## Sample dialogue and mission scenes
+
+These are original production dialogue drafts. They establish voice and interaction patterns; final timing, performance, and branching will be authored during cinematic and VO implementation.
+
+### Chapter 1 — The Day Earth Fell
+
+**Opening radio — invasion begins**
+
+**Marshall:** Fate, this is Marshall. Tell me you can hear me.
+
+**Mike:** I hear you. I also hear half the city coming down.
+
+**Marshall:** Then keep moving. The evacuation corridor is collapsing. Civilians are trapped east of your position.
+
+**Andre:** Finally. Something I can solve by hitting it.
+
+**Sofia:** Try not to hit the civilians, Andre.
+
+**Hank:** Comms are full of distress calls. I'm filtering the signal now.
+
+**Marcello:** Movement on the rooftops. Not human. They're spreading out to cut off the street.
+
+**Mike:** LETHAL, stay tight. We get those people out first.
+
+**During the first firefight**
+
+**Marcello:** Two on the balcony. One's watching the street. One's watching us.
+
+**Mike:** Sofia, take the balcony. Marcello, find me another route.
+
+**Sofia:** Already have the first one. Second is ducking behind the sign.
+
+**Andre:** Street's blocked. I'll make us a door.
+
+**Hank:** Please tell me you're not planning to punch the bus.
+
+**Andre:** I was planning to move it.
+
+**Hank:** That's somehow worse.
+
+**Civilian rescue**
+
+**Civilian:** Please! My brother's still inside!
+
+**Mike:** Sofia, get them behind the barrier. Andre, with me.
+
+**Sofia:** I've got you. Keep your head down and stay close.
+
+**Andre:** Door's jammed. Mike, give me a second.
+
+**Mike:** You have one.
+
+**Andre:** Then step back.
+
+**Marshall:** Good work. Rescue teams are moving in. Do not hold that street; another craft is inbound.
+
+**LETHAL assembles**
+
+**Marshall (in person):** Fate. I was beginning to think the city had swallowed you.
+
+**Mike:** It tried. The team disagreed.
+
+**Andre:** We had a difference of opinion with a building.
+
+**Hank:** The building lost. My shoulder actuator didn't.
+
+**Marcello:** Save it. We have movement north and east. They're testing our perimeter.
+
+**Sofia:** Then let's make sure they regret the test.
+
+**Marshall:** This is your team, Mike. I need you to get them through that line and keep the evacuation route open.
+
+**Mike:** LETHAL, you heard him. Nobody gets left behind.
+
+**Hold the Line**
+
+**Marshall:** Enemy pressure is shifting to the west barricade.
+
+**Marcello:** They're not pushing straight in. Flankers are moving through the parking structure.
+
+**Mike:** Andre, hold the west lane. Sofia, take the high angle. Hank, get that emplacement online.
+
+**Andre:** West lane is mine. Come and earn it.
+
+**Hank:** Power coupler's damaged. I can bridge it, but somebody needs to keep them off me.
+
+**Sofia:** You're covered. Work.
+
+**Mike:** Marcello, with me. We cut off the flank.
+
+**Marcello:** Moving. Watch the second level; that's where they'll try to pin us.
+
+**Reach Marshall / carrier warning**
+
+**Marshall:** That object over the skyline is not a transport. It's a carrier. If it keeps deploying troops, we lose the district.
+
+**Hank:** I can get a field array working, but it needs a clean power feed.
+
+**Sofia:** I'll cover the exposed relay.
+
+**Andre:** And I'll make sure nothing gets close enough to interrupt him.
+
+**Mike:** Marcello, find the carrier's weak point. LETHAL, we're taking it apart together.
+
+**Carrier shield window**
+
+**Marcello:** Shield is cycling! Exposed node under the forward hull!
+
+**Sofia:** I have the angle. Taking the shot!
+
+**Hank:** Field array is live. Mike, hit it now!
+
+**Andre:** Ground troops on our flank! I'll hold them!
+
+**Mike:** Everyone, clear the blast zone! Then we finish this!
+
+### Chapter 2 — The Colossus
+
+**Marshall:** The defensive line is breaking. Whatever that thing is, it is walking through our armor.
+
+**Andre:** Then we stop it here.
+
+**Marcello:** No. We study it first. Its front plates are deflecting fire. There—under the shoulder. The tissue changes when it turns.
+
+**Sofia:** I can hit that opening, but I need it to expose the joint.
+
+**Mike:** Andre, draw its attention. Hank, get the launcher powered. Marcello, call the opening.
+
+**Andre:** Big ugly! Over here!
+
+**Hank:** Launcher is charging. Somebody tell the mountain to hold still.
+
+**Marcello:** Joint exposed—Sofia, now!
+
+**Sofia:** Direct hit. It felt that.
+
+**Marshall:** Fate, the creature is moving toward the command shelters. You cannot let it reach them.
+
+**Mike:** It won't.
+
+### Chapter 3 — War Machine
+
+**Hank:** This isn't a factory. It's a weapons system that happens to have walls.
+
+**Marcello:** Patrols are adjusting to us. It is learning our route.
+
+**Sofia:** Then we stop giving it one.
+
+**Mike:** Hank, can you blind its sensors?
+
+**Hank:** Give me thirty seconds and a little less incoming fire.
+
+**Andre:** I can arrange the incoming fire. Less of it might be ambitious.
+
+**Marshall:** The machine is searching for a specific signal. Recover its targeting data. Do not destroy the core until Hank has copied it.
+
+**Hank:** Core access is open. Whatever it's tracking, the search has been running a long time.
+
+**Mike:** Copy everything. We leave with answers.
+
+### Chapter 4 — The Dreadnought
+
+**Marshall:** Once you're aboard, the ship's deployment network is your priority. Every launch bay you disable means fewer troops on the ground.
+
+**Andre:** Big ship. Small welcome.
+
+**Marcello:** Two decks above us. Patrol moving away from the maintenance lift.
+
+**Sofia:** I can cross the gantry, but someone's got to cover the far end.
+
+**Mike:** I'll cover you. Andre, secure the lift. Hank, you're with me on the deployment controls.
+
+**Hank:** These controls are written in a language that hates me.
+
+**Mike:** Can you read it?
+
+**Hank:** I can make it regret being written.
+
+**Marshall:** The ship is changing altitude. You have one chance to disable the launch sequence.
+
+**Mike:** Then we don't waste it. LETHAL, move!
+
+### Chapter 5 — The Abomination
+
+**Sofia:** There are containment marks on the inside of the doors.
+
+**Marcello:** Something broke out. The damage trail goes deeper.
+
+**Hank:** These readings are changing. It's adapting to the facility's power grid.
+
+**Andre:** So it eats electricity?
+
+**Hank:** I said adapting. Don't give it ideas.
+
+**Mike:** We find the survivors, shut down the containment system, and get out.
+
+**Marshall:** Fate, the research files suggest this was engineered. Whatever the Supremes were trying to build, it was never meant to be loose.
+
+**During the boss fight**
+
+**Marcello:** It is healing. The plates are closing over the wound!
+
+**Sofia:** The growth is concentrated along its spine. I can interrupt it when it turns.
+
+**Hank:** Power conduit is exposed. Draw it across the floor marking!
+
+**Andre:** I'll keep it looking at me. Mike, take the opening!
+
+### Chapter 6 — The Queen
+
+**Before the fight**
+
+**Nora:** You keep standing between your people and extinction. Do you believe that makes you different from the rulers you oppose?
+
+**Mike:** I don't rule them. I stand with them.
+
+**Nora:** And when they become powerful enough to rule others?
+
+**Mike:** Then they'll have a choice. That's what you're trying to take away.
+
+**After the battle, while Nora is held under guard**
+
+**Andre:** You want us to trust her?
+
+**Sofia:** I want us to listen before we decide.
+
+**Marcello:** She knew our positions before we took them. That wasn't luck.
+
+**Hank:** Her armor is still active. I can keep the restraints stable, but I can't promise they'll hold forever.
+
+**Mike:** Nobody gets close without my say. Nobody threatens her. We find out why she came here.
+
+**Nora:** You speak as if I am already your prisoner.
+
+**Mike:** Right now, you are. What happens next is up to what you choose to do.
+
+**Nora:** The Supremes witnessed a future in which humanity rises beyond its limits. A possible future. Not a certainty. Oblivion decided possibility was enough to condemn your world.
+
+**Mike:** So he invades to prevent something that hasn't happened.
+
+**Nora:** He calls it prevention. I call it fear dressed as destiny.
+
+**Later, when Nora chooses to join**
+
+**Nora:** I will not return to Oblivion. I will help you end this conquest.
+
+**Andre:** That's a big promise from someone who tried to put us through a wall.
+
+**Nora:** I remember.
+
+**Mike:** You walk beside us. You follow the same rules. If you betray this team, I will stop you.
+
+**Nora:** I would expect nothing less.
+
+**Sofia:** Then welcome to LETHAL. We'll work on the introductions.
+
+### Chapter 7 — The Brute
+
+**Andre:** That's Brood? He's built like a siege engine.
+
+**Marcello:** Watch the shoulders. Every charge starts there.
+
+**Hank:** I have a very technical suggestion. Don't get hit.
+
+**Mike:** Andre, keep him turned. Sofia, watch for the ground strike. Marcello, call his recovery.
+
+**During the fight**
+
+**Andre:** He's on me! Mike, move!
+
+**Sofia:** Ground impact in three—two—MOVE!
+
+**Marcello:** He's overcommitted! That's your window!
+
+**After Brood's defeat — battlefield conversation**
+
+**Brood:** You fight together. The Supremes conquered worlds because they stood above them. You stand beside one another.
+
+**Mike:** That's the difference.
+
+**Brood:** A difference that will not save you from what comes next.
+
+**Marshall (comms):** Fate, get your team clear. The position is not secure.
+
+### Chapter 8 — The Warrior
+
+**Marcello:** Artemis is controlling the distance. He wants us reacting, not choosing.
+
+**Nora:** His weapon changes frequency before each strike. Do not block the same pattern twice.
+
+**Hank:** I can disrupt the weapon's charge if I get close to the relay.
+
+**Andre:** Then I'll get you close.
+
+**Mike:** Sofia, cover their approach. Marcello, read his next move. We take his rhythm away.
+
+**Artemis:** You borrow tactics from one another. How fragile.
+
+**Mike:** They don't have to think alike. They just have to trust each other.
+
+**After Artemis's defeat**
+
+**Artemis:** The relays do not lead where you think. Pinnacle is not merely a throne world. It is the center around which your universe holds its shape.
+
+**Nora:** He is telling the truth about its importance. Not about what Oblivion intends to do with it.
+
+### Chapter 9 — The Torturer and The Executioner
+
+**Hel encounter**
+
+**Hel:** I can separate every one of you. I can make you hear each other and never reach each other.
+
+**Sofia:** He is trying to isolate us. Stay on the marked route!
+
+**Andre:** I have Hank. Mike, get Marcello!
+
+**Mike:** Nobody gets left behind. Break those restraints!
+
+**Hank:** Restraint node is open. Sofia, pull the release!
+
+**Hel battlefield scene**
+
+**Hel:** Pinnacle's gravity is not a weapon. It is a condition of existence. Disturb its balance and every world will feel it.
+
+**Nora:** And Oblivion believes GENESIS can give him control over forces he does not understand.
+
+**Cruel encounter**
+
+**Cruel:** You have made a family out of soldiers. I will dismantle it in front of you.
+
+**Mike:** LETHAL, stay together!
+
+**Marcello:** He's cutting toward Sofia!
+
+**Sofia:** I see him. Andre, hold the lane!
+
+**Andre:** Not one step farther!
+
+**Hank:** Suppression burst going out! Mike, take the right side!
+
+**Cruel battlefield scene**
+
+**Cruel:** The invasion was never the final move. It was the door. Oblivion is already preparing what comes after you.
+
+**Mike:** Then we'll be there when he opens it.
+
+### Chapter 10 — Oblivion
+
+**Before the final assault**
+
+**Marshall (in person):** This is the last position I can hold. Beyond it, the fight belongs to you.
+
+**Mike:** It belongs to all of us.
+
+**Andre:** I've followed you through worse odds.
+
+**Marcello:** Not worse information. We still don't know what he's hiding in there.
+
+**Hank:** Whatever it is, I'll find the switch.
+
+**Sofia:** And I'll make sure you get the time to find it.
+
+**Nora:** Oblivion will try to divide you. He has ruled by making every world believe it stands alone.
+
+**Mike:** Then we give him something he has never understood.
+
+**Andre:** A team?
+
+**Mike:** A family. LETHAL, move out.
+
+**Oblivion — phase transition**
+
+**Oblivion:** You mistake loyalty for strength.
+
+**Mike:** No. We know exactly what it is.
+
+**Hank:** GENESIS is opening a path! I need the team to hold the relay!
+
+**Sofia:** Relay is covered!
+
+**Marcello:** New target above the platform. Mike, don't let him finish that charge!
+
+**Andre:** He's coming through me first!
+
+**Nora:** His guard is shifting. Mike, now!
+
+**Final phase**
+
+**Marshall:** Fate, every unit is watching. Bring them home.
+
+**Mike:** You heard him. One more push!
+
+**After Oblivion escapes**
+
+**Oblivion:** I am not the last of my kind. You have defeated one ruler and awakened the attention of many. We will return—with a weapon even GENESIS cannot ignore.
+
+**Mike:** Then we'll be ready.
+
+**Nora:** There is one above all the rulers you have faced. The First One. He existed before the rest of us. Earth has not seen a fraction of what is coming.
+
+**Andre:** How many more are there?
+
+**Nora:** More than you can imagine.
+
+**Sofia:** Then we keep standing together.
+
+**Mike:** LETHAL, regroup. This war isn't over.
+
+## Reusable gameplay barks
+
+### Mike checks on the team
+
+- **Mike:** Andre, status?
+- **Andre:** Still standing. Ask me again after the next building falls.
+- **Mike:** Marcello, eyes up.
+- **Marcello:** Always. Two contacts moving across the upper level.
+- **Mike:** Hank, equipment holding?
+- **Hank:** It is now. Try not to make me regret saying that.
+- **Mike:** Sofia, you good?
+- **Sofia:** I'm clear. Watching your six.
+
+### Teammate saves Mike
+
+- **Andre:** Mike! Down!
+- **Mike:** I had it!
+- **Andre:** Sure. The ground was just getting a closer look at you.
+
+- **Sofia:** Behind cover. Now!
+- **Mike:** You didn't have to take that shot.
+- **Sofia:** Yes, I did.
+
+### Squadmate wounded
+
+- **Mike:** Hank, talk to me!
+- **Hank:** Systems are angry. I'm still here.
+- **Andre:** I've got him. Mike, keep them off us!
+- **Sofia:** Covering your extraction!
+
+### Low ammunition / resupply
+
+- **Hank:** Mike, ammo pack on the ground by the barrier. Grab it!
+- **Mike:** That's the last of your reserve?
+- **Hank:** It is if you keep shooting like that.
+
+### Flank warning
+
+- **Marcello:** Movement left—fast! They're trying to wrap around!
+- **Mike:** Andre, turn them. Sofia, cover his approach!
+- **Andre:** Come on, then!
+
+### Regroup
+
+- **Mike:** LETHAL, on me!
+- **Sofia:** Moving!
+- **Marcello:** Route is clear for now.
+- **Hank:** Bringing the heavy kit.
+- **Andre:** Nobody gets left behind.
+
+## Production implementation checklist
+
+- [ ] Create persistent squad controller and squadmate character classes.
+- [ ] Implement formation slots, follow spacing, navigation recovery, and transition handling.
+- [ ] Implement combat roles, target selection, cover use, suppressive fire, flanking, and contextual support actions.
+- [ ] Implement teammate health/downed states, Mike rescue/revive, squadmate extraction, and fair fail conditions.
+- [ ] Implement command wheel or compact command inputs and HUD feedback.
+- [ ] Implement mission-specific physical squad actions and boss support hooks.
+- [ ] Implement dialogue event tags, contextual bark pools, priorities, cooldowns, and repetition avoidance.
+- [ ] Implement subtitle speaker labels, VO/audio mixing, and accessibility settings.
+- [ ] Stage Marshall physically at command hubs and forward scenes; maintain comms when off-site.
+- [ ] Add Nora as an allied squad member only after her voluntary Chapter 6 alliance.
+- [ ] Test every chapter transition to confirm squad continuity and rejoin behavior.
+- [ ] Verify Todd's secret remains undisclosed to all characters except Todd.
+
+## Current implementation status
+
+This document provides dialogue drafts and a production specification. It does not mean the squad AI, animations, voiced dialogue, cinematic scenes, or physical assistance mechanics are implemented. Those systems must be built, integrated, and tested in Unreal Engine.
