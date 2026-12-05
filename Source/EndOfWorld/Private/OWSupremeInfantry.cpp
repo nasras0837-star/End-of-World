@@ -1,6 +1,7 @@
 #include "OWSupremeInfantry.h"
 
 #include "AIController.h"
+#include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
