@@ -96,18 +96,26 @@ void AOWPlayerCharacter::Fire()
     FRotator ViewRotation;
     Controller->GetPlayerViewPoint(ViewLocation, ViewRotation);
 
+    ActiveNukeThermalWeapon = bUsingSecondaryWeapon
+        ? EOWNukeThermalWeapon::NukeThermalLaser
+        : EOWNukeThermalWeapon::NukeThermalAssaultRifle;
     const float Range = bUsingSecondaryWeapon ? SecondaryWeaponRange : WeaponRange;
     const FVector End = ViewLocation + ViewRotation.Vector() * Range;
     FHitResult Hit;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(OWWeaponTrace), true, this);
     Params.AddIgnoredActor(this);
 
-    if (GetWorld()->LineTraceSingleByChannel(Hit, ViewLocation, End, ECC_Visibility, Params))
+    const bool bHit = GetWorld()->LineTraceSingleByChannel(
+        Hit, ViewLocation, End, ECC_Visibility, Params);
+    if (bHit && IsValid(Hit.GetActor()))
     {
         const float Damage = bUsingSecondaryWeapon ? SecondaryWeaponDamage : WeaponDamage;
         UGameplayStatics::ApplyPointDamage(Hit.GetActor(), Damage, ViewRotation.Vector(),
             Hit, Controller, this, UDamageType::StaticClass());
     }
+
+    OnNukeThermalWeaponFired(ActiveNukeThermalWeapon, ViewLocation, End,
+        bHit, bHit ? Hit.ImpactPoint : End);
 }
 
 void AOWPlayerCharacter::Reload()
@@ -131,6 +139,9 @@ void AOWPlayerCharacter::SwitchWeapon()
 {
     if (bIsReloading) return;
     bUsingSecondaryWeapon = !bUsingSecondaryWeapon;
+    ActiveNukeThermalWeapon = bUsingSecondaryWeapon
+        ? EOWNukeThermalWeapon::NukeThermalLaser
+        : EOWNukeThermalWeapon::NukeThermalAssaultRifle;
 }
 
 void AOWPlayerCharacter::Melee()
