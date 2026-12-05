@@ -19,6 +19,15 @@ class ENDOFWORLD_API AOWSupremeInfantry : public ACharacter
 public:
     AOWSupremeInfantry();
 
+    UFUNCTION(BlueprintCallable, Category="Supreme|Combat|Nuke Thermal Blade")
+    float GetHealthFraction() const { return MaxHealth > 0.0f ? CurrentHealth / MaxHealth : 0.0f; }
+
+    UFUNCTION(BlueprintCallable, Category="Supreme|Combat|Nuke Thermal Blade")
+    bool IsExecutionPending() const { return bExecutionPending; }
+
+    UFUNCTION(BlueprintCallable, Category="Supreme|Combat|Nuke Thermal Blade")
+    void ExecuteNukeThermalBlade();
+
 protected:
     virtual void BeginPlay() override;
     virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
@@ -61,6 +70,12 @@ protected:
 
     UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat")
     void OnAttackResolved(bool bHitPlayer);
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Supreme|Combat|Nuke Thermal Blade")
+    bool bExecutionPending = false;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat|Nuke Thermal Blade")
+    void OnNukeThermalBladeExecuted();
 
     bool bCanAttack = true;
     bool bAttackPending = false;
