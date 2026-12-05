@@ -69,7 +69,7 @@ protected:
     int32 CurrentAmmo = 30;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
-    int32 ReserveAmmo = 120;
+    bool bUnlimitedAmmo = true;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Ranged")
     float ReloadDuration = 1.8f;
