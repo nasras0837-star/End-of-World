@@ -83,6 +83,10 @@ The visual target is high-end photorealism: natural material response, believabl
 - Build a graybox route first, then replace it with modular art while preserving combat lanes, navigation, and objective readability.
 - Establish a performance budget for geometry, materials, lighting, VFX, AI, and streaming before final art production.
 
+## First environment implementation milestone
+
+The first technical step is a graybox urban street generator, not a claim of finished photorealism. The C++ helper `AOWCityEnvironmentGenerator` can instance designer-supplied road, sidewalk, building, rubble, wrecked-vehicle, and alien landing-structure meshes into a repeatable street composition. It exposes street dimensions, building count, debris/vehicle probabilities, height variation, and a random seed. Designers must supply the actual meshes, create a Blueprint child, place it in a level, and validate collision/navigation in Unreal Editor. The helper does not create meshes, textures, lighting, destruction simulation, or invasion craft.
+
 ## Quality acceptance checklist
 
 - The location is immediately recognizable as a plausible real-world place.
