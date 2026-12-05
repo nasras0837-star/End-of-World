@@ -26,6 +26,9 @@ protected:
     void Turn(float Value);
     void LookUp(float Value);
     void Fire();
+    void Reload();
+    void CompleteReload();
+    void SwitchWeapon();
     void Melee();
     void Dodge();
     void StartBlock();
@@ -45,6 +48,32 @@ protected:
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Ranged")
     float WeaponRange = 12000.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Ranged")
+    float SecondaryWeaponDamage = 40.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Ranged")
+    float SecondaryWeaponRange = 9000.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Ranged")
+    int32 MagazineSize = 30;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
+    int32 CurrentAmmo = 30;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
+    int32 ReserveAmmo = 120;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Ranged")
+    float ReloadDuration = 1.8f;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
+    bool bUsingSecondaryWeapon = false;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Ranged")
+    bool bIsReloading = false;
+
+    FTimerHandle ReloadTimerHandle;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Melee")
     float MeleeDamage = 45.0f;
