@@ -33,3 +33,18 @@ This repository is being initialized. The existing Unreal C++ starter scaffold i
 ## Canon
 
 The official title is **END OF WORLD**. The game is an original intellectual property. Genre-level inspiration may guide broad gameplay feel, but characters, story, art, code, animations, audio, and presentation must be original.
+
+
+## Full design documentation
+
+- [Game Design Document](docs/GAME_DESIGN_DOCUMENT.md)
+- [Story and 10-Chapter Campaign](docs/STORY_AND_CAMPAIGN.md)
+- [Characters and Factions](docs/CHARACTERS_AND_FACTIONS.md)
+- [Gameplay and Combat Systems](docs/GAMEPLAY_AND_COMBAT.md)
+- [Encounters and Boss Design](docs/ENCOUNTERS_AND_BOSSES.md)
+- [Production Roadmap](docs/PRODUCTION_ROADMAP.md)
+- [Chapter 1 Mission Plan](docs/CHAPTER_1_PLAN.md)
+- [Core Canon Reference](docs/CANON.md)
+- [Development Status](DEVELOPMENT_STATUS.md)
+
+These documents distinguish confirmed canon from proposed encounter mechanics and unimplemented production goals.
