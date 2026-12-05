@@ -67,3 +67,12 @@ Added two more source-level building blocks on the Chapter 1 development branch:
 - `AOWMissionObjectiveTrigger`: a one-shot box trigger that broadcasts a designer-assigned objective identifier when the player enters.
 
 These classes are source additions only and have not been compiled or tested. The infantry requires a Nav Mesh Bounds Volume and generated navigation data in a test level. No objective manager, HUD objective display, authored level, squad AI, or packaged build exists yet.
+
+
+Additional source work on 2026-12-05:
+- Added magazine ammo, reserve ammo, timed reload, and a two-profile weapon toggle to Mike's C++ character.
+- Added Reload (R) and Switch Weapon (Q) input mappings.
+- Added AIModule and NavigationSystem dependencies for the Supreme infantry AI.
+- Initialized the magazine from the configured magazine size at BeginPlay.
+
+All of these additions remain uncompiled and untested in Unreal Editor. The weapon toggle currently switches between two damage/range profiles; separate weapon meshes, animations, per-weapon ammunition inventories, recoil, and HUD feedback are not implemented.
