@@ -6,6 +6,25 @@ LETHAL is a real combat team, not a set of radio voices or decorative followers.
 
 Dialogue should sound like experienced teammates under pressure: direct, personal, occasionally funny, emotionally honest, and never a constant stream of exposition. Each character has a recognizable voice. Banter must never obscure urgent gameplay information, and repeated lines need contextual variation and cooldowns.
 
+
+## Mature language and profanity direction
+
+**Dialogue rating target: mature, hard-edged military sci-fi action.** Characters may swear naturally in combat, under stress, during grief, when injured, when startled, and when confronting enemies. Profanity is part of the team's authentic voice—not a joke pasted onto every sentence.
+
+- Use strong language where the emotional pressure earns it: "shit," "damn," "hell," "asshole," "bastard," "son of a bitch," and occasional stronger expletives where a scene genuinely calls for them.
+- Keep tactical callouts short and unmistakable. Never bury enemy direction, objective instructions, warnings, or accessibility-critical information inside a profanity-heavy line.
+- Mike swears selectively. His language sharpens when civilians or teammates are in danger; he remains controlled and authoritative rather than constantly vulgar.
+- Marshall is disciplined and professional. He rarely swears, but a serious crisis can break through his composure.
+- Andre is the bluntest and most openly profane squadmate. His swearing is forceful, protective, and sometimes dryly funny.
+- Marcello uses profanity sparingly and precisely, usually when a threat surprises him or a plan goes sideways.
+- Hank mixes technical frustration with sarcastic swearing; he does not turn every technical explanation into a joke.
+- Sofia is confident and direct. She swears when angry, frightened, hurt, or refusing to back down, without losing her discipline.
+- Nora's language is initially formal and restrained. As she becomes closer to LETHAL, occasional blunt profanity can emerge, but she should retain her distinct, measured voice.
+- Brood, Artemis, Hel, Cruel, and Oblivion may use contemptuous, threatening language. Their profanity should reflect their personalities rather than making every villain sound alike.
+- Civilians and minor characters may swear in believable reactions to the invasion.
+- Do not use profanity in every line. Vary intensity and allow silence, fear, humor, and restraint to carry scenes. Avoid slurs, identity-based insults, and profanity that targets protected traits.
+- Preserve the established canon, character knowledge, scene outcomes, and the rule that Todd alone knows Project HUMAN EVOLUTION and his secret GENESIS plans.
+
 ## Core squad roster and voice direction
 
 ### Mike Fate — field leader
@@ -98,13 +117,13 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Marshall:** Fate, this is Marshall. Tell me you can hear me.
 
-**Mike:** I hear you. I also hear half the city coming down.
+**Mike:** I hear you. I can also hear half the damn city coming down.
 
 **Marshall:** Then keep moving. The evacuation corridor is collapsing. Civilians are trapped east of your position.
 
-**Andre:** Finally. Something I can solve by hitting it.
+**Andre:** Finally. Something I can solve by hitting the hell out of it.
 
-**Sofia:** Try not to hit the civilians, Andre.
+**Sofia:** Try not to hit the damn civilians, Andre.
 
 **Hank:** Comms are full of distress calls. I'm filtering the signal now.
 
@@ -122,9 +141,9 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Andre:** Street's blocked. I'll make us a door.
 
-**Hank:** Please tell me you're not planning to punch the bus.
+**Hank:** Please tell me you're not planning to punch the goddamn bus.
 
-**Andre:** I was planning to move it.
+**Andre:** I was planning to move the damn thing.
 
 **Hank:** That's somehow worse.
 
@@ -138,7 +157,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Andre:** Door's jammed. Mike, give me a second.
 
-**Mike:** You have one.
+**Mike:** You've got one damn second.
 
 **Andre:** Then step back.
 
@@ -156,7 +175,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Marcello:** Save it. We have movement north and east. They're testing our perimeter.
 
-**Sofia:** Then let's make sure they regret the test.
+**Sofia:** Then let's make those bastards regret testing us.
 
 **Marshall:** This is your team, Mike. I need you to get them through that line and keep the evacuation route open.
 
@@ -170,7 +189,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Mike:** Andre, hold the west lane. Sofia, take the high angle. Hank, get that emplacement online.
 
-**Andre:** West lane is mine. Come and earn it.
+**Andre:** West lane is mine. Come earn your damn way through.
 
 **Hank:** Power coupler's damaged. I can bridge it, but somebody needs to keep them off me.
 
@@ -238,7 +257,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Mike:** Hank, can you blind its sensors?
 
-**Hank:** Give me thirty seconds and a little less incoming fire.
+**Hank:** Give me thirty seconds and a little less fucking incoming fire.
 
 **Andre:** I can arrange the incoming fire. Less of it might be ambitious.
 
@@ -258,9 +277,9 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Brood:** The small one sees well. She will be useful.
 
-**Mike:** Brood! Let her go!
+**Mike:** BROOD! Let her the fuck go!
 
-**Sofia:** Don't come closer! He's trying to split us up!
+**Sofia:** Don't come any closer! He's trying to split us the fuck up!
 
 **Hank:** The gantry supports are failing! If we keep pushing, the whole platform comes down!
 
@@ -270,7 +289,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Mike:** Sofia, hold on! LETHAL, find another way around!
 
-**Brood:** You will have your chance, human. Come find her.
+**Brood:** You'll get your chance, human. Come find her, if you've got the balls.
 
 **Sofia:** Mike! Don't let him—
 
@@ -278,21 +297,21 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Marshall (comms):** Fate, your position is collapsing. Fall back now! We will find her.
 
-**Mike:** I'm not leaving her.
+**Mike:** I'm not leaving her behind. Not a fucking chance.
 
 **Marshall:** I know. But if you die here, nobody brings her home.
 
-**Andre:** We regroup, we track him, and we get her back. That's an order from me.
+**Andre:** We regroup, track that bastard, and bring her home. That's an order from me.
 
 **Marcello:** I found a trace on the facility's outer sensors. He went east. I'll keep the trail.
 
-**Hank:** I'll pull every camera and power log I can recover. We are not losing her.
+**Hank:** I'll pull every camera and power log in this place. We're not losing her. Fuck that.
 
 ### Chapter 4 — The Dreadnought
 
 **Marshall:** Once you're aboard, the ship's deployment network is your priority. Every launch bay you disable means fewer troops on the ground.
 
-**Andre:** Big ship. Small welcome.
+**Andre:** Big-ass ship. Let's give it a lousy welcome.
 
 **Marcello:** Two decks above us. Patrol moving away from the maintenance lift.
 
@@ -304,7 +323,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Mike:** Can you read it?
 
-**Hank:** I can make it regret being written.
+**Hank:** I can make it regret the fucking day it was written.
 
 **Marshall:** The ship is changing altitude. You have one chance to disable the launch sequence.
 
@@ -318,9 +337,9 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Hank:** These readings are changing. It's adapting to the facility's power grid.
 
-**Andre:** So it eats electricity?
+**Andre:** So the ugly bastard eats electricity?
 
-**Hank:** I said adapting. Don't give it ideas.
+**Hank:** I said adapting. Don't give the damn thing ideas.
 
 **Mike:** We find the survivors, shut down the containment system, and get out.
 
@@ -398,7 +417,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Brood (over the arena):** You came all this way for one soldier. You should have stayed away.
 
-**Mike:** You took one of my people. I'm taking her home.
+**Mike:** You took one of my people, you son of a bitch. I'm taking her home.
 
 **Sofia:** Mike! Don't let him use me to control the fight!
 
@@ -416,9 +435,9 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Boss fight — phase two**
 
-**Brood:** Look at them. Every move you make puts her closer to the ground.
+**Brood:** Look at them. Every move you make puts her one step closer to a fucking grave.
 
-**Mike:** You're the one putting her in danger. This ends now.
+**Mike:** You're the one putting her in danger, you bastard. This ends now.
 
 **Marcello:** He's turning toward Sofia's platform! Mike, interrupt that charge!
 
@@ -430,9 +449,9 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Boss defeat and rescue**
 
-**Brood:** You think this changes anything? The war is larger than you can understand.
+**Brood:** You think this changes a damn thing? This war is bigger than your little human mind can understand.
 
-**Mike:** Maybe. But you don't get to keep her.
+**Mike:** Maybe. But you don't get to keep her, you son of a bitch.
 
 **Hank:** Field is down! Mike, get to her!
 
@@ -504,7 +523,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Cruel encounter**
 
-**Cruel:** You have made a family out of soldiers. I will dismantle it in front of you.
+**Cruel:** You've made a family out of soldiers. I'll tear the whole fucking thing apart in front of you.
 
 **Mike:** LETHAL, stay together!
 
@@ -542,13 +561,13 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Mike:** Then we give him something he has never understood.
 
-**Andre:** A team?
+**Andre:** A damn good team?
 
 **Mike:** A family. LETHAL, move out.
 
 **Oblivion — phase transition**
 
-**Oblivion:** You mistake loyalty for strength.
+**Oblivion:** You mistake loyalty for strength, you pathetic creatures.
 
 **Mike:** No. We know exactly what it is.
 
@@ -572,7 +591,7 @@ These are original production dialogue drafts. They establish voice and interact
 
 **Oblivion:** I am not the last of my kind. You have defeated one ruler and awakened the attention of many. We will return—with a weapon even GENESIS cannot ignore.
 
-**Mike:** Then we'll be ready.
+**Mike:** Then we'll be damn well ready.
 
 **Nora:** There is one above all the rulers you have faced. The First One. He existed before the rest of us. Earth has not seen a fraction of what is coming.
 
@@ -671,7 +690,7 @@ Brood steps closer. The restraint frame groans as he grips its outer support. So
 
 **BROOD:** GENESIS. The machine. Where is it?
 
-**SOFIA:** If you already know its name, you know more than I do.
+**SOFIA:** If you already know its name, you know more than I fucking do.
 
 Oblivion raises one hand. Brood immediately stops. The chamber falls silent.
 
@@ -699,7 +718,7 @@ Oblivion turns away. A massive sealed door opens without visible machinery. Befo
 
 **OBLIVION:** When Fate arrives, do not kill him. I want to see what he knows about GENESIS.
 
-**SOFIA:** He knows enough to stop you.
+**SOFIA:** He knows enough to stop your ass.
 
 Oblivion pauses, but does not answer. He exits. Brood remains, staring down at Sofia.
 
