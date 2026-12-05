@@ -183,3 +183,10 @@ Added a broader weapon-family model to Mike's player source: Nuke Thermal Assaul
 The campaign-wide unlimited-ammunition rule remains in force for Mike and every LETHAL teammate. Grenade balance may use a recharge/cooldown, never ammo scarcity. LETHAL members are intended to share access to the expanded arsenal with role-based preferred loadouts, not hard-locked classes.
 
 This is a partial source foundation, not a complete arsenal. Grenade/missile projectile actors and explosions, weapon assets, beam visuals, sounds, animations, HUD/loadout UI, persistent unlock save integration, and squad weapon AI/loadouts remain unimplemented. No Unreal Engine 5.4 compile or playtest has been performed.
+
+
+## 2026-12-05 complete animation production scope
+
+Added docs/ANIMATION_PRODUCTION_BIBLE.md, defining the full animation requirements for Mike, every LETHAL member, Supreme infantry, CHAOS commanders, bosses, creatures, civilians, military allies, helicopters, armored trucks, weapons, and major cinematics. It specifies locomotion, traversal, cover, weapon handling, melee combos, Nuke Thermal Blade executions, hit reactions, deaths, squad coordination, boss phases, facial/dialogue performance, Unreal Engine rig/retarget/Animation Blueprint architecture, naming conventions, and acceptance tests.
+
+This is a production specification only. Final skeletal animation assets, rigs, Animation Blueprints, motion-capture performances, and in-engine animation integration have not been created or verified. No Unreal Engine 5.4 build or animation playtest has been performed.
