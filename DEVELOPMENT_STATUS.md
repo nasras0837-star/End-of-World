@@ -97,3 +97,10 @@ This is an art-direction specification only. No finished photorealistic environm
 Added `AOWCityEnvironmentGenerator`, an editor-time C++ layout helper that instances designer-supplied road, sidewalk, building, rubble, wrecked-vehicle, and alien landing-structure meshes into a seeded street composition. Exposes street dimensions, building count, height variation, and debris/vehicle placement chances. Setup instructions are in `Source/EndOfWorld/README.md`; visual requirements are in `docs/PHOTOREALISTIC_ENVIRONMENT_ART_DIRECTION.md`.
 
 This is source-level tooling only. It has not been compiled or run in Unreal Editor. It does not include the meshes, textures, lighting, sky, destruction simulation, Niagara effects, or a finished playable city level.
+
+
+## Full campaign production planning — 2026-12-05
+
+Added `docs/FULL_CAMPAIGN_PRODUCTION_PLAN.md`, covering all ten chapters, shared gameplay/technical systems, canon guardrails, production gates, and release-candidate acceptance criteria. Updated the repository README to identify the ten-chapter campaign as the project target.
+
+This is campaign planning, not implementation of all ten chapters. The immediate engineering gate remains compiling and launching the UE5.4 project, then building and testing a contiguous Chapter 1 graybox vertical slice. No chapter is yet verified as complete or playable.
