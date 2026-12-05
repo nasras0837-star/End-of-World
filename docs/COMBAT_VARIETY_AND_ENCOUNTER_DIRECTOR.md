@@ -194,3 +194,24 @@ Mix ranged lanes and melee pressure within the same encounter: a suppressor cont
 - Validate controller and keyboard/mouse response, camera collision, target lock/soft aim if included, accessibility timing options, and crowded encounter readability.
 - Test at least three hybrid encounters: cover-to-melee street fight, interior close-quarters breach, and mixed ranged/melee defense. Measure input latency, hit registration, camera obstruction, enemy telegraph fairness, animation interruption, and exploit loops.
 - All items above are production requirements. The current source prototype has basic melee sweep and block/dodge foundations but no finished cover system, combo framework, parry/counter system, melee animation set, or integrated weapon-specific melee. These are not yet verified in Unreal Engine.
+
+
+## Nuke Thermal Blade executions
+
+Mike's signature close-quarters execution uses an integrated Nuke Thermal Blade. When a standard Supreme infantry soldier is weakened, within close range, and in front of Mike, the player can initiate a contextual execution. The authored move closes the gap, controls the target briefly, and finishes with a decisive cut that splits the alien soldier in half. Keep the presentation forceful and readable, with brief impact effects rather than prolonged gore.
+
+### Gameplay rules
+- Bind the dedicated `NukeThermalExecution` input action; it is separate from ordinary melee.
+- The current player-source prototype searches a short forward pawn sweep and selects the nearest eligible `AOWSupremeInfantry` target.
+- Eligibility is limited to enemies at or below 45% health by default. Range and threshold are tunable. This keeps the move from replacing ordinary combat or trivializing elite enemies.
+- `OnNukeThermalBladeExecutionStarted(Target)` starts the authored player animation, camera emphasis, blade ignition, sound, and VFX.
+- Call `CompleteNukeThermalBladeExecution()` from the blade-contact animation notify. It resolves the selected infantry target through `ExecuteNukeThermalBlade()`. Call `CancelNukeThermalBladeExecution()` if the montage is interrupted before contact.
+- Enemy execution stops its AI, disables movement/collision, raises `OnNukeThermalBladeExecuted` for the authored reaction/effects, and schedules cleanup. The C++ prototype does not create a split mesh or dismemberment animation; those must be authored.
+- Exclude bosses, Brood, CHAOS commanders, civilians, and non-infantry targets unless a future bespoke encounter explicitly supports a unique finisher.
+- Executions are interruptible before the contact frame, briefly expose Mike to nearby threats, and grant no invulnerability by default.
+
+### LETHAL squad use
+The same Nuke Thermal Blade is part of every LETHAL member's close-combat identity. Andre favors forceful breacher executions, Marcello quick precision cuts, Hank a heavy mechanical follow-through, Sofia compact evasive takedowns, and Mike the signature frontline execution. Squad AI may trigger these only on eligible weakened infantry when the local situation is safe and no scripted objective interaction takes priority. Squad execution AI, character-specific animations, and reusable squad integration are future work; squad AI is not yet implemented.
+
+### Production requirements
+Create unique animation montages and blade socket/VFX/audio sets, target split presentation, camera treatment, input prompt, accessibility option to reduce camera shake, and cancel/recovery windows. Test eligibility, facing, occlusion, animation-notify timing, target cleanup, interruption, boss immunity, and squad AI selection. This is an original END OF WORLD mechanic, not a reproduction of another game's animation or assets.
