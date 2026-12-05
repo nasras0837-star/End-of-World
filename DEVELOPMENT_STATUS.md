@@ -153,3 +153,10 @@ This is a scripted scene only. It has not been built in Unreal Sequencer, animat
 Expanded `docs/CHAPTER_1_OPENING_CINEMATIC_GENESIS_REVEAL.md` with a private time-travel test immediately after Todd's public GENESIS presentation. Todd asks to travel to the original beginning of the universe; GENESIS guides him to an observation point in the earliest accessible era. Todd sees the ancient Supreme civilization from a safe distance, realizes he has encountered something beyond humanity, and urgently orders an abort. GENESIS extracts him back to the laboratory safely. The Supremes do not detect or meet him, no named ruler is identified, and the experiment does not change the established timeline. The cinematic then transitions into the ordinary-day city sequence and the invasion.
 
 This remains a script-only change. The time machine, ancient environment, Supreme distant silhouettes, effects, dialogue recording, Sequencer implementation, and Unreal Engine 5.4 testing are not complete.
+
+
+## 2026-12-05 Chapter 1 opening cinematic: Todd conceals the Supreme discovery
+
+Expanded the opening cinematic after Todd's emergency return to the GENESIS laboratory. Researchers and journalists ask what he saw during the time-travel test. Todd deliberately tells them he saw nothing and states that the universe began on its own through the Big Bang. The audience has already seen the distant Supreme civilization and understands Todd is concealing that discovery; the people in the room do not. GENESIS remains neutral and does not expose the observation. This establishes Todd's first deliberate public cover story without revealing Project HUMAN EVOLUTION or GENESIS's later betrayal.
+
+This is scripted dialogue and staging only. No press-room scene, voice recording, animation, Sequencer implementation, or Unreal Engine 5.4 test has been completed.
