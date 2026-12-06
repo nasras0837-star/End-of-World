@@ -104,7 +104,7 @@ Canonical beats: `TheQueensSignal`, `OuterCourt`, `SilentGallery`, `NoraTheQueen
 
 ## Chapter 7 — The Brute
 
-Canonical beats: `TheTrail`, `TheStronghold`, `SignsOfSofia`, `TheArena`, `BroodTheBrute`, `LethalOpening`, `SofiaRescue`, `BattlefieldConversation`, `FullSquad`.
+Canonical beats: `TheTrail`, `TheStronghold`, `SignsOfSofia`, `TheArena`, `BroodTheBrute`, `LethalOpening`, `BroodDefeated`, `SofiaRescue`, `BattlefieldConversation`, `FullSquad`.
 
 | Beat | Required backend signals |
 |---|---|
@@ -112,9 +112,9 @@ Canonical beats: `TheTrail`, `TheStronghold`, `SignsOfSofia`, `TheArena`, `Brood
 | TheStronghold | Stronghold encounter cleared and fortification route action accepted. |
 | SignsOfSofia | `SofiaAliveEvidenceFound`. |
 | TheArena | `SofiaHoldingAreaLocated`; start the boss/rescue encounter. |
-| BroodTheBrute | Dedicated Brood defeat event; Brood is defeated, never captured. |
-| LethalOpening | Required squad support actions registered: `AndreInterrupt`, `MarcelloExposesArmor`, `HankDisablesRestraints`, `NoraCountersTechnique`. These create Mike's opportunity but do not auto-defeat Brood. |
-| SofiaRescue | `SofiaFreed` immediately after Brood's defeat; restore her active squad eligibility. |
+| BroodTheBrute | `AOWSofiaRescueProgression::BeginBroodEncounterBeat`; starts the boss fight. |
+| LethalOpening | `AOWSofiaRescueProgression` requires `AndreInterrupt`, `MarcelloExposesArmor`, `HankDisablesRestraints`, `NoraCountersTechnique`. |
+| BroodDefeated | `AOWSofiaRescueProgression::NotifyBroodDefeated`; Brood is defeated, not captured. |\n| SofiaRescue | `AOWSofiaRescueProgression::ConfirmSofiaFreed` immediately after defeat; restore her active squad eligibility. |
 | BattlefieldConversation | `BroodConversationCompleted`; Brood may withhold/deceive, but no invented omniscience. |
 | FullSquad | `FullSquadReassembled`; unlock Chapter 8. |
 
