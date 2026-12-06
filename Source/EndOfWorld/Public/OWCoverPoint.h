@@ -30,10 +30,10 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Combat|Cover")
     FVector PlayerOffset = FVector::ZeroVector;
 
-    UFUNCTION(BlueprintCallable, Category="Combat|Cover")
     UFUNCTION(BlueprintPure, Category="Combat|Cover")
     bool CanBeClaimedBy(AActor* Occupant) const;
 
+    UFUNCTION(BlueprintCallable, Category="Combat|Cover")
     bool TryClaimCover(AActor* Occupant);
 
     UFUNCTION(BlueprintCallable, Category="Combat|Cover")
