@@ -640,3 +640,11 @@ Improved `AOWLethalSquadMember` behavior:
 - When an enemy is defeated, the member clears its firing timer and can acquire another living target on the next behavior update.
 
 This is still first-pass squad AI: it does not yet implement cover selection, coordinated suppression/flanking tactics, squad command UI, weapon-specific projectile presentation, animation synchronization, or robust target prioritization by threat. The behavior depends on a valid AI controller and NavMesh. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, navigation test or gameplay playtest has been run.
+
+
+
+## 2026-12-05 Chapter 1 arena and encounter validation pass
+
+Corrected literal escaped newline sequences in `OWChapterOneCombatArena.h` and `OWChapterOneCombatArena.cpp`, restoring normal C++ line breaks in the marker API declarations/implementation. Added `AOWEncounterDirector::ValidateEncounter`: encounters now refuse to start when the wave list is empty, a wave has no ID or spawn entries, a spawn has no enemy class, or a fallback transform contains invalid numeric values. Invalid authoring invokes `OnEncounterConfigurationInvalid(WaveId, SpawnIndex)` for Blueprint diagnostics. This prevents missing spawn classes from being silently skipped during a wave.
+
+The existing reinforcement telegraph hook and threat-direction wave metadata are the intended presentation integration points; actual sirens, UI markers, directional audio, enemy entrance choreography, and final encounter wave data still need level/Blueprint authoring. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor or gameplay test has been run.
