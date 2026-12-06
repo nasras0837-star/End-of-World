@@ -58,6 +58,8 @@ public:
     bool IsSprinting() const { return bIsSprinting; }
     UFUNCTION(BlueprintPure, Category="Combat|Defense")
     bool IsBlocking() const { return bIsBlocking; }
+    UFUNCTION(BlueprintPure, Category="Combat|Aim")
+    bool IsAiming() const { return bIsAiming; }
     UFUNCTION(BlueprintPure, Category="Combat|Weapons")
     EOWWeaponType GetActiveWeaponType() const { return ActiveWeapon; }
     UFUNCTION(BlueprintPure, Category="Player|Recovery")
