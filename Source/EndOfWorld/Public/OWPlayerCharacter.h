@@ -80,6 +80,7 @@ public:
 
 protected:
     virtual void BeginPlay() override;
+    virtual void Tick(float DeltaSeconds) override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
@@ -112,12 +113,42 @@ protected:
     void MoveAlongCover(float Value);
     void StartCoverPeek();
     void StopCoverPeek();
+    void StartAim();
+    void StopAim();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<UCameraComponent> FollowCamera;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Aim")
+    float DefaultCameraArmLength = 360.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Aim")
+    float AimCameraArmLength = 235.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Aim")
+    float CameraTransitionSpeed = 12.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Aim")
+    float DefaultCameraFOV = 90.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Camera|Aim")
+    float AimCameraFOV = 78.0f;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Aim")
+    bool bIsAiming = false;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Animation|Combat")
+    void OnPlayerFireAnimationRequested(EOWWeaponType Weapon);
+    UFUNCTION(BlueprintImplementableEvent, Category="Animation|Combat")
+    void OnPlayerMeleeAnimationRequested();
+    UFUNCTION(BlueprintImplementableEvent, Category="Animation|Combat")
+    void OnPlayerDodgeAnimationRequested(FVector Direction);
+    UFUNCTION(BlueprintImplementableEvent, Category="Animation|Combat")
+    void OnPlayerWeaponSwitchAnimationRequested(EOWWeaponType PreviousWeapon, EOWWeaponType NewWeapon);
+    UFUNCTION(BlueprintImplementableEvent, Category="Animation|Combat")
+    void OnPlayerAimChanged(bool bAiming);
+    UFUNCTION(BlueprintImplementableEvent, Category="Animation|Combat")
+    void OnPlayerBlockChanged(bool bBlocking);
+    UFUNCTION(BlueprintImplementableEvent, Category="Animation|Combat")
+    void OnPlayerDamaged(float AppliedDamage);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Ranged")
     float WeaponDamage = 25.0f;
