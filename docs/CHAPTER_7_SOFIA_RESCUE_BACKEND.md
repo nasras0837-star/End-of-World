@@ -23,3 +23,7 @@ Static source review only; no UE5.4 compile/UHT/editor/boss/rescue/cinematic tes
 ## Checkpoint restoration
 
 On BeginPlay, Brood encounter, defeat, Sofia rescue, conversation and full-squad flags are rebuilt from completed campaign beats. Brood's defeat gate checks that `LethalOpening` is in the director's completed-beat list, so a checkpoint at `BroodDefeated` does not require repeating the squad actions.
+
+## Campaign director synchronization
+
+This progression actor listens for the campaign director's `OnBeatStarted` event and rebuilds persistent state from completed beats. State reconciliation therefore also runs when a save is restored after the actor has already begun play.
