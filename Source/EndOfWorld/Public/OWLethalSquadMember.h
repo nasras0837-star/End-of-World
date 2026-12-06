@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "OWLethalSquadMember.generated.h"
 
+class AAIController;
+
 UENUM(BlueprintType)
 enum class EOWLethalRole : uint8
 {
