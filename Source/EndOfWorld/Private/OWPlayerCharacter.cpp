@@ -109,6 +109,7 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 
 void AOWPlayerCharacter::MoveForward(float Value)
 {
+    if (bIsInCover) return;
     if (Controller && !FMath::IsNearlyZero(Value))
     {
         const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
@@ -410,7 +411,8 @@ void AOWPlayerCharacter::ExitCover()
 
 void AOWPlayerCharacter::MoveAlongCover(float Value)
 {
-    if (!bIsInCover || !IsValid(CurrentCoverPoint) || FMath::IsNearlyZero(Value)) return;
+    if (!bIsInCover || !IsValid(CurrentCoverPoint) || !GetWorld() ||
+        FMath::IsNearlyZero(Value)) return;
     const FVector Right = CurrentCoverPoint->GetCoverRightVector();
     const FVector Origin = CurrentCoverPoint->GetActorLocation() + CurrentCoverPoint->PlayerOffset;
     const float CurrentOffset = FVector::DotProduct(GetActorLocation() - Origin, Right);
