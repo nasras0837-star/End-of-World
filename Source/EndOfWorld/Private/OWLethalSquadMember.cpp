@@ -54,6 +54,7 @@ void AOWLethalSquadMember::SetRole(EOWLethalRole NewRole)
 
 void AOWLethalSquadMember::SetTacticalOrder(EOWSquadTacticalOrder NewOrder, AActor* NewTarget, FVector WorldPosition)
 {
+    GetWorldTimerManager().ClearTimer(FireTimer);
     TacticalOrder = NewOrder;
     TacticalTarget = NewTarget;
     bTacticalInteractionReported = false;
@@ -68,6 +69,7 @@ void AOWLethalSquadMember::SetTacticalOrder(EOWSquadTacticalOrder NewOrder, AAct
 
 void AOWLethalSquadMember::ClearTacticalOrder()
 {
+    GetWorldTimerManager().ClearTimer(FireTimer);
     TacticalOrder = EOWSquadTacticalOrder::None;
     TacticalTarget = nullptr;
     bHasTacticalWorldPosition = false;
