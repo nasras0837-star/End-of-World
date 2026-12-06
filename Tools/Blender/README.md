@@ -1,0 +1,11 @@
+# END OF WORLD — Character Base Mesh Generator
+
+Run this script inside Blender 3.6+ (Blender 4.x recommended). It creates a Blender scene and one skeletal FBX per roster entry under `END_OF_WORLD_Character_Assets/`.
+
+```bash
+blender --background --python generate_end_of_world_characters.py
+```
+
+Included: Mike Fate, Captain Marshall, Andre Johnson, Marcello Sanchez, Hank Wilson, Sofia Bella, Nora, Todd Lightfield, Brood, Artemis, Hel, Cruel, Oblivion, First One, SHE, Supreme Infantry, male/female civilian archetypes, and a GENESIS avatar.
+
+**Production status:** these are procedural rigged base meshes/blockouts with material assignments and a shared humanoid bone naming convention. They are not finished AAA sculpts. They still require anatomy/face sculpting, topology and retopology review, UVs, texture maps, groom/hair refinement, detailed clothing/armor, facial rigs, corrective deformation, animation validation, LODs, collision setup, and Unreal Engine 5.4 import testing. Blender is not installed in the current development environment, so the generator has not yet been run here and no generated .blend/.fbx outputs are claimed as validated.
