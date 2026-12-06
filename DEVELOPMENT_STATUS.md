@@ -542,3 +542,19 @@ Chapter 1's existing mission plan remains the first playable priority. The index
 
 
 Chapter 1's mission plan was also expanded to include the interactive helicopter and armored-convoy beats, arena marker integration, campaign secrecy guardrails, and the permanent unlimited-ammunition rule. A wording conflict inherited from the earlier draft ("ammo management") was corrected so Chapter 1 does not suggest ammo scarcity or ammo pickups.
+
+
+## 2026-12-05 reusable ten-chapter campaign progression framework
+
+Added `AOWCampaignDirector`:
+- Data-driven chapter definitions for all ten campaign chapters and their ordered mission-beat IDs.
+- Blueprint-assignable chapter-started, beat-started, beat-completed, chapter-completed and campaign-completed events.
+- Blueprint-callable `StartCampaign`, `StartChapter`, `CompleteCurrentBeat` and `StartNextChapter` functions.
+- Rejects out-of-order beat completion and prevents advancing beyond Chapter 10.
+- Updates the existing campaign autosave progress metadata when a chapter starts and when a beat completes.
+- Exposes getters for current chapter/beat and completion state.
+- Integration instructions are in `docs/TEN_CHAPTER_CAMPAIGN_DIRECTOR_INTEGRATION.md`.
+
+The shared director is a progression framework, not ten playable chapters. Level Blueprints still need to bind beat IDs to real objectives, encounters, maps, cinematics, boss content and chapter transitions. The existing `AOWChapterOneDirector` remains for the earlier Chapter 1-only prototype; do not run both progression authorities in the same level. The shared director's Chapter 1 sequence is expanded to include ReachMarshall and ChapterAftermath, so existing level Blueprint bindings must be migrated when adopting it.
+
+Static source review only; no Unreal Header Tool, UnrealBuildTool, Unreal Editor, Blueprint validation, gameplay test or Windows package has been run. The environment still lacks a verified Unreal Engine 5.4 installation. Do not claim this source is compiled or playable.
