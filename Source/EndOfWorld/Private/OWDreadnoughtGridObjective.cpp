@@ -52,16 +52,18 @@ bool AOWDreadnoughtGridObjective::RegisterGridNodeDisabled(FName NodeId)
     }
 
     DisabledNodeIds.Add(NodeId);
-    OnGridNodeDisabled.Broadcast(NodeId, GetRemainingGridNodes());
     if (GetRemainingGridNodes() != 0)
     {
+        OnGridNodeDisabled.Broadcast(NodeId, GetRemainingGridNodes());
         return true;
     }
 
     if (!CampaignDirector->CompleteCurrentBeat(FName(TEXT("BreakDeploymentGrid"))))
     {
+        DisabledNodeIds.Remove(NodeId);
         return false;
     }
+    OnGridNodeDisabled.Broadcast(NodeId, 0);
 
     bComplete = true;
     bActive = false;
