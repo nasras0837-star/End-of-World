@@ -1,7 +1,7 @@
 #include "OWEncounterDirector.h"
 
 #include "Engine/World.h"
-#include "OWSupremeInfantry.h"
+#include "OWSupremeInfantry.h"\n#include "OWChapterOneCombatArena.h"
 #include "TimerManager.h"
 
 AOWEncounterDirector::AOWEncounterDirector()
@@ -97,7 +97,7 @@ void AOWEncounterDirector::SpawnCurrentWave()
 {
     if (!bEncounterActive || !Waves.IsValidIndex(CurrentWaveIndex) || !GetWorld()) return;
     CurrentSpawnIndex = 0;
-    OnEncounterWaveStarted(Waves[CurrentWaveIndex].WaveId, CurrentWaveIndex);
+    OnEncounterWaveStarted(Waves[CurrentWaveIndex].WaveId, CurrentWaveIndex);\n    OnEncounterSquadOpportunity(Waves[CurrentWaveIndex].WaveId,\n        Waves[CurrentWaveIndex].SquadOpportunity);
     GetWorldTimerManager().SetTimer(PollTimer, this,
         &AOWEncounterDirector::PollEncounterCompletion,
         FMath::Max(0.1f, CompletionPollInterval), true);
