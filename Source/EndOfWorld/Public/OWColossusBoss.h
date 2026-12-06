@@ -48,6 +48,9 @@ public:
     float GetCurrentHealth() const { return CurrentHealth; }
 
     UFUNCTION(BlueprintPure, Category="Colossus|Combat")
+    int32 GetCurrentPhase() const { return CurrentPhase; }
+
+    UFUNCTION(BlueprintPure, Category="Colossus|Combat")
     bool IsWeakPointExposed() const { return bWeakPointExposed; }
 
     UFUNCTION(BlueprintPure, Category="Colossus|Combat")
