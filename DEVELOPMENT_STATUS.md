@@ -764,3 +764,12 @@ Added `AOWSupremeWarMachine` with five machine profiles: Sentry Drone (fast ligh
 The existing encounter director already accepts `TSubclassOf<ACharacter>` and tracks generic character enemies, so Blueprint children of this machine base can be mixed into Supreme and alien waves without a separate spawn system.
 
 Limits: no completed robot models, weapon projectiles, missiles, artillery shells, explosions, flying drone movement, multi-legged procedural locomotion, destructible armor/weak points, boss phases, squad coordination or attacks against LETHAL. Large-machine capsule/scale/nav-agent configuration requires Unreal authoring and testing. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay playtest has been run.
+
+
+## 2026-12-05 Supreme aerial enemy roster
+
+Added `AOWSupremeAerialEnemy`, a flying character-based enemy framework using CharacterMovement Flying mode, zero gravity, AI possession, direct 3D movement input and offset orbit positioning around Mike. Five selectable archetypes are included: Scout Drone (fast/high-altitude harassment), Interceptor (very fast air hunter), Striker (close air-assault), Bomber (slow durable heavy attacker) and Gunship (super-heavy long-range aerial platform).
+
+Aerial attacks use configurable range/damage/windup/cooldown, line-of-sight checks, Blueprint telegraph/resolution events and a second range/visibility check at attack resolution. The existing generic character encounter spawning can mix aerial enemies with Supreme infantry, alien creatures and ground war machines.
+
+Limits: no production aircraft models, flight animation, actual projectiles/bombs/missiles, explosive splash damage, advanced dogfighting, formation flight or obstacle avoidance. Needs Blueprint collision/altitude/flight tuning. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor or gameplay test has been run.
