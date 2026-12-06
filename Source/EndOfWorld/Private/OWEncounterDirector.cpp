@@ -19,12 +19,41 @@ void AOWEncounterDirector::BeginPlay()
 
 bool AOWEncounterDirector::StartEncounter()
 {
-    if (bEncounterActive || Waves.IsEmpty() || !GetWorld()) return false;
+    if (bEncounterActive || !GetWorld() || !ValidateEncounter()) return false;
     bEncounterActive = true;
     CurrentWaveIndex = INDEX_NONE;
     SpawnedEnemies.Reset();
     OnEncounterStarted();
     BeginNextWave();
+    return true;
+}
+
+bool AOWEncounterDirector::ValidateEncounter() const
+{
+    if (Waves.IsEmpty())
+    {
+        OnEncounterConfigurationInvalid(NAME_None, INDEX_NONE);
+        return false;
+    }
+
+    for (const FOWEncounterWave& Wave : Waves)
+    {
+        if (Wave.WaveId.IsNone() || Wave.Spawns.IsEmpty())
+        {
+            OnEncounterConfigurationInvalid(Wave.WaveId, INDEX_NONE);
+            return false;
+        }
+
+        for (int32 SpawnIndex = 0; SpawnIndex < Wave.Spawns.Num(); ++SpawnIndex)
+        {
+            const FOWEncounterSpawn& Spawn = Wave.Spawns[SpawnIndex];
+            if (!Spawn.EnemyClass || Spawn.SpawnTransform.ContainsNaN())
+            {
+                OnEncounterConfigurationInvalid(Wave.WaveId, SpawnIndex);
+                return false;
+            }
+        }
+    }
     return true;
 }
 
@@ -130,8 +159,7 @@ void AOWEncounterDirector::PollEncounterCompletion()
         CountLivingEnemies() < FMath::Max(1, MaxAliveEnemies))
     {
         const FOWEncounterSpawn& Spawn = Wave.Spawns[CurrentSpawnIndex++];
-        if (!Spawn.EnemyClass) continue;
-
+        // StartEncounter validates every spawn entry before the first wave begins.
         // A named arena marker overrides the fallback authored transform.
         // Telegraph events must make the approach readable before actors spawn.
         FTransform ResolvedTransform = Spawn.SpawnTransform;
