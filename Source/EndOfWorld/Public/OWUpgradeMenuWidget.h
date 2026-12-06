@@ -28,6 +28,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Progression|UI")
     void CloseMenu();
 
+    UFUNCTION(BlueprintCallable, Category="Progression|UI")
+    void RefreshMenu();
+
 protected:
     virtual void NativeConstruct() override;
 
@@ -54,6 +57,15 @@ private:
     TObjectPtr<UTextBlock> ClassStatusText;
 
     UPROPERTY(Transient)
+    TObjectPtr<UTextBlock> ClassDescriptionText;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UButton>> ClassButtons;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UButton>> SlotButtons;
+
+    UPROPERTY(Transient)
     TObjectPtr<UTextBlock> SelectedSlotText;
 
     UPROPERTY(Transient)
@@ -62,7 +74,6 @@ private:
     int32 SelectedSlot = 0;
 
     void BuildLayout();
-    void RefreshMenu();
     void HandleSelectClass(EOWPlayerClass NewClass);
     void HandleSelectSlot(int32 Slot);
     void HandleSelectSkill(EOWPlayerSkill Skill);
