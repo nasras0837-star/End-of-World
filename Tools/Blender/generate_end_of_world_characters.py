@@ -58,7 +58,6 @@ def material(name, color, metallic=0, rough=.48, emission=0, surface="generic"):
         if scale: scale.default_value=.075
         specular=p.inputs.get("Specular IOR Level") or p.inputs.get("Specular")
         if specular: specular.default_value=.32
-    elif surface=="skin":
         # Keep skin micro-detail subtle and scale-appropriate: pore breakup should read in close-ups
         # without turning the procedural base mesh into a noisy or plastic surface.
         rough_noise=nodes.new("ShaderNodeTexNoise")
@@ -181,7 +180,7 @@ def make(entry):
         uv(name+"_Elbow",(side*(sw+.02*s),0,.56*H),(limb*.9,)*3,skin,"forearm."+suf,P)
         rod(name+"_Forearm",(side*(sw+.02*s),0,.56*H),(side*(sw+.04*s),-.005*s,.43*H),limb*.8,skin,"forearm."+suf,P,limb*.58)
         # Hand blockout: palm, four separated tapered fingers, knuckles, and an opposing thumb.
-        # All components share the hand bone for a stable first-pass rig; finger bones are a later rigging pass.
+        # Finger and thumb components are weighted to dedicated first-pass articulation bones.
         hx=side*(sw+.04*s); hz=.415*H
         uv(name+"_Palm",(hx,-.012*s,hz),(.036*s,.025*s,.043*s),skin,"hand."+suf,P)
         for fi,fx in enumerate((-.022,-.007,.008,.022)):
