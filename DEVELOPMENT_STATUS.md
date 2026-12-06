@@ -412,3 +412,10 @@ The character face blockout was also improved with separate sclera, iris and pup
 Updated the procedural character generator so every Supreme category receives the same pale-white skin base color and clearly red, emissive irises. This includes Supreme infantry and all role variants, Nora, Brood, Artemis, Hel, Cruel, Oblivion, First One and SHE. Human characters and civilians retain their individual skin/eye palettes. Updated the photorealistic Supreme enemy production bible to make this a canon-wide non-negotiable rule.
 
 **Verification:** source inspection confirms the shared Supreme classification controls the skin override and red iris material; human/non-Supreme entries retain their separate palette. This is not a rendered preview: Blender is unavailable here, so no generated model/material was visually validated and no Unreal Engine 5.4 import or test was performed.
+
+
+## 2026-12-05 Supreme face blockout refinement
+
+Added separate upper and lower eyelid arc geometry around each eye in `Tools/Blender/generate_end_of_world_characters.py`. The eyelid forms use the character skin material and are attached to the head group, framing the sclera/iris/pupil geometry. Also corrected the Supreme-only mesh metadata scope so it no longer interrupts the shared export path for human, civilian and GENESIS roster entries. Supreme metadata records the pale-white skin and red-eye canon; non-Supreme palettes remain unchanged.
+
+**Source checks:** confirmed the Supreme metadata remains scoped inside the character builder, the human/non-Supreme blue starter iris and Supreme red iris branches remain present, upper/lower eyelid geometry anchors are present, and FBX export remains after the metadata block. Braces and parentheses are balanced. These are source-structure checks only—not a Python compile, Blender execution or visual review. Blender is unavailable here, so no `.blend`/`.fbx` output has been generated or inspected. No Unreal Engine 5.4 import, compile or gameplay test has been performed.
