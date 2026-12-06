@@ -20,7 +20,7 @@ class ENDOFWORLD_API AOWChapterOneCombatArena : public AActor
 
 public:
     AOWChapterOneCombatArena();
-    virtual void OnConstruction(const FTransform& Transform) override;
+    virtual void OnConstruction(const FTransform& Transform) override;\n\n    UFUNCTION(BlueprintPure, Category="Arena|Markers")\n    bool GetSpawnMarkerTransform(FName MarkerName, FTransform& OutTransform) const;
 
 protected:
     UPROPERTY(VisibleAnywhere, Category="Arena")
