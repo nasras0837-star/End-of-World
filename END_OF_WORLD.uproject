@@ -4,6 +4,20 @@
   "Category": "Games",
   "Description": "END OF WORLD - single-player third-person sci-fi action shooter",
   "Modules": [
-    { "Name": "EndOfWorld", "Type": "Runtime", "LoadingPhase": "Default" }
+    {
+      "Name": "EndOfWorld",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true
+    },
+    {
+      "Name": "EditorScriptingUtilities",
+      "Enabled": true
+    }
   ]
 }
