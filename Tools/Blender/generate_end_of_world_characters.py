@@ -67,14 +67,23 @@ def material(name, color, metallic=0, rough=.48, emission=0, surface="generic"):
         coat_rough=p.inputs.get("Coat Roughness") or p.inputs.get("Clearcoat Roughness")
         if coat_rough: coat_rough.default_value=.08
     tex=nodes.new("ShaderNodeTexNoise")
-    tex.inputs["Scale"].default_value=105 if surface=="skin" else 165
+    tex.inputs["Scale"].default_value=105 if surface=="skin" else (235 if surface=="armor" else 165)
     tex.inputs["Detail"].default_value=3.0
     tex.inputs["Roughness"].default_value=.72
     bump=nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value=.075 if surface=="skin" else .035
-    bump.inputs["Distance"].default_value=.009 if surface=="skin" else .003
+    bump.inputs["Strength"].default_value=.075 if surface=="skin" else (.055 if surface=="armor" else .035)
+    bump.inputs["Distance"].default_value=.009 if surface=="skin" else (.006 if surface=="armor" else .003)
     links.new(tex.outputs["Fac"],bump.inputs["Height"])
     links.new(bump.outputs["Normal"],p.inputs["Normal"])
+    if surface=="armor":
+        # Subtle manufactured finish variation: keep the metal readable, not noisy.
+        ramp=nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position=.18
+        ramp.color_ramp.elements[0].color=(max(.05,rough-.07),)*3+(1,)
+        ramp.color_ramp.elements[1].position=.82
+        ramp.color_ramp.elements[1].color=(min(.95,rough+.07),)*3+(1,)
+        links.new(tex.outputs["Fac"],ramp.inputs["Fac"])
+        links.new(ramp.outputs["Color"],p.inputs["Roughness"])
     return m
 
 def uv(name, loc, scale, mat, bone, parts):
@@ -175,8 +184,13 @@ def make(entry):
             uv(name+"_Rifleman_Ammo_Case_"+str(side),(side*.13*s,-.105*s,waist+.025*s),(.035*s,.03*s,.045*s),metal,"spine",P)
     if hs not in ("none","bald_goatee"):
         uv(name+"_HairCap",(0,.012*s,head+.085*s),(.108*s,.098*s,.065*s),hair,"head",P)
+        # Low-profile swept locks add directional strand breakup without spiky silhouettes.
+        for idx,xoff in enumerate((-.052,0,.052)):
+            rod(name+"_SweptHairLock_"+str(idx),(xoff*.72*s,-.065*s,head+.125*s),(xoff*s,-.105*s,head+.075*s),.012*s,hair,"head",P,.0045*s)
         if "long" in hs or hs in ("platinum_long","dark_blue_long","long_green","long_dark","long_silver"):
-            for side in (-1,1): uv(name+"_HairFlow",(side*.09*s,.015*s,head-.005*s),(.045*s,.075*s,.17*s),hair,"head",P)
+            for side in (-1,1):
+                uv(name+"_HairFlow",(side*.09*s,.015*s,head-.005*s),(.045*s,.075*s,.17*s),hair,"head",P)
+                rod(name+"_RearHairLock_"+str(side),(side*.055*s,.065*s,head+.015*s),(side*.10*s,.075*s,head-.17*s),.018*s,hair,"head",P,.008*s)
         if hs=="low_fade": uv(name+"_FadeTop",(0,0,head+.09*s),(.09*s,.08*s,.025*s),hair,"head",P)
     if hs in ("short_silver","short_silver_beard","bald_goatee"):
         uv(name+"_FacialHair",(0,-.078*s,head-.075*s),(.07*s,.025*s,.035*s),hair,"head",P)
