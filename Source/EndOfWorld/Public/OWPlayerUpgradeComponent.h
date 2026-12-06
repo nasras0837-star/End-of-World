@@ -57,6 +57,10 @@ public:
     bool SelectClass(EOWPlayerClass NewClass);
     UFUNCTION(BlueprintCallable, Category="Progression")
     void SetClassSelectionAvailable(bool bAvailable);
+    UFUNCTION(BlueprintPure, Category="Progression")
+    bool CanUnlockSkill(EOWPlayerSkill Skill) const;
+    UFUNCTION(BlueprintPure, Category="Progression")
+    int32 GetSkillRequiredLevel(EOWPlayerSkill Skill) const;
     UFUNCTION(BlueprintCallable, Category="Progression")
     bool UnlockSkill(EOWPlayerSkill Skill);
     UFUNCTION(BlueprintCallable, Category="Progression")
@@ -139,7 +143,6 @@ private:
 
     int32 GetXPRequirementForLevel(int32 Level) const;
     bool IsSkillAvailableForClass(EOWPlayerSkill Skill) const;
-    int32 GetSkillRequiredLevel(EOWPlayerSkill Skill) const;
     float GetSkillCooldown(EOWPlayerSkill Skill) const;
     bool IsSkillOnCooldown(EOWPlayerSkill Skill) const;
     void StartSkillCooldown(EOWPlayerSkill Skill);
