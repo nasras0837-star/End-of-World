@@ -1011,3 +1011,10 @@ The emitter actors use a Visibility-blocking damage volume and Blueprint present
 Added `AOWColossusChapterObjective`, which listens for the Colossus defeat and advances only the expected Chapter 2 `TheLastStand` beat. Added `AOWColossusArtifactPickup`, a player-overlap recovery object that accepts collection only when Chapter 2 `WhatTheyCameFor` is the current campaign beat, then completes the chapter's final beat. Both expose Blueprint presentation/progression events.
 
 Level setup still must place and assign the actors, call `BindToColossus`, author the artifact presentation, and implement the first five Chapter 2 beats and arena. Static source checks only; no Unreal Engine 5.4 compile, UHT, editor validation or gameplay test has been performed.
+
+
+## 2026-12-05 Chapter 2 — strict Colossus armor-break progression gate
+
+Connected `AOWColossusSupportObjective` to `AOWCampaignDirector`. The objective now requires a valid Chapter 2 campaign director whose exact current beat is `BreakTheArmor` before it can start. After all assigned support emitters are disabled, it asks the director to complete that exact beat; only an accepted progression result exposes the Colossus weak point. The director then advances to `TheLastStand`, where the existing boss-defeat integration can complete the next beat. This prevents emitter destruction from bypassing the first four Chapter 2 objectives or opening the boss weak point out of sequence.
+
+Level authoring must assign the campaign director and must not create a second progression trigger for `BreakTheArmor`. Static source checks only; no Unreal Engine 5.4 compile, UHT, editor validation, map generation or gameplay test has been performed.
