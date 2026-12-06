@@ -282,7 +282,7 @@ void AOWPlayerCharacter::FireCurrentWeapon()
         {
             if (!bAnyHit) FirstImpactPoint = Hit.ImpactPoint;
             bAnyHit = true;
-            float Damage = WeaponDamage * (UpgradeComponent ? UpgradeComponent->GetWeaponDamageMultiplier() : 1.0f);
+            float Damage = WeaponDamage;
             switch (ActiveWeapon)
             {
             case EOWWeaponType::NukeThermalLaser: Damage = SecondaryWeaponDamage; break;
@@ -291,6 +291,7 @@ void AOWPlayerCharacter::FireCurrentWeapon()
             case EOWWeaponType::AutomaticMachineGun: Damage = MachineGunDamage; break;
             default: break;
             }
+            Damage *= UpgradeComponent ? UpgradeComponent->GetWeaponDamageMultiplier() : 1.0f;
             UGameplayStatics::ApplyPointDamage(Hit.GetActor(), Damage, ShotDirection,
                 Hit, Controller, this, UDamageType::StaticClass());
         }
