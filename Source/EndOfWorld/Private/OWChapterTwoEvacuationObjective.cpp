@@ -76,6 +76,7 @@ bool AOWChapterTwoEvacuationObjective::ChooseRoute(EOWEvacuationRoute Route)
     {
         Point->OnEvacueeSecured.AddUniqueDynamic(
             this, &AOWChapterTwoEvacuationObjective::HandleRescuePointSecured);
+        Point->ActivateRescuePoint();
     }
 
     OnEvacuationRouteChosen.Broadcast(
