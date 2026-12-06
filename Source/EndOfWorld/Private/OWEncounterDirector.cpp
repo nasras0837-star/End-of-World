@@ -1,7 +1,6 @@
 #include "OWEncounterDirector.h"
 
 #include "Engine/World.h"
-#include "OWSupremeInfantry.h"
 #include "OWChapterOneCombatArena.h"
 #include "OWCampaignDirector.h"
 #include "TimerManager.h"
@@ -182,7 +181,7 @@ void AOWEncounterDirector::SpawnNextEnemy()
         ResolvedTransform = MarkerTransform;
     }
 
-    AOWSupremeInfantry* Enemy = GetWorld()->SpawnActor<AOWSupremeInfantry>(Spawn.EnemyClass, ResolvedTransform);
+    ACharacter* Enemy = GetWorld()->SpawnActor<ACharacter>(Spawn.EnemyClass, ResolvedTransform);
     if (!IsValid(Enemy))
     {
         AbortEncounter(Wave.WaveId, SpawnIndex);
@@ -203,7 +202,7 @@ void AOWEncounterDirector::AbortEncounter(FName WaveId, int32 SpawnIndex)
     GetWorldTimerManager().ClearTimer(PollTimer);
     GetWorldTimerManager().ClearTimer(SpawnTimer);
     bEncounterActive = false;
-    for (AOWSupremeInfantry* Enemy : SpawnedEnemies)
+    for (ACharacter* Enemy : SpawnedEnemies)
         if (IsValid(Enemy)) Enemy->Destroy();
     SpawnedEnemies.Reset();
     OnEncounterSpawnFailed(WaveId, SpawnIndex);
@@ -213,7 +212,7 @@ void AOWEncounterDirector::AbortEncounter(FName WaveId, int32 SpawnIndex)
 int32 AOWEncounterDirector::CountLivingEnemies() const
 {
     int32 Count = 0;
-    for (const AOWSupremeInfantry* Enemy : SpawnedEnemies)
+    for (const ACharacter* Enemy : SpawnedEnemies)
         if (IsValid(Enemy) && !Enemy->IsActorBeingDestroyed()) ++Count;
     return Count;
 }
