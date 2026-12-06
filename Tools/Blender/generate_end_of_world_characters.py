@@ -58,6 +58,19 @@ def material(name, color, metallic=0, rough=.48, emission=0, surface="generic"):
         if scale: scale.default_value=.075
         specular=p.inputs.get("Specular IOR Level") or p.inputs.get("Specular")
         if specular: specular.default_value=.32
+    elif surface=="skin":
+        # Keep skin micro-detail subtle and scale-appropriate: pore breakup should read in close-ups
+        # without turning the procedural base mesh into a noisy or plastic surface.
+        rough_noise=nodes.new("ShaderNodeTexNoise")
+        rough_noise.inputs["Scale"].default_value=78
+        rough_noise.inputs["Detail"].default_value=2.2
+        rough_ramp=nodes.new("ShaderNodeValToRGB")
+        rough_ramp.color_ramp.elements[0].position=.20
+        rough_ramp.color_ramp.elements[0].color=(.54,.54,.54,1)
+        rough_ramp.color_ramp.elements[1].position=.80
+        rough_ramp.color_ramp.elements[1].color=(.70,.70,.70,1)
+        links.new(rough_noise.outputs["Fac"],rough_ramp.inputs["Fac"])
+        links.new(rough_ramp.outputs["Color"],p.inputs["Roughness"])
     elif surface=="hair":
         anisotropic=p.inputs.get("Anisotropic IOR Level") or p.inputs.get("Anisotropic")
         if anisotropic: anisotropic.default_value=.28
@@ -194,6 +207,17 @@ def make(entry):
     uv(name+"_UpperLip",(0,-.101*s,head-.083*s),(.032*s,.012*s,.009*s),skin,"head",P)
     uv(name+"_LowerLip",(0,-.099*s,head-.095*s),(.029*s,.012*s,.008*s),skin,"head",P)
     uv(name+"_Chin",(0,-.075*s,head-.112*s),(.045*s,.025*s,.025*s),skin,"head",P)
+    # Additional facial planes: nose wings, subtle nostril recess guides, philtrum,
+    # jaw-angle masses and brow ridges. These are sculpt guides, not final facial topology.
+    for side in (-1,1):
+        uv(name+"_NoseWing",(side*.019*s,-.108*s,head-.050*s),(.014*s,.016*s,.010*s),skin,"head",P)
+        uv(name+"_NostrilGuide",(side*.014*s,-.121*s,head-.058*s),(.0045*s,.0025*s,.0035*s),dark,"head",P)
+        uv(name+"_JawAngle",(side*.067*s,-.035*s,head-.088*s),(.027*s,.040*s,.043*s),skin,"head",P)
+        uv(name+"_BrowRidge",(side*.041*s,-.083*s,head+.027*s),(.031*s,.020*s,.014*s),skin,"head",P)
+        uv(name+"_EarTragus",(side*.101*s,-.020*s,head-.012*s),(.009*s,.012*s,.014*s),skin,"head",P)
+        rod(name+"_NasolabialFold",(side*.025*s,-.100*s,head-.064*s),(side*.045*s,-.087*s,head-.091*s),.0028*s,skin,"head",P,.0018*s)
+    rod(name+"_Philtrum_L",( -.007*s,-.106*s,head-.066*s),(-.004*s,-.108*s,head-.079*s),.0022*s,skin,"head",P,.0015*s)
+    rod(name+"_Philtrum_R",( .007*s,-.106*s,head-.066*s),( .004*s,-.108*s,head-.079*s),.0022*s,skin,"head",P,.0015*s)
     if kind not in ("civilian","first","first_female"):
         uv(name+"_ChestPlate",(0,-.094*s,chest+.01*s),(.18*b*s,.035*s,.135*s),armor,"chest",P)
         uv(name+"_AbPlate",(0,-.088*s,waist),(.13*b*s,.025*s,.09*s),metal,"spine",P)
