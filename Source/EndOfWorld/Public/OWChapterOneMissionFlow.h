@@ -26,6 +26,7 @@ struct FOWChapterOneMissionStage
     /** Credible cost of failure or delay, including a recovery route where appropriate. */
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Narrative") FText FailureConsequence;
     /** If false, Blueprint must call CompleteCurrentStage only after its real success condition. */
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Progression", meta=(ClampMin="0")) int32 ExperienceReward = 100;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission") bool bCompleteOnTrigger = true;
 };
 UCLASS()
