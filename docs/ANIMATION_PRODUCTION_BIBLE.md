@@ -109,3 +109,6 @@ Naming examples (guidance, not existing assets): AN_Mike_Loco_Run_Fwd; AN_Mike_C
 
 ## Current implementation truth
 The repository has gameplay source hooks and design requirements for some actions, but no verified production animation library, completed character rigs, Animation Blueprints, motion-capture assets or finished cinematic sequences. This bible is the production specification. Do not mark animations complete until assets are imported, integrated and tested in Unreal Engine 5.4.
+## 2026-12-05 authored animation starter library
+
+An original Blender procedural/keyframe generator has now been added at `Tools/Blender/generate_end_of_world_animations.py`, with workflow notes in `Tools/Blender/ANIMATION_GENERATOR_README.md`. It authors a first-pass set of locomotion, aiming/fire, melee, dodge, cover, weapon-switch, grenade-throw, parry, hit-reaction, downed/death and selected CHAOS boss signature takes on the project's humanoid skeleton. These are authored procedural/keyframe performances, not motion capture. They are intended as editable animation starting points and still require Blender execution, artist polish, rig/axis review, IK, facial animation, Unreal import, montage/notify setup and playtesting.
