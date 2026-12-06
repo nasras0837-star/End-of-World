@@ -1004,3 +1004,10 @@ This is not a finished boss fight. Creature mesh/rig, attack animations and coll
 Added `AOWColossusSupportEmitter` damageable actors and `AOWColossusSupportObjective`. The objective validates its configured boss/emitter references, starts the encounter, tracks unique emitter shutdowns, broadcasts remaining-target progress, and exposes the Colossus weak point only after every required emitter is disabled. The boss weak point then closes after the first accepted hit or its configured timer.
 
 The emitter actors use a Visibility-blocking damage volume and Blueprint presentation hooks. Level placement, emitter meshes/materials, HUD, attack animations, arena destruction, VFX/audio and encounter tuning remain authoring tasks. Static checks only; no Unreal Engine 5.4 compile, UHT, editor validation or gameplay test has been performed.
+
+
+## 2026-12-05 Chapter 2 — boss defeat and artifact recovery progression
+
+Added `AOWColossusChapterObjective`, which listens for the Colossus defeat and advances only the expected Chapter 2 `TheLastStand` beat. Added `AOWColossusArtifactPickup`, a player-overlap recovery object that accepts collection only when Chapter 2 `WhatTheyCameFor` is the current campaign beat, then completes the chapter's final beat. Both expose Blueprint presentation/progression events.
+
+Level setup still must place and assign the actors, call `BindToColossus`, author the artifact presentation, and implement the first five Chapter 2 beats and arena. Static source checks only; no Unreal Engine 5.4 compile, UHT, editor validation or gameplay test has been performed.
