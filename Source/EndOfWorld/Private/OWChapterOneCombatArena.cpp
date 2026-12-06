@@ -2,7 +2,22 @@
 
 #include "Components/ArrowComponent.h"
 #include "Components/BoxComponent.h"
-#include "Components/SceneComponent.h"\n\nbool AOWChapterOneCombatArena::GetSpawnMarkerTransform(FName MarkerName, FTransform& OutTransform) const\n{\n    if (MarkerName.IsNone()) return false;\n    for (const UArrowComponent* Marker : GeneratedMarkers)\n    {\n        if (IsValid(Marker) && Marker->GetFName() == MarkerName)\n        {\n            OutTransform = Marker->GetComponentTransform();\n            return true;\n        }\n    }\n    return false;\n}\n
+#include "Components/SceneComponent.h"
+
+bool AOWChapterOneCombatArena::GetSpawnMarkerTransform(FName MarkerName, FTransform& OutTransform) const
+{
+    if (MarkerName.IsNone()) return false;
+    for (const UArrowComponent* Marker : GeneratedMarkers)
+    {
+        if (IsValid(Marker) && Marker->GetFName() == MarkerName)
+        {
+            OutTransform = Marker->GetComponentTransform();
+            return true;
+        }
+    }
+    return false;
+}
+
 
 AOWChapterOneCombatArena::AOWChapterOneCombatArena()
 {
