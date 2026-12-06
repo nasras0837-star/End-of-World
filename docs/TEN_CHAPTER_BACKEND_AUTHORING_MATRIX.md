@@ -126,7 +126,7 @@ Canonical beats: `RelayIntercept`, `AcrossTheDivide`, `RelayNetwork`, `ArtemisAp
 |---|---|
 | RelayIntercept | `ArtemisTransmissionLocated`. |
 | AcrossTheDivide | Traversal checkpoints `BridgeCrossed`, `MovingPlatformCrossed`, `RavineExitReached`. |
-| RelayNetwork | `RelayControlRoomDisabled`, `RelayClimbNodeDisabled`, `RelayTimedNodeDisabled`. |
+| RelayNetwork | `AOWArtemisRelayObjective`; defended `RelayControlRoom`, exposed `RelayClimbNode`, timed `RelayTimedNode`. |
 | ArtemisAppears | Scripted challenge/withdrawal event; do not activate full boss defeat progression early. |
 | TheWarriorsTrial | Dedicated Artemis duel defeat event with ranged, mobility and melee phases. |
 | RelayCollapse | `CollapseRouteEscaped`; arena transition remains readable and survivable. |
