@@ -40,6 +40,8 @@ public:
         AOWMissionObjectiveTrigger* InObjectiveTrigger, AOWEncounterDirector* InOpeningEncounter);
     UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
     bool ConfigureCivilianRescueStage(AOWMissionObjectiveTrigger* InTrigger, AOWCivilianRescueObjective* InRescueObjective);
+    UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
+    bool ConfigureLethalAssemblyStage(AOWMissionObjectiveTrigger* InTrigger, AOWLethalAssemblyObjective* InAssemblyObjective);
     UFUNCTION(BlueprintCallable, Category="Mission|Flow") bool StartChapterOne();
     UFUNCTION(BlueprintCallable, Category="Mission|Flow") bool CompleteCurrentStage();
     UFUNCTION(BlueprintPure, Category="Mission|Flow") int32 GetCurrentStageIndex() const { return CurrentStageIndex; }
