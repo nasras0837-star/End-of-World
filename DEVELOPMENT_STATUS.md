@@ -852,4 +852,9 @@ Chapter 1 mission stages now expose an editable ExperienceReward (default 100 XP
 
 Documentation: `docs/MIKE_CLASS_AND_SKILL_PROGRESSION.md`.
 
-Limitations: no class/skill-tree UI, safehouse restriction enforcement, gamepad skill mapping, later-chapter/optional objective reward wiring, finished ability animations/VFX/audio/camera, or balance playtest yet. XP reward defaults need designer tuning. No Unreal Header Tool, UnrealBuildTool, UE5.4 editor, packaged build or gameplay test has been run.
+Limitations: no class/skill-tree UI, safehouse trigger/Blueprint wiring (the C++ API now rejects class changes unless its station gate is enabled), gamepad skill mapping, later-chapter/optional objective reward wiring, finished ability animations/VFX/audio/camera, or balance playtest yet. XP reward defaults need designer tuning. No Unreal Header Tool, UnrealBuildTool, UE5.4 editor, packaged build or gameplay test has been run.
+
+
+### Class selection access control clarification
+
+Added a runtime class-selection gate to `UOWPlayerUpgradeComponent`. Class changes are rejected unless a safehouse/briefing Blueprint enables `SetClassSelectionAvailable(true)`; it should disable the gate when Mike leaves the station. Changing class clears equipped skills from the previous specialization but preserves unlocked skills. Phantom's execution bonus and Survivor's damage reduction apply only while their respective class is selected. The level UI and safehouse trigger wiring remain outstanding.
