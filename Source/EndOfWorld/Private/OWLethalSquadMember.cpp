@@ -96,6 +96,12 @@ void AOWLethalSquadMember::RequestMoveToLocation(AAIController* AI, const FVecto
     }
 }
 
+bool AOWLethalSquadMember::IsValidCombatTarget(const AActor* Target) const
+{
+    const AOWSupremeInfantry* Infantry = Cast<AOWSupremeInfantry>(Target);
+    return IsValid(Infantry) && !Infantry->IsActorBeingDestroyed() && Infantry->GetHealthFraction() > 0.0f;
+}
+
 void AOWLethalSquadMember::StopSquadMovement(AAIController* AI)
 {
     if (IsValid(AI)) AI->StopMovement();
@@ -124,10 +130,23 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
 
     if (SquadCommand == EOWSquadCommand::EngageTarget)
     {
-        if (!IsValid(ExplicitTarget)) { SquadCommand = EOWSquadCommand::FollowPlayer; return; }
-        CurrentTarget = ExplicitTarget;
+        if (!IsValidCombatTarget(ExplicitTarget))
+        {
+            SquadCommand = EOWSquadCommand::FollowPlayer;
+            ExplicitTarget = nullptr;
+            CurrentTarget = nullptr;
+        }
+        else
+        {
+            CurrentTarget = ExplicitTarget;
+        }
     }
-    else if (!IsValid(CurrentTarget))
+    if (IsValid(CurrentTarget) && !IsValidCombatTarget(CurrentTarget))
+    {
+        CurrentTarget = nullptr;
+        GetWorldTimerManager().ClearTimer(FireTimer);
+    }
+    if (SquadCommand != EOWSquadCommand::EngageTarget && !IsValid(CurrentTarget))
     {
         FindCombatTarget();
     }
@@ -202,8 +221,7 @@ void AOWLethalSquadMember::FindCombatTarget()
     AActor* Best = nullptr;
     for (AActor* Candidate : Enemies)
     {
-        const AOWSupremeInfantry* Infantry = Cast<AOWSupremeInfantry>(Candidate);
-        if (!IsValid(Infantry) || Infantry->IsActorBeingDestroyed() || Infantry->GetHealthFraction() <= 0.0f) continue;
+        if (!IsValidCombatTarget(Candidate)) continue;
         const float Distance = FVector::DistSquared(GetActorLocation(), Candidate->GetActorLocation());
         if (Distance < BestDistance) { BestDistance = Distance; Best = Candidate; }
     }
@@ -212,9 +230,7 @@ void AOWLethalSquadMember::FindCombatTarget()
 
 void AOWLethalSquadMember::FireAtTarget()
 {
-    const AOWSupremeInfantry* TargetInfantry = Cast<AOWSupremeInfantry>(CurrentTarget);
-    if (!IsValid(TargetInfantry) || TargetInfantry->IsActorBeingDestroyed() ||
-        TargetInfantry->GetHealthFraction() <= 0.0f || !GetWorld())
+    if (!IsValidCombatTarget(CurrentTarget) || !GetWorld())
     {
         GetWorldTimerManager().ClearTimer(FireTimer);
         return;
