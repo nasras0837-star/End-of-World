@@ -9,6 +9,9 @@ DIRECTOR = ROOT / "Source/EndOfWorld/Private/OWCampaignDirector.cpp"
 OBJECTIVE_H = ROOT / "Source/EndOfWorld/Public/OWCampaignBeatObjective.h"
 OBJECTIVE_CPP = ROOT / "Source/EndOfWorld/Private/OWCampaignBeatObjective.cpp"
 SAVE_CPP = ROOT / "Source/EndOfWorld/Private/OWCampaignSaveSubsystem.cpp"
+CH1_FLOW_H = ROOT / "Source/EndOfWorld/Public/OWChapterOneMissionFlow.h"
+CH1_FLOW_CPP = ROOT / "Source/EndOfWorld/Private/OWChapterOneMissionFlow.cpp"
+CH1_MAP_BUILDER = ROOT / "Tools/Editor/Create-ChapterOneGrayboxMap.py"
 CHAPTER_BACKENDS = [
     ("Chapter 3 War Machine", "Source/EndOfWorld/Public/OWWarMachineChapterObjective.h", "Source/EndOfWorld/Private/OWWarMachineChapterObjective.cpp"),
     ("Chapter 4 Dreadnought grid", "Source/EndOfWorld/Public/OWDreadnoughtGridObjective.h", "Source/EndOfWorld/Private/OWDreadnoughtGridObjective.cpp"),
@@ -28,7 +31,7 @@ def require(condition, message):
     return True
 
 def main():
-    files = [DIRECTOR, OBJECTIVE_H, OBJECTIVE_CPP, SAVE_CPP]
+    files = [DIRECTOR, OBJECTIVE_H, OBJECTIVE_CPP, SAVE_CPP, CH1_FLOW_H, CH1_FLOW_CPP, CH1_MAP_BUILDER]
     files.extend(ROOT / path for _, header, source in CHAPTER_BACKENDS for path in (header, source))
     missing = [str(p.relative_to(ROOT)) for p in files if not p.is_file()]
     if missing:
@@ -69,6 +72,31 @@ def main():
                   "save validation rejects chapters outside the ten-chapter campaign")
     ok &= require("BroodDefeated" in director,
                   "Chapter 7 separates encounter, squad opening and actual boss defeat")
+    chapter_one_flow_h = CH1_FLOW_H.read_text(encoding="utf-8")
+    chapter_one_flow_cpp = CH1_FLOW_CPP.read_text(encoding="utf-8")
+    map_builder = CH1_MAP_BUILDER.read_text(encoding="utf-8")
+    chapter_one_config_order = [
+        "configure_opening_city_invasion", "configure_civilian_rescue_stage",
+        "configure_lethal_assembly_stage", "configure_hold_the_line_stage",
+        "configure_marshall_briefing_stage", "configure_helicopter_fire_support_stage",
+        "configure_armored_convoy_stage", "configure_carrier_approach_stage",
+        "configure_carrier_boss_stage", "configure_aftermath_stage"
+    ]
+    positions = [map_builder.find(method) for method in chapter_one_config_order]
+    ok &= require(all(position >= 0 for position in positions) and positions == sorted(positions),
+                  "Chapter 1 map builder configures all ten mission stages in campaign order")
+    helicopter_h = (ROOT / "Source/EndOfWorld/Public/OWHelicopterFireSupportObjective.h").read_text(encoding="utf-8")
+    convoy_h = (ROOT / "Source/EndOfWorld/Public/OWArmoredConvoyObjective.h").read_text(encoding="utf-8")
+    approach_h = (ROOT / "Source/EndOfWorld/Public/OWCarrierApproachObjective.h").read_text(encoding="utf-8")
+    required_setup_methods = ("ConfigureCarrierBossStage", "ConfigureAftermathStage")
+    ok &= require(all(method in chapter_one_flow_h for method in required_setup_methods) and
+                  "ConfigureRequiredTargets" in helicopter_h and
+                  "ConfigureRoute" in convoy_h and "ConfigureApproach" in approach_h,
+                  "Chapter 1 exposes boss, aftermath, helicopter, convoy and approach setup APIs")
+    ok &= require("OnChapterOneAftermathTriggered" in chapter_one_flow_h and
+                  "bTriggerChapterAftermath" in chapter_one_flow_cpp,
+                  "Chapter 1 aftermath has an authored cinematic handoff")
+
     ok &= require("ConfirmFinalOperationStarted" in (ROOT / "Source/EndOfWorld/Public/OWOblivionCampaignProgression.h").read_text(encoding="utf-8") and
                   "RegisterCommandRingNodeDisabled" in (ROOT / "Source/EndOfWorld/Private/OWOblivionCampaignProgression.cpp").read_text(encoding="utf-8") and
                   "ConfirmCitadelReached" in (ROOT / "Source/EndOfWorld/Private/OWOblivionCampaignProgression.cpp").read_text(encoding="utf-8"),
