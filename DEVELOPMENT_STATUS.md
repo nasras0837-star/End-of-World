@@ -896,3 +896,8 @@ Fetched the updated widget header/implementation, player menu-opening code, inpu
 ## 2026-12-05 Mike upgrade menu visual interface pass
 
 Reworked the native UMG upgrade screen with a responsive 2560×1440 scale-to-fit design canvas, color-coded Vanguard/Phantom/Tactician/Survivor identity cards, distinct ability glyph plates, and a brief green pulse highlight for newly unlocked skills. This is native UMG symbol-based presentation, not final character portrait artwork or imported production icon textures. The layout is designed to scale across common aspect ratios, but no 4K/ultrawide visual inspection has been performed. Unreal Header Tool, UnrealBuildTool, UE5.4 editor, packaged build, controller playtest and gameplay validation remain outstanding.
+
+
+## 2026-12-05 Upgrade menu level-up presentation
+
+Added a centered native UMG level-up banner that animates scale and opacity for 2.4 seconds whenever the observed progression level increases. Added optional Blueprint-assignable USoundBase and Niagara system properties: the sound is played as a 2D UI cue and the Niagara effect is spawned at Mike's world position. Missing optional assets are skipped without preventing the banner. The project still requires authored sound/VFX assets and editor assignment. No Unreal compile, UMG visual inspection, packaged build, controller run or 4K/ultrawide test has been performed.
