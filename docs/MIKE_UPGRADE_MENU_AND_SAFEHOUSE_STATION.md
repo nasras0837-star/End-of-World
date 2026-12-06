@@ -1,0 +1,50 @@
+# Mike's Upgrade Menu and Safehouse Class Station
+
+## Runtime menu
+
+`UOWUpgradeMenuWidget` is a native UMG `UUserWidget` that builds its layout at runtime. It can be used as-is or subclassed by a project UMG Blueprint for art direction and animation. The initial native presentation uses a dark navy panel, electric-blue headings and green progression highlights to match END OF WORLD's established interface direction.
+
+The menu presents:
+- Mike's current level, XP progress bar, XP required for the next level and unspent skill points.
+- Four specialization selectors with a short class identity description.
+- Current class and whether class switching is authorized at a safehouse station.
+- Four skill slots showing their currently equipped ability; selecting a slot changes the destination for the next equip action.
+- The two skill cards belonging to the active specialization, with description, unlock level, point cost, locked/unlocked/passive status, and an action to unlock or equip.
+- Passive skills are explicitly labeled and activate automatically when unlocked; they are not placed into an active slot.
+- Close button and Escape key handling.
+
+The menu can be opened/toggled with Tab during gameplay. It uses Game-and-UI input mode and shows the mouse cursor. Closing it returns to game-only input and hides the cursor. XP rewards granted through `AOWPlayerCharacter::AwardCampaignXP` refresh an open menu immediately.
+
+## Safehouse class selection station
+
+`AOWClassSelectionStation` is a placeable actor with a configurable overlap volume and display name. When Mike enters the volume, it enables `UOWPlayerUpgradeComponent::SetClassSelectionAvailable(true)`; leaving disables the gate. An open upgrade menu refreshes immediately on entry/exit so specialization buttons become enabled or disabled correctly.
+
+Place this actor inside a safehouse or LETHAL briefing room. Adjust the overlap volume to cover the intended class-selection interaction area. The station is a functional access gate; the physical console, interaction animation, station lighting, audio and room dressing are authored separately.
+
+## Controls
+
+- Tab: open/close upgrade menu.
+- Escape: close menu.
+- Mouse: choose specialization, skill, and slot.
+- 1–4: activate the four equipped active abilities (existing mapping).
+- Class switching is enabled only while Mike overlaps an `AOWClassSelectionStation`.
+
+## Implementation notes
+
+Files:
+- `Source/EndOfWorld/Public/OWUpgradeMenuWidget.h`
+- `Source/EndOfWorld/Private/OWUpgradeMenuWidget.cpp`
+- `Source/EndOfWorld/Public/OWClassSelectionStation.h`
+- `Source/EndOfWorld/Private/OWClassSelectionStation.cpp`
+
+The module now depends on UMG, Slate and SlateCore. The player character owns the menu instance while it is open. The native menu builds its widget tree dynamically and needs no pre-authored Widget Blueprint to display.
+
+## Remaining production work
+
+- Create final UI art assets, ability icons, class portraits, animated level-up and unlock transitions, sound and controller navigation.
+- Add gamepad skill-menu navigation/remapping and accessibility scaling.
+- Add safehouse meshes, station interaction animation and environmental presentation.
+- Consider responsive layout testing at 16:9, ultrawide and 4K UI scale.
+- Run Unreal Header Tool, UnrealBuildTool, UE5.4 editor validation and packaged input/UI tests.
+
+No Unreal Engine 5.4 compile or in-editor visual test has yet been performed. The C++ widget and station should be treated as uncompiled until those checks pass.
