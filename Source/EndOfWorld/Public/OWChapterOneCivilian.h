@@ -8,7 +8,7 @@ class UBoxComponent;
 class UStaticMeshComponent;
 class AOWCivilianRescueObjective;
 
-/** Simple Chapter 1 rescue civilian with an in-range E interaction. Replace its blockout mesh in a Blueprint subclass. */
+/** Simple Chapter 1 rescue civilian using Mike's shared in-range interaction input. Replace its blockout mesh in a Blueprint subclass. */
 UCLASS()
 class ENDOFWORLD_API AOWChapterOneCivilian : public AActor
 {
@@ -17,6 +17,8 @@ public:
     AOWChapterOneCivilian();
     UFUNCTION(BlueprintCallable, Category="Mission|Rescue")
     void ConfigureRescueObjective(AOWCivilianRescueObjective* InObjective);
+    UFUNCTION(BlueprintCallable, Category="Mission|Rescue|Interaction")
+    bool TryRescue();
     UFUNCTION(BlueprintPure, Category="Mission|Rescue")
     bool IsRescued() const { return bRescued; }
 protected:
@@ -37,7 +39,6 @@ private:
     UFUNCTION()
     void HandleInteractionEnd(UPrimitiveComponent* Component, AActor* OtherActor,
         UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex);
-    void HandleInteractPressed();
     UPROPERTY()
     TObjectPtr<AOWCivilianRescueObjective> RescueObjective;
     bool bPlayerInRange = false;
