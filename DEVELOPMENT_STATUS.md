@@ -299,3 +299,13 @@ This is an art-direction specification only. Finished photorealistic models, tex
 - **Status:** generator source committed; not executed because Blender is not installed in the current environment. No generated .blend/.fbx files, successful Blender run, or Unreal Engine import/build/test is claimed.
 - These are procedural base meshes/blockouts, not finished AAA models. Sculpting, detailed anatomy/faces, retopology, UVs, PBR texture maps, detailed armor/clothing, groom/hair, facial rigs, corrective deformation, LODs, collision, animation validation, and UE5.4 import testing remain required.
 
+## 2026-12-05 difficulty, excitement, and story-pacing direction
+
+- Added `docs/DIFFICULTY_GAMEPLAY_AND_STORY_PACING.md` as the campaign-wide design standard.
+- Target: challenging but fair, with **Standard** as the intended default; **Recruit** supports story-first play and **Veteran** provides a demanding tactical challenge.
+- Difficulty should come from enemy coordination, tactical compositions, readable pressure, objective demands, and boss mechanics—not inflated health, arbitrary damage, unavoidable attacks, or endless waves.
+- Defines readable telegraphs, fair counterplay, player-expression through firearms/melee/dodge/block/cover/squad tactics, controlled encounter variety, and distinct boss quality requirements.
+- Establishes dramatic chapter rhythm: hook, orientation, escalation, player agency, set piece, consequence, and forward pull. Chapter 1 specifically balances the GENESIS opening, civilian rescue, LETHAL assembly, defensive combat, active helicopter and convoy sequences, and the Invasion Carrier finale.
+- Preserves all story canon and unlimited ammunition for Mike and LETHAL.
+- **Status:** design specification committed only. Difficulty settings, data-driven tuning, encounter director, telemetry, completed boss mechanics, and playtesting remain unimplemented/unverified. No Unreal Engine 5.4 compile or gameplay test has been performed.
+
