@@ -56,11 +56,14 @@ public:
 
 protected:
     virtual void BeginPlay() override;
+    virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
     void UpdateSquadBehavior();
     void FindCombatTarget();
     void FireAtTarget();
+    void AssistDownedMike(AActor* PlayerActor);
+    void FinishMikeRevive();
     FVector GetFollowOffset() const;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
@@ -92,4 +95,9 @@ private:
 
     FTimerHandle BehaviorTimer;
     FTimerHandle FireTimer;
+    FTimerHandle ReviveTimer;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="LETHAL|Recovery", meta=(AllowPrivateAccess="true")) float ReviveInteractionRange = 190.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="LETHAL|Recovery", meta=(AllowPrivateAccess="true")) float ReviveChannelDuration = 4.0f;
+    UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Recovery") void OnSquadMemberRevivingMike(bool bStarted);
+    UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Recovery") void OnSquadMemberProtectingMike();
 };
