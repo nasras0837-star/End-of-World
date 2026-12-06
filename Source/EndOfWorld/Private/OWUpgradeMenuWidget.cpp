@@ -8,6 +8,7 @@
 #include "Components/ScrollBox.h"
 #include "Components/ScrollBoxSlot.h"
 #include "Components/SizeBox.h"
+#include "Components/ScaleBox.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
 #include "Components/VerticalBoxSlot.h"
@@ -39,6 +40,21 @@ void UOWUpgradeMenuWidget::NativeConstruct()
     SetIsFocusable(true);
     BuildLayout();
     RefreshMenu();
+}
+
+void UOWUpgradeMenuWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
+{
+    Super::NativeTick(MyGeometry, InDeltaTime);
+    if (UnlockPulseTimeRemaining > 0.0f)
+    {
+        UnlockPulseTimeRemaining = FMath::Max(0.0f, UnlockPulseTimeRemaining - InDeltaTime);
+        const float Pulse = 0.5f + 0.5f * FMath::Sin((1.35f - UnlockPulseTimeRemaining) * 13.0f);
+        for (int32 Index = 0; Index < SkillCards.Num(); ++Index)
+        {
+            if (SkillCards[Index] && RecentUnlockSkills.Contains(SkillCardSkills.IsValidIndex(Index) ? SkillCardSkills[Index] : EOWPlayerSkill::None))
+                SkillCards[Index]->SetBrushColor(FLinearColor::LerpUsingHSV(CardColor, AccentGreen, Pulse * 0.42f));
+        }
+    }
 }
 
 FReply UOWUpgradeMenuWidget::NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
@@ -134,14 +150,67 @@ bool UOWUpgradeMenuWidget::IsPassiveSkill(EOWPlayerSkill Skill)
     return Skill == EOWPlayerSkill::ExecutionerFocus || Skill == EOWPlayerSkill::IronWill;
 }
 
+
+FText UOWUpgradeMenuWidget::GetClassEmblem(EOWPlayerClass Class)
+{
+    switch (Class)
+    {
+    case EOWPlayerClass::Vanguard: return FText::FromString(TEXT("⚔"));
+    case EOWPlayerClass::Phantom: return FText::FromString(TEXT("◈"));
+    case EOWPlayerClass::Tactician: return FText::FromString(TEXT("⌖"));
+    case EOWPlayerClass::Survivor: return FText::FromString(TEXT("✚"));
+    default: return FText::FromString(TEXT("?"));
+    }
+}
+
+FText UOWUpgradeMenuWidget::GetSkillEmblem(EOWPlayerSkill Skill)
+{
+    switch (Skill)
+    {
+    case EOWPlayerSkill::KineticRush: return FText::FromString(TEXT("➤"));
+    case EOWPlayerSkill::Groundbreaker: return FText::FromString(TEXT("✹"));
+    case EOWPlayerSkill::PhaseDodge: return FText::FromString(TEXT("◉"));
+    case EOWPlayerSkill::ExecutionerFocus: return FText::FromString(TEXT("⚔"));
+    case EOWPlayerSkill::Overdrive: return FText::FromString(TEXT("ϟ"));
+    case EOWPlayerSkill::ShockwaveGrenade: return FText::FromString(TEXT("✥"));
+    case EOWPlayerSkill::AdrenalSurge: return FText::FromString(TEXT("✚"));
+    case EOWPlayerSkill::IronWill: return FText::FromString(TEXT("⬡"));
+    default: return FText::FromString(TEXT("•"));
+    }
+}
+
+FLinearColor UOWUpgradeMenuWidget::GetClassAccent(EOWPlayerClass Class)
+{
+    switch (Class)
+    {
+    case EOWPlayerClass::Vanguard: return FLinearColor(1.0f, 0.24f, 0.12f, 1.0f);
+    case EOWPlayerClass::Phantom: return FLinearColor(0.62f, 0.30f, 1.0f, 1.0f);
+    case EOWPlayerClass::Tactician: return FLinearColor(0.08f, 0.72f, 1.0f, 1.0f);
+    case EOWPlayerClass::Survivor: return FLinearColor(0.12f, 0.92f, 0.56f, 1.0f);
+    default: return AccentBlue;
+    }
+}
+
 void UOWUpgradeMenuWidget::BuildLayout()
 {
     if (!WidgetTree || WidgetTree->RootWidget) return;
 
+    UScaleBox* ResponsiveRoot = WidgetTree->ConstructWidget<UScaleBox>(UScaleBox::StaticClass());
+    ResponsiveRoot->SetStretch(EStretch::ScaleToFit);
+    ResponsiveRoot->SetStretchDirection(EStretchDirection::Both);
+    ResponsiveRoot->SetHorizontalAlignment(HAlign_Center);
+    ResponsiveRoot->SetVerticalAlignment(VAlign_Center);
+    WidgetTree->RootWidget = ResponsiveRoot;
+
+    USizeBox* DesignCanvas = WidgetTree->ConstructWidget<USizeBox>(USizeBox::StaticClass());
+    DesignCanvas->SetWidthOverride(2560.0f);
+    DesignCanvas->SetHeightOverride(1440.0f);
+    ResponsiveRoot->SetContent(DesignCanvas);
+
     UBorder* Root = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass());
     Root->SetBrushColor(PanelColor);
-    Root->SetPadding(FMargin(26.0f));
-    WidgetTree->RootWidget = Root;
+    Root->SetPadding(FMargin(42.0f, 30.0f));
+    DesignCanvas->SetContent(Root);
 
     UVerticalBox* Column = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
     Root->SetContent(Column);
@@ -176,7 +245,19 @@ void UOWUpgradeMenuWidget::BuildLayout()
         EOWPlayerClass::Tactician, EOWPlayerClass::Survivor };
     for (EOWPlayerClass Class : ClassOptions)
     {
-        UButton* Button = MakeButton(GetClassName(Class).ToString());
+        UButton* Button = MakeButton(TEXT(""));
+        Button->SetBackgroundColor(FLinearColor(0.018f, 0.055f, 0.095f, 1.0f));
+        UVerticalBox* ClassFace = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
+        UTextBlock* Emblem = MakeText(GetClassEmblem(Class).ToString(), 54, GetClassAccent(Class));
+        Emblem->SetJustification(ETextJustify::Center);
+        ClassFace->AddChildToVerticalBox(Emblem);
+        UTextBlock* ClassTitle = MakeText(GetClassName(Class).ToString(), 19, MainText);
+        ClassTitle->SetJustification(ETextJustify::Center);
+        ClassFace->AddChildToVerticalBox(ClassTitle);
+        UTextBlock* ClassTagline = MakeText(GetClassDescription(Class).ToString(), 12, MutedText);
+        ClassTagline->SetJustification(ETextJustify::Center);
+        ClassFace->AddChildToVerticalBox(ClassTagline);
+        Button->SetContent(ClassFace);
         Button->OnClicked.AddLambda([this, Class]() { HandleSelectClass(Class); });
         Classes->AddChildToHorizontalBox(Button);
         ClassButtons.Add(Button);
@@ -272,6 +353,22 @@ void UOWUpgradeMenuWidget::RefreshMenu()
 
     const TArray<EOWPlayerSkill> Unlocked = Progression->GetUnlockedSkills();
     const TArray<EOWPlayerSkill> Equipped = Progression->GetEquippedSkillSlots();
+    if (!bHasUnlockBaseline)
+    {
+        PreviousUnlockedSkills = Unlocked;
+        bHasUnlockBaseline = true;
+    }
+    else
+    {
+        for (EOWPlayerSkill Skill : Unlocked)
+            if (!PreviousUnlockedSkills.Contains(Skill))
+                RecentUnlockSkills.AddUnique(Skill);
+        if (RecentUnlockSkills.Num() > 0)
+            UnlockPulseTimeRemaining = 1.35f;
+        PreviousUnlockedSkills = Unlocked;
+    }
+    SkillCards.Reset();
+    SkillCardSkills.Reset();
     for (EOWPlayerSkill Skill : ClassSkills)
     {
         const bool bUnlocked = Unlocked.Contains(Skill);
@@ -281,11 +378,22 @@ void UOWUpgradeMenuWidget::RefreshMenu()
 
         UBorder* Card = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass());
         Card->SetBrushColor(CardColor);
-        Card->SetPadding(FMargin(14.0f));
+        Card->SetPadding(FMargin(22.0f, 18.0f));
+        UHorizontalBox* CardFace = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
+        Card->SetContent(CardFace);
+        UBorder* IconPlate = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass());
+        IconPlate->SetBrushColor(FLinearColor(0.015f, 0.11f, 0.18f, 1.0f));
+        IconPlate->SetPadding(FMargin(18.0f));
+        UTextBlock* IconGlyph = MakeText(GetSkillEmblem(Skill).ToString(), 46, GetClassAccent(CurrentClass));
+        IconGlyph->SetJustification(ETextJustify::Center);
+        IconPlate->SetContent(IconGlyph);
+        CardFace->AddChildToHorizontalBox(IconPlate);
         UVerticalBox* CardColumn = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
-        Card->SetContent(CardColumn);
-        CardColumn->AddChildToVerticalBox(MakeText(GetSkillName(Skill).ToString(), 19, AccentBlue));
-        CardColumn->AddChildToVerticalBox(MakeText(GetSkillDescription(Skill).ToString(), 14, MainText));
+        CardFace->AddChildToHorizontalBox(CardColumn);
+        CardColumn->AddChildToVerticalBox(MakeText(GetSkillName(Skill).ToString(), 22, GetClassAccent(CurrentClass)));
+        CardColumn->AddChildToVerticalBox(MakeText(GetSkillDescription(Skill).ToString(), 16, MainText));
+        SkillCards.Add(Card);
+        SkillCardSkills.Add(Skill);
 
         FString State = bUnlocked ? (bPassive ? TEXT("UNLOCKED  •  PASSIVE ACTIVE") : TEXT("UNLOCKED  •  READY TO EQUIP"))
             : (Level < NeededLevel ? FString::Printf(TEXT("LOCKED  •  REQUIRES LEVEL %d"), NeededLevel)
