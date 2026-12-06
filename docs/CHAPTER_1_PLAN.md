@@ -79,3 +79,12 @@ The Chapter 1 greybox arena uses three staggered lanes, crossing barriers, an el
 - The opening GENESIS introduction, Todd's ancient Supreme discovery, his public cover story and the three-year time jump precede the invasion.
 - Todd alone knows Project HUMAN EVOLUTION and his secret GENESIS plans. Mike, Marshall, every LETHAL member and Nora remain unaware through the campaign ending.
 - Chapter 1 does not reveal GENESIS's future betrayal or android project; those revelations are reserved for after Part 3.
+
+## Chapter identity lock — first-contact urban invasion
+
+**Environment signature:** recognizable contemporary North American streets, residential/commercial blocks, transit interiors, emergency rally point, highway convoy and open skyline. Use real-world asphalt, concrete, glass, brick, road markings, emergency vehicles and civilian traces, progressively transformed by invasion damage.
+
+**Enemy signature:** baseline Supreme infantry roles, first-contact scout/interceptor drones, visible dropship deployment and the Invasion Carrier. Keep this chapter's enemy vocabulary readable and introductory; do not flood the opening with every later elite, creature or war-machine archetype.
+
+**Do not repeat:** this is the only chapter whose core identity is the sudden invasion of an ordinary modern city and its civilian evacuation. Its carrier finale is a flying weapons-platform encounter, not a biological or humanoid duel.
+
