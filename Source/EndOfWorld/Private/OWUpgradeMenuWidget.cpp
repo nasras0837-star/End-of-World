@@ -48,6 +48,14 @@ void UOWUpgradeMenuWidget::NativeTick(const FGeometry& MyGeometry, float InDelta
     if (UnlockPulseTimeRemaining > 0.0f)
     {
         UnlockPulseTimeRemaining = FMath::Max(0.0f, UnlockPulseTimeRemaining - InDeltaTime);
+        if (UnlockPulseTimeRemaining <= 0.0f)
+        {
+            for (UBorder* Card : SkillCards)
+                if (Card) Card->SetBrushColor(CardColor);
+            RecentUnlockSkills.Reset();
+            return;
+        }
+
         const float Pulse = 0.5f + 0.5f * FMath::Sin((1.35f - UnlockPulseTimeRemaining) * 13.0f);
         for (int32 Index = 0; Index < SkillCards.Num(); ++Index)
         {
@@ -259,7 +267,8 @@ void UOWUpgradeMenuWidget::BuildLayout()
         ClassFace->AddChildToVerticalBox(ClassTagline);
         Button->SetContent(ClassFace);
         Button->OnClicked.AddLambda([this, Class]() { HandleSelectClass(Class); });
-        Classes->AddChildToHorizontalBox(Button);
+        UHorizontalBoxSlot* ClassSlot = Classes->AddChildToHorizontalBox(Button);
+        ClassSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
         ClassButtons.Add(Button);
     }
 
