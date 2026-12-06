@@ -10,7 +10,7 @@ AOWEvacuationRescuePoint::AOWEvacuationRescuePoint()
     RescueVolume = CreateDefaultSubobject<UBoxComponent>(TEXT("RescueVolume"));
     SetRootComponent(RescueVolume);
     RescueVolume->SetBoxExtent(FVector(240.0f, 240.0f, 160.0f));
-    RescueVolume->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    RescueVolume->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     RescueVolume->SetCollisionObjectType(ECC_WorldDynamic);
     RescueVolume->SetCollisionResponseToAllChannels(ECR_Ignore);
     RescueVolume->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
@@ -36,11 +36,19 @@ void AOWEvacuationRescuePoint::HandleRescueOverlap(
     OnEvacueeSecured.Broadcast(RescuePointId);
 }
 
+void AOWEvacuationRescuePoint::ActivateRescuePoint()
+{
+    if (!bSecured && RescueVolume)
+    {
+        RescueVolume->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    }
+}
+
 void AOWEvacuationRescuePoint::ResetRescuePoint()
 {
     bSecured = false;
     if (RescueVolume)
     {
-        RescueVolume->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+        RescueVolume->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     }
 }
