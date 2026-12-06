@@ -92,7 +92,8 @@ int32 AOWPlayerCharacter::AwardCampaignXP(int32 Amount, FName Reason)
 {
     if (!UpgradeComponent) return 0;
     const int32 LevelsGained = UpgradeComponent->AwardExperience(Amount, Reason);
-    if (LevelsGained > 0)
+    const bool bUpgradeMenuAlreadyPresentsLevelUp = IsValid(ActiveUpgradeMenu) && ActiveUpgradeMenu->IsInViewport();
+    if (LevelsGained > 0 && !bUpgradeMenuAlreadyPresentsLevelUp)
     {
         APlayerController* PC = Cast<APlayerController>(GetController());
         if (PC && LevelUpNotificationWidgetClass)
