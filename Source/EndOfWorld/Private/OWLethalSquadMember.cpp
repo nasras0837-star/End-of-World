@@ -242,7 +242,7 @@ AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FV
             Score += (CoverPressureDistance - ThreatSeparation) * 3.0f;
 
         // Andre/Nora advance toward a new covered lane only when another
-        // teammate is already settled and able to provide supporting fire.
+        // teammate is already settled in a nearby cover position.
         if (bAdvanceRole && bHasCoverSupport)
             Score -= FMath::Min(ThreatSeparation, 1400.0f) * ForwardAdvanceBias;
         else if (bAdvanceRole && !bHasCoverSupport && ThreatSeparation < 1050.0f)
