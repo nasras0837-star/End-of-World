@@ -326,3 +326,9 @@ A required concept workflow now calls for multiple original explorations, black-
 Updated `AOWSupremeInfantry` attack resolution so melee strikes must still be within range, face Mike within a defined forward arc, and have an unobstructed visibility trace when the telegraph resolves. Mike can now evade a committed melee strike by moving out of range or behind blocking geometry; an attack that misses still triggers its resolved/miss presentation event and normal cooldown. Ranged attacks also use a shared clear-line-of-sight check at resolution. Enemy behavior pauses pursuit/attack attempts while Mike is downed or killed, avoiding repeated attacks against a recovery state that already rejects damage.
 
 This is a source-level fairness improvement only. It requires authored telegraph animations, readable attack effects, collision-channel setup, and playtesting to tune the facing arc, range, windup, and cooldown. The source has not been compiled or tested in Unreal Engine 5.4.
+
+## 2026-12-05 campaign runtime target
+
+Established a 15–20 hour target for the ten-chapter END OF WORLD campaign, aiming for approximately 17 hours 40 minutes on a typical Standard-difficulty first playthrough. Added `docs/CAMPAIGN_LENGTH_AND_PACING.md` with chapter-by-chapter time budgets, playable/storytelling balance, pacing rules, difficulty/replay expectations, and a playtest measurement plan. The target includes combat, traversal, objectives, set pieces, bosses, cinematics, and dialogue; it excludes filler and artificial boss-health padding.
+
+This is a production target, not a measured game runtime. The ten chapters are not yet playable end-to-end, and no campaign-length playtest has been performed. The 15–20 hour target must be validated with first-time players after the campaign is implemented and tested in Unreal Engine 5.4.
