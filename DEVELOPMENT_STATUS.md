@@ -969,3 +969,10 @@ This is still source-level integration with placeholder character actors. No pro
 Added a query-only collision graybox to `AOWInvasionCarrierBoss` that blocks the Visibility channel used by Mike's weapon traces. This gives the existing boss `TakeDamage` path a collision target instead of leaving the root as a non-colliding scene component. Boss damage is now ignored until the mission flow explicitly starts the encounter; starting resets health/phase state. The boss still uses its existing three-phase health and attack logic.
 
 This is not a carrier model or a finished boss fight. The box is a temporary collision target; weak-point visuals/collision, ship mesh and movement, attack projectiles/effects, reinforcement spawning, arena, cinematics, tuning, and playtesting remain outstanding. No Unreal Engine 5.4 compile/editor/gameplay test has been performed.
+
+
+## 2026-12-05 helicopter fire-support objective implementation
+
+Added `AOWHelicopterFireSupportObjective` and connected it to the Chapter 1 mission-flow framework after `ReachMarshall`. The objective requires the player to destroy every assigned `AOWSupremeAerialEnemy` aircraft before the beat completes. Aerial enemies now broadcast a native defeat event; the objective tracks required targets, ignores duplicate defeat notifications, reports remaining targets to Blueprint, and rejects an empty target list. Already-defeated assigned targets are reconciled when the run begins.
+
+This is a gameplay objective/progression implementation, not a complete helicopter vehicle sequence. The helicopter cabin, player/squad positions, flight path, aircraft placements, HUD markers, radio dialogue, animation, weapon presentation, sound/VFX, and convoy transition still require level/Blueprint authoring. No Unreal Engine 5.4 compile, editor validation, or playtest has been performed.
