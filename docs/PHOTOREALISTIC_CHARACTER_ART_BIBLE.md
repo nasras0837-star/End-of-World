@@ -39,9 +39,9 @@ Photorealism is a rendering and modeling standard, not permission to redesign es
 - **Mike Fate:** fair/light-brown European complexion, short low-cut fade, clean-shaven, rugged mature face, strong jaw; black/blue powered armor with established blue glowing accents unless a later approved visual explicitly changes them. Athletic, powerful, realistic proportions.
 - **Captain Marshall:** older white man, silver hair and full silver beard, weathered authoritative face; black armor with gold accents, three-star insignia, and headset. Age must remain visible and believable.
 - **Andre Johnson:** muscular Black man, red-accent armor; powerful but anatomically credible frontline build.
-- **Marcello Sanchez:** Dominican man, rugged features and almond-shaped dark eyes, gold-accent armor; athletic, observant, natural facial asymmetry.
+- **Marcello Sanchez:** Dominican Latino man; his appearance must read as Dominican/Latino and must not be depicted as a Black character. Use a natural medium warm/tan complexion, rugged masculine features, almond-shaped dark eyes, dark hair, and facial hair consistent with the approved reference. Gold-accent armor; athletic, observant, natural facial asymmetry. Avoid caricature or stereotyped features.
 - **Hank Wilson:** bald white man, thick goatee, broad rugged build, green-accent armor; blue eyes as previously requested, with believable proportions and skin detail.
-- **Sofia Bella:** white woman with platinum-blonde appearance, purple-accent armor; athletic, agile, realistic facial structure and natural hair.
+- **Sofia Bella:** white woman with a very short, closely cropped platinum-blonde buzz cut, matching the hairstyle direction in the supplied poster and the user's Amber Rose reference. Her hair must remain short in every view and asset; do not revert to long hair. Purple-accent armor; athletic, agile, realistic facial structure.
 - **Nora:** preserve her established very pale skin, dark-blue hair, athletic/muscular physique, glowing red eyes, and dark armor with red accents. She is humanoid and striking, not a stylized fantasy creature.
 
 ### CHAOS and Supreme leadership
@@ -60,6 +60,17 @@ Photorealism is a rendering and modeling standard, not permission to redesign es
 - **Todd Lightfield:** credible foremost scientist and public communicator. Natural age, skin, hair, wardrobe, and restrained physical behavior. His public presentation must not make him look sinister or reveal his private secrets.
 - **Civilians and military personnel:** diverse but individually believable people with practical clothing, natural movement, and realistic reactions to danger.
 - **GENESIS:** when represented by a physical machine or interface, use precise, sophisticated, credible engineering and restrained visual language. Its intelligence is conveyed through behavior, timing, and communication—not a cartoon face or villainous visual cues.
+
+## Supplied LETHAL / CHAOS ensemble poster — visual reference
+
+The user-supplied ensemble poster is a **mood, composition, and presentation reference**, not a replacement for canon or a final production character sheet.
+
+- Carry forward its cinematic ensemble scale, layered character staging, strong readable silhouettes, dramatic contrast, energetic blue/red environmental lighting, and premium science-fiction military-poster impact.
+- Keep principal human characters visually distinct and photorealistic. Their faces, complexions, hairstyles, armor colors, and established identities must follow the character-specific specifications in this bible—not any conflicting depiction in the poster.
+- In particular, Marcello Sanchez remains Dominican Latino (not a Black character), and Sofia Bella retains her very short platinum-blonde buzz cut.
+- Preserve the official names: Mike Fate, Captain Marshall, Andre Johnson, Marcello Sanchez, Sofia Bella, and the established CHAOS names. The poster's alternate surnames and the “END OF WORLD: INVASION” subtitle are not canon. The official game title is **END OF WORLD**.
+- The poster's exaggerated armor spikes, glowing effects, and comic-book intensity must be translated into grounded, physically plausible materials and lighting rather than copied literally.
+- Use the poster as a guide for promotional group composition only. Individual model turnarounds, facial references, costume sheets, and in-game assets still require separate production approval.
 
 ## Character animation and performance
 
