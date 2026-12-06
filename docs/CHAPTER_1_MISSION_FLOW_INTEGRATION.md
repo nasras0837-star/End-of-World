@@ -92,3 +92,8 @@ If an actor spawn fails or a marker cannot be resolved at runtime, the encounter
 ## Autonomous LETHAL target selection update
 
 LETHAL squad members now score valid Supreme infantry targets instead of always selecting the nearest enemy. Target priority considers proximity to Mike, proximity to the squad member, whether the enemy is telegraphing an attack, and whether the enemy is already badly wounded. Role preferences create differentiated support behavior: Andre leans toward melee attackers and Bulwarks; Marcello and Sofia prioritize ranged suppressors and flankers; Hank favors ranged suppressors and Bulwarks; Nora favors flankers. This is autonomous AI behavior and requires no player command or tactical-order input. Squad members retain their current valid target until it is defeated or invalid, avoiding rapid target swapping. The score is a first-pass heuristic and needs encounter playtesting for balance.
+
+
+## Autonomous LETHAL combat positioning update
+
+When engaging a valid target, squad members now move toward role-specific firing positions distributed around the target rather than converging on the same point. Andre prefers close breacher spacing; Marcello and Sofia hold longer precision lanes; Hank, Marshall and Nora use intermediate support distances. Each member's stable role slot rotates around the Mike-to-target direction, helping the squad spread across distinct approach angles. Members stop and fire once they reach their position tolerance and clear their fire timer while repositioning. The desired radius is clamped by each member's effective combat range. This is a first-pass positional heuristic: it relies on navigable floor space and still needs NavMesh, line-of-sight, cover and live encounter tuning.
