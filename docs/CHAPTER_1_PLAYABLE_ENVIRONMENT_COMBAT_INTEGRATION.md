@@ -77,3 +77,15 @@ Turn the existing Chapter 1 foundation into a connected, playable vertical slice
 ## Current status
 
 The repository contains reusable C++ foundations for player movement/combat state, squad revive, campaign saving, Chapter 1 beat sequencing, modular city placement and staged destruction. These systems still require Blueprint/content wiring and an actual Unreal Engine 5.4 project session. The city generator is a layout helper, not a finished city map. No complete Chapter 1 level, final city art kit, finished enemy AI encounter, interactive helicopter/convoy sequence or carrier boss is claimed as implemented or tested. Unreal Engine 5.4 is not available in the current environment, so no editor, compile, gameplay or packaged-build test has been performed.
+
+
+## Chapter 1 combat arena greybox generator
+
+A new `AOWChapterOneCombatArena` actor creates a fast iteration blockout:
+- Three staggered combat lanes with nine cover blocks and two low crossing barriers.
+- Optional elevated flank platform and ramp blockouts.
+- Front, rear and elevated approach arrow markers.
+- Rescue-zone and defense-line objective markers.
+- Editable arena dimensions, cover height/thickness and route toggles.
+
+Place the actor in a Chapter 1 test map and tune its dimensions against the player capsule and camera. Build navigation after the geometry is generated. The arrow markers are designer references; copy their transforms into encounter spawn entries or create authored spawn actors. No automatic director binding, objective logic, destructible cover, final art, or playability is claimed yet.
