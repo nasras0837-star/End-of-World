@@ -12,7 +12,7 @@ Mike's upgrades should change how the player approaches combat, not simply infla
 - Each level gained grants one skill point.
 - Every skill currently costs one point.
 - Each specialization has two launch skills: one available from Level 2 and one from Level 5.
-- The player can change specialization through the class-selection API. The intended player-facing restriction is a safehouse/briefing point; the Blueprint/UI must enforce that restriction. Unlocked skills are retained when switching classes, but only the selected class's skills can be equipped and activated.
+- The player can change specialization only while the class-selection station is enabled. The safehouse/briefing Blueprint calls `SetClassSelectionAvailable(true)` while Mike is at the station and disables it on exit. `SelectClass` rejects changes outside that window. Unlocked skills are retained when switching classes, incompatible equipped skills are cleared, and only the selected class's skills can be equipped and activated. Passive class bonuses are active only while their specialization is selected.
 - Four active skill slots are available. Passive skills take effect when unlocked and do not need an active slot.
 - XP is granted by completed Chapter 1 mission stages using each stage's editable ExperienceReward (default 100 XP). Optional objectives and other campaign chapters can grant XP by calling AOWPlayerCharacter::AwardCampaignXP with a meaningful reason ID.
 
