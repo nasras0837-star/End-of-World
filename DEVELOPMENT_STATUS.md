@@ -512,3 +512,12 @@ Connected `AOWChapterOneCombatArena` to `AOWEncounterDirector`:
 - The director broadcasts `OnEncounterSquadOpportunity` with the current wave's configured squad opportunity so a level Blueprint can trigger authored suppression, flank, breach, precision-mark, rescue or defense behavior.
 
 This is a real source-level connection, but not automatic squad AI: the level/Blueprint must assign the arena reference and marker names, author wave data, and implement the squad event response. Existing `AOWMissionObjectiveTrigger` and `AOWCoverPoint` actors are available as manual level-placement foundations; the arena generator does not yet auto-place or bind them. No Unreal compile, editor, navmesh, or playtest has been run.
+
+
+## 2026-12-05 original score direction
+
+Added `docs/ORIGINAL_SCORE_AND_INTERACTIVE_MUSIC_DIRECTION.md` and linked it from the audio production bible. The soundtrack direction is an original cinematic military science-fiction score with powerful orchestra, aggressive percussion, hybrid electronic/alien textures, a memorable LETHAL motif, distinct Supreme/CHAOS identities, chapter-specific and boss themes, and adaptive music states that respond to combat escalation, reinforcements, squad danger, objectives and victories.
+
+Chapter 1's planned cue slate covers the ordinary city, Todd's hopeful GENESIS reveal, the three-year progress montage, invasion arrival, first firefight, civilian rescue, LETHAL assembly, defense, helicopter combat, convoy, carrier reveal, boss phases and aftermath. The opening GENESIS music must remain optimistic and must not foreshadow betrayal or the later android storyline.
+
+**Status:** design specification committed only. No music has been composed, recorded, licensed, imported, or integrated. No Unreal Engine 5.4 audio build or listening test has occurred.
