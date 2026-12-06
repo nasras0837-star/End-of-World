@@ -19,6 +19,28 @@ AOWSupremeInfantry::AOWSupremeInfantry()
 void AOWSupremeInfantry::BeginPlay()
 {
     Super::BeginPlay();
+    // Give each archetype a distinct combat rhythm before its first engagement.
+    if (CombatRole == EOWSupremeCombatRole::Flanker)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = 430.0f;
+        AttackRange = FMath::Max(AttackRange, 220.0f);
+        AttackWindup = FMath::Min(AttackWindup, 0.4f);
+        AttackCooldown = FMath::Min(AttackCooldown, 1.35f);
+    }
+    else if (CombatRole == EOWSupremeCombatRole::Bulwark)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = 205.0f;
+        MaxHealth = FMath::Max(MaxHealth, 190.0f);
+        AttackDamage = FMath::Max(AttackDamage, 24.0f);
+        AttackRange = FMath::Max(AttackRange, 205.0f);
+        AttackWindup = FMath::Max(AttackWindup, 1.0f);
+        AttackCooldown = FMath::Max(AttackCooldown, 2.2f);
+    }
+    else if (CombatRole == EOWSupremeCombatRole::RangedSuppressor)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = 280.0f;
+    }
+
     CurrentHealth = MaxHealth;
     GetWorldTimerManager().SetTimer(
         BehaviorTimer, this, &AOWSupremeInfantry::UpdateCombatBehavior, 0.3f, true);
@@ -65,9 +87,27 @@ void AOWSupremeInfantry::UpdateCombatBehavior()
     }
 
     const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor;
-    const float DesiredRange = bRanged ? PreferredCombatRange : AttackRange * 0.8f;
     if (AAIController* AI = Cast<AAIController>(GetController()))
     {
+        if (CombatRole == EOWSupremeCombatRole::Flanker)
+        {
+            if (Distance <= AttackRange)
+            {
+                AI->StopMovement();
+                TryAttackPlayer();
+            }
+            else
+            {
+                const FVector ToPlayer = (Player->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
+                const FVector Side = FVector::CrossProduct(FVector::UpVector, ToPlayer).GetSafeNormal();
+                const float SideSign = (GetUniqueID() % 2 == 0) ? 1.0f : -1.0f;
+                const FVector FlankPoint = Player->GetActorLocation() + Side * (150.0f * SideSign);
+                AI->MoveToLocation(FlankPoint, 55.0f, true, true, true, false, nullptr, true);
+            }
+            return;
+        }
+
+        const float DesiredRange = bRanged ? PreferredCombatRange : AttackRange * 0.8f;
         if (Distance > DesiredRange)
         {
             AI->MoveToActor(Player, DesiredRange * 0.8f);
@@ -149,7 +189,7 @@ void AOWSupremeInfantry::ResolveAttack()
         const bool bHasClearLine = GetWorld()->LineTraceSingleByChannel(
             Hit, Start, End, ECC_Visibility, Params) && Hit.GetActor() == Player;
 
-        if (CombatRole == EOWSupremeCombatRole::MeleeAssault)
+        if (CombatRole != EOWSupremeCombatRole::RangedSuppressor)
         {
             // Melee must still be in range, facing Mike, and unobstructed when the
             // telegraphed strike resolves. Moving or dodging can beat the attack.
