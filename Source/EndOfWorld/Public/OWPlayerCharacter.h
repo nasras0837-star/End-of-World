@@ -90,7 +90,9 @@ public:
 
     UFUNCTION(BlueprintCallable, Category="Campaign|Save")
     void RestoreCampaignState(float SavedHealth, const TArray<EOWWeaponType>& SavedWeapons,
-        EOWWeaponType SavedActiveWeapon);
+        EOWWeaponType SavedActiveWeapon, int32 SavedLevel, int32 SavedXP, int32 SavedSkillPoints,
+        EOWPlayerClass SavedClass, const TArray<EOWPlayerSkill>& SavedSkills,
+        const TArray<EOWPlayerSkill>& SavedEquippedSkills);
 
 protected:
     virtual void BeginPlay() override;
