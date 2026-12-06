@@ -30,6 +30,12 @@ enum class EOWSquadCommand : uint8
  * Blueprint with a mesh, animation, navigation, and a configured combat role.
  * Weapon presentation and authored animations are Blueprint responsibilities.
  */
+UENUM(BlueprintType)
+enum class EOWSquadTacticalOrder : uint8
+{
+    None, Suppress, Flank, Breach, PrecisionMark, Rescue, Defend
+};
+
 UCLASS()
 class ENDOFWORLD_API AOWLethalSquadMember : public ACharacter
 {
@@ -43,6 +49,16 @@ public:
 
     UFUNCTION(BlueprintCallable, Category="LETHAL|Squad")
     void SetRole(EOWLethalRole NewRole);
+
+    /** Applies a temporary encounter order. Position orders use the supplied world location. */
+    UFUNCTION(BlueprintCallable, Category="LETHAL|Squad|Tactics")
+    void SetTacticalOrder(EOWSquadTacticalOrder NewOrder, AActor* NewTarget = nullptr, FVector WorldPosition = FVector::ZeroVector);
+
+    UFUNCTION(BlueprintCallable, Category="LETHAL|Squad|Tactics")
+    void ClearTacticalOrder();
+
+    UFUNCTION(BlueprintPure, Category="LETHAL|Squad|Tactics")
+    EOWSquadTacticalOrder GetTacticalOrder() const { return TacticalOrder; }
 
     UFUNCTION(BlueprintPure, Category="LETHAL|Squad")
     EOWLethalRole GetRole() const { return SquadRole; }
@@ -95,6 +111,15 @@ private:
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> ExplicitTarget;
+
+    UPROPERTY(Transient)
+    TObjectPtr<AActor> TacticalTarget;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad|Tactics", meta=(AllowPrivateAccess="true"))
+    EOWSquadTacticalOrder TacticalOrder = EOWSquadTacticalOrder::None;
+
+    FVector TacticalWorldPosition = FVector::ZeroVector;
+    bool bHasTacticalWorldPosition = false;
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> CurrentTarget;
