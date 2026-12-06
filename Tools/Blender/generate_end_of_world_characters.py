@@ -146,13 +146,15 @@ def make(entry):
         for fi,fx in enumerate((-.022,-.007,.008,.022)):
             finger_x=hx+fx*s
             finger_len=(.052,.061,.058,.047)[fi]*H/1.8
-            uv(name+"_Knuckle_"+suf+"_"+str(fi),(finger_x,-.031*s,hz-.027*s),(.009*s,.009*s,.010*s),skin,"hand."+suf,P)
-            rod(name+"_Finger_"+suf+"_"+str(fi),(finger_x,-.031*s,hz-.025*s),(finger_x+side*fx*.12,-.034*s,hz-.025*s-finger_len),.0085*s,skin,"hand."+suf,P,.0048*s)
-            uv(name+"_Fingertip_"+suf+"_"+str(fi),(finger_x+side*fx*.12,-.034*s,hz-.025*s-finger_len),(.0055*s,.006*s,.007*s),skin,"hand."+suf,P)
+            finger_bone="finger_"+str(fi)+"."+suf
+            finger_end=(finger_x+side*fx*.12,-.034*s,hz-.025*s-finger_len)
+            uv(name+"_Knuckle_"+suf+"_"+str(fi),(finger_x,-.031*s,hz-.027*s),(.009*s,.009*s,.010*s),skin,finger_bone,P)
+            rod(name+"_Finger_"+suf+"_"+str(fi),(finger_x,-.031*s,hz-.025*s),finger_end,.0085*s,skin,finger_bone,P,.0048*s)
+            uv(name+"_Fingertip_"+suf+"_"+str(fi),finger_end,(.0055*s,.006*s,.007*s),skin,finger_bone,P)
         thumb_start=(hx-side*.027*s,-.018*s,hz+.004*s)
         thumb_end=(hx-side*.061*s,-.035*s,hz-.035*s)
-        rod(name+"_Thumb_"+suf,thumb_start,thumb_end,.012*s,skin,"hand."+suf,P,.006*s)
-        uv(name+"_ThumbTip_"+suf,thumb_end,(.007*s,.007*s,.008*s),skin,"hand."+suf,P)
+        rod(name+"_Thumb_"+suf,thumb_start,thumb_end,.012*s,skin,"thumb."+suf,P,.006*s)
+        uv(name+"_ThumbTip_"+suf,thumb_end,(.007*s,.007*s,.008*s),skin,"thumb."+suf,P)
         lx=side*.09*b*s
         uv(name+"_Thigh",(lx,0,.39*H),(.085*b*s,.095*s,.16*s),skin,"thigh."+suf,P)
         uv(name+"_Knee",(lx,-.004*s,.27*H),(.065*s,.07*s,.065*s),skin,"calf."+suf,P)
@@ -239,6 +241,14 @@ def make(entry):
         bones["upperarm."+side]=((x,0,shoulder),(sign*(sw+.02*s),0,.56*H),"chest")
         bones["forearm."+side]=((sign*(sw+.02*s),0,.56*H),(sign*(sw+.04*s),0,.43*H),"upperarm."+side)
         bones["hand."+side]=((sign*(sw+.04*s),0,.43*H),(sign*(sw+.04*s),0,.39*H),"forearm."+side)
+        for fi,fx in enumerate((-.022,-.007,.008,.022)):
+            finger_x=sign*(sw+.04*s)+fx*s
+            finger_z=.415*H-.025*s
+            finger_len=(.052,.061,.058,.047)[fi]*H/1.8
+            bones["finger_"+str(fi)+"."+side]=((finger_x, -.031*s, finger_z),(finger_x+sign*fx*.12, -.034*s, finger_z-finger_len),"hand."+side)
+        thumb_base=(sign*(sw+.04*s)-sign*.027*s,-.018*s,.415*H+.004*s)
+        thumb_tip=(sign*(sw+.04*s)-sign*.061*s,-.035*s,.415*H-.035*s)
+        bones["thumb."+side]=(thumb_base,thumb_tip,"hand."+side)
         lx=sign*.09*b*s
         bones["thigh."+side]=((lx,0,.52*H),(lx,0,.28*H),"pelvis")
         bones["calf."+side]=((lx,0,.28*H),(lx,0,.08*H),"thigh."+side)
