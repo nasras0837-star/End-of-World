@@ -13,7 +13,10 @@ enum class EOWSupremeCombatRole : uint8
     MeleeAssault UMETA(DisplayName="Melee Assault"),
     RangedSuppressor UMETA(DisplayName="Ranged Suppressor"),
     Flanker UMETA(DisplayName="Flanker"),
-    Bulwark UMETA(DisplayName="Bulwark")
+    Bulwark UMETA(DisplayName="Bulwark"),
+    ShockTrooper UMETA(DisplayName="Shock Trooper"),
+    Sentinel UMETA(DisplayName="Sentinel"),
+    Warden UMETA(DisplayName="Warden")
 };
 
 UCLASS()
@@ -89,6 +92,9 @@ protected:
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|AI", meta=(ClampMin="50.0"))
     float MovementGoalRefreshDistance = 180.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|AI", meta=(ClampMin="100.0"))
+    float ShockChargeSpeed = 520.0f;
 
     UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat")
     void OnAttackTelegraph();
