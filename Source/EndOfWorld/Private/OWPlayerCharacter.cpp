@@ -18,6 +18,7 @@
 AOWPlayerCharacter::AOWPlayerCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
+    UpgradeComponent = CreateDefaultSubobject<UOWPlayerUpgradeComponent>(TEXT("PlayerUpgradeComponent"));
 
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
 
@@ -48,7 +49,9 @@ AOWPlayerCharacter::AOWPlayerCharacter()
 }
 
 void AOWPlayerCharacter::RestoreCampaignState(float SavedHealth,
-    const TArray<EOWWeaponType>& SavedWeapons, EOWWeaponType SavedActiveWeapon)
+    const TArray<EOWWeaponType>& SavedWeapons, EOWWeaponType SavedActiveWeapon,
+    int32 SavedLevel, int32 SavedXP, int32 SavedSkillPoints, EOWPlayerClass SavedClass,
+    const TArray<EOWPlayerSkill>& SavedSkills, const TArray<EOWPlayerSkill>& SavedEquippedSkills)
 {
     CurrentHealth = FMath::Clamp(SavedHealth, 1.0f, MaxHealth);
     UnlockedWeapons = SavedWeapons;
@@ -71,6 +74,21 @@ void AOWPlayerCharacter::RestoreCampaignState(float SavedHealth,
     bIsReloading = false;
     bNukeThermalExecutionPending = false;
     PendingNukeThermalExecutionTarget = nullptr;
+    if (UpgradeComponent)
+        UpgradeComponent->RestoreProgress(SavedLevel, SavedXP, SavedSkillPoints,
+            SavedClass, SavedSkills, SavedEquippedSkills);
+}
+
+void AOWPlayerCharacter::ActivateUpgradeSlot(int32 Slot)
+{
+    if (UpgradeComponent)
+        UpgradeComponent->ActivateEquippedSkill(Slot);
+}
+
+void AOWPlayerCharacter::HealFromUpgrade(float Amount)
+{
+    if (Amount <= 0.0f || bIsDowned || bIsKilled) return;
+    CurrentHealth = FMath::Clamp(CurrentHealth + Amount, 0.0f, MaxHealth);
 }
 
 void AOWPlayerCharacter::Tick(float DeltaSeconds)
@@ -137,6 +155,10 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("CoverPeek", IE_Released, this, &AOWPlayerCharacter::StopCoverPeek);
     PlayerInputComponent->BindAction("Aim", IE_Pressed, this, &AOWPlayerCharacter::StartAim);
     PlayerInputComponent->BindAction("Aim", IE_Released, this, &AOWPlayerCharacter::StopAim);
+    PlayerInputComponent->BindAction("SkillAbility1", IE_Pressed, this, [this]() { ActivateUpgradeSlot(0); });
+    PlayerInputComponent->BindAction("SkillAbility2", IE_Pressed, this, [this]() { ActivateUpgradeSlot(1); });
+    PlayerInputComponent->BindAction("SkillAbility3", IE_Pressed, this, [this]() { ActivateUpgradeSlot(2); });
+    PlayerInputComponent->BindAction("SkillAbility4", IE_Pressed, this, [this]() { ActivateUpgradeSlot(3); });
 }
 
 void AOWPlayerCharacter::MoveForward(float Value)
@@ -218,7 +240,7 @@ void AOWPlayerCharacter::FireCurrentWeapon()
         {
             if (!bAnyHit) FirstImpactPoint = Hit.ImpactPoint;
             bAnyHit = true;
-            float Damage = WeaponDamage;
+            float Damage = WeaponDamage * (UpgradeComponent ? UpgradeComponent->GetWeaponDamageMultiplier() : 1.0f);
             switch (ActiveWeapon)
             {
             case EOWWeaponType::NukeThermalLaser: Damage = SecondaryWeaponDamage; break;
@@ -344,7 +366,7 @@ void AOWPlayerCharacter::Melee()
             if (IsValid(Target) && !DamagedActors.Contains(Target))
             {
                 DamagedActors.Add(Target);
-                UGameplayStatics::ApplyDamage(Target, MeleeDamage, GetController(), this,
+                UGameplayStatics::ApplyDamage(Target, MeleeDamage * (UpgradeComponent ? UpgradeComponent->GetMeleeDamageMultiplier() : 1.0f), GetController(), this,
                     UDamageType::StaticClass());
             }
         }
@@ -368,8 +390,10 @@ void AOWPlayerCharacter::TryNukeThermalBladeExecution()
     for (const FHitResult& Hit : Hits)
     {
         AOWSupremeInfantry* Enemy = Cast<AOWSupremeInfantry>(Hit.GetActor());
+        const float ExecutionThreshold = NukeThermalExecutionHealthThreshold +
+            (UpgradeComponent ? UpgradeComponent->GetExecutionThresholdBonus() : 0.0f);
         if (!IsValid(Enemy) || Enemy->IsExecutionPending() ||
-            Enemy->GetHealthFraction() > NukeThermalExecutionHealthThreshold) continue;
+            Enemy->GetHealthFraction() > ExecutionThreshold) continue;
         const FVector ToTarget = (Enemy->GetActorLocation() - GetActorLocation()).GetSafeNormal();
         if (FVector::DotProduct(Forward, ToTarget) < 0.45f) continue;
         const float Distance = FVector::DistSquared(GetActorLocation(), Enemy->GetActorLocation());
@@ -575,7 +599,9 @@ float AOWPlayerCharacter::TakeDamage(float DamageAmount, FDamageEvent const& Dam
 {
     if (bIsDowned || bIsKilled || DamageAmount <= 0.0f) return 0.0f;
 
-    const float AdjustedDamage = bIsBlocking ? DamageAmount * BlockDamageMultiplier : DamageAmount;
+    if (UpgradeComponent && UpgradeComponent->IsPhaseProtected()) return 0.0f;
+    const float ClassReduction = UpgradeComponent ? UpgradeComponent->GetDamageReduction() : 0.0f;
+    const float AdjustedDamage = (bIsBlocking ? DamageAmount * BlockDamageMultiplier : DamageAmount) * (1.0f - ClassReduction);
     const float AppliedDamage = Super::TakeDamage(AdjustedDamage, DamageEvent,
         EventInstigator, DamageCauser);
     CurrentHealth = FMath::Clamp(CurrentHealth - AppliedDamage, 0.0f, MaxHealth);
