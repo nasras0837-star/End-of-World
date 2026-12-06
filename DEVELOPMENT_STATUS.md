@@ -426,3 +426,10 @@ Added separate upper and lower eyelid arc geometry around each eye in `Tools/Ble
 Extended the procedural character generator with low-profile swept hair-lock geometry on the front/top of hair caps and tapered rear locks for long-hair variants. All added hair components are assigned to the head weight group. This is a silhouette/detail blockout and not a strand groom or final hair-card system. Refined the armor material branch with finer procedural surface noise, a stronger but restrained bump response, and a narrow noise-driven roughness variation to make the manufactured finish less uniform.
 
 **Verification and limitations:** source inspection confirms the swept and rear hair-lock generation branches and the armor roughness-ramp branch are present. These changes have not been executed in Blender, so geometry intersections, strand appearance, shader-node compatibility and rendered results are unverified. No finished groom, production PBR maps or Unreal Engine 5.4 import/visual test is claimed.
+
+
+## 2026-12-05 blood color and gore presentation canon
+
+Added `docs/GORE_AND_BLOOD_PRESENTATION_STANDARD.md`. Canon is now explicit: all biologically Supreme enemies bleed green; Mike Fate and every LETHAL member bleed red. Human civilians and other human characters also bleed red for biological consistency. Mechanical enemies and armor-only hits do not produce biological blood. The specification calls for hit-location-aware Niagara effects, controlled decals, localized damage materials, selective gore intensity, and Full/Reduced/Off accessibility settings that do not alter gameplay.
+
+**Status and limitation:** this is a design and production specification only. Blood Niagara systems, decals, character damage materials, dismemberment/finisher presentation, settings UI, and Unreal Engine integration have not yet been implemented or tested. No Unreal Engine 5.4 build, visual test, or content-rating review has been performed.
