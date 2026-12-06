@@ -60,7 +60,7 @@ Player-facing bridge:
 
 Four keyboard skill actions are bound to 1, 2, 3 and 4. Existing gamepad bindings were deliberately left unchanged to avoid collisions with melee, weapon switching, grenade, execution and sprint. A proper gamepad skill-wheel / remapping UI remains to be authored.
 
-Blueprint events provide progression changes, XP award reason, class changes, skill unlocks, activation and cooldown presentation. Use these to build the skill-tree screen, XP bar, level-up feedback, skill icons, cooldown HUD, animation montages, camera effects, sound and Niagara effects.
+Blueprint queries expose skill eligibility and required level, while events provide progression changes, XP award reason, class changes, skill unlocks, activation and cooldown presentation. Ability damage filters to Supreme, alien, war-machine, aerial and carrier hostiles (or actors explicitly tagged Hostile), and checks line of sight so squadmates/civilians are not hit by the new radial or rush attacks. Use these APIs/events to build the skill-tree screen, XP bar, level-up feedback, skill icons, cooldown HUD, animation montages, camera effects, sound and Niagara effects.
 
 ## Chapter 1 reward integration
 
