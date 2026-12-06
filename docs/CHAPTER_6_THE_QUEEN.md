@@ -27,3 +27,12 @@ Nora voluntarily joins LETHAL. Brood still holds Sofia; the rescue remains the e
 
 ## Unique combat identity
 A focused precision duel followed by dialogue-driven character development—not a generic redemption story or infantry gauntlet.
+
+## Chapter identity lock — elegant Supreme command sanctuary
+
+**Environment signature:** monumental, refined Supreme architecture: outer court, observation galleries, quiet historical spaces, command chambers and a clean central duel arena. Use precise geometry, controlled reflections, restrained energy illumination and an intentional quiet soundscape.
+
+**Enemy signature:** disciplined Supreme honor guards, coordinated formation defenders, elevated precision marksmen and mobile elite response units. Their tactics emphasize overlapping sightlines, deliberate defense and synchronized repositioning. Nora's own combat identity remains precise and technically exceptional.
+
+**Do not repeat:** no industrial clutter, biological infestation or Brood-style brute-force arena. This chapter's main combat climax is a readable precision duel, supported by disciplined defenders—not a horde or giant machine encounter.
+
