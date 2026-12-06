@@ -50,3 +50,8 @@ Record each controller, platform, result, and any focus-trap or focus-loss issue
 - Level-up banner, audio and Niagara effect trigger correctly; missing optional assets fail gracefully.
 - No level-up event is replayed by ordinary menu refresh.
 - Packaged Windows build repeats the critical checks.
+
+
+## Repository readiness constraints
+
+The current repository root contains no Content directory and no authored `.umap` test level. A successful editor-target compile would validate C++/UHT integration but would not produce a playable campaign level. `Tools/Build/Build-UE54.ps1` provides a repeatable Windows build command and optional editor launch. Use `UE54_ROOT` to point to the local Unreal Engine 5.4 installation, or pass `-EngineRoot`. The optional `-LaunchEditor` switch launches the project after a successful compile. Gameplay, viewport-resolution, UMG interaction and controller checks still require a real test map, player start, GameMode/input setup and controller hardware.
