@@ -27,3 +27,12 @@ Relay network disrupted; LETHAL gains a clearer route toward Pinnacle and learns
 
 ## Unique combat identity
 Fast ranged/close-range hybrid duel across vertical terrain. Not Brood's brawler or Nora's precision duel.
+
+## Chapter identity lock — exposed vertical relay frontier
+
+**Environment signature:** immense cliffside relay installation above a deep ravine: suspended bridges, narrow ledges, exposed platforms, relay towers, vertical shafts and enclosed signal chambers. Strong wind, distant depth, cloud movement and long vertical sightlines define the space.
+
+**Enemy signature:** mobile precision defenders, aerial interceptors, relay wardens and rapid-response units that exploit height, gaps and changing firing angles. Artemis combines precision ranged pressure, fast repositioning and close-range transitions.
+
+**Do not repeat:** do not use Brood's close-range brute formations or Nora's stationary duel structure. This chapter is about vertical traversal, exposed crossings, precision pressure and fast route-changing combat.
+
