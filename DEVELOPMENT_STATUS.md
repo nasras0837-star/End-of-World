@@ -936,3 +936,10 @@ The integrated Chapter 1 map generator now also creates a collision-enabled floo
 Added `AOWChapterOneOpeningEncounter`, a specialized encounter director that waits for Mike to enter a one-shot first-contact trigger near the end of the city-to-transit route. It resolves the Chapter 1 combat arena and spawns a staggered three-Supreme-infantry wave from the left, center and right front markers. Its inherited `OnEncounterCompletedNative` delegate is compatible with the `CityInvasion` stage in `AOWChapterOneMissionFlow`; the flow remains the progression authority. The Chapter 1 map-generation script now places this actor and validates its presence. Also corrected encounter reset cleanup to iterate the stored `ACharacter` instances using their actual base type.
 
 This is a source and editor-script integration, not a verified playable encounter. The `.umap` is not generated or committed until the script runs in Unreal Engine 5.4. Enemy presentation, navigation baking, mission-flow stage configuration, HUD/VO, squad behavior tuning and playtesting remain outstanding. No UE5.4 compile, editor execution or gameplay test has been performed.
+
+
+## 2026-12-05 Chapter 1 mission-flow wiring
+
+Removed the independent overlap trigger from `AOWChapterOneOpeningEncounter`; the mission flow is now the sole authority that starts the first Supreme wave. Added `ConfigureObjective` to the objective trigger and `ConfigureOpeningCityInvasion` to the mission flow. The latter creates the initial `CityInvasion` stage with story purpose, success/failure stakes, a 150 XP reward and automatic startup after the flow binds its delegates. Updated the graybox editor script to place and connect the campaign director, mission flow, CityInvasion objective trigger and opening encounter. The first enemy wave now starts through the mission objective path rather than a competing actor-local trigger.
+
+This still does not implement civilian rescue or LETHAL assembly. Those require authored civilians and interaction handling plus squad rally setup. No `.umap` has been generated, and no Unreal Engine 5.4 compile, editor execution or gameplay test has been performed.
