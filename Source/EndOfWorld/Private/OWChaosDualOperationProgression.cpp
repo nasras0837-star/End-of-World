@@ -16,6 +16,26 @@ namespace
     const FName FinalRoute(TEXT("FinalRoute"));
 }
 
+void AOWChaosDualOperationProgression::BeginPlay()
+{
+    Super::BeginPlay();
+    if (!IsValid(CampaignDirector)) return;
+    const TArray<FName> Completed = CampaignDirector->GetCompletedBeatIds();
+    bHelDefeated = Completed.Contains(HelDefeated);
+    bCruelDefeated = Completed.Contains(CruelDefeated);
+    if (Completed.Contains(ControlTheField))
+    {
+        HelEmittersDisabled.Add(FName(TEXT("HelEmitterOne")));
+        HelEmittersDisabled.Add(FName(TEXT("HelEmitterTwo")));
+        HelEmittersDisabled.Add(FName(TEXT("HelEmitterThree")));
+    }
+    if (Completed.Contains(BreakTheFormation))
+    {
+        DeploymentLanesDisabled.Add(FName(TEXT("DeploymentLaneNorth")));
+        DeploymentLanesDisabled.Add(FName(TEXT("DeploymentLaneSouth")));
+    }
+}
+
 AOWChaosDualOperationProgression::AOWChaosDualOperationProgression()
 {
     PrimaryActorTick.bCanEverTick = false;
