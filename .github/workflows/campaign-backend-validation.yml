@@ -25,3 +25,5 @@ jobs:
         run: python Tools/Validation/validate_campaign_backend.py
       - name: Compile-check editor and validation Python scripts
         run: python -m compileall -q Tools/Editor Tools/Validation
+      - name: Exercise Chapter 1 map-builder orchestration with editor stub
+        run: python Tools/Validation/test_chapter_one_map_builder.py
