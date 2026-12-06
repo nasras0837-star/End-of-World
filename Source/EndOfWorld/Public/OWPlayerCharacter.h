@@ -58,6 +58,11 @@ public:
     bool CompleteSquadRevive(AOWLethalSquadMember* SquadMember);
 
     UFUNCTION(BlueprintCallable, Category="Campaign|Save")
+    void NotifyAutoSaveCompleted(bool bSuccess) { OnCampaignAutoSaveCompleted(bSuccess); }
+    UFUNCTION(BlueprintImplementableEvent, Category="Campaign|Save|Auto")
+    void OnCampaignAutoSaveCompleted(bool bSuccess);
+
+    UFUNCTION(BlueprintCallable, Category="Campaign|Save")
     void RestoreCampaignState(float SavedHealth, const TArray<EOWWeaponType>& SavedWeapons,
         EOWWeaponType SavedActiveWeapon);
 
