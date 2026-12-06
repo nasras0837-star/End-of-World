@@ -52,6 +52,15 @@ bool AOWEncounterDirector::ValidateEncounter()
                 OnEncounterConfigurationInvalid(Wave.WaveId, SpawnIndex);
                 return false;
             }
+            if (!Spawn.SpawnMarkerName.IsNone())
+            {
+                FTransform MarkerTransform;
+                if (!SpawnMarkerSource || !SpawnMarkerSource->GetSpawnMarkerTransform(Spawn.SpawnMarkerName, MarkerTransform))
+                {
+                    OnEncounterConfigurationInvalid(Wave.WaveId, SpawnIndex);
+                    return false;
+                }
+            }
         }
     }
     return true;
@@ -139,7 +148,60 @@ void AOWEncounterDirector::SpawnCurrentWave()
     GetWorldTimerManager().SetTimer(PollTimer, this,
         &AOWEncounterDirector::PollEncounterCompletion,
         FMath::Max(0.1f, CompletionPollInterval), true);
+    SpawnNextEnemy();
     PollEncounterCompletion();
+}
+
+void AOWEncounterDirector::SpawnNextEnemy()
+{
+    if (!bEncounterActive || !Waves.IsValidIndex(CurrentWaveIndex) || !GetWorld()) return;
+    const FOWEncounterWave& Wave = Waves[CurrentWaveIndex];
+    if (CurrentSpawnIndex >= Wave.Spawns.Num()) return;
+    if (CountLivingEnemies() >= FMath::Max(1, MaxAliveEnemies))
+    {
+        GetWorldTimerManager().SetTimer(SpawnTimer, this, &AOWEncounterDirector::SpawnNextEnemy,
+            FMath::Max(0.1f, CompletionPollInterval), false);
+        return;
+    }
+
+    const int32 SpawnIndex = CurrentSpawnIndex++;
+    const FOWEncounterSpawn& Spawn = Wave.Spawns[SpawnIndex];
+    FTransform ResolvedTransform = Spawn.SpawnTransform;
+    if (SpawnMarkerSource && !Spawn.SpawnMarkerName.IsNone())
+    {
+        FTransform MarkerTransform;
+        if (!SpawnMarkerSource->GetSpawnMarkerTransform(Spawn.SpawnMarkerName, MarkerTransform))
+        {
+            AbortEncounter(Wave.WaveId, SpawnIndex);
+            return;
+        }
+        ResolvedTransform = MarkerTransform;
+    }
+
+    AOWSupremeInfantry* Enemy = GetWorld()->SpawnActor<AOWSupremeInfantry>(Spawn.EnemyClass, ResolvedTransform);
+    if (!IsValid(Enemy))
+    {
+        AbortEncounter(Wave.WaveId, SpawnIndex);
+        return;
+    }
+    SpawnedEnemies.Add(Enemy);
+
+    if (CurrentSpawnIndex < Wave.Spawns.Num())
+    {
+        GetWorldTimerManager().SetTimer(SpawnTimer, this, &AOWEncounterDirector::SpawnNextEnemy,
+            FMath::Max(0.0f, SpawnInterval), false);
+    }
+}
+
+void AOWEncounterDirector::AbortEncounter(FName WaveId, int32 SpawnIndex)
+{
+    GetWorldTimerManager().ClearTimer(WaveTimer);
+    GetWorldTimerManager().ClearTimer(PollTimer);
+    GetWorldTimerManager().ClearTimer(SpawnTimer);
+    GetWorldTimerManager().ClearTimer(SpawnTimer);
+    bEncounterActive = false;
+    OnEncounterSpawnFailed(WaveId, SpawnIndex);
+    OnEncounterAborted(WaveId, SpawnIndex);
 }
 
 int32 AOWEncounterDirector::CountLivingEnemies() const
@@ -154,27 +216,6 @@ void AOWEncounterDirector::PollEncounterCompletion()
 {
     if (!bEncounterActive || !Waves.IsValidIndex(CurrentWaveIndex) || !GetWorld()) return;
     const FOWEncounterWave& Wave = Waves[CurrentWaveIndex];
-
-    while (CurrentSpawnIndex < Wave.Spawns.Num() &&
-        CountLivingEnemies() < FMath::Max(1, MaxAliveEnemies))
-    {
-        const FOWEncounterSpawn& Spawn = Wave.Spawns[CurrentSpawnIndex++];
-        // StartEncounter validates every spawn entry before the first wave begins.
-        // A named arena marker overrides the fallback authored transform.
-        // Telegraph events must make the approach readable before actors spawn.
-        FTransform ResolvedTransform = Spawn.SpawnTransform;
-        if (SpawnMarkerSource && !Spawn.SpawnMarkerName.IsNone())
-        {
-            FTransform MarkerTransform;
-            if (SpawnMarkerSource->GetSpawnMarkerTransform(Spawn.SpawnMarkerName, MarkerTransform))
-            {
-                ResolvedTransform = MarkerTransform;
-            }
-        }
-        AOWSupremeInfantry* Enemy = GetWorld()->SpawnActor<AOWSupremeInfantry>(
-            Spawn.EnemyClass, ResolvedTransform);
-        if (IsValid(Enemy)) SpawnedEnemies.Add(Enemy);
-    }
 
     if (CurrentSpawnIndex >= Wave.Spawns.Num() && CountLivingEnemies() == 0)
     {
