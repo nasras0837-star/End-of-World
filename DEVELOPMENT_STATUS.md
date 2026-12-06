@@ -803,3 +803,12 @@ This is graybox-generation source, not a finished or editor-placed level. The re
 Added docs/STORY_DRIVEN_OBJECTIVE_DESIGN_BIBLE.md with a five-question approval test for every objective, objective categories and presentation rules, causal mission objective chains for all ten chapters, meaningful optional-task consequences, a reusable objective data contract, anti-padding gates and canon safeguards. Expanded Chapter 1's plan with an explicit purpose and success consequence for every objective, and linked the bible from the campaign index.
 
 This is campaign design documentation, not implementation of all objectives. Existing mission-flow stages provide progression hooks, but actual success conditions, world-state changes, dialogue, optional branches, save/resume behavior and objective presentation still require authored gameplay and playtesting. Chapter 1 remains the first implementation priority. No Unreal Engine 5.4 compile or playtest is claimed.
+
+
+## 2026-12-05 Chapter 1 story-purpose runtime handoff
+
+Extended FOWChapterOneMissionStage with required ObjectiveText, StoryPurpose, SuccessConsequence and FailureConsequence narrative fields. StartChapterOne now rejects any stage missing these fields, preventing the Chapter 1 progression flow from starting with placeholder/unmotivated objectives. Added OnMissionStageStartedWithContext for objective/reason/stakes presentation and OnMissionStageWorldStateChangeRequested after a stage's actual completion condition and campaign beat are accepted. The legacy OnMissionStageStarted event remains for existing Blueprint compatibility.
+
+The consequence hook is a deliberate Blueprint authoring handoff: level logic must implement the actual visible state change (evacuation route opens, survivors move, enemy deployment stops, convoy progresses, etc.). It does not automatically perform those changes. The Chapter 1 mission-flow integration guide now documents required fields, event wiring, and per-beat consequence examples.
+
+No UE5.4 compile, UHT validation, Blueprint wiring, level test or gameplay playtest has been performed. Existing placed/Blueprint-configured stage arrays must be populated with the new narrative fields before StartChapterOne will succeed.
