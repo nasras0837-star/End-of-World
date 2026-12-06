@@ -20,6 +20,7 @@ The campaign is designed as one connected 15–20 hour single-player story, with
 3. [Chapter 3 — War Machine](CHAPTER_3_WAR_MACHINE.md)
    - [Chapter 3 War Machine boss progression integration](CHAPTER_3_WAR_MACHINE_PROGRESS_INTEGRATION.md)
 4. [Chapter 4 — The Dreadnought](CHAPTER_4_THE_DREADNOUGHT.md)
+   - [Chapter 4 deployment-grid objective](CHAPTER_4_DREADNOUGHT_GRID_OBJECTIVE.md)
 5. [Chapter 5 — The Abomination](CHAPTER_5_THE_ABOMINATION.md)
 6. [Chapter 6 — The Queen](CHAPTER_6_THE_QUEEN.md)
 7. [Chapter 7 — The Brute](CHAPTER_7_THE_BRUTE.md)
