@@ -56,9 +56,10 @@ void AOWLethalSquadMember::SetTacticalOrder(EOWSquadTacticalOrder NewOrder, AAct
 {
     TacticalOrder = NewOrder;
     TacticalTarget = NewTarget;
+    bTacticalInteractionReported = false;
     TacticalWorldPosition = WorldPosition;
     bHasTacticalWorldPosition = (NewOrder == EOWSquadTacticalOrder::Defend);
-    if (NewOrder == EOWSquadTacticalOrder::PrecisionMark && IsValidCombatTarget(NewTarget))
+    if ((NewOrder == EOWSquadTacticalOrder::PrecisionMark || NewOrder == EOWSquadTacticalOrder::Suppress) && IsValidCombatTarget(NewTarget))
     {
         CurrentTarget = NewTarget;
     }
@@ -70,6 +71,7 @@ void AOWLethalSquadMember::ClearTacticalOrder()
     TacticalOrder = EOWSquadTacticalOrder::None;
     TacticalTarget = nullptr;
     bHasTacticalWorldPosition = false;
+    bTacticalInteractionReported = false;
 }
 
 void AOWLethalSquadMember::SetSquadCommand(EOWSquadCommand NewCommand, AActor* NewTarget)
@@ -148,7 +150,11 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
         else
         {
             StopSquadMovement(AI);
-            OnSquadTacticalInteractionReached(TacticalOrder, TacticalTarget);
+            if (!bTacticalInteractionReported)
+            {
+                bTacticalInteractionReported = true;
+                OnSquadTacticalInteractionReached(TacticalOrder, TacticalTarget);
+            }
         }
         return;
     }
