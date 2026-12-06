@@ -4,6 +4,8 @@
 #include "OWCampaignSaveGame.h"
 #include "OWPlayerCharacter.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
+#include "OWCampaignDirector.h"
 #include "TimerManager.h"
 
 const FString UOWCampaignSaveSubsystem::SaveSlotName = TEXT("END_OF_WORLD_CAMPAIGN");
@@ -60,6 +62,30 @@ bool UOWCampaignSaveSubsystem::LoadLatestCheckpoint(AOWPlayerCharacter* Player,
         SaveObject->CheckpointId.IsNone() || SaveObject->ChapterIndex < 1 ||
         SaveObject->ChapterIndex > 10)
         return false;
+
+    // Restore the campaign director before mutating the player. A present director
+    // must accept the saved next beat; otherwise reject the checkpoint as inconsistent.
+    bool bFoundCampaignDirector = false;
+    if (UWorld* World = GetWorld())
+    {
+        for (TActorIterator<AOWCampaignDirector> It(World); It; ++It)
+        {
+            bFoundCampaignDirector = true;
+            if (!It->RestoreProgress(SaveObject->ChapterIndex, SaveObject->CheckpointId,
+                SaveObject->CompletedObjectives))
+            {
+                UE_LOG(LogTemp, Error,
+                    TEXT("Campaign checkpoint rejected: saved progression does not match the campaign director."));
+                return false;
+            }
+            break;
+        }
+    }
+    if (!bFoundCampaignDirector)
+    {
+        UE_LOG(LogTemp, Warning,
+            TEXT("Checkpoint loaded without a placed CampaignDirector; progression must be restored when the campaign map initializes."));
+    }
 
     Player->SetActorLocationAndRotation(
         SaveObject->PlayerTransform.GetLocation(),
