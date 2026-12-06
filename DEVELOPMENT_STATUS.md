@@ -1178,3 +1178,15 @@ Added `AOWOblivionCampaignProgression`:
 - Preserves Todd's secrecy and the post-Part-3 timing of GENESIS's betrayal/android plot.
 
 These are progression/state gates, not finished boss AI, attack patterns, levels, VFX, cinematics, dialogue or assets. No UE5.4 compile/UHT/editor/boss/ending test.
+
+
+## 2026-12-05 Chapter 10 approach-gate completion
+
+Extended `AOWOblivionCampaignProgression` to cover the previously unhandled approach beats:
+- `FinalOperation` starts through `ConfirmFinalOperationStarted`.
+- `BreakCommandRing` requires three unique nodes: north, south and core.
+- `TheCitadel` requires the command ring to be breached.
+- The Oblivion encounter cannot start until the citadel-arrival beat is accepted.
+- Added Blueprint presentation hooks for the final operation, command-ring breach, citadel arrival and boss activation.
+
+These hooks require level/Blueprint implementation and actual gameplay triggers. No UE5.4 compile/UHT/editor or playtest.
