@@ -22,6 +22,22 @@ namespace
     }
 }
 
+void AOWNoraAllianceProgression::BeginPlay()
+{
+    Super::BeginPlay();
+    if (!IsValid(CampaignDirector)) return;
+    const TArray<FName> Completed = CampaignDirector->GetCompletedBeatIds();
+    bNoraDefeated = Completed.Contains(NoraTheQueenBeat);
+    bNoraCaptured = Completed.Contains(TurningPointBeat);
+    bNoraAllied = Completed.Contains(VoluntaryChoiceBeat);
+    bNoraIntegrated = Completed.Contains(NewFormationBeat);
+    if (Completed.Contains(ConversationsBeat))
+    {
+        for (const FName Milestone : RequiredConversationMilestones())
+            CompletedConversationMilestones.Add(Milestone);
+    }
+}
+
 AOWNoraAllianceProgression::AOWNoraAllianceProgression()
 {
     PrimaryActorTick.bCanEverTick = false;
