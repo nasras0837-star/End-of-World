@@ -1,7 +1,8 @@
 #include "OWEncounterDirector.h"
 
 #include "Engine/World.h"
-#include "OWSupremeInfantry.h"\n#include "OWChapterOneCombatArena.h"
+#include "OWSupremeInfantry.h"
+#include "OWChapterOneCombatArena.h"
 #include "TimerManager.h"
 
 AOWEncounterDirector::AOWEncounterDirector()
@@ -97,7 +98,9 @@ void AOWEncounterDirector::SpawnCurrentWave()
 {
     if (!bEncounterActive || !Waves.IsValidIndex(CurrentWaveIndex) || !GetWorld()) return;
     CurrentSpawnIndex = 0;
-    OnEncounterWaveStarted(Waves[CurrentWaveIndex].WaveId, CurrentWaveIndex);\n    OnEncounterSquadOpportunity(Waves[CurrentWaveIndex].WaveId,\n        Waves[CurrentWaveIndex].SquadOpportunity);
+    OnEncounterWaveStarted(Waves[CurrentWaveIndex].WaveId, CurrentWaveIndex);
+    OnEncounterSquadOpportunity(Waves[CurrentWaveIndex].WaveId,
+        Waves[CurrentWaveIndex].SquadOpportunity);
     GetWorldTimerManager().SetTimer(PollTimer, this,
         &AOWEncounterDirector::PollEncounterCompletion,
         FMath::Max(0.1f, CompletionPollInterval), true);
@@ -123,10 +126,19 @@ void AOWEncounterDirector::PollEncounterCompletion()
         const FOWEncounterSpawn& Spawn = Wave.Spawns[CurrentSpawnIndex++];
         if (!Spawn.EnemyClass) continue;
 
-        // Spawn transforms are authored by the encounter designer. Blueprint telegraph
-        // events must make the approach readable before these actors enter the fight.
+        // A named arena marker overrides the fallback authored transform.
+        // Telegraph events must make the approach readable before actors spawn.
+        FTransform ResolvedTransform = Spawn.SpawnTransform;
+        if (SpawnMarkerSource && !Spawn.SpawnMarkerName.IsNone())
+        {
+            FTransform MarkerTransform;
+            if (SpawnMarkerSource->GetSpawnMarkerTransform(Spawn.SpawnMarkerName, MarkerTransform))
+            {
+                ResolvedTransform = MarkerTransform;
+            }
+        }
         AOWSupremeInfantry* Enemy = GetWorld()->SpawnActor<AOWSupremeInfantry>(
-            Spawn.EnemyClass, Spawn.SpawnTransform);
+            Spawn.EnemyClass, ResolvedTransform);
         if (IsValid(Enemy)) SpawnedEnemies.Add(Enemy);
     }
 
