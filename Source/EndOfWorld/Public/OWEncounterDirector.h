@@ -4,7 +4,7 @@
 #include "GameFramework/Actor.h"
 #include "OWEncounterDirector.generated.h"
 
-class AOWSupremeInfantry;
+class AOWSupremeInfantry;\nclass AOWChapterOneCombatArena;
 
 UENUM(BlueprintType)
 enum class EOWEncounterArena : uint8
@@ -51,7 +51,7 @@ struct FOWEncounterSpawn
     TSubclassOf<AOWSupremeInfantry> EnemyClass;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Encounter")
-    FTransform SpawnTransform = FTransform::Identity;
+    FTransform SpawnTransform = FTransform::Identity;\n\n    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Encounter|Spawn")\n    FName SpawnMarkerName = NAME_None;
 };
 
 USTRUCT(BlueprintType)
