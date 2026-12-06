@@ -1163,3 +1163,18 @@ Added `AOWArtemisRelayObjective`:
 - Provides Blueprint presentation hooks for the distinct spaces and route mechanics.
 
 The cliffside map, traversal platforms, Artemis duel and relay-collapse set piece remain to be authored and tested. No UE5.4 compile/UHT/editor/traversal test.
+
+
+## 2026-12-05 Chapter 9 dual operations and Chapter 10 finale progression
+
+Added `AOWChaosDualOperationProgression`:
+- Tracks three Hel restraint emitters, Hel's boss encounter/defeat, the regroup, entry to Cruel's separate execution yard, two deployment lanes, Cruel's boss encounter/defeat and final route intel.
+- Hel and Cruel remain separate operations with separate arenas and mechanics; neither is captured.
+
+Added `AOWOblivionCampaignProgression`:
+- Gates Oblivion's encounter and three distinct phases.
+- Dominion requires two control anchors; Temporal Rupture requires route stabilization and real-threat identification; The Last Command requires squad interruption, GENESIS secured and Mike's final sequence.
+- Confirms Oblivion is defeated but escapes, then gates the First One revelation and final epilogue.
+- Preserves Todd's secrecy and the post-Part-3 timing of GENESIS's betrayal/android plot.
+
+These are progression/state gates, not finished boss AI, attack patterns, levels, VFX, cinematics, dialogue or assets. No UE5.4 compile/UHT/editor/boss/ending test.
