@@ -59,3 +59,6 @@ A Blender-side validation function now runs for every generated character before
 ## Facial anatomy and skin material refinement
 
 The facial blockout adds nose wings, nostril placement guides, jaw-angle masses, brow ridges, ear tragus forms, nasolabial fold guides and philtrum guides. The skin shader adds restrained procedural roughness variation intended to support close-up surface breakup without a noisy finish. These forms are sculpting/material guides on a procedural base mesh, not final facial topology, pores, scanned skin maps or a production facial rig. Review the result in Blender under neutral and cinematic lighting before approval.
+
+
+The skin roughness node chain is part of the primary `surface=="skin"` material branch (not a separate unreachable material branch). The generator's hand comment now accurately describes dedicated first-pass finger/thumb weights. Blender execution and rendered inspection are still pending.
