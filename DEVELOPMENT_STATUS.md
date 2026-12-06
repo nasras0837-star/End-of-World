@@ -669,3 +669,10 @@ This is a reusable spawn-sequencing improvement, not a completed authored city-i
 ## 2026-12-05 LETHAL squad design clarification
 
 Confirmed player-facing squad design: LETHAL remains an autonomous AI support team accompanying Mike Fate. The player controls Mike only and does not issue tactical orders or manage squad members. Squad AI should independently follow, engage threats, reposition, revive Mike when downed, and provide nearby protection without overpowering the player's role. No tactical command wheel or player order-selection system should be built. Previously added tactical-order functions remain optional internal/authoring hooks only and are not required to be connected to the Chapter 1 encounter; future squad work should prioritize autonomous support behavior and reliable AI decision-making.
+
+
+## 2026-12-05 autonomous LETHAL threat-priority pass
+
+Added role-aware autonomous target scoring to `AOWLethalSquadMember`. Teammates now evaluate valid Supreme infantry using distance to Mike, distance to themselves, enemy attack telegraph state, and low-health finish opportunities. Role preferences differentiate support priorities: Andre favors melee attackers/Bulwarks; Marcello and Sofia favor ranged suppressors/flankers; Hank favors ranged suppressors/Bulwarks; Nora favors flankers. Current valid targets remain sticky until defeated/invalid, preventing rapid target switching. This is internal AI decision-making only; no player-issued orders, command wheel, or squad management UI is introduced.
+
+Static source checks are required; no Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay test has been run. Scoring weights and squad effectiveness need in-engine encounter tuning.
