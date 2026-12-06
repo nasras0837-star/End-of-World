@@ -19,6 +19,20 @@ void AOWHelicopterFireSupportObjective::BeginPlay()
     }
 }
 
+bool AOWHelicopterFireSupportObjective::ConfigureRequiredTargets(const TArray<AOWSupremeAerialEnemy*>& InTargets)
+{
+    if (HasActorBegunPlay() || bRunActive || bRunCompleted || InTargets.IsEmpty()) return false;
+    TSet<AOWSupremeAerialEnemy*> UniqueTargets;
+    for (AOWSupremeAerialEnemy* Target : InTargets)
+    {
+        if (!IsValid(Target) || UniqueTargets.Contains(Target)) return false;
+        UniqueTargets.Add(Target);
+    }
+    RequiredTargets.Reset();
+    for (AOWSupremeAerialEnemy* Target : InTargets) RequiredTargets.Add(Target);
+    return true;
+}
+
 bool AOWHelicopterFireSupportObjective::BeginSupportRun()
 {
     if (bRunActive || bRunCompleted || RequiredTargets.IsEmpty()) return false;
