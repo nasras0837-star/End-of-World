@@ -73,20 +73,13 @@ The director's existing reinforcement telegraph event remains the hook for warni
 
 
 
-## LETHAL encounter tactical orders
+## LETHAL squad support behavior
 
-`AOWLethalSquadMember::SetTacticalOrder` provides a direct Blueprint-callable response to the encounter director's `OnEncounterSquadOpportunity` event. The level's encounter Blueprint should translate the opportunity into orders for selected squad members:
+LETHAL is an AI-controlled support squad. The player controls Mike Fate; the player does not issue tactical commands, select squad orders, or manage individual teammates. Squad members should autonomously follow Mike, engage nearby threats, reposition to stay useful, and respond to Mike being downed by attempting a revive while the remaining members provide nearby protection. Their assistance should create openings without taking over the combat or completing encounters for the player.
 
-- `Suppress`: assign a valid Supreme infantry target; the member fires a faster, lower-damage stream to maintain pressure.
-- `Flank`: assign a valid infantry target; the member navigates to a lateral offset before engaging.
-- `Breach`: assign a valid infantry target; the member closes to short range before firing.
-- `PrecisionMark`: assign a valid infantry target; the member prioritizes it with slower, higher-damage shots.
-- `Rescue`: assign the civilian/interaction actor; the member approaches and raises `OnSquadTacticalInteractionReached` once inside interaction range. Blueprint owns the actual rescue interaction/animation and should validate the objective before completing it.
-- `Defend`: supply a world-space defense position; the member moves there and engages valid infantry inside weapon range.
-- `None`: clear the temporary tactical order and return to the normal follow/engage behavior.
+Do not build a tactical command wheel or require the player to assign Suppress, Flank, Breach, PrecisionMark, Rescue, or Defend orders. The existing tactical-order functions and encounter opportunity event are optional internal/authoring hooks only; they are not part of the intended player-facing control scheme and do not need to be wired into the Chapter 1 encounter. Rescue objectives remain driven by their own objective logic, not by player-issued squad orders.
 
-Use `ClearTacticalOrder` after the authored opportunity ends. Mike's downed/revive behavior takes priority over these temporary orders. Tactical target orders currently accept standard `AOWSupremeInfantry` enemies only; the Rescue order accepts an authored actor reference but does not itself rescue, escort, or change civilian state. Squad animation, cover selection, suppression accuracy effects on enemies, and line-of-sight-aware target prioritization remain separate production work.
-
+Future squad-AI work should focus on autonomous target selection, sensible follow spacing, threat-aware repositioning, self-preservation, revive/guard priorities, and context-sensitive teammate callouts. Keep the support behavior readable and dependable while Mike remains the primary combatant.
 
 
 ## Encounter spawn pacing and failure handling
