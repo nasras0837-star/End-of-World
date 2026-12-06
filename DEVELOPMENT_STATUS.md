@@ -906,3 +906,8 @@ Added a centered native UMG level-up banner that animates scale and opacity for 
 ## 2026-12-05 Gameplay level-up notification and focus correction
 
 Added a standalone UOWLevelUpNotificationWidget path invoked directly by AOWPlayerCharacter::AwardCampaignXP whenever one or more levels are gained, so the level-up presentation appears during ordinary gameplay even when the upgrade menu is closed. The notification supports a subclass-assigned sound and Niagara system, displays the final level reached by a multi-level award, and reuses an existing notification instance if another level-up occurs during its display. Upgrade-menu initial focus now skips disabled skill action buttons. These are source changes only; no UE5.4 compile, in-editor UMG validation, visual resolution inspection, packaged build, or controller playtest has been performed.
+
+
+## UE5.4 validation handoff
+
+Added `Tools/Build/Build-UE54.ps1` to compile the `EndOfWorldEditor` Win64 Development target using a local UE5.4 installation (`UE54_ROOT` or `-EngineRoot`), with optional editor launch. Repository inspection confirms the current root has no Content directory or authored `.umap` test level. Thus even after C++ compilation, there is not yet a playable level for resolution or controller testing. No UE5.4 executable is installed in the current development environment; no compile, editor launch, viewport inspection, packaged build or controller playtest has been performed.
