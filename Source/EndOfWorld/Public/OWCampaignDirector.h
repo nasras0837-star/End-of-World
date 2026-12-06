@@ -66,6 +66,11 @@ public:
     UFUNCTION(BlueprintCallable, Category="Campaign|Progression")
     bool StartNextChapter();
 
+    /** Restore campaign progression after a save subsystem successfully loads a checkpoint. */
+    UFUNCTION(BlueprintCallable, Category="Campaign|Progression")
+    bool RestoreProgress(int32 ChapterNumber, FName NextBeatId,
+        const TArray<FName>& InCompletedBeatIds);
+
     UFUNCTION(BlueprintPure, Category="Campaign|Progression")
     int32 GetCurrentChapterNumber() const { return CurrentChapterNumber; }
 
