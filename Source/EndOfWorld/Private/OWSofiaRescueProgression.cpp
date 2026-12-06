@@ -47,6 +47,7 @@ bool AOWSofiaRescueProgression::BeginBroodEncounterBeat()
         return false;
     }
     bBroodEncounterStarted = true;
+    OnBroodEncounterActivated.Broadcast();
     return true;
 }
 
