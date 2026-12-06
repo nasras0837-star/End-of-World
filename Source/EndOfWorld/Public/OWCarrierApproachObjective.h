@@ -18,6 +18,8 @@ public:
     UPROPERTY(BlueprintAssignable, Category="Mission|Carrier Approach")
     FOWCarrierApproachCompleted OnApproachCompleted;
 
+    UFUNCTION(BlueprintCallable, Category="Mission|Carrier Approach|Setup")
+    bool ConfigureApproach(const TArray<AActor*>& InCheckpoints, AOWEncounterDirector* InGuardEncounter);
     UFUNCTION(BlueprintCallable, Category="Mission|Carrier Approach")
     bool BeginApproach();
 
