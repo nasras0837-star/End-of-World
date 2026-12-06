@@ -1116,3 +1116,15 @@ Added `AOWDreadnoughtGridObjective` for the Dreadnought's `BreakDeploymentGrid` 
 - Blueprint events provide hooks for the three distinct sabotage spaces and presentation.
 
 This is progression logic, not the actual terminals, ship level, hazards, encounter waves or escape sequence. No Unreal Engine 5.4 compile/UHT/editor/map/playtest has been run.
+
+
+## 2026-12-05 Chapter 5 adaptive combat backend
+
+Added `AOWAbominationAdaptationDirector`:
+- Tracks repeated meaningful player strategies during Chapter 5 / `Adaptation`.
+- Default thresholds: sustained ranged fire 3, repeated melee 2, explosive pressure 2.
+- Emits distinct authored response IDs for armored approach, counter-lunge and rapid displacement.
+- Completes the exact campaign beat only after all configured strategy adaptations trigger.
+- Adaptation is a behavior change, never arbitrary invulnerability or damage immunity.
+
+Actual creature AI, behavior tree, animations, attacks, pursuit spaces, boss damage model and containment encounter remain to be authored and tested. No UE5.4 compile/UHT/editor/AI playtest.
