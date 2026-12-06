@@ -32,3 +32,7 @@ Static source review only; no UE5.4 compile/UHT/editor/boss/ending test.
 ## Checkpoint restoration
 
 On BeginPlay, final-operation, command-ring, citadel, encounter, Dominion, Temporal Rupture, Last Command, escape, revelation and epilogue state is reconstructed from completed campaign beats. The final boss sequence can resume at the saved next beat without requiring completed approach or phase gates again.
+
+## Campaign director synchronization
+
+This progression actor listens for the campaign director's `OnBeatStarted` event and rebuilds persistent state from completed beats. State reconciliation therefore also runs when a save is restored after the actor has already begun play.
