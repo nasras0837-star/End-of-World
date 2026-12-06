@@ -97,3 +97,21 @@ LETHAL squad members now score valid Supreme infantry targets instead of always 
 ## Autonomous LETHAL combat positioning update
 
 When engaging a valid target, squad members now move toward role-specific firing positions distributed around the target rather than converging on the same point. Andre prefers close breacher spacing; Marcello and Sofia hold longer precision lanes; Hank, Marshall and Nora use intermediate support distances. Each member's stable role slot rotates around the Mike-to-target direction, helping the squad spread across distinct approach angles. Members stop and fire once they reach their position tolerance and clear their fire timer while repositioning. The desired radius is clamped by each member's effective combat range. This is a first-pass positional heuristic: it relies on navigable floor space and still needs NavMesh, line-of-sight, cover and live encounter tuning.
+
+
+## Autonomous LETHAL cover selection
+
+LETHAL squad members can use designer-placed `AOWCoverPoint` actors during autonomous combat; the player does not issue cover orders. Place each cover point at a usable protected position and configure:
+
+- `CoverHalfWidth` to approximate the usable lateral width of the obstacle.
+- `bHighCover` for full-height cover (preferred slightly when scoring).
+- `GetCoverFacingVector` / actor forward direction pointing toward the expected enemy threat.
+- `PlayerOffset` to position the squad member on the protected side of the obstacle.
+- A collision-enabled obstacle that blocks the Visibility trace between the threat and the protected position.
+- A reachable NavMesh path to the protected position.
+
+At runtime, a squad member checks whether the current target has a clear Visibility trace to its position. If exposed, it evaluates nearby cover points within 1,700 Unreal units, checks threat-facing alignment and verifies that the obstacle blocks the threat-to-cover trace. The lowest-scoring available point is claimed, then the member navigates to its protected offset. A cover point is exclusive to one occupant and is released when the member leaves combat, is removed, or must prioritize reviving Mike.
+
+When settled, the member checks a lateral peek position on the side facing the threat. If that firing lane is clear, the normal weapon trace can fire from that peek offset; otherwise the member remains protected and requests the Blueprint peek presentation hook. Implement `OnSquadCoverStateChanged` for cover enter/exit animation and `OnSquadCoverPeekRequested` for authored lean/peek presentation. These hooks do not create animation assets automatically.
+
+Cover points are optional level-authored actors. If none are available, are occupied, incorrectly oriented, lack blocking geometry, or are outside the search radius, squad members fall back to their role-based combat positions. Cover navigation depends on a valid AI controller and NavMesh. This is a first-pass heuristic: no dynamic destructible-cover awareness, multi-height capsule clearance, full path-cost optimization, animation root-motion alignment, or in-editor gameplay validation is claimed.
