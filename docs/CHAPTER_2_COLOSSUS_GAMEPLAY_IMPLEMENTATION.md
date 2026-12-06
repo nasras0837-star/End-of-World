@@ -26,7 +26,7 @@
 6. The weak point opens for a short configurable window. Mike must reposition and deal damage before it closes.
 7. The loop continues with different attack patterns until the Colossus is defeated. Phase 2 and Phase 3 use separate attack families and shorter telegraphs/exposure windows. Bind the existing phase-change delegate to distinct arena destruction, route closures, new cover/safe lanes and stronger attack presentation.
 
-The C++ actor coordinates attack-cycle timing, pattern selection, telegraphs, recovery notification and weak-point windows. It does not itself animate limbs, apply area damage, spawn debris, build safe lanes, destroy arena geometry or author audiovisual effects. Those are Blueprint/level responsibilities.
+The C++ boss actor coordinates attack-cycle timing, pattern selection, telegraphs, recovery notification and weak-point windows. The separate arena phase controller listens to health-phase events and applies authored arena state changes. It does not itself animate limbs, apply area damage, spawn debris, build safe lanes, destroy arena geometry or author audiovisual effects. Those are Blueprint/level responsibilities.
 
 ## Level-authoring requirements
 
@@ -36,7 +36,7 @@ The C++ actor coordinates attack-cycle timing, pattern selection, telegraphs, re
 - Call `CompleteAttackRecovery` from the appropriate animation notify or Blueprint completion point; failing to call it intentionally leaves the boss in its attack/recovery state with no new opening.
 - Connect attack IDs to attack animations, collision windows, Niagara/audio cues and safe-zone indicators.
 - Create a weak-point material/mesh state and connect it to `OnColossusWeakPointStateChanged`.
-- Bind phase changes to arena destruction set pieces, route closures and new traversal routes. Phase 2 should visibly alter the arena and introduce the second attack family; Phase 3 should change traversal/safe zones again and use the final attack family. Keep safe lanes readable even as the pressure increases.
+- Use `AOWColossusArenaPhaseController` to bind phase changes to deterministic arena destruction set pieces, route closures and new traversal routes. Its Phase 2/3 arrays switch actor visibility/collision and trigger assigned `AOWCityDestructionSetPiece` actors. See `docs/CHAPTER_2_COLOSSUS_ARENA_PHASE_INTEGRATION.md` for level setup. Phase 2 should visibly alter the arena and introduce the second attack family; Phase 3 should change traversal/safe zones again and use the final attack family. Keep safe lanes readable even as the pressure increases.
 - Bind `OnColossusDefeated` to the campaign beat completion only after the encounter's final state is presented.
 - Add Supreme infantry sparingly as pressure, not as repeated waves.
 
