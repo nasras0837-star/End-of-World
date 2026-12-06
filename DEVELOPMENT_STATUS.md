@@ -858,3 +858,8 @@ Limitations: no class/skill-tree UI, safehouse trigger/Blueprint wiring (the C++
 ### Class selection access control clarification
 
 Added a runtime class-selection gate to `UOWPlayerUpgradeComponent`. Class changes are rejected unless a safehouse/briefing Blueprint enables `SetClassSelectionAvailable(true)`; it should disable the gate when Mike leaves the station. Changing class clears equipped skills from the previous specialization but preserves unlocked skills. Phantom's execution bonus and Survivor's damage reduction apply only while their respective class is selected. The level UI and safehouse trigger wiring remain outstanding.
+
+
+### Skill UI and friendly-fire safeguards
+
+Exposed Blueprint queries for `CanUnlockSkill` and `GetSkillRequiredLevel` so a future skill-tree UI can show eligibility without attempting an unlock. New active rush/radial skills filter targets to known Supreme, alien, ground-machine, aerial and carrier enemy classes or actors explicitly tagged `Hostile`; radial attacks also check line of sight. This prevents the upgrade abilities from intentionally damaging LETHAL or civilians. Blueprint UI/presentation and in-editor collision validation are still required.
