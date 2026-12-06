@@ -203,6 +203,36 @@ bool AOWCampaignDirector::RestoreProgress(
         return false;
     }
 
+    // A save must describe the exact completed prefix preceding NextBeatId.
+    // This prevents stale, duplicated, out-of-order or cross-chapter objective IDs
+    // from silently skipping campaign content during checkpoint restoration.
+    const int32 ExpectedCompletedCount = bRestoringCompletedChapter
+        ? Chapter.BeatIds.Num()
+        : RestoredBeatIndex;
+    if (InCompletedBeatIds.Num() != ExpectedCompletedCount)
+    {
+        UE_LOG(LogTemp, Error,
+            TEXT("Campaign checkpoint rejected: chapter %d expected %d completed beats, received %d."),
+            ChapterNumber, ExpectedCompletedCount, InCompletedBeatIds.Num());
+        return false;
+    }
+
+    TSet<FName> UniqueCompletedBeatIds;
+    for (int32 Index = 0; Index < ExpectedCompletedCount; ++Index)
+    {
+        const FName ExpectedCompletedBeat = Chapter.BeatIds[Index];
+        const FName SavedCompletedBeat = InCompletedBeatIds[Index];
+        if (SavedCompletedBeat != ExpectedCompletedBeat ||
+            UniqueCompletedBeatIds.Contains(SavedCompletedBeat))
+        {
+            UE_LOG(LogTemp, Error,
+                TEXT("Campaign checkpoint rejected: completed beat %d does not match chapter %d sequence."),
+                Index, ChapterNumber);
+            return false;
+        }
+        UniqueCompletedBeatIds.Add(SavedCompletedBeat);
+    }
+
     CurrentChapterNumber = ChapterNumber;
     CompletedBeatIds = InCompletedBeatIds;
     CurrentBeatIndex = bRestoringCompletedChapter ? Chapter.BeatIds.Num() : RestoredBeatIndex;
