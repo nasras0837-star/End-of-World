@@ -16,7 +16,7 @@ Fight through a devastated urban district, protect civilians, and reach the evac
 Bring Andre Johnson (THE TANK), Marcello Sanchez (THE HUNTER), Hank Wilson (THE MACHINE), and Sofia Bella (THE SHADOW) into the mission. Introduce squad presence, tactical callouts, and combat roles.
 
 ### 4. Hold the Line
-Defend the evacuation point against escalating Supreme infantry attacks. Introduce cover, flanking pressure, squad support, unlimited-ammunition combat, and objective defense.
+Defend the evacuation point against escalating Supreme infantry attacks. The defense objective requires 90 seconds of uncontested corridor control; registered hostiles inside the defense perimeter pause progress until LETHAL clears them. Introduce cover, flanking pressure, autonomous squad support, unlimited-ammunition combat, and objective defense. Enemy waves, escalation timing, and visible evacuation consequences must be authored and playtested.
 
 ### 5. Reach Marshall
 Push toward the military command position. Captain Marshall provides mission intelligence and directs the next operation.
