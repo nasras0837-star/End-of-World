@@ -1213,3 +1213,11 @@ Added `ConfirmSilenceFacilityEntered` and the `OnSilenceFacilityEntered` Bluepri
 ## 2026-12-05 Campaign event-driven checkpoint rehydration
 
 Hardened chapter 6, 7, 9 and 10 progression restoration: each actor now binds to `AOWCampaignDirector::OnBeatStarted` and rebuilds persistent state from the completed-beat list. This covers both initial campaign start and a later checkpoint restore, rather than relying only on actor BeginPlay timing.
+
+## 2026-12-06 Chapter 1 ten-beat mission-flow integration
+
+Extended `AOWChapterOneMissionFlow` with the missing InvasionCarrierBoss and ChapterAftermath stages. Added the aftermath cinematic handoff event, plus validated pre-play setup APIs for helicopter target arrays, convoy route/checkpoint/ambush arrays, and carrier approach checkpoints/guard encounter.
+
+Expanded `Tools/Editor/Create-ChapterOneGrayboxMap.py` to configure all ten Chapter 1 beats in order, spawn objective actors, route markers and placeholder threats, set up a distinct carrier-approach encounter arena, place the carrier boss actor, and create the final aftermath trigger. Added source-level validator checks for exact map-builder stage order and setup API presence.
+
+The map-generation script has not been executed in Unreal Editor; no `.umap` has been generated or verified. The C++ has not been compiled in UE5.4. The expanded graybox remains source/configuration only, not a playable chapter. No vehicles, production carrier mesh, animation, VO, cinematic assets, or finished HUD are included.
