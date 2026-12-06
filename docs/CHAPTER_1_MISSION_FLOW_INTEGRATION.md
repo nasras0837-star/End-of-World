@@ -63,3 +63,10 @@ The campaign director stores chapter/beat metadata through the save subsystem, b
 ## Verification status
 
 The code has received source-level inspection only. It has not been compiled with UnrealBuildTool or Unreal Header Tool, opened in Unreal Editor 5.4, validated in Blueprint, or playtested. No playable build is claimed.
+
+
+## Encounter authoring validation
+
+Before an encounter starts, `AOWEncounterDirector::ValidateEncounter` checks that the wave list is not empty, every wave has a WaveId and at least one spawn entry, every spawn has a valid Supreme infantry class, and every fallback transform is finite. Invalid configuration prevents the encounter from starting and calls the Blueprint event `OnEncounterConfigurationInvalid(WaveId, SpawnIndex)` so the level can surface an authoring error. Configure every wave and spawn entry before play; a missing class is no longer silently skipped.
+
+The director's existing reinforcement telegraph event remains the hook for warning cues. Blueprint should use each wave's threat-direction metadata and the arena marker locations to make front, rear, flank and elevated arrivals readable before the telegraph lead time expires.
