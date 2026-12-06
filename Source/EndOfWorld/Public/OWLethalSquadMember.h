@@ -151,6 +151,7 @@ private:
     TObjectPtr<AOWCoverPoint> CurrentCoverPoint;
 
     bool bCoverStateReported = false;
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="LETHAL|Squad|Assembly")
     bool bAwaitingAssembly = false;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Cover", meta=(AllowPrivateAccess="true", ClampMin="100.0"))
