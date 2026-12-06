@@ -53,6 +53,16 @@ bool AOWChaosDualOperationProgression::CompleteBeat(FName BeatId)
     return IsOnBeat(BeatId) && CampaignDirector->CompleteCurrentBeat(BeatId);
 }
 
+bool AOWChaosDualOperationProgression::ConfirmSilenceFacilityEntered()
+{
+    if (!CompleteBeat(SilenceFacility))
+    {
+        return false;
+    }
+    OnSilenceFacilityEntered();
+    return true;
+}
+
 bool AOWChaosDualOperationProgression::RegisterHelEmitterDisabled(FName EmitterId)
 {
     static const TArray<FName> Required = {
