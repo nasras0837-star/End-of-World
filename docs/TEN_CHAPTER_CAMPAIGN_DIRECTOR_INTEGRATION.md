@@ -48,6 +48,8 @@ For both actors, bind only the beat that is active when the trigger/encounter co
 ## Save integration
 When a chapter starts and when a beat completes, the director updates `UOWCampaignSaveSubsystem::SetAutoSaveProgress` with the current chapter, next beat (or chapter-complete marker), and completed beat IDs. This updates the autosave progress metadata. It does not itself write a save file immediately; the existing autosave timer or an explicit save action performs the write.
 
+After `LoadLatestCheckpoint` succeeds, pass its returned `OutChapterIndex`, `OutCheckpointId` and `OutCompletedObjectives` to `AOWCampaignDirector::RestoreProgress` when the checkpoint ID represents the director's next-beat ID. This restores the current beat and emits the corresponding chapter/beat-start event so Blueprint can reactivate the correct content. The director also recognizes its `CHAPTER_XX_COMPLETE` marker and restores a completed chapter. If a manually authored checkpoint uses a different ID, the game must map that checkpoint to the correct chapter/beat before calling `RestoreProgress`; an unrelated checkpoint ID is rejected rather than guessed.
+
 ## Important boundaries
 - The director does not create or load maps, run objective logic, drive vehicles, implement boss AI, play cinematics, or author dialogue. The encounter director can spawn configured infantry waves, and mission triggers/encounters can optionally signal campaign beat completion, but designers must still author and connect the content.
 - Blueprint/level content must bind each beat ID to real game content and call `CompleteCurrentBeat` only after the objective has genuinely succeeded.
