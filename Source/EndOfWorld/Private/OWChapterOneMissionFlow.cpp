@@ -5,6 +5,7 @@
 #include "OWInvasionCarrierBoss.h"
 #include "OWCivilianRescueObjective.h"
 #include "OWLethalAssemblyObjective.h"
+#include "OWHoldTheLineObjective.h"
 #include "OWPlayerCharacter.h"
 #include "Kismet/GameplayStatics.h"
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow() { PrimaryActorTick.bCanEverTick = false; }
@@ -21,7 +22,16 @@ void AOWChapterOneMissionFlow::BeginPlay()
         if (IsValid(Stage.Encounter)) Stage.Encounter->OnEncounterCompletedNative.AddDynamic(this, &AOWChapterOneMissionFlow::HandleEncounterCompleted);
         if (IsValid(Stage.CarrierBoss)) Stage.CarrierBoss->OnCarrierBossDefeatedNative.AddDynamic(this, &AOWChapterOneMissionFlow::HandleCarrierBossDefeated);
         if (IsValid(Stage.CivilianRescue)) Stage.CivilianRescue->OnRescueCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleCivilianRescueCompleted);
-        if (IsValid(Stage.SquadAssembly)) Stage.SquadAssembly->OnAssemblyCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted);
+    
+    if (IsValid(Stage.HoldTheLine))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.HoldTheLine->BeginDefense())
+        { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 defense stage '%s' could not start."), *Stage.BeatId.ToString()); }
+        return;
+    }
+    if (IsValid(Stage.SquadAssembly)) Stage.SquadAssembly->OnAssemblyCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted);
+        if (IsValid(Stage.HoldTheLine)) Stage.HoldTheLine->OnDefenseCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleHoldTheLineCompleted);
     }
     if (bStartAutomatically && !StartChapterOne())
     {
@@ -88,6 +98,24 @@ bool AOWChapterOneMissionFlow::ConfigureLethalAssemblyStage(AOWMissionObjectiveT
     AssemblyStage.ExperienceReward = 250;
     AssemblyStage.bCompleteOnTrigger = false;
     Stages.Add(AssemblyStage);
+    return true;
+}
+
+bool AOWChapterOneMissionFlow::ConfigureHoldTheLineStage(AOWMissionObjectiveTrigger* InTrigger, AOWHoldTheLineObjective* InDefenseObjective)
+{
+    if (!IsValid(InTrigger) || !IsValid(InDefenseObjective) || bFlowStarted || Stages.Num() != 3 ||
+        Stages[2].BeatId != FName(TEXT("LethalAssembles"))) return false;
+    FOWChapterOneMissionStage DefenseStage;
+    DefenseStage.BeatId = TEXT("HoldTheLine");
+    DefenseStage.ObjectiveTrigger = InTrigger;
+    DefenseStage.HoldTheLine = InDefenseObjective;
+    DefenseStage.ObjectiveText = FText::FromString(TEXT("Hold the evacuation corridor until the civilians can be moved"));
+    DefenseStage.StoryPurpose = FText::FromString(TEXT("Supreme troops are pressing toward the transit route and will cut off the rescued civilians unless the corridor remains secure."));
+    DefenseStage.SuccessConsequence = FText::FromString(TEXT("The immediate assault is contained long enough for the evacuation route to remain open."));
+    DefenseStage.FailureConsequence = FText::FromString(TEXT("If the perimeter is overrun, the defense clock stalls until LETHAL clears the attackers from the corridor."));
+    DefenseStage.ExperienceReward = 300;
+    DefenseStage.bCompleteOnTrigger = false;
+    Stages.Add(DefenseStage);
     return true;
 }
 
@@ -191,6 +219,13 @@ void AOWChapterOneMissionFlow::HandleEncounterCompleted()
 {
     if (bFlowStarted && bWaitingForEncounter) { bWaitingForEncounter = false; CompleteCurrentStage(); }
 }
+void AOWChapterOneMissionFlow::HandleHoldTheLineCompleted(AOWHoldTheLineObjective* CompletedObjective)
+{
+    if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
+        Stages[CurrentStageIndex].HoldTheLine == CompletedObjective)
+    { bWaitingForEncounter = false; CompleteCurrentStage(); }
+}
+
 bool AOWChapterOneMissionFlow::CompleteCurrentStage()
 {
     if (!bFlowStarted || bWaitingForEncounter || !bStageTriggered || !Stages.IsValidIndex(CurrentStageIndex) || !IsValid(CampaignDirector)) return false;
