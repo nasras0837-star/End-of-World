@@ -943,3 +943,12 @@ This is a source and editor-script integration, not a verified playable encounte
 Removed the independent overlap trigger from `AOWChapterOneOpeningEncounter`; the mission flow is now the sole authority that starts the first Supreme wave. Added `ConfigureObjective` to the objective trigger and `ConfigureOpeningCityInvasion` to the mission flow. The latter creates the initial `CityInvasion` stage with story purpose, success/failure stakes, a 150 XP reward and automatic startup after the flow binds its delegates. Updated the graybox editor script to place and connect the campaign director, mission flow, CityInvasion objective trigger and opening encounter. The first enemy wave now starts through the mission objective path rather than a competing actor-local trigger.
 
 This still does not implement civilian rescue or LETHAL assembly. Those require authored civilians and interaction handling plus squad rally setup. No `.umap` has been generated, and no Unreal Engine 5.4 compile, editor execution or gameplay test has been performed.
+
+
+## 2026-12-05 Chapter 1 civilian rescue and LETHAL rally source integration
+
+Added `AOWChapterOneCivilian` interaction actors and configured a three-person rescue objective. Mike enters interaction range and presses E to rescue each civilian; the mission flow advances only after all three registered civilians are rescued. The generated graybox script places the three blockout civilians and the rescue trigger/objective.
+
+Added a four-member LETHAL rally stage for Andre, Marcello, Hank and Sofia. The map generator stages four `AOWLethalSquadMember` actors near the transit corridor and assigns their Breacher, Hunter, Heavy Support and Precision roles. They remain in a pre-assembly hold state until the `LethalAssembles` stage activates; then they resume following Mike. The assembly objective tracks each member entering the configured rally radius and completes only when all four are present. The stage awards 250 XP.
+
+This is still source-level integration with placeholder character actors. No production character meshes/animations, cinematic entrance, Captain Marshall scene, finished UI/VO, UE5.4 compile, map generation, navigation build or gameplay test has been performed. The editor-generated `.umap` is not committed.
