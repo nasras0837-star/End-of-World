@@ -24,6 +24,7 @@ enum class EOWNukeThermalWeapon : uint8
 
 class USpringArmComponent;
 class UCameraComponent;
+class AOWCoverPoint;
 
 UCLASS()
 class ENDOFWORLD_API AOWPlayerCharacter : public ACharacter
@@ -74,6 +75,9 @@ protected:
     void StartSprint();
     void StopSprint();
     void ResetDodge();
+    void ToggleCover();
+    void ExitCover();
+    void MoveAlongCover(float Value);
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -200,6 +204,18 @@ protected:
 
     UFUNCTION(BlueprintCallable, Category="Combat|Melee|Nuke Thermal Blade")
     void CancelNukeThermalBladeExecution();
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Cover")
+    float CoverSearchRadius = 450.0f;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Cover")
+    bool bIsInCover = false;
+
+    UPROPERTY(Transient, VisibleAnywhere, BlueprintReadOnly, Category="Combat|Cover")
+    TObjectPtr<AOWCoverPoint> CurrentCoverPoint;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Cover")
+    void OnCoverStateChanged(bool bEnteringCover, bool bHighCover);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Defense")
     float BlockDamageMultiplier = 0.25f;
