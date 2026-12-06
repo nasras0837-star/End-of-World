@@ -921,3 +921,8 @@ Added `Tools/Editor/Create-UpgradeMenuTestMap.py`, an Unreal Editor Python scrip
 ## Test-map generator hardening
 
 The UE5.4 editor script now creates `/Game/Maps`, checks the required cube asset, aligns cover blocks and PlayerStart vertically with the floor, and verifies all 12 required actor labels before saving. The project-level `AOWGameMode` default is used. These are source changes only; actual script execution still requires UE5.4.
+
+
+## Chapter 1 graybox map generator
+
+Added `Tools/Editor/Create-ChapterOneGrayboxMap.py` and a `-CreateChapterOneGrayboxMap` option to `Tools/Build/Build-UE54.ps1`. After compiling the Editor target, the generator creates `/Game/Maps/ChapterOneGraybox`, places the existing city-to-transit graybox and combat arena actors in one level, positions Mike's PlayerStart at the opening street, and adds directional/sky lighting plus broad NavMesh bounds. This integrates existing C++ graybox actors into an editor-generated level shell; it does not configure mission-flow stages, spawn enemies/civilians, build navigation data, or create cinematic assets. The script is not executed in this environment and the `.umap` is not yet in source control.
