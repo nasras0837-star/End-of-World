@@ -26,6 +26,10 @@ Place this actor inside a safehouse or LETHAL briefing room. Adjust the overlap 
 - Tab: open/close upgrade menu.
 - Escape: close menu.
 - Mouse: choose specialization, skill, and slot.
+- Gamepad Menu/Start button: open/close the upgrade menu.
+- D-pad or left stick: move focus between available controls; A / bottom face button: activate the focused control.
+- B / right face button: close the menu; Escape also closes it.
+- Initial focus lands on the class row at a safehouse, or the skill-slot row elsewhere. Disabled class selectors are skipped by normal UI navigation.
 - 1–4: activate the four equipped active abilities (existing mapping).
 - Class switching is enabled only while Mike overlaps an `AOWClassSelectionStation`.
 
@@ -42,7 +46,7 @@ The module now depends on UMG, Slate and SlateCore. The player character owns th
 ## Remaining production work
 
 - Create final UI art assets, ability icons, class portraits, animated level-up and unlock transitions, sound and controller navigation.
-- Add gamepad skill-menu navigation/remapping and accessibility scaling.
+- Validate gamepad directional navigation, confirmation and Back behavior on supported controllers; add remapping and accessibility scaling.
 - Add safehouse meshes, station interaction animation and environmental presentation.
 - Consider responsive layout testing at 16:9, ultrawide and 4K UI scale.
 - Run Unreal Header Tool, UnrealBuildTool, UE5.4 editor validation and packaged input/UI tests.
