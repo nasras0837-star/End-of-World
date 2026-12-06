@@ -54,3 +54,8 @@ The baseline armor pass now adds overlapping clavicle, rib, bicep, forearm, thig
 The hand blockout now has separate finger and thumb bones parented to each hand bone. Palm geometry remains weighted to the hand; each finger's knuckle, tapered finger form and fingertip are weighted to its own finger bone, and the thumb is weighted to a dedicated thumb bone. This is a first-pass articulation rig, not a final animator-ready hand: joint segmentation, IK, skinning deformation, corrective shapes and pose-library review remain necessary.
 
 A Blender-side validation function now runs for every generated character before FBX export. It checks non-empty mesh topology, armature presence/binding, required body and hand bones, corresponding weighted vertex groups, and the Supreme biology metadata rule. The root transform bone is required in the armature but correctly does not require a skinned vertex group.
+
+
+## Facial anatomy and skin material refinement
+
+The facial blockout adds nose wings, nostril placement guides, jaw-angle masses, brow ridges, ear tragus forms, nasolabial fold guides and philtrum guides. The skin shader adds restrained procedural roughness variation intended to support close-up surface breakup without a noisy finish. These forms are sculpting/material guides on a procedural base mesh, not final facial topology, pores, scanned skin maps or a production facial rig. Review the result in Blender under neutral and cinematic lighting before approval.
