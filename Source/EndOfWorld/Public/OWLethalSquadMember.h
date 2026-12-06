@@ -65,6 +65,9 @@ private:
     void AssistDownedMike(AActor* PlayerActor);
     void FinishMikeRevive();
     FVector GetFollowOffset() const;
+    void RequestMoveToActor(AAIController* AI, AActor* Target, float AcceptanceRadius);
+    void RequestMoveToLocation(AAIController* AI, const FVector& Goal, float AcceptanceRadius);
+    void StopSquadMovement(AAIController* AI);
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
     EOWLethalRole SquadRole = EOWLethalRole::AndreBreacher;
@@ -92,6 +95,12 @@ private:
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> CurrentTarget;
+
+    UPROPERTY(Transient)
+    TObjectPtr<AActor> LastMoveActor;
+
+    FVector LastMoveLocation = FVector::ZeroVector;
+    bool bHasMoveRequest = false;
 
     FTimerHandle BehaviorTimer;
     FTimerHandle FireTimer;
