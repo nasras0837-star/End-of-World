@@ -1190,3 +1190,12 @@ Extended `AOWOblivionCampaignProgression` to cover the previously unhandled appr
 - Added Blueprint presentation hooks for the final operation, command-ring breach, citadel arrival and boss activation.
 
 These hooks require level/Blueprint implementation and actual gameplay triggers. No UE5.4 compile/UHT/editor or playtest.
+
+
+## 2026-12-05 Boss encounter handoff hooks
+
+Added explicit runtime-to-Blueprint handoff events:
+- Chapter 7 `BeginBroodEncounterBeat` now broadcasts `OnBroodEncounterActivated` after the exact encounter beat is accepted.
+- Chapter 9 Hel and Cruel boss-start methods now emit a typed encounter-start delegate and distinct Blueprint presentation events after their prerequisite objectives and exact campaign beats are accepted.
+
+These events enable level-authored boss activation, cinematic/audio/VFX presentation and AI startup; they do not create the boss actors or implement their combat logic. No UE5.4 compile/UHT/editor/playtest.
