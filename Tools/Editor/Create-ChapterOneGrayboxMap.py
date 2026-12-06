@@ -11,6 +11,7 @@ CIVILIAN_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneCivilian"
 RESCUE_OBJECTIVE_CLASS_PATH = "/Script/EndOfWorld.OWCivilianRescueObjective"
 LETHAL_MEMBER_CLASS_PATH = "/Script/EndOfWorld.OWLethalSquadMember"
 LETHAL_ASSEMBLY_CLASS_PATH = "/Script/EndOfWorld.OWLethalAssemblyObjective"
+HOLD_THE_LINE_CLASS_PATH = "/Script/EndOfWorld.OWHoldTheLineObjective"
 GAME_MODE_CLASS_PATH = "/Script/EndOfWorld.OWGameMode"
 
 def spawn_required(actor_class, label, location, rotation=unreal.Rotator(0.0, 0.0, 0.0)):
@@ -36,8 +37,9 @@ def main():
     rescue_objective_class = unreal.load_class(None, RESCUE_OBJECTIVE_CLASS_PATH)
     lethal_member_class = unreal.load_class(None, LETHAL_MEMBER_CLASS_PATH)
     lethal_assembly_class = unreal.load_class(None, LETHAL_ASSEMBLY_CLASS_PATH)
+    hold_the_line_class = unreal.load_class(None, HOLD_THE_LINE_CLASS_PATH)
     game_mode_class = unreal.load_class(None, GAME_MODE_CLASS_PATH)
-    if not city_class or not arena_class or not opening_encounter_class or not campaign_director_class or not mission_flow_class or not objective_trigger_class or not civilian_class or not rescue_objective_class or not lethal_member_class or not lethal_assembly_class:
+    if not city_class or not arena_class or not opening_encounter_class or not campaign_director_class or not mission_flow_class or not objective_trigger_class or not civilian_class or not rescue_objective_class or not lethal_member_class or not lethal_assembly_class or not hold_the_line_class:
         raise RuntimeError("Could not load Chapter 1 graybox C++ classes. Compile the EndOfWorldEditor target first.")
 
     city = spawn_required(city_class, "CHAPTER 1 - CITY TO TRANSIT GRAYBOX",
@@ -91,6 +93,14 @@ def main():
     if not mission_flow.configure_lethal_assembly_stage(assembly_trigger, assembly_objective):
         raise RuntimeError("Could not append the LethalAssembles mission stage")
 
+    defense_objective = spawn_required(hold_the_line_class, "CHAPTER 1 - HOLD THE LINE OBJECTIVE", unreal.Vector(17500.0, 0.0, 0.0))
+    defense_trigger = spawn_required(objective_trigger_class, "CHAPTER 1 - HOLD THE LINE TRIGGER", unreal.Vector(17100.0, 0.0, 110.0))
+    defense_trigger.modify()
+    defense_trigger.configure_objective("HoldTheLine_Start")
+    mission_flow.modify()
+    if not mission_flow.configure_hold_the_line_stage(defense_trigger, defense_objective):
+        raise RuntimeError("Could not append the HoldTheLine mission stage")
+
     cube = unreal.EditorAssetLibrary.load_asset("/Engine/BasicShapes/Cube")
     if not cube:
         raise RuntimeError("Could not load the engine cube for the combat arena floor")
@@ -129,6 +139,8 @@ def main():
         "CHAPTER 1 - RESCUE CIVILIAN 3",
         "CHAPTER 1 - LETHAL ASSEMBLY OBJECTIVE",
         "CHAPTER 1 - LETHAL ASSEMBLY TRIGGER",
+        "CHAPTER 1 - HOLD THE LINE OBJECTIVE",
+        "CHAPTER 1 - HOLD THE LINE TRIGGER",
         "LETHAL - ANDRE - BREACHER",
         "LETHAL - MARCELLO - HUNTER",
         "LETHAL - HANK - HEAVY SUPPORT",
@@ -147,8 +159,8 @@ def main():
     if not unreal.EditorLevelLibrary.save_current_level():
         raise RuntimeError("Failed to save Chapter 1 map")
     unreal.log("Saved Chapter 1 graybox map: " + LEVEL_PATH)
-    unreal.log("City street, combat arena, campaign director, auto-starting CityInvasion mission flow, objective trigger and first Supreme encounter are present.")
-    unreal.log_warning("After the Supreme encounter, Mike reaches the rescue trigger and presses E near each of three civilians. After rescue, the four LETHAL operators follow Mike toward the rally trigger and must enter the rally radius. Character meshes, animations, Marshall command scene, vehicles, navigation build and encounter playtesting still require editor authoring and validation.")
+    unreal.log("City street, combat arena, campaign director, auto-starting CityInvasion flow, civilian rescue, LETHAL assembly and HoldTheLine defense stages are present.")
+    unreal.log_warning("After rescue and LETHAL assembly, the HoldTheLine objective requires 90 seconds of uncontested defense progress. Level Blueprints must register each spawned hostile with RegisterThreat and unregister it on defeat/despawn. Character meshes, animations, Marshall command scene, vehicles, navigation build and encounter playtesting still require editor authoring and validation.")
 
 if __name__ == "__main__":
     main()
