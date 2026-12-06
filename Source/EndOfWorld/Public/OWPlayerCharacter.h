@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "OWPlayerUpgradeComponent.h"
 #include "OWPlayerCharacter.generated.h"
 
 UENUM(BlueprintType)
@@ -37,6 +38,12 @@ public:
 
     UFUNCTION(BlueprintPure, Category="Campaign|Save")
     TArray<EOWWeaponType> GetUnlockedWeaponsForSave() const { return UnlockedWeapons; }
+    UFUNCTION(BlueprintPure, Category="Progression")
+    UOWPlayerUpgradeComponent* GetUpgradeComponent() const { return UpgradeComponent; }
+    UFUNCTION(BlueprintCallable, Category="Progression|Combat")
+    void ActivateUpgradeSlot(int32 Slot);
+    UFUNCTION(BlueprintCallable, Category="Progression|Combat")
+    void HealFromUpgrade(float Amount);
 
     UFUNCTION(BlueprintPure, Category="Campaign|Save")
     float GetCurrentHealthForSave() const { return CurrentHealth; }
