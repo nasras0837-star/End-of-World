@@ -72,5 +72,5 @@ void UOWPlayerAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
     else
         LocomotionState = EOWLocomotionState::Idle;
 
-    ActiveWeaponType = static_cast<uint8>(Player->GetActiveWeaponType());
+    ActiveWeaponType = Player->GetActiveWeaponType();
 }
