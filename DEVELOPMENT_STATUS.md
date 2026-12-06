@@ -1221,3 +1221,11 @@ Extended `AOWChapterOneMissionFlow` with the missing InvasionCarrierBoss and Cha
 Expanded `Tools/Editor/Create-ChapterOneGrayboxMap.py` to configure all ten Chapter 1 beats in order, spawn objective actors, route markers and placeholder threats, set up a distinct carrier-approach encounter arena, place the carrier boss actor, and create the final aftermath trigger. Added source-level validator checks for exact map-builder stage order and setup API presence.
 
 The map-generation script has not been executed in Unreal Editor; no `.umap` has been generated or verified. The C++ has not been compiled in UE5.4. The expanded graybox remains source/configuration only, not a playable chapter. No vehicles, production carrier mesh, animation, VO, cinematic assets, or finished HUD are included.
+
+## 2026-12-06 campaign checkpoint integrity hardening
+
+Updated `AOWCampaignDirector::RestoreProgress` to validate saved completed beat IDs as the exact ordered prefix preceding the saved next beat. Completed chapter markers now require the entire chapter beat list. Duplicate, missing, cross-chapter, out-of-order, and inconsistent-length completion lists are rejected before director state changes or progression events fire.
+
+Extended the GitHub Actions source validator to check the new guards and added `docs/CAMPAIGN_SAVE_AND_RESTORE_VALIDATION.md` with the save contract and required runtime test cases.
+
+The code has not been compiled or exercised in Unreal Engine 5.4. The CI check verifies source structure only; runtime checkpoint fixtures and save/load playtests remain required.
