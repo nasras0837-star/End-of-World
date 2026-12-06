@@ -38,6 +38,12 @@ protected:
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Campaign")
     FName CampaignBeatId = NAME_None;
 
+    UFUNCTION(BlueprintCallable, Category="Mission")
+    void SetTriggerEnabled(bool bEnabled);
+
+    UFUNCTION(BlueprintPure, Category="Mission")
+    FName GetObjectiveId() const { return ObjectiveId; }
+
     UFUNCTION()
     void HandleBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
         UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
@@ -45,4 +51,5 @@ protected:
 
 private:
     bool bHasTriggered = false;
+    bool bTriggerEnabled = true;
 };
