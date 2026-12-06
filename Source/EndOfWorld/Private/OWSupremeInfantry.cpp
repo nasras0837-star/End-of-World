@@ -145,7 +145,7 @@ AOWCoverPoint* AOWSupremeInfantry::FindBestEnemyCoverPoint(const AActor* Threat)
 bool AOWSupremeInfantry::HasClearAttackLineToPlayer(const AActor* Player) const
 {
     if (!IsValid(Player) || !GetWorld()) return false;
-    const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
+    const FVector Start = GetAttackTraceStart(Player);
     const FVector End = Player->GetActorLocation() + FVector(0.0f, 0.0f, 60.0f);
     FHitResult Hit;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(SupremeAttackLineOfSight), true, this);
@@ -291,7 +291,7 @@ void AOWSupremeInfantry::TryAttackPlayer()
         return;
     }
 
-    if (Player->IsDowned() || Player->IsKilled())
+    if (Player->IsDowned() || Player->IsKilled() || !HasClearAttackLineToPlayer(Player))
     {
         return;
     }
@@ -334,7 +334,7 @@ void AOWSupremeInfantry::ResolveAttack()
             GetActorForwardVector().Y, 0.0f).GetSafeNormal();
         const float FacingDot = FVector::DotProduct(FlatForward, FlatDirection);
 
-        const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
+        const FVector Start = GetAttackTraceStart(Player);
         const FVector End = Player->GetActorLocation() + FVector(0.0f, 0.0f, 60.0f);
         FHitResult Hit;
         FCollisionQueryParams Params(SCENE_QUERY_STAT(SupremeAttackLineOfSight), true, this);
@@ -384,7 +384,8 @@ float AOWSupremeInfantry::TakeDamage(float DamageAmount, FDamageEvent const& Dam
         GetWorldTimerManager().ClearTimer(BehaviorTimer);
         GetWorldTimerManager().ClearTimer(AttackTimer);
         GetWorldTimerManager().ClearTimer(AttackWindupTimer);
-        if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+        if (AAIController* AI = Cast<AAIController>(GetController())) StopCombatMovement(AI);
+        ReleaseEnemyCover();
         GetCharacterMovement()->DisableMovement();
         GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         OnEnemyDefeated();
