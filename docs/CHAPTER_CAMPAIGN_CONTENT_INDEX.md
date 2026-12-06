@@ -50,18 +50,16 @@ Every chapter must pass these gates before it can be called playable:
 8. Packaged Windows build tested and performance profiled.
 
 A written chapter design is not a playable chapter. Do not mark content complete until the implementation and tests are recorded.
+
 ## Campaign-wide visual and enemy differentiation
 
 See [Campaign Environment and Enemy Identity Bible](CAMPAIGN_ENVIRONMENT_AND_ENEMY_IDENTITY_BIBLE.md) for the ten-chapter environment/enemy matrix, distinct chapter combat identities, enemy reuse rules, anti-repetition approval gate and per-chapter art-production requirements. Each chapter design document also carries its own identity lock.
-
 
 ## Story-driven objective design
 
 - [Story-Driven Objective Design Bible](STORY_DRIVEN_OBJECTIVE_DESIGN_BIBLE.md) — campaign-wide five-question approval test, causal objective chains for all ten chapters, optional objective consequences, reusable objective data contract and anti-padding/canon gates. Every objective needs a story reason and visible gameplay/world-state payoff.
 
-
 ## Player progression
 
 - [Mike Fate — Class, Level and Skill Progression](MIKE_CLASS_AND_SKILL_PROGRESSION.md) — four combat specializations, XP/level curve, unlockable attacks/passives, skill slots, Chapter 1 objective rewards and checkpoint persistence.
-
 - [Mike's Upgrade Menu and Safehouse Class Station](MIKE_UPGRADE_MENU_AND_SAFEHOUSE_STATION.md) — runtime class/skill UI, XP display, loadout slots, Tab/Escape controls and safehouse class-selection trigger.
