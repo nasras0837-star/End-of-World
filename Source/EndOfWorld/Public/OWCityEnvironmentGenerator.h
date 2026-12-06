@@ -150,7 +150,9 @@ private:
 
     UHierarchicalInstancedStaticMeshComponent* CreateInstances(UStaticMesh* Mesh, const FName& ComponentName,
         int32 StartCullDistance = 0, int32 EndCullDistance = 0);
-    void ApplyMaterialOverrides(UHierarchicalInstancedStaticMeshComponent* Component,\n        const TArray<TObjectPtr<UMaterialInterface>>& Materials) const;\n    void AddInstance(UHierarchicalInstancedStaticMeshComponent* Component, const FVector& Location,
+    void ApplyMaterialOverrides(UHierarchicalInstancedStaticMeshComponent* Component,
+        const TArray<TObjectPtr<UMaterialInterface>>& Materials) const;
+    void AddInstance(UHierarchicalInstancedStaticMeshComponent* Component, const FVector& Location,
         const FRotator& Rotation = FRotator::ZeroRotator,
         const FVector& Scale = FVector::OneVector);
     void ClearGeneratedComponents();
