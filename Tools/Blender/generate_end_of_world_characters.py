@@ -1,0 +1,148 @@
+"""END OF WORLD - procedural Blender character base-mesh generator.
+
+Run in Blender 3.6+/4.x:
+  blender --background --python generate_end_of_world_characters.py
+
+Creates a .blend scene and individual skeletal FBX exports. These are rigged
+production blockout/base meshes, not finished AAA sculpted characters.
+"""
+import bpy, os
+from mathutils import Vector
+
+OUT = os.path.abspath(os.path.join(os.getcwd(), "END_OF_WORLD_Character_Assets"))
+os.makedirs(OUT, exist_ok=True)
+ROSTER = [
+("Mike_Fate","M",1.82,1.00,(.58,.38,.27,1),(.025,.045,.075,1),(.05,.35,.95,1),"low_fade",(.035,.025,.02,1),"human"),
+("Captain_Marshall","M",1.86,1.05,(.72,.55,.43,1),(.035,.04,.055,1),(.72,.48,.16,1),"short_silver_beard",(.58,.60,.62,1),"human"),
+("Andre_Johnson","M",1.91,1.20,(.25,.12,.075,1),(.055,.045,.05,1),(.8,.12,.08,1),"close_cut",(.025,.018,.015,1),"human"),
+("Marcello_Sanchez","M",1.80,.98,(.56,.34,.22,1),(.055,.05,.045,1),(.82,.57,.12,1),"short_dark",(.035,.022,.015,1),"human"),
+("Hank_Wilson","M",1.84,1.13,(.70,.52,.40,1),(.035,.055,.045,1),(.18,.62,.24,1),"bald_goatee",(.18,.12,.08,1),"human"),
+("Sofia_Bella","F",1.72,.92,(.83,.68,.58,1),(.045,.035,.075,1),(.58,.20,.82,1),"platinum_long",(.86,.82,.68,1),"human"),
+("Nora_The_Queen","F",1.78,1.08,(.88,.78,.76,1),(.025,.025,.045,1),(.82,.025,.055,1),"dark_blue_long",(.015,.035,.16,1),"supreme"),
+("Todd_Lightfield","M",1.79,.94,(.72,.55,.44,1),(.12,.14,.17,1),(.15,.55,.75,1),"professional_dark",(.10,.075,.055,1),"civilian"),
+("Brood_The_Brute","M",2.18,1.55,(.72,.58,.55,1),(.045,.025,.035,1),(.72,.035,.045,1),"short_silver",(.65,.67,.70,1),"boss"),
+("Artemis_The_Warrior","M",1.94,1.20,(.78,.66,.62,1),(.035,.025,.04,1),(.8,.035,.055,1),"silver_medium",(.64,.68,.72,1),"boss"),
+("Hel_The_Torturer","M",1.90,1.04,(.78,.67,.66,1),(.07,.075,.085,1),(.75,.025,.045,1),"metal_top_pins",(.20,.20,.22,1),"boss"),
+("Cruel_The_Executioner","M",1.96,1.16,(.76,.63,.60,1),(.045,.025,.04,1),(.72,.035,.055,1),"long_green",(.025,.30,.10,1),"boss"),
+("Oblivion","M",2.48,1.34,(.35,.30,.31,1),(.012,.012,.018,1),(.78,.015,.035,1),"none",(.02,.02,.025,1),"supreme_ruler"),
+("First_One","M",2.75,1.28,(.91,.86,.82,1),(0,0,0,1),(.82,.05,.06,1),"short_silver",(.72,.74,.78,1),"first"),
+("SHE","F",2.50,1.02,(.90,.84,.82,1),(0,0,0,1),(.78,.10,.16,1),"long_silver",(.72,.74,.78,1),"first_female"),
+("Supreme_Infantry","M",1.98,1.08,(.72,.62,.60,1),(.045,.035,.05,1),(.72,.025,.045,1),"close_cut",(.35,.30,.30,1),"soldier"),
+("Civilian_Male","M",1.78,.98,(.56,.38,.27,1),(.12,.13,.15,1),(.22,.25,.28,1),"short_dark",(.08,.05,.03,1),"civilian"),
+("Civilian_Female","F",1.67,.90,(.76,.57,.45,1),(.15,.13,.12,1),(.35,.25,.18,1),"long_dark",(.06,.035,.02,1),"civilian"),
+("GENESIS_Avatar","N",2.05,1.02,(.20,.27,.34,1),(.035,.06,.085,1),(.10,.65,.95,1),"none",(.02,.02,.025,1),"android"),
+]
+
+def material(name, color, metallic=0, rough=.48, emission=0):
+    m=bpy.data.materials.new(name); m.diffuse_color=color; m.use_nodes=True
+    p=m.node_tree.nodes.get("Principled BSDF"); p.inputs["Base Color"].default_value=color
+    p.inputs["Metallic"].default_value=metallic; p.inputs["Roughness"].default_value=rough
+    if emission:
+        p.inputs["Emission Color"].default_value=color; p.inputs["Emission Strength"].default_value=emission
+    return m
+
+def uv(name, loc, scale, mat, bone, parts):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, location=loc)
+    o=bpy.context.object; o.name=name; o.scale=scale
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o.data.materials.append(mat); parts.append((o,bone)); return o
+
+def rod(name,a,b,r,mat,bone,parts,r2=None):
+    mid=(Vector(a)+Vector(b))*.5; d=Vector(b)-Vector(a)
+    bpy.ops.mesh.primitive_cone_add(vertices=16,radius1=r,radius2=r if r2 is None else r2,depth=d.length,location=mid)
+    o=bpy.context.object; o.name=name; o.rotation_mode="QUATERNION"; o.rotation_quaternion=d.to_track_quat("Z","Y")
+    o.data.materials.append(mat); parts.append((o,bone)); return o
+
+def make(entry):
+    name,gender,H,B,sk,ac,hi,hs,hc,kind=entry; s=H/1.8; b=B
+    skin=material(name+"_Skin",sk,0,.62); armor=material(name+"_Armor",ac,.62,.3)
+    accent=material(name+"_Accent",hi,.45,.28,.35); hair=material(name+"_Hair",hc,.02,.72)
+    dark=material(name+"_Undersuit",(.018,.022,.03,1),.18,.55)
+    metal=material(name+"_Metal",(.22,.25,.29,1),.8,.24)
+    eye=material(name+"_Eyes",(.9,.025,.035,1) if kind in ("supreme","boss","supreme_ruler","soldier","first","first_female") else (.08,.55,1,1),.15,.2,2)
+    P=[]; hip=.53*H; waist=.58*H; chest=.69*H; shoulder=.76*H; neck=.82*H; head=.90*H
+    tw=.205*b*s; sw=.27*b*s; limb=.065*b*s
+    uv(name+"_Pelvis",(0,0,hip),(.15*b*s,.105*s,.105*s),dark,"pelvis",P)
+    uv(name+"_Abdomen",(0,0,waist),(.145*b*s,.10*s,.15*s),dark,"spine",P)
+    uv(name+"_Chest",(0,0,chest),(tw,.115*s,.17*s),skin,"chest",P)
+    uv(name+"_Neck",(0,0,neck),(.065*s,.065*s,.07*s),skin,"neck",P)
+    uv(name+"_Head",(0,-.005*s,head),(.105*s,.095*s,.14*s),skin,"head",P)
+    uv(name+"_Jaw",(0,-.018*s,head-.065*s),(.078*s,.078*s,.055*s),skin,"head",P)
+    for side in (-1,1):
+        uv(name+"_Ear",(side*.105*s,0,head),(.022*s,.027*s,.04*s),skin,"head",P)
+        uv(name+"_Eye",(side*.041*s,-.091*s,head+.012*s),(.018*s,.009*s,.012*s),eye,"head",P)
+        uv(name+"_Brow",(side*.042*s,-.092*s,head+.033*s),(.026*s,.012*s,.009*s),hair,"head",P)
+        x=side*sw; suf="L" if side>0 else "R"
+        uv(name+"_Shoulder",(x,0,shoulder),(.095*b*s,.105*s,.10*s),skin,"upperarm."+suf,P)
+        rod(name+"_UpperArm",(x,0,shoulder-.04*s),(side*(sw+.02*s),0,.56*H),limb,skin,"upperarm."+suf,P,limb*.82)
+        uv(name+"_Elbow",(side*(sw+.02*s),0,.56*H),(limb*.9,)*3,skin,"forearm."+suf,P)
+        rod(name+"_Forearm",(side*(sw+.02*s),0,.56*H),(side*(sw+.04*s),-.005*s,.43*H),limb*.8,skin,"forearm."+suf,P,limb*.58)
+        uv(name+"_Hand",(side*(sw+.04*s),-.005*s,.415*H),(.045*s,.035*s,.06*s),skin,"hand."+suf,P)
+        lx=side*.09*b*s
+        uv(name+"_Thigh",(lx,0,.39*H),(.085*b*s,.095*s,.16*s),skin,"thigh."+suf,P)
+        uv(name+"_Knee",(lx,-.004*s,.27*H),(.065*s,.07*s,.065*s),skin,"calf."+suf,P)
+        rod(name+"_Calf",(lx,0,.27*H),(lx,-.01*s,.095*H),.058*b*s,skin,"calf."+suf,P,.043*s)
+        uv(name+"_Boot",(lx,-.035*s,.055*H),(.07*s,.13*s,.055*s),armor if kind!="civilian" else dark,"foot."+suf,P)
+    if kind not in ("civilian","first","first_female"):
+        uv(name+"_ChestPlate",(0,-.094*s,chest+.01*s),(.18*b*s,.035*s,.135*s),armor,"chest",P)
+        uv(name+"_AbPlate",(0,-.088*s,waist),(.13*b*s,.025*s,.09*s),metal,"spine",P)
+        for side in (-1,1):
+            suf="L" if side>0 else "R"
+            uv(name+"_ShoulderPlate",(side*sw,-.012*s,shoulder+.012*s),(.10*b*s,.105*s,.065*s),armor,"upperarm."+suf,P)
+            uv(name+"_KneeGuard",(side*.09*b*s,-.067*s,.27*H),(.062*s,.025*s,.055*s),accent,"calf."+suf,P)
+        uv(name+"_Insignia",(0,-.13*s,chest+.025*s),(.055*s,.012*s,.045*s),accent,"chest",P)
+    if hs not in ("none","bald_goatee"):
+        uv(name+"_HairCap",(0,.012*s,head+.085*s),(.108*s,.098*s,.065*s),hair,"head",P)
+        if "long" in hs or hs in ("platinum_long","dark_blue_long","long_green","long_dark","long_silver"):
+            for side in (-1,1): uv(name+"_HairFlow",(side*.09*s,.015*s,head-.005*s),(.045*s,.075*s,.17*s),hair,"head",P)
+        if hs=="low_fade": uv(name+"_FadeTop",(0,0,head+.09*s),(.09*s,.08*s,.025*s),hair,"head",P)
+    if hs in ("short_silver","short_silver_beard","bald_goatee"):
+        uv(name+"_FacialHair",(0,-.078*s,head-.075*s),(.07*s,.025*s,.035*s),hair,"head",P)
+    if kind=="supreme_ruler":
+        for side in (-1,1): rod(name+"_ShoulderSpike",(side*.20*s,0,shoulder),(side*.32*s,0,shoulder+.17*s),.045*s,metal,"chest",P,.002*s)
+    if kind=="android":
+        for side in (-1,1): uv(name+"_TempleLight",(side*.085*s,-.07*s,head+.02*s),(.012*s,)*3,accent,"head",P)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o,_ in P: o.select_set(True)
+    bpy.context.view_layer.objects.active=P[0][0]; bpy.ops.object.join()
+    mesh=bpy.context.object; mesh.name=name+"_BodyMesh"
+    ad=bpy.data.armatures.new(name+"_Skeleton"); rig=bpy.data.objects.new(name+"_Rig",ad); bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active=rig; rig.select_set(True); bpy.ops.object.mode_set(mode="EDIT")
+    bones={"root":((0,0,0),(0,0,.1*H),None),"pelvis":((0,0,.48*H),(0,0,.58*H),"root"),
+    "spine":((0,0,.58*H),(0,0,.68*H),"pelvis"),"chest":((0,0,.68*H),(0,0,.78*H),"spine"),
+    "neck":((0,0,.78*H),(0,0,.84*H),"chest"),"head":((0,0,.84*H),(0,0,H),"neck")}
+    for side in ("L","R"):
+        sign=1 if side=="L" else -1; x=sign*sw
+        bones["upperarm."+side]=((x,0,shoulder),(sign*(sw+.02*s),0,.56*H),"chest")
+        bones["forearm."+side]=((sign*(sw+.02*s),0,.56*H),(sign*(sw+.04*s),0,.43*H),"upperarm."+side)
+        bones["hand."+side]=((sign*(sw+.04*s),0,.43*H),(sign*(sw+.04*s),0,.39*H),"forearm."+side)
+        lx=sign*.09*b*s
+        bones["thigh."+side]=((lx,0,.52*H),(lx,0,.28*H),"pelvis")
+        bones["calf."+side]=((lx,0,.28*H),(lx,0,.08*H),"thigh."+side)
+        bones["foot."+side]=((lx,0,.08*H),(lx,-.10*s,.04*H),"calf."+side)
+    for bn,(h,t,parent) in bones.items():
+        bone=ad.edit_bones.new(bn); bone.head=h; bone.tail=t
+        if parent: bone.parent=ad.edit_bones[parent]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    offset=0
+    for src,bn in P:
+        vg=mesh.vertex_groups.get(bn) or mesh.vertex_groups.new(name=bn)
+        count=len(src.data.vertices)
+        if count: vg.add(list(range(offset,offset+count)),1.0,"REPLACE")
+        offset+=count
+    mod=mesh.modifiers.new("Character_Skeleton","ARMATURE"); mod.object=rig; mesh.parent=rig
+    coll=bpy.data.collections.new(name); bpy.context.scene.collection.children.link(coll)
+    for obj in (mesh,rig):
+        for c in list(obj.users_collection): c.objects.unlink(obj)
+        coll.objects.link(obj)
+    mesh["character_name"]=name
+    mesh["production_stage"]="Rigged procedural base mesh; sculpt, retopo, facial rig, UV and texture polish required"
+    bpy.ops.object.select_all(action="DESELECT"); rig.select_set(True); mesh.select_set(True); bpy.context.view_layer.objects.active=rig
+    bpy.ops.export_scene.fbx(filepath=os.path.join(OUT,name+".fbx"),use_selection=True,object_types={"ARMATURE","MESH"},apply_unit_scale=True,add_leaf_bones=False,bake_anim=False)
+
+bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
+for row in ROSTER: make(row)
+bpy.context.scene["project"]="END OF WORLD"
+bpy.context.scene["asset_status"]="Procedural rigged base meshes; artist refinement and UE5.4 validation required"
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT,"END_OF_WORLD_Character_Roster.blend"))
+print("Generated",len(ROSTER),"character base meshes at",OUT)
