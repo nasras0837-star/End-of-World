@@ -49,6 +49,8 @@ public:
     bool ConfirmFinalRouteIntel();
 
 protected:
+    virtual void BeginPlay() override;
+
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Chapter 9|Progression")
     TObjectPtr<AOWCampaignDirector> CampaignDirector;
 
