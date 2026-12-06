@@ -45,11 +45,11 @@ The module now depends on UMG, Slate and SlateCore. The player character owns th
 
 ## Remaining production work
 
-- Replace the native emblem/glyph artwork with final commissioned class portraits and production icon textures; add a full level-up transition, sound and controller remapping.
+- Replace native emblem/glyph artwork with final commissioned class portraits and production icon textures; assign and tune the level-up sound and Niagara assets in a Widget Blueprint; complete controller remapping.
 - Validate gamepad directional navigation, confirmation and Back behavior on supported controllers; add remapping and accessibility scaling.
 - Add safehouse meshes, station interaction animation and environmental presentation.
 - Consider responsive layout testing at 16:9, ultrawide and 4K UI scale.
-- Run Unreal Header Tool, UnrealBuildTool, UE5.4 editor validation and packaged input/UI tests.
+- Run Unreal Header Tool, UnrealBuildTool, UE5.4 editor validation and packaged input/UI tests; inspect at 2560×1440, 3840×2160 and 3440×1440.
 
 No Unreal Engine 5.4 compile or in-editor visual test has yet been performed. The C++ widget and station should be treated as uncompiled until those checks pass.
 
@@ -57,3 +57,8 @@ No Unreal Engine 5.4 compile or in-editor visual test has yet been performed. Th
 ## Visual interface production pass
 
 The native UMG screen now uses a 2560×1440 design canvas inside a scale-to-fit root, with class identity cards, unique color-coded specialization emblems, individual ability glyph plates, and a brief green pulse on newly unlocked ability cards. These are lightweight native UI symbols rather than finished character portrait artwork or imported texture assets. The pass is intended to establish the final layout and information hierarchy before production art is commissioned/imported. No visual result is claimed until the screen is opened and checked in UE5.4 at 1080p, 1440p, 4K and ultrawide resolutions.
+
+
+## Level-up presentation hooks
+
+A level gain now triggers a 2.4-second centered banner with a brief scale-in and fade-out. The widget exposes optional LevelUpSound and LevelUpVFX assets for assignment in a UMG Blueprint subclass: the sound plays as a 2D UI cue and the Niagara system is spawned at Mike's current world position. If either asset is unassigned, the banner still plays and the missing media is safely skipped. The repository does not yet contain a final authored level-up sound or Niagara asset; the asset slots must be populated in the editor. This presentation is triggered by the widget observing an increased player level during refresh.
