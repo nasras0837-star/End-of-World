@@ -513,7 +513,8 @@ void AOWPlayerCharacter::ReleaseReviver(AOWLethalSquadMember* SquadMember)
 
 bool AOWPlayerCharacter::CompleteSquadRevive(AOWLethalSquadMember* SquadMember)
 {
-    if (!bIsDowned || bIsKilled || !IsValid(SquadMember) || ActiveReviver != SquadMember) return false;
+    if (!bIsDowned || bIsKilled || !IsValid(SquadMember) || ActiveReviver != SquadMember ||
+        FVector::DistSquared(GetActorLocation(), SquadMember->GetActorLocation()) > FMath::Square(250.0f)) return false;
     bIsDowned = false;
     ActiveReviver = nullptr;
     CurrentHealth = FMath::Clamp(ReviveHealth, 1.0f, MaxHealth);
