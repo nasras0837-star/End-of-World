@@ -20,6 +20,12 @@ AOWMissionObjectiveTrigger::AOWMissionObjectiveTrigger()
         this, &AOWMissionObjectiveTrigger::HandleBeginOverlap);
 }
 
+void AOWMissionObjectiveTrigger::ConfigureObjective(FName InObjectiveId)
+{
+    ObjectiveId = InObjectiveId;
+    bHasTriggered = false;
+}
+
 void AOWMissionObjectiveTrigger::SetTriggerEnabled(bool bEnabled)
 {
     bTriggerEnabled = bEnabled;
