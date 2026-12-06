@@ -729,3 +729,16 @@ Added autonomous cover-role coordination to the LETHAL cover selector. A squad m
 Andre (Breacher) and Nora (Strategist) are forward-cover roles. Without nearby settled cover support, their candidate scoring discourages overly aggressive positions. Once support is established, they favor closer covered lanes. Other roles retain a more conservative threat-distance preference, helping form a supporting line rather than having every teammate rush forward. Occupancy, compromised-cover filtering, threat-facing alignment, occlusion checks, and close-threat penalties remain in force. Mike's downed/revive response still takes priority.
 
 This is heuristic role-based cover selection, not a synchronized leapfrog scheduler. It does not yet verify the support member's firing lane or force a designated rear guard. Added documentation for the role behavior and tuning values. Static checks only; no Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay playtest has been run.
+
+
+## 2026-12-05 Supreme adaptive combat behavior
+
+Extended `AOWSupremeInfantry` with differentiated, movement-aware combat:
+- Melee Assault closes directly and only telegraphs when a clear line to Mike exists.
+- Flankers approach from a stable offset orbit, use faster movement and shorter windup/cooldown, and attack only when in range with line of sight.
+- Ranged Suppressors seek and exclusively claim suitable threat-facing cover points, move to protected offsets, and fire from a lateral peek trace origin. They abandon compromised cover or cover pressured at close range. If no usable cover exists, they maintain standoff distance and shift laterally when their firing lane is blocked.
+- Bulwarks retain slower movement, higher durability and damage, and a deliberate attack windup.
+- Cached movement goals reduce unnecessary MoveTo resets during the periodic AI update.
+- Attack line of sight is checked before telegraph and again at strike resolution, retaining player movement/dodge counterplay.
+
+Static source checks only. The enemy still targets Mike; attacks against LETHAL members, their health/damage reaction, squad-level Supreme coordination, suppression effects, and finished animation/VFX/audio remain unimplemented. Cover requires authored cover points, collision and NavMesh. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay playtest has been run.
