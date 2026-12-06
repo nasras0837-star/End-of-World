@@ -9,6 +9,7 @@ class AOWMissionObjectiveTrigger;
 class AOWEncounterDirector;
 class AOWInvasionCarrierBoss;
 class AOWCivilianRescueObjective;
+class AOWLethalAssemblyObjective;
 
 USTRUCT(BlueprintType)
 struct FOWChapterOneMissionStage
@@ -29,6 +30,9 @@ struct FOWChapterOneMissionStage
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
     TObjectPtr<AOWCivilianRescueObjective> CivilianRescue;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
+    TObjectPtr<AOWLethalAssemblyObjective> SquadAssembly;
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
     FText ObjectiveText;
@@ -98,6 +102,9 @@ private:
 
     UFUNCTION()
     void HandleCivilianRescueCompleted(AOWCivilianRescueObjective* CompletedObjective);
+
+    UFUNCTION()
+    void HandleSquadAssemblyCompleted(AOWLethalAssemblyObjective* CompletedObjective);
 
     int32 CurrentStageIndex = INDEX_NONE;
     bool bFlowStarted = false;
