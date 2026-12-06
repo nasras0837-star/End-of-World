@@ -181,6 +181,52 @@ bool AOWCampaignDirector::CompleteCurrentBeat(FName BeatId)
     return true;
 }
 
+bool AOWCampaignDirector::RestoreProgress(
+    int32 ChapterNumber, FName NextBeatId, const TArray<FName>& InCompletedBeatIds)
+{
+    const int32 ChapterIndex = FindChapterArrayIndex(ChapterNumber);
+    if (!Chapters.IsValidIndex(ChapterIndex) || NextBeatId.IsNone())
+    {
+        return false;
+    }
+
+    const FOWCampaignChapterDefinition& Chapter = Chapters[ChapterIndex];
+    const FString CompletedMarker = FString::Printf(TEXT("CHAPTER_%02d_COMPLETE"), ChapterNumber);
+    const int32 RestoredBeatIndex = Chapter.BeatIds.IndexOfByKey(NextBeatId);
+    const bool bRestoringCompletedChapter = NextBeatId == FName(*CompletedMarker);
+
+    if (RestoredBeatIndex == INDEX_NONE && !bRestoringCompletedChapter)
+    {
+        UE_LOG(LogTemp, Warning,
+            TEXT("Campaign Director cannot restore unknown beat '%s' for chapter %d."),
+            *NextBeatId.ToString(), ChapterNumber);
+        return false;
+    }
+
+    CurrentChapterNumber = ChapterNumber;
+    CompletedBeatIds = InCompletedBeatIds;
+    CurrentBeatIndex = bRestoringCompletedChapter ? Chapter.BeatIds.Num() : RestoredBeatIndex;
+    bChapterComplete = bRestoringCompletedChapter;
+    bCampaignComplete = bRestoringCompletedChapter && ChapterNumber == 10;
+
+    OnChapterStarted.Broadcast(CurrentChapterNumber, Chapter.ChapterId);
+    if (bChapterComplete)
+    {
+        OnChapterCompleted.Broadcast(CurrentChapterNumber, Chapter.ChapterId);
+        if (bCampaignComplete)
+        {
+            OnCampaignCompleted.Broadcast();
+        }
+    }
+    else
+    {
+        OnBeatStarted.Broadcast(CurrentChapterNumber,
+            Chapter.BeatIds[CurrentBeatIndex], CurrentBeatIndex);
+    }
+
+    return true;
+}
+
 bool AOWCampaignDirector::StartNextChapter()
 {
     if (!bChapterComplete || bCampaignComplete || CurrentChapterNumber < 1 || CurrentChapterNumber >= 10)
