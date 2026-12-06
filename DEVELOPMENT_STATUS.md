@@ -483,3 +483,12 @@ Expanded `EOWSupremeCombatRole` with two additional roles and implemented distin
 Role tuning is still editable through Blueprint defaults. The flanker uses a deterministic side choice per spawned actor so retries remain learnable. The Bulwark is a first-pass heavy infantry archetype, not a fully armored shield unit yet.
 
 **Verification:** source edits were committed to the development branch. Static source inspection is the only validation performed; no Unreal Header Tool, C++ compile, navigation test, animation test, or gameplay test has been run in Unreal Engine 5.4. The Flanker requires a valid NavMesh and navigable lateral route; its behavior needs in-editor tuning to ensure it does not circle or bunch up.
+
+
+## 2026-12-05 encounter director: signatures and reinforcement telegraphs
+
+Expanded `AOWEncounterDirector` and `FOWEncounterWave` with authored encounter identity fields: arena family, objective, threat direction, environmental hazard, movement demand and squad opportunity. The director compares each adjacent pair of waves across these six dimensions. If fewer than the configured minimum (default two) differ, it fires the Blueprint event `OnEncounterVarietyWarning` with both wave IDs and the difference count. This is a design-time/content warning hook; it does not delete or randomize authored waves.
+
+Added a reinforcement telegraph phase between the previous-wave delay and spawning. `OnEncounterReinforcementsTelegraphed` provides the wave ID, index and lead time (default 2.5 seconds) so a Blueprint can play dropship audio, lights, visible approach, squad callouts or breach cues before enemies spawn. The lead time is configurable. Spawn transforms remain designer-authored.
+
+**Status and limitations:** the C++ director now has source-level signature comparison and telegraph timing. The Blueprint warning/telegraph presentations are not wired, no spawn-point visibility or navigation validation exists yet, and the director still uses authored sequential waves rather than a fully adaptive encounter selector. No Unreal Header Tool run, C++ compile, NavMesh test, editor preview or gameplay test has been performed in Unreal Engine 5.4.
