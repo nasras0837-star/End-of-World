@@ -17,6 +17,9 @@ class ENDOFWORLD_API AOWSofiaRescueProgression : public AActor
 public:
     AOWSofiaRescueProgression();
 
+    UPROPERTY(BlueprintAssignable, Category="Chapter 7|Brood|Events")
+    FOWSofiaRescueEvent OnBroodEncounterActivated;
+
     UPROPERTY(BlueprintAssignable, Category="Chapter 7|Sofia|Events")
     FOWSofiaRescueEvent OnSofiaFreed;
 
