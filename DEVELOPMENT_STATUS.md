@@ -1229,3 +1229,9 @@ Updated `AOWCampaignDirector::RestoreProgress` to validate saved completed beat 
 Extended the GitHub Actions source validator to check the new guards and added `docs/CAMPAIGN_SAVE_AND_RESTORE_VALIDATION.md` with the save contract and required runtime test cases.
 
 The code has not been compiled or exercised in Unreal Engine 5.4. The CI check verifies source structure only; runtime checkpoint fixtures and save/load playtests remain required.
+
+## 2026-12-06 Chapter 1 map-builder orchestration test
+
+Added `Tools/Validation/test_chapter_one_map_builder.py`, which executes the Chapter 1 editor map-builder against a deterministic mocked Unreal Editor API. The test verifies the expected level path, required key actor labels, dedicated carrier-guard arena assignment, and all ten mission-stage configuration calls in approved order. GitHub Actions run #34 passed: the map-builder stub created 49 mocked actors and recorded all ten stage calls; campaign static validation and Python syntax compilation also passed.
+
+This test validates Python orchestration only. It does not emulate Unreal reflection, C++ class loading, actor/component registration, collision, navigation generation, level serialization, rendering, or gameplay. The script still must be run in the actual Unreal Engine 5.4 Editor, and the generated `.umap` must be inspected, compiled, navigated and playtested.
