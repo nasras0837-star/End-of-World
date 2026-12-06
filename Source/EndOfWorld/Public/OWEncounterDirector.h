@@ -1,10 +1,10 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameFramework/Character.h"
 #include "GameFramework/Actor.h"
 #include "OWEncounterDirector.generated.h"
 
-class AOWSupremeInfantry;
 class AOWChapterOneCombatArena;
 class AOWCampaignDirector;
 
@@ -52,7 +52,7 @@ struct FOWEncounterSpawn
     GENERATED_BODY()
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Encounter")
-    TSubclassOf<AOWSupremeInfantry> EnemyClass;
+    TSubclassOf<ACharacter> EnemyClass;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Encounter")
     FTransform SpawnTransform = FTransform::Identity;
@@ -189,7 +189,7 @@ private:
     int32 CountSignatureDifferences(const FOWEncounterWave& A, const FOWEncounterWave& B) const;
 
     UPROPERTY(Transient)
-    TArray<TObjectPtr<AOWSupremeInfantry>> SpawnedEnemies;
+    TArray<TObjectPtr<ACharacter>> SpawnedEnemies;
 
     int32 CurrentWaveIndex = INDEX_NONE;
     int32 CurrentSpawnIndex = 0;
