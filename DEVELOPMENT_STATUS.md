@@ -962,3 +962,10 @@ This is still source-level integration with placeholder character actors. No pro
 - The player interaction calls the nearby civilian's `TryRescue`, which delegates to the existing rescue objective's proximity, membership, and duplicate-rescue validation.
 - Added a Chapter 1 rescue interaction authoring guide.
 - This is source/configuration work only. The civilian still uses a temporary cube blockout mesh unless replaced by an authored character Blueprint. No Unreal Engine 5.4 compile, editor execution, input test, or gameplay test has been performed.
+
+
+## 2026-12-05 carrier boss damage-target integration
+
+Added a query-only collision graybox to `AOWInvasionCarrierBoss` that blocks the Visibility channel used by Mike's weapon traces. This gives the existing boss `TakeDamage` path a collision target instead of leaving the root as a non-colliding scene component. Boss damage is now ignored until the mission flow explicitly starts the encounter; starting resets health/phase state. The boss still uses its existing three-phase health and attack logic.
+
+This is not a carrier model or a finished boss fight. The box is a temporary collision target; weak-point visuals/collision, ship mesh and movement, attack projectiles/effects, reinforcement spawning, arena, cinematics, tuning, and playtesting remain outstanding. No Unreal Engine 5.4 compile/editor/gameplay test has been performed.
