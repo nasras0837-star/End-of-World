@@ -60,4 +60,7 @@ private:
 
     UPROPERTY(VisibleInstanceOnly, Category="Chapter 1|Progression")
     bool bChapterComplete = false;
+
+    UPROPERTY(VisibleInstanceOnly, Category="Chapter 1|Progression")
+    TArray<FName> CompletedBeatIds;
 };
