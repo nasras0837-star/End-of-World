@@ -378,3 +378,12 @@ Added `docs/PHOTOREALISTIC_ENVIRONMENT_PRODUCTION_PLAN.md` to define the scenery
 Extended `AOWCityEnvironmentGenerator` with optional designer-assigned mesh slots for streetlights, traffic signals, utility poles, street signs and street furniture. The editor-time generator now places these assets on a deterministic street-grid cadence, with configurable streetlight/utility spacing and seeded variation for furniture placement. Existing road, sidewalk, building, rubble, wrecked-vehicle and alien-landing structure placement remains intact. Optional mesh slots mean the generator can still be used with only a subset of the production kit.
 
 **Integration requirements:** artists must supply appropriately scaled meshes with suitable ground-level pivots, assign them in a Blueprint child, and review collision, sidewalk clearance, sightlines and navigation in the editor. This does not create the meshes, signs/textures, lighting, power-failure behavior or destructible variants. The code has not been compiled or previewed in Unreal Engine 5.4; no generated level or visual test is claimed.
+
+
+## 2026-12-05 photorealistic Supreme enemy production standard
+
+Added `docs/PHOTOREALISTIC_SUPREME_ENEMY_PRODUCTION_BIBLE.md` as the detailed enemy visual/technical standard. It defines believable humanoid Supreme anatomy, realistic faces/skin/eyes/hair, physically grounded armor and weapon construction, material-specific PBR requirements, rigging/deformation, weighty movement, directional hit reactions, defeat presentation, lighting review and UE5.4 integration/acceptance gates. It preserves the canon-specific appearances of Nora, Brood, Artemis, Hel, Cruel and Oblivion, including Brood's unarmed combat, Hel's top-of-head-only metallic pins, Cruel's long green hair, and Oblivion's no-cloak silhouette.
+
+The first production benchmark is a hero-quality Supreme Infantry character; only after that benchmark passes should role variants and CHAOS commanders proceed through the same pipeline.
+
+**Status and limitation:** this is a production bible, not completed enemy art. The existing Blender base-mesh and procedural/keyframe animation generators have not been executed here. No finished photorealistic enemy model, final texture set, groom, rig, Animation Blueprint, imported clip or in-engine visual has been created/verified by this update. No Unreal Engine 5.4 compile, import or visual test has been performed.
