@@ -16,26 +16,28 @@
 
 ## Stage order
 
-| Index | BeatId | Suggested Chapter 1 content |
-|---:|---|---|
-| 0 | CityInvasion | Initial city attack and first combat |
-| 1 | CivilianRescue | Reach and secure civilian rescue zone |
-| 2 | LethalAssembles | LETHAL squad assembly and introduction |
-| 3 | HoldTheLine | Defend the evacuation corridor |
-| 4 | ReachMarshall | Advance to Marshall's command position |
-| 5 | HelicopterFireSupport | Helicopter support combat/set piece |
-| 6 | ArmoredConvoy | Convoy movement and ambush |
-| 7 | CarrierApproach | Advance through the carrier approach |
-| 8 | InvasionCarrierBoss | Invasion Carrier boss encounter |
-| 9 | ChapterAftermath | Final aftermath and chapter handoff |
+| Index | BeatId | Suggested Chapter 1 content | Completion mode |
+|---:|---|---|---|
+| 0 | CityInvasion | Initial city attack and first combat | Encounter completion |
+| 1 | CivilianRescue | Reach and secure civilian rescue zone | Explicit: rescue success condition |
+| 2 | LethalAssembles | LETHAL squad assembly and introduction | Explicit: squad assembled |
+| 3 | HoldTheLine | Defend the evacuation corridor | Explicit: defense condition |
+| 4 | ReachMarshall | Advance to Marshall's command position | Trigger overlap |
+| 5 | HelicopterFireSupport | Helicopter support combat/set piece | Explicit: sequence complete |
+| 6 | ArmoredConvoy | Convoy movement and ambush | Explicit: convoy sequence complete |
+| 7 | CarrierApproach | Advance through the carrier approach | Trigger overlap |
+| 8 | InvasionCarrierBoss | Invasion Carrier boss encounter | Encounter completion |
+| 9 | ChapterAftermath | Final aftermath and chapter handoff | Explicit: aftermath complete |
 
-Each stage must have its own placed trigger volume. For combat stages, assign a configured Encounter Director. The trigger starts that encounter; the flow advances only when its completion event fires. Non-combat stages advance when the player overlaps the trigger.
+Each stage must have its own placed trigger volume. For combat stages, assign a configured Encounter Director. The trigger starts that encounter; the flow advances only when its completion event fires. Set `bCompleteOnTrigger` false for stages whose gameplay condition must be met after entering the zone. For those stages, the level Blueprint calls `CompleteCurrentStage` only after the rescue, assembly, defense, vehicle sequence, or cinematic condition actually succeeds. Keep it true only for simple reach-this-location beats.
 
 ## Runtime behavior
 
 - BeginPlay binds stage trigger and encounter completion delegates and disables all stage triggers.
 - `StartChapterOne` validates stage references, starts campaign chapter 1, then enables only stage 0.
-- Reaching the active trigger raises `OnMissionStageTriggered`. If the stage has an encounter, it starts and the flow waits for the encounter completion delegate. Otherwise the stage completes immediately.
+- Reaching the active trigger raises `OnMissionStageTriggered`. If the stage has an encounter, it starts and the flow waits for the encounter completion delegate.
+- If no encounter is assigned and `bCompleteOnTrigger` is true, the stage completes on overlap.
+- If no encounter is assigned and `bCompleteOnTrigger` is false, the flow remains on that stage. Blueprint gameplay calls `CompleteCurrentStage` after its success condition. The flow rejects completion before the trigger has been reached.
 - Completing a stage calls `AOWCampaignDirector::CompleteCurrentBeat` once, emits `OnMissionStageCompleted`, disables the old trigger and enables the next trigger.
 - After the final stage, the flow emits `OnChapterOneFlowCompleted`; the campaign director has already emitted ChapterCompleted.
 - Objective triggers expose `SetTriggerEnabled` and ignore overlaps while disabled.
@@ -44,7 +46,7 @@ Each stage must have its own placed trigger volume. For combat stages, assign a 
 
 The C++ layer now supplies sequencing and event handoffs, not finished content. Designers still need to place and size trigger volumes, author encounter wave arrays and spawn markers, create objective HUD/waypoints, implement enemy AI presentation, rescue interactions, helicopter/convoy gameplay, boss phases, VO/cinematics, and the level transition.
 
-The current encounter director spawns the configured Supreme infantry class and waits for spawned actors to be destroyed. A dedicated Invasion Carrier boss actor and its mechanics are not implemented by this adapter. A stage without an encounter simply completes on trigger overlap; use a Blueprint interaction or extend the flow before treating complex multi-step objectives as finished.
+The current encounter director spawns the configured Supreme infantry class and waits for spawned actors to be destroyed. A dedicated Invasion Carrier boss actor and its mechanics are not implemented by this adapter. A stage without an encounter completes on trigger overlap only when `bCompleteOnTrigger` is true. For rescue/defense/assembly/vehicle/cinematic objectives, set it false and have Blueprint call `CompleteCurrentStage` only after success. This provides a progression gate; it does not implement the rescue, defense, squad assembly, vehicle or cinematic gameplay itself.
 
 Do not place both the legacy `AOWChapterOneDirector` and this flow as progression authorities in the same level. Use the shared `AOWCampaignDirector` plus this flow for Chapter 1.
 
