@@ -240,6 +240,7 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     if (!IsValid(Player) || !AI) return;
     if (AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(Player); IsValid(Mike) && Mike->IsDowned())
     {
+        ReleaseCurrentCover();
         AssistDownedMike(Mike);
         return;
     }
@@ -247,6 +248,7 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
 
     if (TacticalOrder == EOWSquadTacticalOrder::Rescue && IsValid(TacticalTarget))
     {
+        ReleaseCurrentCover();
         if (FVector::Dist(GetActorLocation(), TacticalTarget->GetActorLocation()) > 180.0f)
             RequestMoveToActor(AI, TacticalTarget, 130.0f);
         else
@@ -374,8 +376,13 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
                 bCoverStateReported = true;
                 OnSquadCoverStateChanged(CurrentCoverPoint, true);
             }
+            const FVector ToThreat = (CurrentTarget->GetActorLocation()
+                - CurrentCoverPoint->GetActorLocation()).GetSafeNormal2D();
+            const float PeekSide = FVector::DotProduct(
+                ToThreat, CurrentCoverPoint->GetCoverRightVector()) >= 0.0f ? 1.0f : -1.0f;
             const FVector PeekStart = GetActorLocation()
-                + CurrentCoverPoint->GetCoverRightVector() * (CurrentCoverPoint->CoverHalfWidth * 0.82f);
+                + CurrentCoverPoint->GetCoverRightVector()
+                    * (CurrentCoverPoint->CoverHalfWidth * 0.82f * PeekSide);
             const bool bPeekHasLine = HasLineOfSightTo(CurrentTarget, PeekStart);
             if (bPeekHasLine && Distance <= CombatRange)
             {
@@ -419,6 +426,7 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     }
 
     GetWorldTimerManager().ClearTimer(FireTimer);
+    ReleaseCurrentCover();
     const FVector Desired = Player->GetActorTransform().TransformPosition(GetFollowOffset());
     if (FVector::DistSquared(GetActorLocation(), Desired) > FMath::Square(FollowDistance))
         RequestMoveToLocation(AI, Desired, 90.0f);
@@ -549,8 +557,12 @@ void AOWLethalSquadMember::FireAtTarget()
     FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 65.0f);
     if (IsValid(CurrentCoverPoint))
     {
+        const FVector ToThreat = (CurrentTarget->GetActorLocation()
+            - CurrentCoverPoint->GetActorLocation()).GetSafeNormal2D();
+        const float PeekSide = FVector::DotProduct(
+            ToThreat, CurrentCoverPoint->GetCoverRightVector()) >= 0.0f ? 1.0f : -1.0f;
         Start += CurrentCoverPoint->GetCoverRightVector()
-            * (CurrentCoverPoint->CoverHalfWidth * 0.82f);
+            * (CurrentCoverPoint->CoverHalfWidth * 0.82f * PeekSide);
     }
     const FVector End = CurrentTarget->GetActorLocation() + FVector(0.0f, 0.0f, 55.0f);
     FHitResult Hit;
