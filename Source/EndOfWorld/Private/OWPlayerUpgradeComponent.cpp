@@ -11,6 +11,7 @@
 #include "CollisionShape.h"
 #include "Engine/OverlapResult.h"
 #include "GameFramework/Actor.h"
+#include "GameFramework/DamageType.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
 
