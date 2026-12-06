@@ -332,3 +332,9 @@ This is a source-level fairness improvement only. It requires authored telegraph
 Established a 15–20 hour target for the ten-chapter END OF WORLD campaign, aiming for approximately 17 hours 40 minutes on a typical Standard-difficulty first playthrough. Added `docs/CAMPAIGN_LENGTH_AND_PACING.md` with chapter-by-chapter time budgets, playable/storytelling balance, pacing rules, difficulty/replay expectations, and a playtest measurement plan. The target includes combat, traversal, objectives, set pieces, bosses, cinematics, and dialogue; it excludes filler and artificial boss-health padding.
 
 This is a production target, not a measured game runtime. The ten chapters are not yet playable end-to-end, and no campaign-length playtest has been performed. The 15–20 hour target must be validated with first-time players after the campaign is implemented and tested in Unreal Engine 5.4.
+
+## 2026-12-05 cover peek source foundation
+
+Extended the player cover system with a hold-to-peek input (Left Alt by default), a Blueprint-visible `bIsPeekingFromCover` state, and `OnCoverPeekChanged(bPeeking, bHighCover)` presentation events. Releasing the key ends the peek; leaving cover also clears peek state. The hook distinguishes high and low cover so authored animation/weapon presentation can differ. The existing C key still enters/exits designer-placed cover points, and A/D movement follows the cover point's bounded lateral span.
+
+This is a source-level gameplay/presentation hook, not a finished peek animation or implemented camera lean/weapon exposure system. Blueprint animation, camera behavior, firing rules while peeking, cover-point placement, vaulting, and playtesting remain outstanding. Source delimiter checks passed, but no Unreal Engine 5.4 compile or gameplay test has been performed.
