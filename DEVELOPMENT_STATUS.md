@@ -863,3 +863,14 @@ Added a runtime class-selection gate to `UOWPlayerUpgradeComponent`. Class chang
 ### Skill UI and friendly-fire safeguards
 
 Exposed Blueprint queries for `CanUnlockSkill` and `GetSkillRequiredLevel` so a future skill-tree UI can show eligibility without attempting an unlock. New active rush/radial skills filter targets to known Supreme, alien, ground-machine, aerial and carrier enemy classes or actors explicitly tagged `Hostile`; radial attacks also check line of sight. This prevents the upgrade abilities from intentionally damaging LETHAL or civilians. Blueprint UI/presentation and in-editor collision validation are still required.
+
+
+## 2026-12-05 Mike upgrade menu and safehouse station
+
+Added native UMG `UOWUpgradeMenuWidget`, dynamically constructing a dark navy/electric-blue progression screen with Mike's level/XP bar, skill-point total, four class selectors and class descriptions, class-gated skill cards, unlock/equip actions, four equipped-skill slots, passive-skill labels, mouse support, close button and Escape handling. The screen can be opened/toggled with Tab; closing restores game-only input. XP awards through `AwardCampaignXP` refresh an open screen.
+
+Added placeable `AOWClassSelectionStation` with a configurable overlap volume. Entering enables specialization changes and refreshes an open menu; leaving disables class changes and refreshes the menu. Class selectors remain disabled outside station range. Added UMG/Slate/SlateCore module dependencies. Corrected Overdrive so its damage multiplier applies to every weapon type after weapon-specific damage selection.
+
+Documentation: `docs/MIKE_UPGRADE_MENU_AND_SAFEHOUSE_STATION.md`.
+
+Limitations: no finished UI artwork, class/skill icons, animation, sound, controller navigation/remapping, authored safehouse meshes or station interaction sequence. The native layout has not been visually checked at 4K or ultrawide resolutions. No Unreal Header Tool, UnrealBuildTool, UE5.4 editor, packaged build or gameplay test has been run.
