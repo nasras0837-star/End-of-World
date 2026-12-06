@@ -18,7 +18,7 @@ bool UOWCampaignSaveSubsystem::SaveCheckpoint(AOWPlayerCharacter* Player,
         UGameplayStatics::CreateSaveGameObject(UOWCampaignSaveGame::StaticClass()));
     if (!IsValid(SaveObject)) return false;
 
-    SaveObject->SaveFormatVersion = 1;
+    SaveObject->SaveFormatVersion = 2;
     SaveObject->ChapterIndex = ChapterIndex;
     SaveObject->CheckpointId = CheckpointId;
     SaveObject->PlayerTransform = Player->GetActorTransform();
@@ -26,6 +26,15 @@ bool UOWCampaignSaveSubsystem::SaveCheckpoint(AOWPlayerCharacter* Player,
     SaveObject->UnlockedWeapons = Player->GetUnlockedWeaponsForSave();
     SaveObject->ActiveWeapon = Player->GetActiveWeaponForSave();
     SaveObject->CompletedObjectives = CompletedObjectives;
+    if (UOWPlayerUpgradeComponent* Upgrades = Player->GetUpgradeComponent())
+    {
+        SaveObject->PlayerLevel = Upgrades->GetPlayerLevel();
+        SaveObject->PlayerXP = Upgrades->GetCurrentXP();
+        SaveObject->AvailableSkillPoints = Upgrades->GetAvailableSkillPoints();
+        SaveObject->SelectedClass = Upgrades->GetSelectedClass();
+        SaveObject->UnlockedSkills = Upgrades->GetUnlockedSkills();
+        SaveObject->EquippedSkillSlots = Upgrades->GetEquippedSkillSlots();
+    }
 
     SaveObject->bIsAutoSave = false;
     const bool bSaved = UGameplayStatics::SaveGameToSlot(SaveObject, SaveSlotName, SaveUserIndex);
@@ -47,7 +56,7 @@ bool UOWCampaignSaveSubsystem::LoadLatestCheckpoint(AOWPlayerCharacter* Player,
 
     UOWCampaignSaveGame* SaveObject = Cast<UOWCampaignSaveGame>(
         UGameplayStatics::LoadGameFromSlot(SaveSlotName, SaveUserIndex));
-    if (!IsValid(SaveObject) || SaveObject->SaveFormatVersion != 1 ||
+    if (!IsValid(SaveObject) || (SaveObject->SaveFormatVersion != 1 && SaveObject->SaveFormatVersion != 2) ||
         SaveObject->CheckpointId.IsNone() || SaveObject->ChapterIndex < 1 ||
         SaveObject->ChapterIndex > 10)
         return false;
@@ -57,7 +66,13 @@ bool UOWCampaignSaveSubsystem::LoadLatestCheckpoint(AOWPlayerCharacter* Player,
         SaveObject->PlayerTransform.Rotator(),
         false, nullptr, ETeleportType::TeleportPhysics);
     Player->RestoreCampaignState(SaveObject->PlayerHealth,
-        SaveObject->UnlockedWeapons, SaveObject->ActiveWeapon);
+        SaveObject->UnlockedWeapons, SaveObject->ActiveWeapon,
+        SaveObject->SaveFormatVersion >= 2 ? SaveObject->PlayerLevel : 1,
+        SaveObject->SaveFormatVersion >= 2 ? SaveObject->PlayerXP : 0,
+        SaveObject->SaveFormatVersion >= 2 ? SaveObject->AvailableSkillPoints : 0,
+        SaveObject->SaveFormatVersion >= 2 ? SaveObject->SelectedClass : EOWPlayerClass::Vanguard,
+        SaveObject->SaveFormatVersion >= 2 ? SaveObject->UnlockedSkills : TArray<EOWPlayerSkill>(),
+        SaveObject->SaveFormatVersion >= 2 ? SaveObject->EquippedSkillSlots : TArray<EOWPlayerSkill>());
 
     OutCheckpointId = SaveObject->CheckpointId;
     OutChapterIndex = SaveObject->ChapterIndex;
@@ -122,6 +137,15 @@ bool UOWCampaignSaveSubsystem::SaveAutoSaveNow()
     SaveObject->UnlockedWeapons = Player->GetUnlockedWeaponsForSave();
     SaveObject->ActiveWeapon = Player->GetActiveWeaponForSave();
     SaveObject->CompletedObjectives = CachedCompletedObjectives;
+    if (UOWPlayerUpgradeComponent* Upgrades = Player->GetUpgradeComponent())
+    {
+        SaveObject->PlayerLevel = Upgrades->GetPlayerLevel();
+        SaveObject->PlayerXP = Upgrades->GetCurrentXP();
+        SaveObject->AvailableSkillPoints = Upgrades->GetAvailableSkillPoints();
+        SaveObject->SelectedClass = Upgrades->GetSelectedClass();
+        SaveObject->UnlockedSkills = Upgrades->GetUnlockedSkills();
+        SaveObject->EquippedSkillSlots = Upgrades->GetEquippedSkillSlots();
+    }
     const bool bSaved = UGameplayStatics::SaveGameToSlot(SaveObject, SaveSlotName, SaveUserIndex);
     Player->NotifyAutoSaveCompleted(bSaved);
     return bSaved;
