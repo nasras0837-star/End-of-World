@@ -18,6 +18,7 @@ public:
 
     UPROPERTY(BlueprintAssignable, Category="Chapter 9|Operations|Events")
     FOWChaosOperationProgress OnBossEncounterStarted;
+    UPROPERTY(BlueprintAssignable, Category="Chapter 9|Operations|Events")
     FOWChaosOperationProgress OnOperationActionProgress;
 
     UFUNCTION(BlueprintCallable, Category="Chapter 9|Hel")
