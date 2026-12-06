@@ -13,6 +13,7 @@
 #include "Components/VerticalBoxSlot.h"
 #include "Components/Widget.h"
 #include "Blueprint/WidgetTree.h"
+#include "Styling/CoreStyle.h"
 #include "GameFramework/PlayerController.h"
 
 namespace
@@ -43,7 +44,7 @@ UTextBlock* UOWUpgradeMenuWidget::MakeText(const FString& Text, int32 Size, cons
     UTextBlock* Label = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
     Label->SetText(FText::FromString(Text));
     Label->SetColorAndOpacity(Color);
-    Label->SetFont(FSlateFontInfo());
+    Label->SetFont(FCoreStyle::GetDefaultFontStyle("Regular", Size));
     Label->SetAutoWrapText(true);
     return Label;
 }
@@ -52,6 +53,7 @@ UButton* UOWUpgradeMenuWidget::MakeButton(const FString& Label)
 {
     UButton* Button = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass());
     Button->SetBackgroundColor(FLinearColor(0.015f, 0.16f, 0.29f, 1.0f));
+    Button->SetPadding(FMargin(10.0f, 8.0f));
     UTextBlock* Text = MakeText(Label, 16, MainText);
     Text->SetJustification(ETextJustify::Center);
     Button->SetContent(Text);
@@ -202,7 +204,7 @@ void UOWUpgradeMenuWidget::RefreshMenu()
     SkillPointsText->SetText(FText::FromString(FString::Printf(TEXT("AVAILABLE SKILL POINTS: %d"), Points)));
 
     const bool bAtStation = Progression->IsClassSelectionAvailable();
-    ClassStatusText->SetText(FText::FromString(bAtStation
+    for (int32 Index = 0; Index < ClassButtons.Num(); ++Index)\n        if (ClassButtons[Index]) ClassButtons[Index]->SetIsEnabled(bAtStation);\n    ClassStatusText->SetText(FText::FromString(bAtStation
         ? FString::Printf(TEXT("CLASS CHANGE AVAILABLE  •  CURRENT: %s"), *GetClassName(Progression->GetSelectedClass()).ToString())
         : FString::Printf(TEXT("CURRENT CLASS: %s  •  CLASS CHANGES REQUIRE A SAFEHOUSE STATION"),
             *GetClassName(Progression->GetSelectedClass()).ToString())));
