@@ -38,3 +38,4 @@ The initial authored library includes combat idle, walk, run, sprint, rifle aim/
 ## Animation principles
 
 Keep locomotion movement-driven and responsive. Use keyed clips for starts, stops, pivots, attacks, dodges, hit reactions, weapon handling and boss signatures. Preserve clear attack anticipation, active contact and recovery. Do not let animation timing override fair gameplay windows. Mike and LETHAL keep unlimited ammunition; the animations must not imply ammunition depletion.
+Character-specific takes also include Mike's Nuke Thermal Blade execution, Andre's heavy breacher strike, Marcello's precision rifle aim, Hank's heavy-weapon brace, Sofia's agile evasive dodge, and Marshall's command gesture. Story/civilian characters receive movement/reaction clips rather than generic weapon-combat actions.
