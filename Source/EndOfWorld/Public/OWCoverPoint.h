@@ -30,6 +30,16 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Combat|Cover")
     FVector PlayerOffset = FVector::ZeroVector;
 
+    UFUNCTION(BlueprintCallable, Category="Combat|Cover")
+    bool TryClaimCover(AActor* Occupant);
+
+    UFUNCTION(BlueprintCallable, Category="Combat|Cover")
+    void ReleaseCover(AActor* Occupant);
+
     UFUNCTION(BlueprintImplementableEvent, Category="Combat|Cover")
     void OnCoverOccupied(AActor* Occupant, bool bOccupied);
+
+private:
+    UPROPERTY(Transient)
+    TObjectPtr<AActor> CurrentOccupant;
 };
