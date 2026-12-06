@@ -70,6 +70,14 @@ def main():
                   "checkpoint loading restores the campaign director")
     ok &= require("SaveObject->ChapterIndex > 10" in save_cpp,
                   "save validation rejects chapters outside the ten-chapter campaign")
+    director_restore = director[director.find("bool AOWCampaignDirector::RestoreProgress"):director.find("bool AOWCampaignDirector::StartNextChapter")]
+    ok &= require("ExpectedCompletedCount" in director_restore and
+                  "InCompletedBeatIds.Num() != ExpectedCompletedCount" in director_restore,
+                  "checkpoint restore requires the exact completed-beat prefix length")
+    ok &= require("SavedCompletedBeat != ExpectedCompletedBeat" in director_restore and
+                  "UniqueCompletedBeatIds.Contains" in director_restore,
+                  "checkpoint restore rejects out-of-order and duplicate completed beats")
+
     ok &= require("BroodDefeated" in director,
                   "Chapter 7 separates encounter, squad opening and actual boss defeat")
     chapter_one_flow_h = CH1_FLOW_H.read_text(encoding="utf-8")
