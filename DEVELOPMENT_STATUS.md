@@ -501,3 +501,14 @@ Added `AOWChapterOneCombatArena` in `Source/EndOfWorld/Public/OWChapterOneCombat
 The generated boxes use world-static blocking collision; the arrows are non-colliding editor markers. Spawn markers are references for designers to author `FOWEncounterSpawn` transforms or place dedicated spawn actors; they are not automatically connected to the encounter director. This is a greybox layout helper, not a finished city environment, navmesh, objective implementation, or destructible-cover system.
 
 **Verification:** source files were committed. Static text inspection only; no Unreal Header Tool, C++ compilation, editor construction preview, collision check, NavMesh build, or playtest has been run. Ramp walkability, cover height, player scale and AI pathing must be tuned in UE5.4.
+
+
+## 2026-12-05 arena-to-encounter integration
+
+Connected `AOWChapterOneCombatArena` to `AOWEncounterDirector`:
+- The arena exposes `GetSpawnMarkerTransform` by marker component name.
+- Each encounter spawn entry can specify an optional `SpawnMarkerName`.
+- The director can reference a `SpawnMarkerSource` arena actor. A matching marker transform overrides the spawn entry's fallback authored transform; missing markers preserve the fallback.
+- The director broadcasts `OnEncounterSquadOpportunity` with the current wave's configured squad opportunity so a level Blueprint can trigger authored suppression, flank, breach, precision-mark, rescue or defense behavior.
+
+This is a real source-level connection, but not automatic squad AI: the level/Blueprint must assign the arena reference and marker names, author wave data, and implement the squad event response. Existing `AOWMissionObjectiveTrigger` and `AOWCoverPoint` actors are available as manual level-placement foundations; the arena generator does not yet auto-place or bind them. No Unreal compile, editor, navmesh, or playtest has been run.
