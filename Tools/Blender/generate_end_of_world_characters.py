@@ -27,7 +27,10 @@ ROSTER = [
 ("Oblivion","M",2.48,1.34,(.35,.30,.31,1),(.012,.012,.018,1),(.78,.015,.035,1),"none",(.02,.02,.025,1),"supreme_ruler"),
 ("First_One","M",2.75,1.28,(.91,.86,.82,1),(0,0,0,1),(.82,.05,.06,1),"short_silver",(.72,.74,.78,1),"first"),
 ("SHE","F",2.50,1.02,(.90,.84,.82,1),(0,0,0,1),(.78,.10,.16,1),"long_silver",(.72,.74,.78,1),"first_female"),
-("Supreme_Infantry","M",1.98,1.08,(.72,.62,.60,1),(.045,.035,.05,1),(.72,.025,.045,1),"close_cut",(.35,.30,.30,1),"soldier"),
+("Supreme_Infantry","M",1.98,1.08,(.72,.62,.60,1),(.045,.035,.05,1),(.72,.025,.045,1),"close_cut",(.35,.30,.30,1),"soldier_rifleman"),
+("Supreme_Heavy_Infantry","M",2.04,1.30,(.72,.62,.60,1),(.035,.03,.04,1),(.72,.025,.045,1),"close_cut",(.35,.30,.30,1),"soldier_heavy"),
+("Supreme_Flanker","M",1.91,.94,(.72,.62,.60,1),(.035,.03,.04,1),(.72,.025,.045,1),"close_cut",(.35,.30,.30,1),"soldier_flanker"),
+("Supreme_Specialist","M",1.96,1.02,(.72,.62,.60,1),(.035,.03,.04,1),(.72,.025,.045,1),"close_cut",(.35,.30,.30,1),"soldier_specialist"),
 ("Civilian_Male","M",1.78,.98,(.56,.38,.27,1),(.12,.13,.15,1),(.22,.25,.28,1),"short_dark",(.08,.05,.03,1),"civilian"),
 ("Civilian_Female","F",1.67,.90,(.76,.57,.45,1),(.15,.13,.12,1),(.35,.25,.18,1),"long_dark",(.06,.035,.02,1),"civilian"),
 ("GENESIS_Avatar","N",2.05,1.02,(.20,.27,.34,1),(.035,.06,.085,1),(.10,.65,.95,1),"none",(.02,.02,.025,1),"android"),
@@ -59,7 +62,7 @@ def make(entry):
     accent=material(name+"_Accent",hi,.45,.28,.35); hair=material(name+"_Hair",hc,.02,.72)
     dark=material(name+"_Undersuit",(.018,.022,.03,1),.18,.55)
     metal=material(name+"_Metal",(.22,.25,.29,1),.8,.24)
-    eye=material(name+"_Eyes",(.9,.025,.035,1) if kind in ("supreme","boss","supreme_ruler","soldier","first","first_female") else (.08,.55,1,1),.15,.2,2)
+    eye=material(name+"_Eyes",(.9,.025,.035,1) if kind in ("supreme","boss","supreme_ruler","soldier","soldier_rifleman","soldier_heavy","soldier_flanker","soldier_specialist","first","first_female") else (.08,.55,1,1),.15,.2,2)
     P=[]; hip=.53*H; waist=.58*H; chest=.69*H; shoulder=.76*H; neck=.82*H; head=.90*H
     tw=.205*b*s; sw=.27*b*s; limb=.065*b*s
     uv(name+"_Pelvis",(0,0,hip),(.15*b*s,.105*s,.105*s),dark,"pelvis",P)
@@ -91,6 +94,29 @@ def make(entry):
             uv(name+"_ShoulderPlate",(side*sw,-.012*s,shoulder+.012*s),(.10*b*s,.105*s,.065*s),armor,"upperarm."+suf,P)
             uv(name+"_KneeGuard",(side*.09*b*s,-.067*s,.27*H),(.062*s,.025*s,.055*s),accent,"calf."+suf,P)
         uv(name+"_Insignia",(0,-.13*s,chest+.025*s),(.055*s,.012*s,.045*s),accent,"chest",P)
+    # Role-specific armor creates readable silhouettes while preserving humanoid anatomy.
+    if kind=="soldier_heavy":
+        uv(name+"_Heavy_Collar",(0,-.02*s,shoulder+.075*s),(.22*s,.12*s,.075*s),metal,"chest",P)
+        for side in (-1,1):
+            suf="L" if side>0 else "R"
+            uv(name+"_Heavy_ShoulderShell_"+suf,(side*.25*s,-.015*s,shoulder+.015*s),(.13*s,.12*s,.105*s),armor,"upperarm."+suf,P)
+            uv(name+"_Heavy_ForearmGuard_"+suf,(side*(sw+.02*s),-.035*s,.51*H),(.075*s,.09*s,.105*s),metal,"forearm."+suf,P)
+            uv(name+"_Heavy_ThighPlate_"+suf,(side*.09*b*s,-.075*s,.39*H),(.085*s,.035*s,.13*s),armor,"thigh."+suf,P)
+        uv(name+"_Heavy_ReactorHousing",(0,.105*s,chest),(.13*s,.065*s,.13*s),metal,"chest",P)
+    elif kind=="soldier_flanker":
+        for side in (-1,1):
+            suf="L" if side>0 else "R"
+            uv(name+"_Flanker_Slim_Shoulder_"+suf,(side*sw,-.01*s,shoulder),(.078*s,.085*s,.07*s),armor,"upperarm."+suf,P)
+            rod(name+"_Flanker_Forearm_Ridge_"+suf,(side*(sw+.02*s),-.07*s,.55*H),(side*(sw+.04*s),-.07*s,.46*H),.027*s,accent,"forearm."+suf,P,.012*s)
+            uv(name+"_Flanker_Hip_Plate_"+suf,(side*.14*s,-.06*s,.52*H),(.045*s,.035*s,.105*s),metal,"pelvis",P)
+    elif kind=="soldier_specialist":
+        uv(name+"_Specialist_Backpack",(0,.12*s,chest),(.16*s,.09*s,.17*s),metal,"chest",P)
+        uv(name+"_Specialist_Sensor",(0,.19*s,chest+.11*s),(.065*s,.045*s,.055*s),accent,"chest",P)
+        rod(name+"_Specialist_Antenna",(0,.19*s,chest+.14*s),(0,.19*s,chest+.29*s),.009*s,metal,"chest",P,.004*s)
+    elif kind=="soldier_rifleman":
+        uv(name+"_Rifleman_Chest_Rig",(0,-.13*s,chest-.055*s),(.15*s,.018*s,.035*s),metal,"chest",P)
+        for side in (-1,1):
+            uv(name+"_Rifleman_Ammo_Case_"+str(side),(side*.13*s,-.105*s,waist+.025*s),(.035*s,.03*s,.045*s),metal,"spine",P)
     if hs not in ("none","bald_goatee"):
         uv(name+"_HairCap",(0,.012*s,head+.085*s),(.108*s,.098*s,.065*s),hair,"head",P)
         if "long" in hs or hs in ("platinum_long","dark_blue_long","long_green","long_dark","long_silver"):
