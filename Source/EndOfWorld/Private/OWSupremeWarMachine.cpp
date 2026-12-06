@@ -152,11 +152,21 @@ void AOWSupremeWarMachine::UpdateMachineBehavior()
             bHasMoveGoal = false;
             TryMachineAttack();
         }
-        OnMachineMovementModeChanged(true);
+        if (!bHasReportedMovementMode || !bLastRangedMode)
+        {
+            bHasReportedMovementMode = true;
+            bLastRangedMode = true;
+            OnMachineMovementModeChanged(true);
+        }
         return;
     }
 
-    OnMachineMovementModeChanged(false);
+    if (!bHasReportedMovementMode || bLastRangedMode)
+    {
+        bHasReportedMovementMode = true;
+        bLastRangedMode = false;
+        OnMachineMovementModeChanged(false);
+    }
     if (Distance > AttackRange * 0.85f)
     {
         RequestMachineMove(Player->GetActorLocation(), 130.0f);
