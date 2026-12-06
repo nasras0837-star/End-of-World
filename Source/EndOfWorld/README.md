@@ -82,3 +82,14 @@ After compiling the Editor target, generate a basic UE5.4 test map with:
 ```
 
 The script uses the Unreal Editor Python API to create `/Game/Maps/UpgradeMenuTest` with a collision-enabled floor, perimeter walls, cover blocks, directional/sky lighting, a PlayerStart, and a NavMesh bounds volume. The map uses the project's `AOWGameMode`, which selects `AOWPlayerCharacter`. This is a graybox test environment, not a finished Chapter 1 level. Open it in the editor, build navigation, verify the pawn/input/UI and save the map before treating it as usable.
+
+
+## Chapter 1 integrated graybox map
+
+After compiling the Editor target in UE5.4, generate a connected Chapter 1 graybox level with:
+
+```powershell
+.\\Tools\\Build\\Build-UE54.ps1 -CreateChapterOneGrayboxMap
+```
+
+This creates `/Game/Maps/ChapterOneGraybox`, placing the existing street/impact/transit graybox actor, a combat-arena blockout, Mike's opening PlayerStart, directional and sky lights, and NavMesh bounds in one level. The combat arena is staged beyond the transit exit for combat-layout iteration. The map is not a finished mission: objective stages, enemy/civilian actors, vehicles, cinematic sequences and navigation build still require authoring and playtesting.
