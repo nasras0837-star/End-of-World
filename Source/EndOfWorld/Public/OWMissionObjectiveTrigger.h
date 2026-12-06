@@ -6,6 +6,7 @@
 
 class UBoxComponent;
 class UPrimitiveComponent;
+class AOWCampaignDirector;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWObjectiveTriggered, FName, ObjectiveId);
 
@@ -29,6 +30,13 @@ protected:
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
     bool bPlayerOnly = true;
+
+    /** Optional campaign beat completed when the player reaches this trigger. */
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Campaign")
+    TObjectPtr<AOWCampaignDirector> CampaignDirector;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Campaign")
+    FName CampaignBeatId = NAME_None;
 
     UFUNCTION()
     void HandleBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
