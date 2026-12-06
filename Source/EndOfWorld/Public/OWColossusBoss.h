@@ -11,8 +11,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOWColossusAttackTelegraphSignature
 
 /**
  * Chapter 2 living-siege boss foundation.
- * Damage is accepted only during an authored weak-point exposure window.
- * Blueprint owns creature animation, attacks, arena destruction and presentation.
+ * Damage is accepted only during authored weak-point windows and is capped
+ * per window so disabling the support network creates an opening, not a kill.
+ * Blueprint owns attack cycles, repeat exposures, animation and presentation.
  */
 UCLASS()
 class ENDOFWORLD_API AOWColossusBoss : public ACharacter
@@ -37,6 +38,7 @@ public:
     UFUNCTION(BlueprintCallable, Category="Colossus|Encounter")
     void ResetEncounter();
 
+    /** Call again from later authored boss attack/stagger cycles to create further damage windows. */
     UFUNCTION(BlueprintCallable, Category="Colossus|Weak Point")
     void ExposeWeakPoint(float ExposureSeconds = 5.0f);
 
@@ -72,6 +74,9 @@ protected:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="1.0"))
     float MaxHealth = 9000.0f;
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="1.0"))
+    float MaxDamagePerExposure = 1800.0f;
+
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
     float DefaultExposureSeconds = 5.0f;
 
@@ -94,5 +99,6 @@ private:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Colossus|Combat", meta=(AllowPrivateAccess="true"))
     bool bIsDefeated = false;
 
+    float DamageAppliedThisExposure = 0.0f;
     FTimerHandle ExposureTimerHandle;
 };
