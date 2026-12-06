@@ -648,3 +648,11 @@ This is still first-pass squad AI: it does not yet implement cover selection, co
 Corrected literal escaped newline sequences in `OWChapterOneCombatArena.h` and `OWChapterOneCombatArena.cpp`, restoring normal C++ line breaks in the marker API declarations/implementation. Added `AOWEncounterDirector::ValidateEncounter`: encounters now refuse to start when the wave list is empty, a wave has no ID or spawn entries, a spawn has no enemy class, or a fallback transform contains invalid numeric values. Invalid authoring invokes `OnEncounterConfigurationInvalid(WaveId, SpawnIndex)` for Blueprint diagnostics. This prevents missing spawn classes from being silently skipped during a wave.
 
 The existing reinforcement telegraph hook and threat-direction wave metadata are the intended presentation integration points; actual sirens, UI markers, directional audio, enemy entrance choreography, and final encounter wave data still need level/Blueprint authoring. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor or gameplay test has been run.
+
+
+
+## 2026-12-05 LETHAL encounter tactical orders
+
+Added Blueprint-callable temporary tactical orders to `AOWLethalSquadMember`: Suppress, Flank, Breach, PrecisionMark, Rescue, Defend and None/clear. Suppress and precision orders apply distinct firing cadence/damage profiles to an assigned standard Supreme infantry target. Flank moves to a lateral offset before engaging; Breach closes to short range; Defend moves to a supplied world-space post and engages nearby valid infantry; Rescue approaches an assigned actor and emits a one-shot Blueprint arrival event for the authored interaction. Mike's downed/revive response remains higher priority. Added integration notes for mapping encounter opportunities to these orders and clearing them when the authored opportunity ends.
+
+These orders are callable integration building blocks; the encounter Blueprint still needs to distribute orders to squad members. They do not implement actual cover selection, enemy suppression debuffs, civilian rescue/escort logic, or authored animations. Static source review only; no UE5.4 compile or playtest performed.
