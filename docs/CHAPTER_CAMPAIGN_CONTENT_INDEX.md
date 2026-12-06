@@ -24,6 +24,7 @@ The campaign is designed as one connected 15–20 hour single-player story, with
 5. [Chapter 5 — The Abomination](CHAPTER_5_THE_ABOMINATION.md)
    - [Chapter 5 adaptive combat backend](CHAPTER_5_ABOMINATION_ADAPTATION_BACKEND.md)
 6. [Chapter 6 — The Queen](CHAPTER_6_THE_QUEEN.md)
+   - [Chapter 6 Nora alliance progression backend](CHAPTER_6_NORA_ALLIANCE_BACKEND.md)
 7. [Chapter 7 — The Brute](CHAPTER_7_THE_BRUTE.md)
 8. [Chapter 8 — The Warrior](CHAPTER_8_THE_WARRIOR.md)
 9. [Chapter 9 — The Torturer and The Executioner](CHAPTER_9_THE_TORTURER_AND_THE_EXECUTIONER.md)
