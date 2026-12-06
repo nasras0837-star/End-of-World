@@ -1,6 +1,7 @@
 #include "OWSupremeInfantry.h"
 
 #include "AIController.h"
+#include "Engine/World.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -54,11 +55,56 @@ void AOWSupremeInfantry::ExecuteNukeThermalBlade()
     GetWorldTimerManager().ClearTimer(BehaviorTimer);
     GetWorldTimerManager().ClearTimer(AttackTimer);
     GetWorldTimerManager().ClearTimer(AttackWindupTimer);
-    if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+    if (AAIController* AI = Cast<AAIController>(GetController())) StopCombatMovement(AI);
     GetCharacterMovement()->DisableMovement();
     GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     OnNukeThermalBladeExecuted();
     SetLifeSpan(3.0f);
+}
+
+
+void AOWSupremeInfantry::RequestCombatMoveToActor(AAIController* AI, AActor* Target, float AcceptanceRadius)
+{
+    if (!IsValid(AI) || !IsValid(Target)) return;
+    const FVector Goal = Target->GetActorLocation();
+    const bool bNeedsRepath = !bHasMoveRequest || LastMoveActor.Get() != Target ||
+        FVector::DistSquared(LastMoveLocation, Goal) > FMath::Square(MovementGoalRefreshDistance);
+    if (!bNeedsRepath) return;
+    AI->MoveToActor(Target, AcceptanceRadius);
+    LastMoveActor = Target;
+    LastMoveLocation = Goal;
+    bHasMoveRequest = true;
+}
+
+void AOWSupremeInfantry::RequestCombatMoveToLocation(AAIController* AI, const FVector& Goal, float AcceptanceRadius)
+{
+    if (!IsValid(AI)) return;
+    const bool bNeedsRepath = !bHasMoveRequest || LastMoveActor.IsValid() ||
+        FVector::DistSquared(LastMoveLocation, Goal) > FMath::Square(MovementGoalRefreshDistance);
+    if (!bNeedsRepath) return;
+    AI->MoveToLocation(Goal, AcceptanceRadius);
+    LastMoveActor.Reset();
+    LastMoveLocation = Goal;
+    bHasMoveRequest = true;
+}
+
+void AOWSupremeInfantry::StopCombatMovement(AAIController* AI)
+{
+    if (IsValid(AI)) AI->StopMovement();
+    LastMoveActor.Reset();
+    bHasMoveRequest = false;
+}
+
+bool AOWSupremeInfantry::HasClearAttackLineToPlayer(const AActor* Player) const
+{
+    if (!IsValid(Player) || !GetWorld()) return false;
+    const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
+    const FVector End = Player->GetActorLocation() + FVector(0.0f, 0.0f, 60.0f);
+    FHitResult Hit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(SupremeAttackLineOfSight), true, this);
+    Params.AddIgnoredActor(this);
+    return GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)
+        && Hit.GetActor() == Player;
 }
 
 void AOWSupremeInfantry::UpdateCombatBehavior()
@@ -91,36 +137,62 @@ void AOWSupremeInfantry::UpdateCombatBehavior()
     {
         if (CombatRole == EOWSupremeCombatRole::Flanker)
         {
-            if (Distance <= AttackRange)
+            if (Distance <= AttackRange && HasClearAttackLineToPlayer(Player))
             {
-                AI->StopMovement();
+                StopCombatMovement(AI);
                 TryAttackPlayer();
             }
             else
             {
-                const FVector ToPlayer = (Player->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
-                const FVector Side = FVector::CrossProduct(FVector::UpVector, ToPlayer).GetSafeNormal();
-                const float SideSign = (GetUniqueID() % 2 == 0) ? 1.0f : -1.0f;
-                const FVector FlankPoint = Player->GetActorLocation() + Side * (150.0f * SideSign);
-                AI->MoveToLocation(FlankPoint, 55.0f, true, true, true, false, nullptr, true);
+                FVector Radial = (GetActorLocation() - Player->GetActorLocation()).GetSafeNormal2D();
+                if (Radial.IsNearlyZero()) Radial = -Player->GetActorForwardVector().GetSafeNormal2D();
+                const float OrbitSign = (GetUniqueID() % 2 == 0) ? 1.0f : -1.0f;
+                Radial = Radial.RotateAngleAxis(OrbitSign * 68.0f, FVector::UpVector);
+                const FVector FlankPoint = Player->GetActorLocation() + Radial * FlankOrbitDistance;
+                RequestCombatMoveToLocation(AI, FlankPoint, 65.0f);
             }
             return;
         }
 
-        const float DesiredRange = bRanged ? PreferredCombatRange : AttackRange * 0.8f;
-        if (Distance > DesiredRange)
+        if (bRanged)
         {
-            AI->MoveToActor(Player, DesiredRange * 0.8f);
+            const bool bHasClearLine = HasClearAttackLineToPlayer(Player);
+            const FVector AwayFromPlayer = (GetActorLocation() - Player->GetActorLocation()).GetSafeNormal2D();
+            const FVector Side = FVector::CrossProduct(FVector::UpVector, AwayFromPlayer).GetSafeNormal();
+            const float SideSign = (GetUniqueID() % 2 == 0) ? 1.0f : -1.0f;
+            if (!bHasClearLine && Distance <= PreferredCombatRange * 1.25f)
+            {
+                const FVector Reposition = Player->GetActorLocation()
+                    + AwayFromPlayer * PreferredCombatRange
+                    + Side * (RangedLateralRepositionDistance * SideSign);
+                RequestCombatMoveToLocation(AI, Reposition, 100.0f);
+            }
+            else if (Distance > PreferredCombatRange + 140.0f)
+            {
+                RequestCombatMoveToActor(AI, Player, PreferredCombatRange * 0.9f);
+            }
+            else if (Distance < PreferredCombatRange - 180.0f)
+            {
+                const FVector Standoff = Player->GetActorLocation() + AwayFromPlayer * PreferredCombatRange;
+                RequestCombatMoveToLocation(AI, Standoff, 110.0f);
+            }
+            else if (bHasClearLine)
+            {
+                StopCombatMovement(AI);
+                TryAttackPlayer();
+            }
+            return;
         }
-        else if (bRanged || Distance <= AttackRange)
+
+        if (Distance > AttackRange * 0.85f)
+            RequestCombatMoveToActor(AI, Player, AttackRange * 0.75f);
+        else if (Distance <= AttackRange && HasClearAttackLineToPlayer(Player))
         {
-            AI->StopMovement();
+            StopCombatMovement(AI);
             TryAttackPlayer();
         }
         else
-        {
-            AI->MoveToActor(Player, AttackRange * 0.8f);
-        }
+            RequestCombatMoveToActor(AI, Player, AttackRange * 0.7f);
     }
 }
 
