@@ -4,6 +4,9 @@
 
 namespace
 {
+    const FName FinalOperationBeat(TEXT("FinalOperation"));
+    const FName BreakCommandRingBeat(TEXT("BreakCommandRing"));
+    const FName CitadelBeat(TEXT("TheCitadel"));
     const FName OblivionEncounterBeat(TEXT("OblivionEncounter"));
     const FName DominionBeat(TEXT("Dominion"));
     const FName TemporalRuptureBeat(TEXT("TemporalRupture"));
@@ -64,9 +67,51 @@ int32 AOWOblivionCampaignProgression::RemainingFor(
     return FMath::Max(0, Required.Num() - Completed.Num());
 }
 
+bool AOWOblivionCampaignProgression::ConfirmFinalOperationStarted()
+{
+    if (bFinalOperationStarted || !CompleteBeat(FinalOperationBeat)) return false;
+    bFinalOperationStarted = true;
+    OnFinalOperationStarted();
+    return true;
+}
+
+bool AOWOblivionCampaignProgression::RegisterCommandRingNodeDisabled(FName NodeId)
+{
+    static const TArray<FName> RequiredNodes = {
+        FName(TEXT("CommandRingNorth")),
+        FName(TEXT("CommandRingSouth")),
+        FName(TEXT("CommandRingCore"))
+    };
+    if (!bFinalOperationStarted || !IsOnBeat(BreakCommandRingBeat) ||
+        !RequiredNodes.Contains(NodeId) || CommandRingNodes.Contains(NodeId)) return false;
+
+    CommandRingNodes.Add(NodeId);
+    const int32 Remaining = RemainingFor(CommandRingNodes, RequiredNodes);
+    OnBossPhaseActionAccepted.Broadcast(NodeId, Remaining);
+    if (Remaining == 0)
+    {
+        if (!CompleteBeat(BreakCommandRingBeat))
+        {
+            CommandRingNodes.Remove(NodeId);
+            return false;
+        }
+        bCommandRingBreached = true;
+        OnCommandRingBreached();
+    }
+    return true;
+}
+
+bool AOWOblivionCampaignProgression::ConfirmCitadelReached()
+{
+    if (!bCommandRingBreached || bCitadelReached || !CompleteBeat(CitadelBeat)) return false;
+    bCitadelReached = true;
+    OnCitadelReached();
+    return true;
+}
+
 bool AOWOblivionCampaignProgression::BeginOblivionEncounter()
 {
-    if (bEncounterActivated || !CompleteBeat(OblivionEncounterBeat))
+    if (!bCitadelReached || bEncounterActivated || !CompleteBeat(OblivionEncounterBeat))
     {
         return false;
     }
