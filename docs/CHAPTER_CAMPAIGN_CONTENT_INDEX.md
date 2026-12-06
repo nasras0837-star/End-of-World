@@ -6,6 +6,7 @@ The campaign is designed as one connected 15–20 hour single-player story, with
 
 1. [Chapter 1 — The Day Earth Fell](CHAPTER_1_PLAN.md)
 2. [Chapter 2 — The Colossus](CHAPTER_2_THE_COLOSSUS.md)
+   - [Chapter 2 Colossus gameplay implementation foundation](CHAPTER_2_COLOSSUS_GAMEPLAY_IMPLEMENTATION.md)
 3. [Chapter 3 — War Machine](CHAPTER_3_WAR_MACHINE.md)
 4. [Chapter 4 — The Dreadnought](CHAPTER_4_THE_DREADNOUGHT.md)
 5. [Chapter 5 — The Abomination](CHAPTER_5_THE_ABOMINATION.md)
