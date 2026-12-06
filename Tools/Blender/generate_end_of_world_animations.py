@@ -256,6 +256,63 @@ def core_clips():
         ], False, ["death"])
     ]
 
+def squad_clips(character):
+    if character == "Andre_Johnson":
+        return [clip("EOW_Andre_Heavy_Breacher_Strike", [
+            (1, pose(spine=(-18,0,0), upperarm_R=(-65,0,24), forearm_R=(-70,0,0),
+                     upperarm_L=(-30,0,-18))),
+            (8, pose(spine=(26,0,0), chest=(18,0,0), upperarm_R=(-105,0,-25),
+                     forearm_R=(-12,0,0), thigh_L=(-22,0,0), thigh_R=(-10,0,0))),
+            (16, pose(spine=(4,0,0), upperarm_R=(-20,0,8), forearm_R=(-24,0,0))),
+            (22, pose()),
+        ], False, ["squad", "andre", "heavy"])]
+    if character == "Marcello_Sanchez":
+        return [clip("EOW_Marcello_Precision_Rifle_Aim", [
+            (1, pose(spine=(0,0,0), head=(0,0,0), upperarm_L=(-44,0,-16),
+                     upperarm_R=(-48,0,10), forearm_L=(-38,0,0), forearm_R=(-30,0,0))),
+            (12, pose(spine=(-2,0,0), head=(-1,0,0), upperarm_L=(-44,0,-16),
+                      upperarm_R=(-48,0,10), forearm_L=(-38,0,0), forearm_R=(-30,0,0))),
+        ], True, ["squad", "marcello", "precision"])]
+    if character == "Hank_Wilson":
+        return [clip("EOW_Hank_Heavy_Weapon_Brace", [
+            (1, pose(spine=(10,0,0), upperarm_L=(-52,0,-24), upperarm_R=(-55,0,20),
+                     forearm_L=(-48,0,0), forearm_R=(-50,0,0), thigh_L=(-8,0,0),
+                     thigh_R=(-8,0,0))),
+            (8, pose(spine=(8,0,0), chest=(-3,0,0), upperarm_L=(-55,0,-24),
+                     upperarm_R=(-58,0,20), forearm_L=(-52,0,0), forearm_R=(-54,0,0))),
+            (16, pose(spine=(10,0,0), upperarm_L=(-52,0,-24), upperarm_R=(-55,0,20),
+                      forearm_L=(-48,0,0), forearm_R=(-50,0,0))),
+        ], True, ["squad", "hank", "heavy"])]
+    if character == "Sofia_Bella":
+        return [clip("EOW_Sofia_Agile_Evasive_Dodge", [
+            (1, pose(spine=(0,0,-8), upperarm_L=(-15,0,-18), upperarm_R=(-15,0,18),
+                     thigh_L=(-10,0,0), thigh_R=(10,0,0))),
+            (4, pose(spine=(0,0,-28), chest=(0,0,-14), thigh_L=(-42,0,0),
+                     thigh_R=(32,0,0), calf_L=(28,0,0), calf_R=(-18,0,0))),
+            (8, pose(spine=(0,0,-12), thigh_L=(12,0,0), thigh_R=(-12,0,0))),
+            (13, pose()),
+        ], False, ["squad", "sofia", "agile"])]
+    if character == "Captain_Marshall":
+        return [clip("EOW_Marshall_Command_Gesture", [
+            (1, pose(spine=(0,0,0), upperarm_R=(-25,0,15), forearm_R=(-45,0,0))),
+            (6, pose(spine=(0,0,4), upperarm_R=(-55,0,22), forearm_R=(-20,0,0),
+                     head=(0,0,5))),
+            (12, pose(spine=(0,0,0), upperarm_R=(-25,0,15), forearm_R=(-45,0,0))),
+            (18, pose()),
+        ], False, ["squad", "marshall", "command"])]
+    if character == "Mike_Fate":
+        return [clip("EOW_Mike_Nuke_Thermal_Blade_Execution", [
+            (1, pose(spine=(-8,0,0), upperarm_R=(-55,0,24), forearm_R=(-70,0,0),
+                     upperarm_L=(-28,0,-18))),
+            (7, pose(spine=(-16,0,0), chest=(-8,0,0), upperarm_R=(22,0,30),
+                     forearm_R=(-95,0,0), thigh_L=(-12,0,0))),
+            (12, pose(spine=(24,0,0), chest=(16,0,0), upperarm_R=(-115,0,-24),
+                      forearm_R=(-8,0,0), thigh_L=(-20,0,0))),
+            (18, pose(spine=(4,0,0), upperarm_R=(-24,0,8), forearm_R=(-25,0,0))),
+            (24, pose()),
+        ], False, ["player", "mike", "execution"])]
+    return []
+
 def supreme_clips():
     return [
         clip("EOW_Supreme_Attack_Telegraph", [
@@ -365,6 +422,7 @@ def make_actions(rig, character):
     ):
         all_clips += supreme_clips()
     all_clips += boss_clips(character)
+    all_clips += squad_clips(character)
     non_combat = {
         "Todd_Lightfield", "Civilian_Male", "Civilian_Female",
         "First_One", "SHE", "GENESIS_Avatar"
