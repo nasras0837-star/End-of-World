@@ -826,3 +826,10 @@ This is configuration and production-standard work only. It does not prove the g
 Updated AOWCityEnvironmentGenerator to use hierarchical instanced static mesh components for repeated city geometry and set dressing. Added configurable start/end culling distances for small street signs and furniture (defaults 12,000/24,000 cm), a small-prop shadow toggle (off by default), and disabled overlap-event generation on generated instance components. Added docs/CHAPTER_1_CITY_RENDERING_AND_PERFORMANCE_PROFILE.md with mesh collision, culling, shadow and profiling guidance.
 
 This is a source-level rendering/authoring optimization only. HISM does not guarantee a measured FPS gain; final mesh LOD/Nanite behavior, collision, visual pop, lighting and GPU cost must be tested in UE5.4. No production assets or .umap were added. No Unreal Header Tool, UnrealBuildTool, editor, packaged build or 4K benchmark has been run. The 4K/60 target remains unverified.
+
+
+## 2026-12-05 Chapter 1 urban frontage variation
+
+Extended AOWCityEnvironmentGenerator with separate optional StorefrontModule, OfficeBuildingModule and ResidentialBuildingModule mesh slots. Building pairs cycle deterministically through storefront, office and residential identities, falling back to the generic BuildingModule when a specialized slot is not assigned. Traffic signals now populate regular six-tile intersections on both sides of the street; street signs remain near the opening/exit. Updated the city rendering profile with asset assignment guidance.
+
+This provides configurable placement for a more varied opening street but does not create the actual meshes, storefront details, materials, decals, traffic simulation or finished level. Asset slots must be assigned in an editor Blueprint/actor instance and visually checked. No UE5.4 compile, editor validation, package or performance benchmark has been run.
