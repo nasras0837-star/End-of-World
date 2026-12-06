@@ -15,6 +15,7 @@ bool AOWColossusSupportObjective::BeginSupportObjective()
         return false;
     }
 
+    TSet<AOWColossusSupportEmitter*> UniqueEmitters;
     for (AOWColossusSupportEmitter* Emitter : RequiredEmitters)
     {
         if (!IsValid(Emitter))
@@ -22,6 +23,12 @@ bool AOWColossusSupportObjective::BeginSupportObjective()
             UE_LOG(LogTemp, Warning, TEXT("Colossus support objective rejected: emitter list contains an invalid actor."));
             return false;
         }
+        if (UniqueEmitters.Contains(Emitter))
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Colossus support objective rejected: duplicate emitter assignment."));
+            return false;
+        }
+        UniqueEmitters.Add(Emitter);
     }
 
     if (!Colossus->IsEncounterActive() && !Colossus->StartEncounter())
