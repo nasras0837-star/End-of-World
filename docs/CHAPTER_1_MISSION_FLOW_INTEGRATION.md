@@ -141,3 +141,42 @@ Cover selection now considers whether another squad member is already settled at
 Andre (Breacher) and Nora (Strategist, after joining LETHAL) are the forward-cover roles. Without a settled nearby cover teammate, their candidate scoring discourages overly aggressive positions. Once another member is established in cover, their scoring favors a closer covered lane, while still rejecting compromised, occupied, poorly oriented, unoccluded or excessively close-to-threat positions. Other roles retain a more conservative threat-distance preference, creating a support line while the breacher/strategist moves.
 
 This is autonomous position scoring, not a synchronized squad-wide turn scheduler. It does not yet verify that the settled teammate has a clear firing lane or force a specific teammate to remain as rear guard. The existing Mike-down/revive branch still preempts combat movement. Tune `CoverSupportRadius` and `ForwardAdvanceBias` (default 0.35) against actual arena scale and NavMesh paths.
+
+
+## Story-purpose fields and consequence handoff
+
+Each `FOWChapterOneMissionStage` requires four narrative fields in addition to BeatId and trigger:
+- `ObjectiveText`: concise player-facing instruction, written as an action and target.
+- `StoryPurpose`: why the task is necessary at this moment in the story.
+- `SuccessConsequence`: the specific change expected in the world, mission state, enemy capability, route or survivor situation.
+- `FailureConsequence`: the credible cost at stake, including a recovery route where appropriate.
+
+`StartChapterOne` rejects a stage list with any missing narrative field. This prevents unmotivated placeholder objectives from entering the Chapter 1 progression chain.
+
+### New Blueprint presentation hooks
+
+- `OnMissionStageStartedWithContext(StageIndex, BeatId, ObjectiveText, StoryPurpose, FailureConsequence)`: present the objective and concise reason/stakes. The legacy `OnMissionStageStarted` remains for compatibility.
+- `OnMissionStageWorldStateChangeRequested(StageIndex, BeatId, SuccessConsequence)`: called after the configured completion condition succeeds and the campaign beat is accepted. Implement the concrete world response here: open the evacuation route, release survivors, stop a deployment, change enemy pressure, move the convoy, or reveal the next route.
+
+The consequence event is an authoring handoff, not automatic world simulation. Blueprint must implement and validate the actual response. A text-only acknowledgement is not a substitute for a visible world change.
+
+### Chapter 1 consequence examples
+
+| Beat | Story purpose | Success consequence to implement |
+|---|---|---|
+| CityInvasion | Reach trapped residents before the street becomes untenable | Clear immediate threat and open route to the transit shelter |
+| CivilianRescue | The station is the nearby shelter for people cut off by the impact | Identifiable civilians move to extraction and survivor state updates |
+| LethalAssembles | Mike needs a functioning fireteam to hold the withdrawal route | Andre, Marcello, Hank and Sofia rally and squad support activates |
+| HoldTheLine | Supreme troops are cutting off civilian withdrawal | Evacuation lane remains open and pressure visibly falls |
+| ReachMarshall | Team needs a command picture and viable next operation | Marshall receives field status and briefs from credible reports |
+| HelicopterFireSupport | Ground threats prevent air support covering evacuation | Threat to aircraft/convoy is removed and helicopter establishes cover |
+| ArmoredConvoy | Survivors and wounded need transport out of the district | Convoy reaches destination or damage forces a justified dismount |
+| CarrierApproach | Deployment patterns point to carrier as source of local pressure | Team reaches assault position and carrier deployment is observable |
+| InvasionCarrierBoss | Carrier sustains troop deployments into district | Deployment capability visibly disrupted, without ending the invasion |
+| ChapterAftermath | Team must confirm survivors and report what it can know | Survivor status recorded and limited intelligence motivates Chapter 2 |
+
+Failure consequences are stakes, not arbitrary punishment. If rescue or defense can fail, author a fair recovery/alternate outcome and reflect it in campaign state. Never silently award success when the real condition failed.
+
+## Verification boundary
+
+Source and documentation inspection only. No UnrealBuildTool/UHT compile, Blueprint validation, level authoring or gameplay test has been run. New Blueprint events and required narrative fields still need wiring in the Chapter 1 level.
