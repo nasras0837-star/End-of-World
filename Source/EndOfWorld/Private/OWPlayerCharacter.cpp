@@ -75,6 +75,12 @@ void AOWPlayerCharacter::BeginPlay()
     ActiveWeapon = EOWWeaponType::NukeThermalAssaultRifle;
 }
 
+void AOWPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+    ExitCover();
+    Super::EndPlay(EndPlayReason);
+}
+
 void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
     Super::SetupPlayerInputComponent(PlayerInputComponent);
@@ -460,6 +466,7 @@ float AOWPlayerCharacter::TakeDamage(float DamageAmount, FDamageEvent const& Dam
     CurrentHealth = FMath::Clamp(CurrentHealth - AppliedDamage, 0.0f, MaxHealth);
     if (CurrentHealth <= 0.0f)
     {
+        ExitCover();
         DisableInput(nullptr);
         GetCharacterMovement()->DisableMovement();
     }
