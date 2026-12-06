@@ -983,3 +983,10 @@ This is a gameplay objective/progression implementation, not a complete helicopt
 Added `AOWArmoredConvoyObjective`. The convoy must clear an ordered list of route checkpoints; each checkpoint requires the player to be within the configured radius and all assigned Supreme ground war machines and aerial enemies to be defeated. The objective tracks native defeat events, reconciles already-defeated assigned threats at route start, rejects out-of-order checkpoint calls, and completes only after the final checkpoint. Added native defeat delegates to `AOWSupremeWarMachine` and connected the objective to the Chapter 1 mission flow as the stage after `HelicopterFireSupport`.
 
 This is objective/progression logic, not a finished vehicle escort. Vehicle models, spline driving, vehicle health/damage, roadblocks, destruction, convoy AI, ambush presentation, and the transition to carrier approach remain to be authored. No Unreal Engine 5.4 compile, editor validation, or playtest has been performed.
+
+
+## 2026-12-05 carrier approach objective
+
+Added `AOWCarrierApproachObjective` and integrated the `CarrierApproach` mission stage after `ArmoredConvoy`. The objective starts a configured forward-guard `AOWEncounterDirector`, tracks ordered approach checkpoints, requires Mike to reach each checkpoint within the configured radius, and locks the final checkpoint until the guard encounter completes. Only reaching the final checkpoint after the encounter is cleared advances the mission beat.
+
+The actual carrier exterior, traversal environment, authored encounter waves/spawn markers, squad traversal behavior, camera/radio presentation, and boss arena transition still require level/content authoring. No Unreal Engine 5.4 compile, editor validation, or playtest has been performed.
