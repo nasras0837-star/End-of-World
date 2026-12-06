@@ -1209,3 +1209,7 @@ The static campaign validator now checks these checkpoint-rehydration paths and 
 ## 2026-12-05 Chapter 9 opening-beat handoff
 
 Added `ConfirmSilenceFacilityEntered` and the `OnSilenceFacilityEntered` Blueprint event so Chapter 9's opening facility-infiltration beat now has an explicit progression owner before Hel's restraint-network objective begins.
+
+## 2026-12-05 Campaign event-driven checkpoint rehydration
+
+Hardened chapter 6, 7, 9 and 10 progression restoration: each actor now binds to `AOWCampaignDirector::OnBeatStarted` and rebuilds persistent state from the completed-beat list. This covers both initial campaign start and a later checkpoint restore, rather than relying only on actor BeginPlay timing.
