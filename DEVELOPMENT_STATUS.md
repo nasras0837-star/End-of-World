@@ -926,3 +926,6 @@ The UE5.4 editor script now creates `/Game/Maps`, checks the required cube asset
 ## Chapter 1 graybox map generator
 
 Added `Tools/Editor/Create-ChapterOneGrayboxMap.py` and a `-CreateChapterOneGrayboxMap` option to `Tools/Build/Build-UE54.ps1`. After compiling the Editor target, the generator creates `/Game/Maps/ChapterOneGraybox`, places the existing city-to-transit graybox and combat arena actors in one level, positions Mike's PlayerStart at the opening street, and adds directional/sky lighting plus broad NavMesh bounds. This integrates existing C++ graybox actors into an editor-generated level shell; it does not configure mission-flow stages, spawn enemies/civilians, build navigation data, or create cinematic assets. The script is not executed in this environment and the `.umap` is not yet in source control.
+
+
+The integrated Chapter 1 map generator now also creates a collision-enabled floor beneath the combat arena, aligned with the city street ground plane. The actor is included in pre-save validation.
