@@ -140,14 +140,14 @@ Canonical beats: `SilenceFacility`, `ControlTheField`, `HelChamber`, `HelDefeate
 | Beat | Required backend signals |
 |---|---|
 | SilenceFacility | `SuppressionFacilityEntered`; start Hel operation. |
-| ControlTheField | `HelEmitterOneDisabled`, `HelEmitterTwoDisabled`, `HelEmitterThreeDisabled`; each changes the hazard/safe-route state. |
-| HelChamber | Dedicated Hel boss encounter started and resolved. |
-| HelDefeated | Hel defeat event accepted; Hel is not captured. |
+| ControlTheField | `AOWChaosDualOperationProgression`; three Hel restraint emitters disabled. |
+| HelChamber | `AOWChaosDualOperationProgression::BeginHelChamber`; start Hel boss encounter after emitters are disabled. |
+| HelDefeated | `AOWChaosDualOperationProgression::NotifyHelDefeated`; Hel is defeated, not captured. |
 | InterOperationRegroup | `RegroupBriefingAcknowledged`; separate map/arena and recovery window. |
 | ExecutionYard | `ExecutionDeploymentInterrupted`; start Cruel operation in a distinct environment. |
-| BreakTheFormation | Heavy formation encounter cleared and deployment machinery actions accepted. |
-| CruelsChallenge | Dedicated Cruel boss encounter started; aggressive pursuit grammar. |
-| CruelDefeated | Cruel defeat event accepted; Cruel is not captured. |
+| BreakTheFormation | `AOWChaosDualOperationProgression`; north and south deployment lanes disabled. |
+| CruelsChallenge | `AOWChaosDualOperationProgression::BeginCruelChallenge`; starts Cruel encounter after both lanes are disabled. |
+| CruelDefeated | `AOWChaosDualOperationProgression::NotifyCruelDefeated`; Cruel is defeated, not captured. |
 | FinalRoute | `OblivionRouteIntelCombined`; combine both operation fragments. |
 
 ## Chapter 10 — Oblivion
@@ -159,13 +159,13 @@ Canonical beats: `FinalOperation`, `BreakCommandRing`, `TheCitadel`, `OblivionEn
 | FinalOperation | `FinalBriefingAcknowledged`; all available LETHAL including Sofia and Nora are eligible. |
 | BreakCommandRing | Command relay actions `CommandRelayAlphaDisabled`, `CommandRelayBetaDisabled`, `CommandRelayGammaDisabled` and elite encounter cleared. |
 | TheCitadel | `FoldedSpaceRouteCompleted`; navigation landmarks remain readable. |
-| OblivionEncounter | Dedicated Oblivion boss actor activated; this beat is an encounter-start gate, not an automatic victory. |
-| Dominion | Phase-one completion signal after control anchors disrupted and phase transition accepted. |
-| TemporalRupture | Phase-two completion signal after temporal arena objective; no arbitrary health reset. |
-| TheLastCommand | Phase-three decisive sequence accepted with squad interruption and Mike's final action. |
-| OblivionEscapes | Story outcome confirms defeat and escape, not death/capture. |
-| FirstOneRevealed | Nora's approved revelation event; First One is above the other rulers; SHE details remain limited to established canon. |
-| TheWarBeyondEarth | `CampaignEpilogueAcknowledged`; campaign completion only after this final beat. |
+| OblivionEncounter | `AOWOblivionCampaignProgression::BeginOblivionEncounter`; activates the boss encounter. |
+| Dominion | `AOWOblivionCampaignProgression` requires north and south Dominion anchors. |
+| TemporalRupture | Requires `TemporalRouteStabilized` and `RealThreatIdentified`; no arbitrary health reset. |
+| TheLastCommand | Requires `SquadInterruption`, `GenesisSecured`, `MikeFinalSequence`. |
+| OblivionEscapes | `AOWOblivionCampaignProgression::NotifyOblivionEscaped`; defeated but escapes. |
+| FirstOneRevealed | `ConfirmFirstOneRevealed`; First One is above the other rulers; SHE details remain limited to established canon. |
+| TheWarBeyondEarth | `ConfirmWarBeyondEarthEpilogue`; final campaign beat only after the First One revelation. |
 
 ## Validation and production status
 
