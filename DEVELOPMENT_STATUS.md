@@ -621,3 +621,11 @@ The boss remains a code prototype. Its actor currently has phase/weak-point heal
 Added `AOWCivilianRescueObjective` to track a designer-assigned group of civilian actors and a required rescue count. The objective validates its configured references, can require Mike to be within an interaction radius, rejects duplicate or unlisted rescue targets, hides/disables collision for a successfully rescued actor, and broadcasts completion only when the required count is met. `AOWChapterOneMissionFlow` can now start this objective on the CivilianRescue stage and wait for its completion delegate before advancing the campaign beat. Blueprint interaction calls `RescueCivilian` only after its rescue action succeeds.
 
 This is objective state/flow code, not a finished civilian AI or escort system. Civilian meshes, animations, panic/flee behavior, navigation, voice/dialogue, extraction path, and world presentation remain to be authored. No UE5.4 compile/editor/gameplay test has been performed.
+
+
+
+## 2026-12-05 Chapter 1 LETHAL rally objective
+
+Added `AOWLethalAssemblyObjective` to validate a configured roster of squad-member actors, track unique arrivals within an authored rally radius, and broadcast completion after the required count reaches the rendezvous point. `AOWChapterOneMissionFlow` can start the assembly objective on the `LethalAssembles` beat and advances only when its completion event fires. Blueprint member logic must call `RegisterMemberAtRallyPoint` when a squad member reaches the rally point.
+
+This is roster/rally completion tracking, not autonomous squad navigation, formation behavior, character presentation, dialogue or full combat AI. Civilian rescue objective tracking was also added: configured civilian actors are rescued once each, the player must be within interaction range by default, and campaign progression waits for the required count. No UE5.4 compile, editor validation or gameplay test has been performed.
