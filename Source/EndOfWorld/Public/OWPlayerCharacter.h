@@ -27,6 +27,7 @@ class USpringArmComponent;
 class UCameraComponent;
 class AOWCoverPoint;
 class AOWLethalSquadMember;
+class UOWUpgradeMenuWidget;
 
 UCLASS()
 class ENDOFWORLD_API AOWPlayerCharacter : public ACharacter
@@ -49,6 +50,8 @@ public:
     void HealFromUpgrade(float Amount);
     UFUNCTION(BlueprintCallable, Category="Progression")
     int32 AwardCampaignXP(int32 Amount, FName Reason);
+    UFUNCTION(BlueprintCallable, Category="Progression|UI")
+    void ToggleUpgradeMenu();
 
     UFUNCTION(BlueprintPure, Category="Campaign|Save")
     float GetCurrentHealthForSave() const { return CurrentHealth; }
@@ -131,6 +134,7 @@ protected:
     void StopCoverPeek();
     void StartAim();
     void StopAim();
+    void OpenUpgradeMenu();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -339,6 +343,11 @@ protected:
     UFUNCTION(BlueprintImplementableEvent, Category="Player|Recovery") void OnCheckpointRespawn(bool bSuccess);
 
 private:
+    UPROPERTY(EditDefaultsOnly, Category="Progression|UI")
+    TSubclassOf<UOWUpgradeMenuWidget> UpgradeMenuWidgetClass;
+    UPROPERTY(Transient)
+    TObjectPtr<UOWUpgradeMenuWidget> ActiveUpgradeMenu;
+
     void EnterDownedState();
     void HandleFinalDeath();
     void RespawnAtSavedCheckpoint();
