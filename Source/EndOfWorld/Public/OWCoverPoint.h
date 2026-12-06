@@ -31,10 +31,16 @@ public:
     FVector PlayerOffset = FVector::ZeroVector;
 
     UFUNCTION(BlueprintCallable, Category="Combat|Cover")
+    UFUNCTION(BlueprintPure, Category="Combat|Cover")
+    bool CanBeClaimedBy(AActor* Occupant) const;
+
     bool TryClaimCover(AActor* Occupant);
 
     UFUNCTION(BlueprintCallable, Category="Combat|Cover")
     void ReleaseCover(AActor* Occupant);
+
+    UFUNCTION(BlueprintPure, Category="Combat|Cover")
+    bool IsOccupied() const { return IsValid(CurrentOccupant); }
 
     UFUNCTION(BlueprintImplementableEvent, Category="Combat|Cover")
     void OnCoverOccupied(AActor* Occupant, bool bOccupied);
