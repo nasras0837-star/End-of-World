@@ -41,7 +41,6 @@ public:
     UFUNCTION(BlueprintCallable, Category="Colossus|Combat")
     void SignalAttackTelegraph(FName AttackId, float TelegraphSeconds);
 
-    /** Animation/attack notify calls this after the authored attack recovery finishes. */
     UFUNCTION(BlueprintCallable, Category="Colossus|Combat")
     void CompleteAttackRecovery();
 
@@ -81,19 +80,42 @@ protected:
     float DefaultExposureSeconds = 5.0f;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat")
-    TArray<FName> AttackPatternIds = { FName(TEXT("GroundSlam")), FName(TEXT("SiegePulse")), FName(TEXT("ForwardCharge")), FName(TEXT("DebrisSweep")) };
+    TArray<FName> PhaseOneAttackIds = { FName(TEXT("GroundSlam")), FName(TEXT("SiegePulse")), FName(TEXT("ForwardCharge")), FName(TEXT("DebrisSweep")) };
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat")
+    TArray<FName> PhaseTwoAttackIds = { FName(TEXT("DoubleGroundSlam")), FName(TEXT("RakingSweep")), FName(TEXT("SiegePulseOverload")), FName(TEXT("CrushingCharge")) };
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat")
+    TArray<FName> PhaseThreeAttackIds = { FName(TEXT("CataclysmSlam")), FName(TEXT("CrossArenaRake")), FName(TEXT("OverloadSurge")), FName(TEXT("RuinousCharge")) };
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
     float RecoveryDelayBeforeNextAttack = 1.25f;
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
-    float NextWeakPointExposureSeconds = 3.5f;
+    float PhaseOneExposureSeconds = 3.5f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
+    float PhaseTwoExposureSeconds = 2.75f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
+    float PhaseThreeExposureSeconds = 2.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
+    float PhaseOneTelegraphSeconds = 1.6f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
+    float PhaseTwoTelegraphSeconds = 1.25f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
+    float PhaseThreeTelegraphSeconds = 0.95f;
 
 private:
     void HandleExposureExpired();
     void UpdatePhaseFromHealth();
     void BeginNextAttackCycle();
     FName ChooseNextAttackPattern() const;
+    float GetCurrentPhaseExposureSeconds() const;
+    float GetCurrentPhaseTelegraphSeconds() const;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Colossus|Combat", meta=(AllowPrivateAccess="true"))
     float CurrentHealth = 9000.0f;
