@@ -143,6 +143,7 @@ private:
     float GetSkillCooldown(EOWPlayerSkill Skill) const;
     bool IsSkillOnCooldown(EOWPlayerSkill Skill) const;
     void StartSkillCooldown(EOWPlayerSkill Skill);
+    bool IsHostileTarget(const AActor* Target) const;
     void ApplyRadialDamage(float Damage, float Radius);
     void ActivateKineticRush();
     void ActivateGroundbreaker();
