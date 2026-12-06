@@ -1,6 +1,7 @@
 #include "OWInvasionCarrierBoss.h"
 
 #include "Components/SceneComponent.h"
+#include "Components/BoxComponent.h"
 #include "Engine/World.h"
 #include "Kismet/GameplayStatics.h"
 #include "OWPlayerCharacter.h"
@@ -11,6 +12,17 @@ AOWInvasionCarrierBoss::AOWInvasionCarrierBoss()
     PrimaryActorTick.bCanEverTick = false;
     BossRoot = CreateDefaultSubobject<USceneComponent>(TEXT("BossRoot"));
     SetRootComponent(BossRoot);
+
+    // Collision-only graybox target so existing player weapon traces can damage the carrier.
+    // Replace this volume with authored carrier mesh and weak-point collision during content production.
+    UBoxComponent* DamageVolume = CreateDefaultSubobject<UBoxComponent>(TEXT("CarrierDamageVolume"));
+    DamageVolume->SetupAttachment(BossRoot);
+    DamageVolume->SetBoxExtent(FVector(900.0f, 360.0f, 240.0f));
+    DamageVolume->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    DamageVolume->SetCollisionObjectType(ECC_WorldDynamic);
+    DamageVolume->SetCollisionResponseToAllChannels(ECR_Ignore);
+    DamageVolume->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
+    DamageVolume->SetGenerateOverlapEvents(false);
 }
 
 void AOWInvasionCarrierBoss::BeginPlay()
@@ -23,6 +35,12 @@ bool AOWInvasionCarrierBoss::StartBossEncounter()
 {
     if (bDefeated || bEncounterActive || !GetWorld()) return false;
     bEncounterActive = true;
+    CurrentHealth = MaxHealth;
+    CurrentPhase = EOWCarrierBossPhase::ArmoredApproach;
+    bWeakPointExposed = false;
+    bAttackPending = false;
+    OnBossPhaseChanged(CurrentPhase);
+    OnBossWeakPointStateChanged(false);
     GetWorldTimerManager().SetTimer(AttackTimer, this,
         &AOWInvasionCarrierBoss::BeginAttack, FMath::Max(0.1f, AttackInterval), false);
     return true;
@@ -55,7 +73,7 @@ void AOWInvasionCarrierBoss::BeginAttack()
 
 void AOWInvasionCarrierBoss::ResolveAttack()
 {
-    if (bDefeated) return;
+    if (!bEncounterActive || bDefeated) return;
     bAttackPending = false;
     AOWPlayerCharacter* Player = Cast<AOWPlayerCharacter>(
         UGameplayStatics::GetPlayerCharacter(this, 0));
@@ -99,7 +117,7 @@ void AOWInvasionCarrierBoss::ResolveAttack()
 
 void AOWInvasionCarrierBoss::ForceExposeWeakPoint(float Duration)
 {
-    if (bDefeated) return;
+    if (bDefeated || !bEncounterActive) return;
     bWeakPointExposed = true;
     OnBossWeakPointStateChanged(true);
     GetWorldTimerManager().SetTimer(WeakPointTimer, this,
@@ -134,7 +152,7 @@ void AOWInvasionCarrierBoss::UpdatePhase()
 float AOWInvasionCarrierBoss::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
     AController* EventInstigator, AActor* DamageCauser)
 {
-    if (bDefeated || DamageAmount <= 0.0f) return 0.0f;
+    if (!bEncounterActive || bDefeated || DamageAmount <= 0.0f) return 0.0f;
     const float Multiplier = bWeakPointExposed
         ? ExposedDamageMultiplier : ArmoredDamageMultiplier;
     const float AppliedDamage = Super::TakeDamage(DamageAmount * Multiplier,
