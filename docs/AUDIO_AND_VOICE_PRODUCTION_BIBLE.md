@@ -129,3 +129,12 @@ Audio is not production-ready until:
 ## Current implementation status
 
 This bible establishes requirements only. The repository's existing Blueprint events provide future integration points for weapon fire, enemy actions, squad behavior, revives, and cinematic dialogue, but final audio assets, voice casting/recording, MetaSounds/Sound Cue graphs, dialogue runtime, spatial mix, subtitles, and in-engine validation have not been completed. No Unreal Engine 5.4 build or audio playtest has been performed.
+
+
+## Original score and interactive music direction
+
+The campaign-wide original soundtrack specification is in `docs/ORIGINAL_SCORE_AND_INTERACTIVE_MUSIC_DIRECTION.md`. It defines a cinematic military science-fiction war identity: hybrid orchestra, aggressive war percussion, original electronic/alien textures, memorable LETHAL and humanity motifs, distinct Supreme/CHAOS themes, chapter-specific score identities, adaptive combat states, synchronized music stems, Chapter 1 cue list, mix priorities and acceptance criteria.
+
+The score must be newly composed and must not imitate or copy existing game/film music. The opening GENESIS sequence remains hopeful and cooperative, with no musical foreshadowing of its later betrayal. Music must support unlimited-ammunition combat without implying ammo depletion and must never mask enemy telegraphs, dialogue or objective cues.
+
+This is a creative/technical production specification only. No original compositions, recordings, stems, Unreal music manager, MetaSounds, Blueprint bindings or audio playtests have been completed.
