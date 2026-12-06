@@ -33,3 +33,12 @@ Earth survives the immediate operation, but the war continues. Oblivion's escape
 
 ## Unique combat identity
 A large-scale final operation culminating in a three-phase ruler duel with space/time manipulation, distinct from every CHAOS boss.
+
+## Chapter identity lock — Supreme ruler's command citadel
+
+**Environment signature:** vast Supreme command citadel/war platform above Earth's devastated theater: immense exterior battlefield, command defense ring, folded-space corridors, reoriented chambers and a final arena shaped by spatial/temporal distortion. Preserve clear navigation landmarks even when geometry changes.
+
+**Enemy signature:** elite ruler's guard, command-relay custodians, spatial/temporal specialists and selected veteran units using coordinated combined-arms patterns. Earlier enemy disciplines may reappear in carefully remixed roles, but not as a repetitive catalogue of old waves. Oblivion's attacks and phase mechanics define the finale.
+
+**Do not repeat:** this is ruler-level command warfare with space/time manipulation, not another industrial facility, creature hunt or conventional boss arena. Three phases must each introduce a distinct tactical problem without arbitrary health resets. The First One is revealed as the true ruler above the other Supreme rulers, not used as an unplanned boss fight.
+
