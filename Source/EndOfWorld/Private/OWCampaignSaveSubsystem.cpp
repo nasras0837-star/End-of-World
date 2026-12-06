@@ -96,7 +96,7 @@ void UOWCampaignSaveSubsystem::StartAutoSave(AOWPlayerCharacter* Player)
     if (UGameplayStatics::DoesSaveGameExist(SaveSlotName, SaveUserIndex))
     {
         UOWCampaignSaveGame* Existing = Cast<UOWCampaignSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName, SaveUserIndex));
-        if (IsValid(Existing) && Existing->SaveFormatVersion == 1 && Existing->ChapterIndex >= 1 && Existing->ChapterIndex <= 10 && !Existing->CheckpointId.IsNone())
+        if (IsValid(Existing) && (Existing->SaveFormatVersion == 1 || Existing->SaveFormatVersion == 2) && Existing->ChapterIndex >= 1 && Existing->ChapterIndex <= 10 && !Existing->CheckpointId.IsNone())
         {
             CachedChapterIndex = Existing->ChapterIndex;
             CachedProgressId = Existing->CheckpointId;
@@ -128,7 +128,7 @@ bool UOWCampaignSaveSubsystem::SaveAutoSaveNow()
     if (!IsValid(Player) || Player->IsDowned() || Player->IsKilled() || CachedProgressId.IsNone() || CachedChapterIndex < 1 || CachedChapterIndex > 10) return false;
     UOWCampaignSaveGame* SaveObject = Cast<UOWCampaignSaveGame>(UGameplayStatics::CreateSaveGameObject(UOWCampaignSaveGame::StaticClass()));
     if (!IsValid(SaveObject)) return false;
-    SaveObject->SaveFormatVersion = 1;
+    SaveObject->SaveFormatVersion = 2;
     SaveObject->bIsAutoSave = true;
     SaveObject->ChapterIndex = CachedChapterIndex;
     SaveObject->CheckpointId = CachedProgressId;
