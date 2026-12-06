@@ -22,6 +22,9 @@ public:
     FOWChaosOperationProgress OnOperationActionProgress;
 
     UFUNCTION(BlueprintCallable, Category="Chapter 9|Hel")
+    bool ConfirmSilenceFacilityEntered();
+
+    UFUNCTION(BlueprintCallable, Category="Chapter 9|Hel")
     bool RegisterHelEmitterDisabled(FName EmitterId);
 
     UFUNCTION(BlueprintCallable, Category="Chapter 9|Hel")
@@ -53,6 +56,9 @@ protected:
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Chapter 9|Progression")
     TObjectPtr<AOWCampaignDirector> CampaignDirector;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Chapter 9|Operations|Presentation")
+    void OnSilenceFacilityEntered();
 
     UFUNCTION(BlueprintImplementableEvent, Category="Chapter 9|Operations|Presentation")
     void OnHelBossEncounterStarted();
