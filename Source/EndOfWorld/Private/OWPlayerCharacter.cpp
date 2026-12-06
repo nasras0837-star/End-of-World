@@ -1,5 +1,6 @@
 #include "OWPlayerCharacter.h"
 #include "OWSupremeInfantry.h"
+#include "OWCoverPoint.h"
 
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -97,6 +98,7 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("Block", IE_Released, this, &AOWPlayerCharacter::StopBlock);
     PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AOWPlayerCharacter::StartSprint);
     PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AOWPlayerCharacter::StopSprint);
+    PlayerInputComponent->BindAction("Cover", IE_Pressed, this, &AOWPlayerCharacter::ToggleCover);
 }
 
 void AOWPlayerCharacter::MoveForward(float Value)
@@ -110,6 +112,11 @@ void AOWPlayerCharacter::MoveForward(float Value)
 
 void AOWPlayerCharacter::MoveRight(float Value)
 {
+    if (bIsInCover)
+    {
+        MoveAlongCover(Value);
+        return;
+    }
     if (Controller && !FMath::IsNearlyZero(Value))
     {
         const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
@@ -344,8 +351,74 @@ void AOWPlayerCharacter::CancelNukeThermalBladeExecution()
     PendingNukeThermalExecutionTarget = nullptr;
 }
 
+void AOWPlayerCharacter::ToggleCover()
+{
+    if (bIsInCover) { ExitCover(); return; }
+    if (!GetWorld()) return;
+
+    TArray<AActor*> CoverActors;
+    UGameplayStatics::GetAllActorsOfClass(this, AOWCoverPoint::StaticClass(), CoverActors);
+    AOWCoverPoint* BestCover = nullptr;
+    float BestDistance = FMath::Square(CoverSearchRadius);
+    for (AActor* Actor : CoverActors)
+    {
+        AOWCoverPoint* Candidate = Cast<AOWCoverPoint>(Actor);
+        if (!IsValid(Candidate)) continue;
+        const float Distance = FVector::DistSquared(GetActorLocation(), Candidate->GetActorLocation());
+        if (Distance < BestDistance)
+        {
+            const FVector ToPlayer = (GetActorLocation() - Candidate->GetActorLocation()).GetSafeNormal();
+            if (FVector::DotProduct(Candidate->GetCoverFacingVector(), ToPlayer) < 0.15f)
+                continue;
+            BestDistance = Distance;
+            BestCover = Candidate;
+        }
+    }
+
+    if (!IsValid(BestCover) || !BestCover->TryClaimCover(this)) return;
+    const FVector TargetLocation = BestCover->GetActorLocation() + BestCover->PlayerOffset;
+    if (!SetActorLocation(TargetLocation, true))
+    {
+        BestCover->ReleaseCover(this);
+        return;
+    }
+
+    CurrentCoverPoint = BestCover;
+    bIsInCover = true;
+    StopFire();
+    StopSprint();
+    GetCharacterMovement()->bOrientRotationToMovement = false;
+    SetActorRotation(BestCover->GetCoverFacingVector().Rotation());
+    OnCoverStateChanged(true, BestCover->bHighCover);
+}
+
+void AOWPlayerCharacter::ExitCover()
+{
+    if (!bIsInCover) return;
+    if (IsValid(CurrentCoverPoint)) CurrentCoverPoint->ReleaseCover(this);
+    CurrentCoverPoint = nullptr;
+    bIsInCover = false;
+    GetCharacterMovement()->bOrientRotationToMovement = true;
+    OnCoverStateChanged(false, false);
+}
+
+void AOWPlayerCharacter::MoveAlongCover(float Value)
+{
+    if (!bIsInCover || !IsValid(CurrentCoverPoint) || FMath::IsNearlyZero(Value)) return;
+    const FVector Right = CurrentCoverPoint->GetCoverRightVector();
+    const FVector Origin = CurrentCoverPoint->GetActorLocation() + CurrentCoverPoint->PlayerOffset;
+    const float CurrentOffset = FVector::DotProduct(GetActorLocation() - Origin, Right);
+    const float DesiredOffset = FMath::Clamp(
+        CurrentOffset + Value * GetCharacterMovement()->MaxWalkSpeed * GetWorld()->GetDeltaSeconds(),
+        -CurrentCoverPoint->CoverHalfWidth, CurrentCoverPoint->CoverHalfWidth);
+    const float Delta = DesiredOffset - CurrentOffset;
+    if (!FMath::IsNearlyZero(Delta))
+        AddMovementInput(Right, FMath::Sign(Delta));
+}
+
 void AOWPlayerCharacter::Dodge()
 {
+    if (bIsInCover) ExitCover();
     if (!bCanDodge || !GetCharacterMovement()) return;
 
     FVector Direction = GetLastMovementInputVector().GetSafeNormal();
