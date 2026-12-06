@@ -114,7 +114,8 @@ def validate_character_asset(mesh, rig, name, is_supreme):
     missing_bones = sorted(required.difference({bone.name for bone in rig.data.bones}))
     if missing_bones:
         raise RuntimeError(name + ": missing rig bones: " + ", ".join(missing_bones))
-    missing_groups = sorted(required.difference({group.name for group in mesh.vertex_groups}))
+    required_groups = required - {"root"}  # root is a transform bone and intentionally has no skinned vertices
+    missing_groups = sorted(required_groups.difference({group.name for group in mesh.vertex_groups}))
     if missing_groups:
         raise RuntimeError(name + ": missing weighted vertex groups: " + ", ".join(missing_groups))
     if is_supreme:
