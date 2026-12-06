@@ -19,7 +19,21 @@ namespace
 void AOWChaosDualOperationProgression::BeginPlay()
 {
     Super::BeginPlay();
-    if (!IsValid(CampaignDirector)) return;
+    if (IsValid(CampaignDirector))
+    {
+        CampaignDirector->OnBeatStarted.AddUniqueDynamic(this, &AOWChaosDualOperationProgression::HandleCampaignBeatStarted);
+        RestoreProgressFromCampaign();
+    }
+}
+
+void AOWChaosDualOperationProgression::HandleCampaignBeatStarted(int32 ChapterNumber, FName BeatId, int32 BeatIndex)
+{
+    if (ChapterNumber == 9) RestoreProgressFromCampaign();
+}
+
+void AOWChaosDualOperationProgression::RestoreProgressFromCampaign()
+{
+    if (!IsValid(CampaignDirector) || CampaignDirector->GetCurrentChapterNumber() != 9) return;
     const TArray<FName> Completed = CampaignDirector->GetCompletedBeatIds();
     bHelDefeated = Completed.Contains(HelDefeated);
     bCruelDefeated = Completed.Contains(CruelDefeated);
