@@ -198,7 +198,6 @@ void AOWEncounterDirector::AbortEncounter(FName WaveId, int32 SpawnIndex)
     GetWorldTimerManager().ClearTimer(WaveTimer);
     GetWorldTimerManager().ClearTimer(PollTimer);
     GetWorldTimerManager().ClearTimer(SpawnTimer);
-    GetWorldTimerManager().ClearTimer(SpawnTimer);
     bEncounterActive = false;
     OnEncounterSpawnFailed(WaveId, SpawnIndex);
     OnEncounterAborted(WaveId, SpawnIndex);
@@ -228,6 +227,7 @@ void AOWEncounterDirector::ResetEncounter()
 {
     GetWorldTimerManager().ClearTimer(WaveTimer);
     GetWorldTimerManager().ClearTimer(PollTimer);
+    GetWorldTimerManager().ClearTimer(SpawnTimer);
     for (AOWSupremeInfantry* Enemy : SpawnedEnemies)
         if (IsValid(Enemy)) Enemy->Destroy();
     SpawnedEnemies.Reset();
