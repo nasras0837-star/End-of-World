@@ -585,3 +585,15 @@ Added `AOWCampaignDirector::RestoreProgress`:
 This is a progression-state restore API. It does not automatically reconstruct destroyed enemies, objective actors, streamed maps, vehicle state, cinematic state or arbitrary world changes. A manually authored checkpoint ID that is not a campaign beat ID must be mapped by the game before calling RestoreProgress.
 
 Static source review only. Unreal Header Tool, UnrealBuildTool, editor validation and save/load playtests have not been run.
+
+
+## Chapter 1 mission-flow coordinator (2026-12-05)
+
+- Added `AOWChapterOneMissionFlow` as the single sequencing adapter between authored objective triggers, encounter completion, and `AOWCampaignDirector`.
+- Added stage configuration with ordered Chapter 1 beat IDs, trigger references, optional encounter references, and objective text.
+- Objective triggers can now be enabled/disabled by the flow; only the active stage trigger remains enabled.
+- Encounter Director now exposes a native multicast completion event for the flow to advance the stage after all configured waves are cleared.
+- Added Blueprint events for stage start/trigger/completion and chapter-flow completion.
+- Integration guide: `docs/CHAPTER_1_MISSION_FLOW_INTEGRATION.md`.
+- This is progression/orchestration code. It does not create the Chapter 1 map, finished combat encounters, rescue interactions, helicopter/convoy gameplay, the Invasion Carrier boss, art, animations, cinematics or dialogue.
+- Static source review only. Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, Blueprint validation and gameplay tests have not been run. No compiled or playable build is claimed.
