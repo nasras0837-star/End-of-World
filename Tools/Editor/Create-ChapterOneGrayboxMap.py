@@ -4,6 +4,9 @@ LEVEL_PATH = "/Game/Maps/ChapterOneGraybox"
 CITY_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneCityGraybox"
 ARENA_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneCombatArena"
 OPENING_ENCOUNTER_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneOpeningEncounter"
+CAMPAIGN_DIRECTOR_CLASS_PATH = "/Script/EndOfWorld.OWCampaignDirector"
+MISSION_FLOW_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneMissionFlow"
+OBJECTIVE_TRIGGER_CLASS_PATH = "/Script/EndOfWorld.OWMissionObjectiveTrigger"
 GAME_MODE_CLASS_PATH = "/Script/EndOfWorld.OWGameMode"
 
 def spawn_required(actor_class, label, location, rotation=unreal.Rotator(0.0, 0.0, 0.0)):
@@ -22,16 +25,28 @@ def main():
     city_class = unreal.load_class(None, CITY_CLASS_PATH)
     arena_class = unreal.load_class(None, ARENA_CLASS_PATH)
     opening_encounter_class = unreal.load_class(None, OPENING_ENCOUNTER_CLASS_PATH)
+    campaign_director_class = unreal.load_class(None, CAMPAIGN_DIRECTOR_CLASS_PATH)
+    mission_flow_class = unreal.load_class(None, MISSION_FLOW_CLASS_PATH)
+    objective_trigger_class = unreal.load_class(None, OBJECTIVE_TRIGGER_CLASS_PATH)
     game_mode_class = unreal.load_class(None, GAME_MODE_CLASS_PATH)
-    if not city_class or not arena_class or not opening_encounter_class:
+    if not city_class or not arena_class or not opening_encounter_class or not campaign_director_class or not mission_flow_class or not objective_trigger_class:
         raise RuntimeError("Could not load Chapter 1 graybox C++ classes. Compile the EndOfWorldEditor target first.")
 
     city = spawn_required(city_class, "CHAPTER 1 - CITY TO TRANSIT GRAYBOX",
                           unreal.Vector(0.0, 0.0, 0.0))
     arena = spawn_required(arena_class, "CHAPTER 1 - COMBAT ARENA BLOCKOUT",
                            unreal.Vector(17500.0, 0.0, 0.0))
-    first_contact = spawn_required(opening_encounter_class, "CHAPTER 1 - FIRST SUPREME CONTACT",
-                                   unreal.Vector(12400.0, 0.0, 110.0))
+    opening_encounter = spawn_required(opening_encounter_class, "CHAPTER 1 - FIRST SUPREME ENCOUNTER",
+                                       unreal.Vector(17500.0, 0.0, 0.0))
+    campaign_director = spawn_required(campaign_director_class, "CHAPTER 1 - CAMPAIGN DIRECTOR",
+                                       unreal.Vector(0.0, 0.0, 0.0))
+    mission_flow = spawn_required(mission_flow_class, "CHAPTER 1 - MISSION FLOW",
+                                  unreal.Vector(0.0, 0.0, 0.0))
+    city_invasion_trigger = spawn_required(objective_trigger_class, "CHAPTER 1 - CITY INVASION OBJECTIVE",
+                                           unreal.Vector(12400.0, 0.0, 110.0))
+    city_invasion_trigger.configure_objective("CityInvasion_Start")
+    if not mission_flow.configure_opening_city_invasion(campaign_director, city_invasion_trigger, opening_encounter):
+        raise RuntimeError("Could not configure the Chapter 1 CityInvasion mission stage")
     cube = unreal.EditorAssetLibrary.load_asset("/Engine/BasicShapes/Cube")
     if not cube:
         raise RuntimeError("Could not load the engine cube for the combat arena floor")
@@ -59,7 +74,10 @@ def main():
     required = {
         "CHAPTER 1 - CITY TO TRANSIT GRAYBOX",
         "CHAPTER 1 - COMBAT ARENA BLOCKOUT",
-        "CHAPTER 1 - FIRST SUPREME CONTACT",
+        "CHAPTER 1 - FIRST SUPREME ENCOUNTER",
+        "CHAPTER 1 - CAMPAIGN DIRECTOR",
+        "CHAPTER 1 - MISSION FLOW",
+        "CHAPTER 1 - CITY INVASION OBJECTIVE",
         "CHAPTER 1 - COMBAT ARENA FLOOR",
         "MIKE - CHAPTER 1 OPENING",
         "CHAPTER 1 - KEY LIGHT",
@@ -74,8 +92,8 @@ def main():
     if not unreal.EditorLevelLibrary.save_current_level():
         raise RuntimeError("Failed to save Chapter 1 map")
     unreal.log("Saved Chapter 1 graybox map: " + LEVEL_PATH)
-    unreal.log("City street, impact corridor, transit rescue blockout, combat arena and first-contact encounter actor are present.")
-    unreal.log_warning("The first-contact actor spawns one three-enemy Supreme infantry wave when Mike enters its trigger. Civilians, vehicles, navigation build, cinematic assets and encounter playtesting still require editor authoring and validation.")
+    unreal.log("City street, combat arena, campaign director, auto-starting CityInvasion mission flow, objective trigger and first Supreme encounter are present.")
+    unreal.log_warning("Mike entering the CityInvasion objective trigger starts the mission-flow-owned three-enemy Supreme encounter. Civilian rescue actors/objective, LETHAL arrival/assembly, vehicles, navigation build, cinematic assets and encounter playtesting still require editor authoring and validation.")
 
 if __name__ == "__main__":
     main()
