@@ -27,3 +27,12 @@ Recovered records point toward a CHAOS operation overseen by Nora, THE QUEEN.
 
 ## Unique combat identity
 A stalking/pursuit creature with adaptive phases and containment systems. Do not reuse Colossus scale or War Machine component targeting.
+
+## Chapter identity lock — subterranean biological pursuit
+
+**Environment signature:** remote industrial/rock formation hiding a subterranean research complex: sterile labs, specimen vaults, containment corridors, medical spaces, observation galleries, service tunnels and a deep containment arena. Contrast clinical light with wet, organic contamination and emergency quarantine lighting.
+
+**Enemy signature:** stalkers, pouncers, spitters, ravagers, swarmers and other engineered specimens. Their movement, senses, attack tells and traces should feel biological and animalistic. Supreme security teams appear only where they serve the research facility's defense.
+
+**Do not repeat:** avoid mechanical armor plates, rifle-line formations and Colossus-scale outdoor combat. This chapter is about tracking, pursuit, containment failures, adaptive creature behavior and changing safe routes.
+
