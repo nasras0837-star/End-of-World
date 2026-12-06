@@ -31,3 +31,12 @@ The Colossus is defeated. LETHAL recovers an encrypted trail pointing toward a S
 
 ## Unique combat identity
 Large-scale creature telegraphs, weak-point exposure, safe-zone movement, changing terrain and mixed infantry support. Do not reskin the carrier's shield-node mechanics.
+
+## Chapter identity lock — open-terrain living siege
+
+**Environment signature:** expansive transport/industrial perimeter with highway interchanges, rail yards, defensive berms, artillery emplacements, field hospitals and a huge impact basin. Favor distant horizons, wind, dust, displaced earth and creature-scale damage.
+
+**Enemy signature:** the Colossus is an enormous engineered living siege creature. Biological armor, moving tissue structures, limb attacks, exposed growths and organic weak points define its visual language. Supreme infantry provide limited supporting pressure; do not turn the mission into a repeated infantry gauntlet.
+
+**Do not repeat:** the Colossus is not a mechanical carrier, factory robot or humanoid boss. Its battle is about survival zones, creature telegraphs, terrain deformation and biological weak-point exposure—not shield-node or machine-component loops.
+
