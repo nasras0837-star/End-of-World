@@ -152,7 +152,8 @@ bool UOWPlayerUpgradeComponent::ActivateEquippedSkill(int32 Slot)
 {
     if (Slot < 0 || Slot >= EquippedSkillSlots.Num() || !GetOwner()) return false;
     const EOWPlayerSkill Skill = EquippedSkillSlots[Slot];
-    if (Skill == EOWPlayerSkill::None || !UnlockedSkills.Contains(Skill) ||\n        !IsSkillAvailableForClass(Skill) || IsSkillOnCooldown(Skill))
+    if (Skill == EOWPlayerSkill::None || !UnlockedSkills.Contains(Skill) ||
+        !IsSkillAvailableForClass(Skill) || IsSkillOnCooldown(Skill))
         return false;
 
     AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(GetOwner());
