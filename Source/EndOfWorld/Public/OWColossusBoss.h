@@ -9,12 +9,6 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWColossusDefeatedSignature, AOWCol
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOWColossusPhaseSignature, AOWColossusBoss*, Boss, int32, NewPhase);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOWColossusAttackTelegraphSignature, FName, AttackId, float, TelegraphSeconds);
 
-/**
- * Chapter 2 living-siege boss foundation.
- * Damage is accepted only during authored weak-point windows and is capped
- * per window so disabling the support network creates an opening, not a kill.
- * Blueprint owns attack cycles, repeat exposures, animation and presentation.
- */
 UCLASS()
 class ENDOFWORLD_API AOWColossusBoss : public ACharacter
 {
@@ -38,7 +32,6 @@ public:
     UFUNCTION(BlueprintCallable, Category="Colossus|Encounter")
     void ResetEncounter();
 
-    /** Call again from later authored boss attack/stagger cycles to create further damage windows. */
     UFUNCTION(BlueprintCallable, Category="Colossus|Weak Point")
     void ExposeWeakPoint(float ExposureSeconds = 5.0f);
 
@@ -47,6 +40,10 @@ public:
 
     UFUNCTION(BlueprintCallable, Category="Colossus|Combat")
     void SignalAttackTelegraph(FName AttackId, float TelegraphSeconds);
+
+    /** Animation/attack notify calls this after the authored attack recovery finishes. */
+    UFUNCTION(BlueprintCallable, Category="Colossus|Combat")
+    void CompleteAttackRecovery();
 
     UFUNCTION(BlueprintPure, Category="Colossus|Combat")
     float GetCurrentHealth() const { return CurrentHealth; }
@@ -62,6 +59,9 @@ public:
 
     UFUNCTION(BlueprintImplementableEvent, Category="Colossus|Presentation")
     void OnColossusAttackTelegraph(FName AttackId, float TelegraphSeconds);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Colossus|Presentation")
+    void OnColossusAttackExecutionRequested(FName AttackId, int32 CombatPhase);
 
     UFUNCTION(BlueprintImplementableEvent, Category="Colossus|Presentation")
     void OnColossusWeakPointStateChanged(bool bIsExposed);
@@ -80,9 +80,20 @@ protected:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
     float DefaultExposureSeconds = 5.0f;
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat")
+    TArray<FName> AttackPatternIds = { FName(TEXT("GroundSlam")), FName(TEXT("SiegePulse")), FName(TEXT("ForwardCharge")), FName(TEXT("DebrisSweep")) };
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
+    float RecoveryDelayBeforeNextAttack = 1.25f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus|Combat", meta=(ClampMin="0.1"))
+    float NextWeakPointExposureSeconds = 3.5f;
+
 private:
     void HandleExposureExpired();
     void UpdatePhaseFromHealth();
+    void BeginNextAttackCycle();
+    FName ChooseNextAttackPattern() const;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Colossus|Combat", meta=(AllowPrivateAccess="true"))
     float CurrentHealth = 9000.0f;
@@ -99,6 +110,9 @@ private:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Colossus|Combat", meta=(AllowPrivateAccess="true"))
     bool bIsDefeated = false;
 
+    bool bAttackCycleInProgress = false;
     float DamageAppliedThisExposure = 0.0f;
+    FName LastAttackPatternId;
     FTimerHandle ExposureTimerHandle;
+    FTimerHandle AttackCycleTimerHandle;
 };
