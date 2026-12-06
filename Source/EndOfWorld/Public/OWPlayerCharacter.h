@@ -48,6 +48,18 @@ public:
     bool IsDowned() const { return bIsDowned; }
     UFUNCTION(BlueprintPure, Category="Player|Recovery")
     bool IsKilled() const { return bIsKilled; }
+    UFUNCTION(BlueprintPure, Category="Combat|Cover")
+    bool IsInCover() const { return bIsInCover; }
+    UFUNCTION(BlueprintPure, Category="Combat|Cover")
+    bool IsPeekingFromCover() const { return bIsPeekingFromCover; }
+    UFUNCTION(BlueprintPure, Category="Combat|Cover")
+    bool IsInHighCover() const { return IsValid(CurrentCoverPoint) && CurrentCoverPoint->bHighCover; }
+    UFUNCTION(BlueprintPure, Category="Player")
+    bool IsSprinting() const { return bIsSprinting; }
+    UFUNCTION(BlueprintPure, Category="Combat|Defense")
+    bool IsBlocking() const { return bIsBlocking; }
+    UFUNCTION(BlueprintPure, Category="Combat|Weapons")
+    EOWWeaponType GetActiveWeaponType() const { return ActiveWeapon; }
     UFUNCTION(BlueprintPure, Category="Player|Recovery")
     int32 GetKnockdownCount() const { return KnockdownCount; }
     UFUNCTION(BlueprintCallable, Category="Player|Recovery")
