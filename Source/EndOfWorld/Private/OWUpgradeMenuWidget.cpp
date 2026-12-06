@@ -222,8 +222,17 @@ void UOWUpgradeMenuWidget::RefreshMenu()
     SkillPointsText->SetText(FText::FromString(FString::Printf(TEXT("AVAILABLE SKILL POINTS: %d"), Points)));
 
     const bool bAtStation = Progression->IsClassSelectionAvailable();
+    const EOWPlayerClass SelectedClass = Progression->GetSelectedClass();
+    const EOWPlayerClass ClassOptions[] = { EOWPlayerClass::Vanguard, EOWPlayerClass::Phantom,
+        EOWPlayerClass::Tactician, EOWPlayerClass::Survivor };
     for (int32 Index = 0; Index < ClassButtons.Num(); ++Index)
-        if (ClassButtons[Index]) ClassButtons[Index]->SetIsEnabled(bAtStation);
+    {
+        if (!ClassButtons[Index]) continue;
+        ClassButtons[Index]->SetIsEnabled(bAtStation);
+        ClassButtons[Index]->SetBackgroundColor(ClassOptions[Index] == SelectedClass
+            ? FLinearColor(0.02f, 0.32f, 0.48f, 1.0f)
+            : FLinearColor(0.015f, 0.16f, 0.29f, 1.0f));
+    }
     ClassStatusText->SetText(FText::FromString(bAtStation
         ? FString::Printf(TEXT("CLASS CHANGE AVAILABLE  •  CURRENT: %s"), *GetClassName(Progression->GetSelectedClass()).ToString())
         : FString::Printf(TEXT("CURRENT CLASS: %s  •  CLASS CHANGES REQUIRE A SAFEHOUSE STATION"),
