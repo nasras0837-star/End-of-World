@@ -5,13 +5,13 @@
 ## Hel operation
 - Three unique restraint emitters: `HelEmitterOne`, `HelEmitterTwo`, `HelEmitterThree`.
 - All three must be disabled during `ControlTheField`.
-- `BeginHelChamber` starts the Hel boss beat only after the field is controlled.
+- `BeginHelChamber` starts the Hel boss beat only after the field is controlled and broadcasts `OnBossEncounterStarted` plus `OnHelBossEncounterStarted`.
 - `NotifyHelDefeated` completes Hel's defeat beat; Hel is defeated, not captured.
 
 ## Inter-operation and Cruel
 - Regroup and entry into the execution yard are separate progression beats.
 - Two deployment lanes (`DeploymentLaneNorth`, `DeploymentLaneSouth`) must be disabled during `BreakTheFormation`.
-- `BeginCruelChallenge` starts the Cruel boss beat only after both lanes are disrupted.
+- `BeginCruelChallenge` starts the Cruel boss beat only after both lanes are disrupted and broadcasts `OnBossEncounterStarted` plus `OnCruelBossEncounterStarted`.
 - `NotifyCruelDefeated` completes Cruel's defeat beat; Cruel is defeated, not captured.
 - `ConfirmFinalRouteIntel` completes the final route intelligence beat only after Cruel's defeat.
 
