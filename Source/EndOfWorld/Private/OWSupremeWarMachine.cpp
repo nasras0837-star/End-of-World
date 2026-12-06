@@ -86,6 +86,7 @@ float AOWSupremeWarMachine::TakeDamage(float DamageAmount, FDamageEvent const& D
         GetCharacterMovement()->DisableMovement();
         GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         OnMachineDefeated();
+        OnWarMachineDefeatedNative.Broadcast(this);
         SetLifeSpan(5.0f);
     }
     return AppliedDamage;
