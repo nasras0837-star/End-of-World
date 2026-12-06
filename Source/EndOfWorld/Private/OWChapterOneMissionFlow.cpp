@@ -4,6 +4,7 @@
 #include "OWMissionObjectiveTrigger.h"
 #include "OWEncounterDirector.h"
 #include "OWInvasionCarrierBoss.h"
+#include "OWCivilianRescueObjective.h"
 
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow()
 {
@@ -32,6 +33,11 @@ void AOWChapterOneMissionFlow::BeginPlay()
         {
             Stage.CarrierBoss->OnCarrierBossDefeatedNative.AddDynamic(
                 this, &AOWChapterOneMissionFlow::HandleCarrierBossDefeated);
+        }
+        if (IsValid(Stage.CivilianRescue))
+        {
+            Stage.CivilianRescue->OnRescueCompleted.AddDynamic(
+                this, &AOWChapterOneMissionFlow::HandleCivilianRescueCompleted);
         }
     }
 }
@@ -106,6 +112,20 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
     bStageTriggered = true;
     OnMissionStageTriggered(CurrentStageIndex, Stage.BeatId);
 
+    if (IsValid(Stage.CivilianRescue))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.CivilianRescue->BeginRescueObjective())
+        {
+            bWaitingForEncounter = false;
+            Stage.ObjectiveTrigger->ResetTrigger();
+            UE_LOG(LogTemp, Warning,
+                TEXT("Chapter 1 civilian rescue stage '%s' could not start its rescue objective."),
+                *Stage.BeatId.ToString());
+        }
+        return;
+    }
+
     if (IsValid(Stage.CarrierBoss))
     {
         bWaitingForEncounter = true;
@@ -138,6 +158,17 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
 
     if (Stage.bCompleteOnTrigger)
     {
+        CompleteCurrentStage();
+    }
+}
+
+void AOWChapterOneMissionFlow::HandleCivilianRescueCompleted(AOWCivilianRescueObjective* CompletedObjective)
+{
+    if (bFlowStarted && bWaitingForEncounter &&
+        Stages.IsValidIndex(CurrentStageIndex) &&
+        Stages[CurrentStageIndex].CivilianRescue == CompletedObjective)
+    {
+        bWaitingForEncounter = false;
         CompleteCurrentStage();
     }
 }
