@@ -71,6 +71,9 @@ protected:
     void OnFirstOneRevelation();
 
 private:
+    UFUNCTION()
+    void HandleCampaignBeatStarted(int32 ChapterNumber, FName BeatId, int32 BeatIndex);
+    void RestoreProgressFromCampaign();
     bool IsOnBeat(FName BeatId) const;
     bool CompleteBeat(FName BeatId);
     int32 RemainingFor(const TSet<FName>& Completed, const TArray<FName>& Required) const;
