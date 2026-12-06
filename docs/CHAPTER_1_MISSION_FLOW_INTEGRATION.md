@@ -70,3 +70,19 @@ The code has received source-level inspection only. It has not been compiled wit
 Before an encounter starts, `AOWEncounterDirector::ValidateEncounter` checks that the wave list is not empty, every wave has a WaveId and at least one spawn entry, every spawn has a valid Supreme infantry class, and every fallback transform is finite. Invalid configuration prevents the encounter from starting and calls the Blueprint event `OnEncounterConfigurationInvalid(WaveId, SpawnIndex)` so the level can surface an authoring error. Configure every wave and spawn entry before play; a missing class is no longer silently skipped.
 
 The director's existing reinforcement telegraph event remains the hook for warning cues. Blueprint should use each wave's threat-direction metadata and the arena marker locations to make front, rear, flank and elevated arrivals readable before the telegraph lead time expires.
+
+
+
+## LETHAL encounter tactical orders
+
+`AOWLethalSquadMember::SetTacticalOrder` provides a direct Blueprint-callable response to the encounter director's `OnEncounterSquadOpportunity` event. The level's encounter Blueprint should translate the opportunity into orders for selected squad members:
+
+- `Suppress`: assign a valid Supreme infantry target; the member fires a faster, lower-damage stream to maintain pressure.
+- `Flank`: assign a valid infantry target; the member navigates to a lateral offset before engaging.
+- `Breach`: assign a valid infantry target; the member closes to short range before firing.
+- `PrecisionMark`: assign a valid infantry target; the member prioritizes it with slower, higher-damage shots.
+- `Rescue`: assign the civilian/interaction actor; the member approaches and raises `OnSquadTacticalInteractionReached` once inside interaction range. Blueprint owns the actual rescue interaction/animation and should validate the objective before completing it.
+- `Defend`: supply a world-space defense position; the member moves there and engages valid infantry inside weapon range.
+- `None`: clear the temporary tactical order and return to the normal follow/engage behavior.
+
+Use `ClearTacticalOrder` after the authored opportunity ends. Mike's downed/revive behavior takes priority over these temporary orders. Tactical target orders currently accept standard `AOWSupremeInfantry` enemies only; the Rescue order accepts an authored actor reference but does not itself rescue, escort, or change civilian state. Squad animation, cover selection, suppression accuracy effects on enemies, and line-of-sight-aware target prioritization remain separate production work.
