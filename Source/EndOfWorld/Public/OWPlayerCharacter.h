@@ -98,6 +98,8 @@ protected:
     void ToggleCover();
     void ExitCover();
     void MoveAlongCover(float Value);
+    void StartCoverPeek();
+    void StopCoverPeek();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -231,11 +233,17 @@ protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Cover")
     bool bIsInCover = false;
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat|Cover")
+    bool bIsPeekingFromCover = false;
+
     UPROPERTY(Transient, VisibleAnywhere, BlueprintReadOnly, Category="Combat|Cover")
     TObjectPtr<AOWCoverPoint> CurrentCoverPoint;
 
     UFUNCTION(BlueprintImplementableEvent, Category="Combat|Cover")
     void OnCoverStateChanged(bool bEnteringCover, bool bHighCover);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Cover")
+    void OnCoverPeekChanged(bool bPeeking, bool bHighCover);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat|Defense")
     float BlockDamageMultiplier = 0.25f;
