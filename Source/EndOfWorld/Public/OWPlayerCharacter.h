@@ -27,6 +27,7 @@ class USpringArmComponent;
 class UCameraComponent;
 class AOWCoverPoint;
 class AOWLethalSquadMember;
+class AOWChapterOneCivilian;
 class UOWUpgradeMenuWidget;
 class UOWLevelUpNotificationWidget;
 
@@ -37,6 +38,11 @@ class ENDOFWORLD_API AOWPlayerCharacter : public ACharacter
 
 public:
     AOWPlayerCharacter();
+
+    UFUNCTION(BlueprintCallable, Category="Mission|Interaction")
+    void SetNearbyRescueCivilian(AOWChapterOneCivilian* Civilian);
+    UFUNCTION(BlueprintCallable, Category="Mission|Interaction")
+    void ClearNearbyRescueCivilian(AOWChapterOneCivilian* Civilian);
 
     UFUNCTION(BlueprintPure, Category="Campaign|Save")
     TArray<EOWWeaponType> GetUnlockedWeaponsForSave() const { return UnlockedWeapons; }
@@ -138,6 +144,7 @@ protected:
     void StartAim();
     void StopAim();
     void OpenUpgradeMenu();
+    void InteractWithNearbyCivilian();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
@@ -283,6 +290,9 @@ protected:
 
     UPROPERTY(Transient)
     TObjectPtr<class AOWSupremeInfantry> PendingNukeThermalExecutionTarget;
+
+    UPROPERTY(Transient)
+    TObjectPtr<AOWChapterOneCivilian> NearbyRescueCivilian;
 
     UFUNCTION(BlueprintImplementableEvent, Category="Combat|Melee|Nuke Thermal Blade")
     void OnNukeThermalBladeExecutionStarted(AActor* Target);
