@@ -215,8 +215,10 @@ void UOWUpgradeMenuWidget::RefreshMenu()
     const int32 Required = FMath::Max(1, Progression->GetXPToNextLevel());
     const int32 Points = Progression->GetAvailableSkillPoints();
     LevelText->SetText(FText::FromString(FString::Printf(TEXT("LEVEL %02d  /  30"), Level)));
-    XPText->SetText(FText::FromString(FString::Printf(TEXT("%d / %d XP TO NEXT LEVEL"), XP, Required)));
-    XPProgress->SetPercent(FMath::Clamp(static_cast<float>(XP) / Required, 0.0f, 1.0f));
+    const bool bMaxLevel = Level >= 30;
+    XPText->SetText(bMaxLevel ? FText::FromString(TEXT("MAX LEVEL REACHED"))
+        : FText::FromString(FString::Printf(TEXT("%d / %d XP TO NEXT LEVEL"), XP, Required)));
+    XPProgress->SetPercent(bMaxLevel ? 1.0f : FMath::Clamp(static_cast<float>(XP) / Required, 0.0f, 1.0f));
     SkillPointsText->SetText(FText::FromString(FString::Printf(TEXT("AVAILABLE SKILL POINTS: %d"), Points)));
 
     const bool bAtStation = Progression->IsClassSelectionAvailable();
