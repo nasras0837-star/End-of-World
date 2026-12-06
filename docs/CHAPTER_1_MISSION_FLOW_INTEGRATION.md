@@ -201,3 +201,18 @@ This only wires the opening combat beat. The next `CivilianRescue` and `LethalAs
 
 
 The current generated graybox configures only the opening `CityInvasion` beat. When that stage completes, the mission flow deliberately does **not** announce Chapter 1 completion: it checks `CampaignDirector->IsChapterComplete()` before broadcasting `OnChapterOneFlowCompleted`. If campaign beats remain but no corresponding stage has been authored, it logs a warning and waits for the next stage configuration. The civilian rescue and LETHAL assembly beats are not yet configured.
+
+
+## Civilian rescue stage implementation
+
+`AOWChapterOneCivilian` is a blockout rescue actor with a collision interaction radius. When Mike enters range, its Blueprint presentation hook can show the interaction prompt; pressing E calls the assigned `AOWCivilianRescueObjective`. The map generator creates three civilians and configures the objective to require all three. The mission flow appends `CivilianRescue` after `CityInvasion` and does not complete it until the rescue objective broadcasts completion. Use `OnPlayerCanRescue` and `OnCivilianRescued` on a Blueprint child for prompt, pose, audio and visible rescue feedback. The current blockout actor uses an engine cube mesh, not a human model.
+
+## LETHAL assembly stage implementation
+
+The generated map places four `AOWLethalSquadMember` actors for Andre, Marcello, Hank and Sofia, plus a rally trigger and `AOWLethalAssemblyObjective`. `ConfigureRequiredMembers` assigns the four combat roles in that order and puts each member into an awaiting-assembly hold state so they do not run toward Mike before the story reaches this beat. When the `LethalAssembles` stage activates, the objective releases them to follow Mike. The objective polls their positions and registers each member when they enter its 650-unit rally radius; it completes only after all four required operators have arrived. The mission flow appends this stage after `CivilianRescue`, with a 250 XP reward.
+
+This is a first-pass staging and progression scaffold, not a cinematic squad entrance. The character actors still need production meshes, materials, skeletons, animation Blueprints, arrival dialogue, camera staging and authored presentation. Captain Marshall's command introduction is not included in this rally count and remains a separate scene/mission beat. Navigation must be baked and squad movement tuned in the editor.
+
+## Current verification boundary
+
+The editor script now creates the city invasion, first Supreme encounter, three civilian rescue interactions, and four-member LETHAL rally stage in sequence. These are source and generator changes only. The script has not been run in Unreal Engine 5.4, the generated `.umap` does not exist in source control, and no compile, editor validation, NavMesh build or gameplay playthrough has been performed.
