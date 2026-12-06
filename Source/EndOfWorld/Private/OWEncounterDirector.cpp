@@ -20,6 +20,9 @@ void AOWEncounterDirector::BeginPlay()
 bool AOWEncounterDirector::StartEncounter()
 {
     if (bEncounterActive || !GetWorld() || !ValidateEncounter()) return false;
+    GetWorldTimerManager().ClearTimer(WaveTimer);
+    GetWorldTimerManager().ClearTimer(PollTimer);
+    GetWorldTimerManager().ClearTimer(SpawnTimer);
     bEncounterActive = true;
     CurrentWaveIndex = INDEX_NONE;
     SpawnedEnemies.Reset();
@@ -55,7 +58,7 @@ bool AOWEncounterDirector::ValidateEncounter()
             if (!Spawn.SpawnMarkerName.IsNone())
             {
                 FTransform MarkerTransform;
-                if (!SpawnMarkerSource || !SpawnMarkerSource->GetSpawnMarkerTransform(Spawn.SpawnMarkerName, MarkerTransform))
+                if (!SpawnMarkerSource || !SpawnMarkerSource->GetSpawnMarkerTransform(Spawn.SpawnMarkerName, MarkerTransform) || MarkerTransform.ContainsNaN())
                 {
                     OnEncounterConfigurationInvalid(Wave.WaveId, SpawnIndex);
                     return false;
@@ -87,6 +90,7 @@ void AOWEncounterDirector::BeginNextWave()
     {
         bEncounterActive = false;
         GetWorldTimerManager().ClearTimer(PollTimer);
+        GetWorldTimerManager().ClearTimer(SpawnTimer);
         OnEncounterCompleted();
         OnEncounterCompletedNative.Broadcast();
         if (CampaignDirector && !CampaignBeatId.IsNone())
@@ -199,6 +203,9 @@ void AOWEncounterDirector::AbortEncounter(FName WaveId, int32 SpawnIndex)
     GetWorldTimerManager().ClearTimer(PollTimer);
     GetWorldTimerManager().ClearTimer(SpawnTimer);
     bEncounterActive = false;
+    for (AOWSupremeInfantry* Enemy : SpawnedEnemies)
+        if (IsValid(Enemy)) Enemy->Destroy();
+    SpawnedEnemies.Reset();
     OnEncounterSpawnFailed(WaveId, SpawnIndex);
     OnEncounterAborted(WaveId, SpawnIndex);
 }
