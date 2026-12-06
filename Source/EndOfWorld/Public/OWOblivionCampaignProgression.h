@@ -21,7 +21,9 @@ public:
 
     UFUNCTION(BlueprintCallable, Category="Chapter 10|Oblivion")
     bool ConfirmFinalOperationStarted();
+    UFUNCTION(BlueprintCallable, Category="Chapter 10|Oblivion")
     bool RegisterCommandRingNodeDisabled(FName NodeId);
+    UFUNCTION(BlueprintCallable, Category="Chapter 10|Oblivion")
     bool ConfirmCitadelReached();
     bool BeginOblivionEncounter();
 
