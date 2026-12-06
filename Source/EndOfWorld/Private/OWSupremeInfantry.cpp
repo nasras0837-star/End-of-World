@@ -7,6 +7,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "OWPlayerCharacter.h"
+#include "OWCoverPoint.h"
 #include "TimerManager.h"
 
 AOWSupremeInfantry::AOWSupremeInfantry()
@@ -47,10 +48,10 @@ void AOWSupremeInfantry::BeginPlay()
         BehaviorTimer, this, &AOWSupremeInfantry::UpdateCombatBehavior, 0.3f, true);
 }
 
-void AOWSupremeInfantry::ExecuteNukeThermalBlade()
+void AOWSupremeInfantry::ReleaseEnemyCover()\n{\n    if (IsValid(CurrentCoverPoint)) CurrentCoverPoint->ReleaseCover(this);\n    CurrentCoverPoint = nullptr;\n}\n\nvoid AOWSupremeInfantry::ExecuteNukeThermalBlade()
 {
     if (bExecutionPending || CurrentHealth <= 0.0f) return;
-    bExecutionPending = true;
+    ReleaseEnemyCover();\n    bExecutionPending = true;
     CurrentHealth = 0.0f;
     GetWorldTimerManager().ClearTimer(BehaviorTimer);
     GetWorldTimerManager().ClearTimer(AttackTimer);
@@ -93,6 +94,52 @@ void AOWSupremeInfantry::StopCombatMovement(AAIController* AI)
     if (IsValid(AI)) AI->StopMovement();
     LastMoveActor.Reset();
     bHasMoveRequest = false;
+}
+
+
+FVector AOWSupremeInfantry::GetAttackTraceStart(const AActor* Player) const
+{
+    if (IsValid(CurrentCoverPoint) && IsValid(Player))
+    {
+        const FVector SafeLocation = CurrentCoverPoint->GetActorLocation() + CurrentCoverPoint->PlayerOffset;
+        const FVector ToThreat = (Player->GetActorLocation() - CurrentCoverPoint->GetActorLocation()).GetSafeNormal2D();
+        const float PeekSide = FVector::DotProduct(ToThreat, CurrentCoverPoint->GetCoverRightVector()) >= 0.0f ? 1.0f : -1.0f;
+        return SafeLocation + CurrentCoverPoint->GetCoverRightVector()
+            * (CurrentCoverPoint->CoverHalfWidth * 0.82f * PeekSide) + FVector(0.0f, 0.0f, 70.0f);
+    }
+    return GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
+}
+
+AOWCoverPoint* AOWSupremeInfantry::FindBestEnemyCoverPoint(const AActor* Threat) const
+{
+    if (!IsValid(Threat) || !GetWorld()) return nullptr;
+    TArray<AActor*> CoverActors;
+    UGameplayStatics::GetAllActorsOfClass(this, AOWCoverPoint::StaticClass(), CoverActors);
+    AOWCoverPoint* Best = nullptr;
+    float BestScore = TNumericLimits<float>::Max();
+    for (AActor* Actor : CoverActors)
+    {
+        AOWCoverPoint* Candidate = Cast<AOWCoverPoint>(Actor);
+        if (!IsValid(Candidate) || Candidate->IsCoverCompromised() ||
+            !Candidate->CanBeClaimedBy(const_cast<AOWSupremeInfantry*>(this))) continue;
+        const FVector SafeLocation = Candidate->GetActorLocation() + Candidate->PlayerOffset;
+        const float TravelDistance = FVector::Dist2D(GetActorLocation(), SafeLocation);
+        const float ThreatDistance = FVector::Dist2D(Threat->GetActorLocation(), SafeLocation);
+        if (TravelDistance > 1700.0f || ThreatDistance < 520.0f) continue;
+        const FVector ToThreat = (Threat->GetActorLocation() - Candidate->GetActorLocation()).GetSafeNormal2D();
+        if (FVector::DotProduct(Candidate->GetCoverFacingVector().GetSafeNormal2D(), ToThreat) < 0.25f) continue;
+        FHitResult Hit;
+        FCollisionQueryParams Params(SCENE_QUERY_STAT(SupremeCoverSearch), true, this);
+        Params.AddIgnoredActor(this);
+        Params.AddIgnoredActor(Threat);
+        const FVector ThreatEye = Threat->GetActorLocation() + FVector(0.0f, 0.0f, 65.0f);
+        const FVector ProtectedPoint = SafeLocation + FVector(0.0f, 0.0f, 65.0f);
+        if (!GetWorld()->LineTraceSingleByChannel(Hit, ThreatEye, ProtectedPoint, ECC_Visibility, Params)) continue;
+        const float Score = TravelDistance + FMath::Abs(ThreatDistance - PreferredCombatRange) * 0.35f
+            - (Candidate->bHighCover ? 80.0f : 0.0f);
+        if (Score < BestScore) { BestScore = Score; Best = Candidate; }
+    }
+    return Best;
 }
 
 bool AOWSupremeInfantry::HasClearAttackLineToPlayer(const AActor* Player) const
@@ -156,6 +203,40 @@ void AOWSupremeInfantry::UpdateCombatBehavior()
 
         if (bRanged)
         {
+            if (IsValid(CurrentCoverPoint))
+            {
+                const FVector SafeLocation = CurrentCoverPoint->GetActorLocation() + CurrentCoverPoint->PlayerOffset;
+                FHitResult SafetyHit;
+                FCollisionQueryParams SafetyParams(SCENE_QUERY_STAT(SupremeCoverSafety), true, this);
+                SafetyParams.AddIgnoredActor(this);
+                SafetyParams.AddIgnoredActor(Player);
+                const bool bStillProtected = !CurrentCoverPoint->IsCoverCompromised()
+                    && Distance >= 520.0f
+                    && GetWorld()->LineTraceSingleByChannel(SafetyHit,
+                        Player->GetActorLocation() + FVector(0.0f, 0.0f, 65.0f),
+                        SafeLocation + FVector(0.0f, 0.0f, 65.0f), ECC_Visibility, SafetyParams);
+                if (!bStillProtected) ReleaseEnemyCover();
+            }
+            if (!IsValid(CurrentCoverPoint))
+            {
+                if (AOWCoverPoint* Candidate = FindBestEnemyCoverPoint(Player))
+                {
+                    if (Candidate->TryClaimCover(this)) CurrentCoverPoint = Candidate;
+                }
+            }
+            if (IsValid(CurrentCoverPoint))
+            {
+                const FVector CoverLocation = CurrentCoverPoint->GetActorLocation() + CurrentCoverPoint->PlayerOffset;
+                if (FVector::Dist2D(GetActorLocation(), CoverLocation) > 135.0f)
+                {
+                    RequestCombatMoveToLocation(AI, CoverLocation, 90.0f);
+                    return;
+                }
+                StopCombatMovement(AI);
+                if (HasClearAttackLineToPlayer(Player)) TryAttackPlayer();
+                return;
+            }
+
             const bool bHasClearLine = HasClearAttackLineToPlayer(Player);
             const FVector AwayFromPlayer = (GetActorLocation() - Player->GetActorLocation()).GetSafeNormal2D();
             const FVector Side = FVector::CrossProduct(FVector::UpVector, AwayFromPlayer).GetSafeNormal();
