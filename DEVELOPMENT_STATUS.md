@@ -492,3 +492,12 @@ Expanded `AOWEncounterDirector` and `FOWEncounterWave` with authored encounter i
 Added a reinforcement telegraph phase between the previous-wave delay and spawning. `OnEncounterReinforcementsTelegraphed` provides the wave ID, index and lead time (default 2.5 seconds) so a Blueprint can play dropship audio, lights, visible approach, squad callouts or breach cues before enemies spawn. The lead time is configurable. Spawn transforms remain designer-authored.
 
 **Status and limitations:** the C++ director now has source-level signature comparison and telegraph timing. The Blueprint warning/telegraph presentations are not wired, no spawn-point visibility or navigation validation exists yet, and the director still uses authored sequential waves rather than a fully adaptive encounter selector. No Unreal Header Tool run, C++ compile, NavMesh test, editor preview or gameplay test has been performed in Unreal Engine 5.4.
+
+
+## 2026-12-05 Chapter 1 combat arena greybox generator
+
+Added `AOWChapterOneCombatArena` in `Source/EndOfWorld/Public/OWChapterOneCombatArena.h` and `Source/EndOfWorld/Private/OWChapterOneCombatArena.cpp`. It generates editable collision blockout geometry for three staggered combat lanes, crossing barriers, an elevated flank platform with ramp blockouts, and directional arrow markers for front/rear/elevated enemy approaches plus rescue and defense objective locations. Layout dimensions and optional rear/elevated routes are exposed as editor properties.
+
+The generated boxes use world-static blocking collision; the arrows are non-colliding editor markers. Spawn markers are references for designers to author `FOWEncounterSpawn` transforms or place dedicated spawn actors; they are not automatically connected to the encounter director. This is a greybox layout helper, not a finished city environment, navmesh, objective implementation, or destructible-cover system.
+
+**Verification:** source files were committed. Static text inspection only; no Unreal Header Tool, C++ compilation, editor construction preview, collision check, NavMesh build, or playtest has been run. Ramp walkability, cover height, player scale and AI pathing must be tuned in UE5.4.
