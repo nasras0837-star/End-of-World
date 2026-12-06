@@ -524,8 +524,17 @@ void UOWUpgradeMenuWidget::FocusFirstAvailableControl(APlayerController* PlayerC
         }
     }
 
-    if (!FocusTarget && SkillActionButtons.Num() > 0)
-        FocusTarget = SkillActionButtons[0];
+    if (!FocusTarget)
+    {
+        for (UButton* Button : SkillActionButtons)
+        {
+            if (Button && Button->GetIsEnabled())
+            {
+                FocusTarget = Button;
+                break;
+            }
+        }
+    }
 
     if (FocusTarget)
         FocusTarget->SetUserFocus(PlayerController);
