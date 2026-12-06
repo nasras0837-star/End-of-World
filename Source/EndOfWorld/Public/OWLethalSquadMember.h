@@ -51,6 +51,8 @@ public:
 
     UFUNCTION(BlueprintCallable, Category="LETHAL|Squad")
     void SetRole(EOWLethalRole NewRole);
+    UFUNCTION(BlueprintCallable, Category="LETHAL|Squad|Assembly")
+    void SetAwaitingAssembly(bool bAwaiting);
 
     /** Applies a temporary encounter order. Position orders use the supplied world location. */
     UFUNCTION(BlueprintCallable, Category="LETHAL|Squad|Tactics")
@@ -149,6 +151,7 @@ private:
     TObjectPtr<AOWCoverPoint> CurrentCoverPoint;
 
     bool bCoverStateReported = false;
+    bool bAwaitingAssembly = false;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Cover", meta=(AllowPrivateAccess="true", ClampMin="100.0"))
     float CoverPressureDistance = 520.0f;
