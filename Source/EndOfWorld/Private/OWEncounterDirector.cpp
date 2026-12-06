@@ -96,5 +96,4 @@ void AOWEncounterDirector::ResetEncounter()
     CurrentWaveIndex = INDEX_NONE;
     CurrentSpawnIndex = 0;
     bEncounterActive = false;
-    bWaitingForWave = false;
 }
