@@ -5,6 +5,7 @@
 #include "OWColossusSupportObjective.generated.h"
 
 class AOWColossusBoss;
+class AOWCampaignDirector;
 class AOWColossusSupportEmitter;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWColossusSupportProgressSignature, int32, RemainingEmitters);
 
@@ -38,6 +39,13 @@ public:
 protected:
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Colossus Objective")
     TObjectPtr<AOWColossusBoss> Colossus;
+
+    /** Campaign director must be on Chapter 2 / BreakTheArmor before this objective starts. */
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Colossus Objective|Progression")
+    TObjectPtr<AOWCampaignDirector> CampaignDirector;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Colossus Objective|Progression")
+    FName CampaignBeatId = FName(TEXT("BreakTheArmor"));
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Colossus Objective")
     TArray<TObjectPtr<AOWColossusSupportEmitter>> RequiredEmitters;
