@@ -1,4 +1,6 @@
 #include "OWPlayerCharacter.h"
+#include "OWCampaignSaveSubsystem.h"
+#include "Engine/GameInstance.h"
 #include "OWSupremeInfantry.h"
 #include "OWCoverPoint.h"
 
@@ -10,7 +12,6 @@
 #include "GameFramework/Controller.h"
 #include "GameFramework/PlayerController.h"
 #include "Engine/GameInstance.h"
-#include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
@@ -76,11 +77,15 @@ void AOWPlayerCharacter::BeginPlay()
     CurrentAmmo = MagazineSize;
     UnlockedWeapons = { EOWWeaponType::NukeThermalAssaultRifle, EOWWeaponType::NukeThermalLaser };
     ActiveWeapon = EOWWeaponType::NukeThermalAssaultRifle;
+    if (UGameInstance* GI = GetGameInstance())
+        if (UOWCampaignSaveSubsystem* SaveSubsystem = GI->GetSubsystem<UOWCampaignSaveSubsystem>()) SaveSubsystem->StartAutoSave(this);
 }
 
 void AOWPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
     ExitCover();
+    if (UGameInstance* GI = GetGameInstance())
+        if (UOWCampaignSaveSubsystem* SaveSubsystem = GI->GetSubsystem<UOWCampaignSaveSubsystem>()) SaveSubsystem->StopAutoSave(this);
     Super::EndPlay(EndPlayReason);
 }
 
