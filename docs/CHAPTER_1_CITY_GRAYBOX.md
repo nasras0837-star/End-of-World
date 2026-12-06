@@ -65,3 +65,6 @@ This actor generates graybox geometry and named transform markers only. It does 
 ## Integrated editor map generation
 
 `Tools/Editor/Create-ChapterOneGrayboxMap.py` generates `/Game/Maps/ChapterOneGraybox` in Unreal Editor 5.4. It places `AOWChapterOneCityGraybox` at the origin, `AOWChapterOneCombatArena` beyond the transit exit, Mike's PlayerStart at the opening street, two lights and a broad NavMesh bounds volume. Run `Tools/Build/Build-UE54.ps1 -CreateChapterOneGrayboxMap` after the Editor target compiles. The generator validates required actor labels before saving. It does not configure mission flow or spawn combat/rescue actors; build navmesh and author those systems in the editor.
+
+
+The integrated Chapter 1 generator also adds a collision-enabled combat-arena floor aligned to the city street surface; it validates this floor actor before saving.
