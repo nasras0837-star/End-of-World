@@ -1,0 +1,128 @@
+#include "OWChaosDualOperationProgression.h"
+
+#include "OWCampaignDirector.h"
+
+namespace
+{
+    const FName SilenceFacility(TEXT("SilenceFacility"));
+    const FName ControlTheField(TEXT("ControlTheField"));
+    const FName HelChamber(TEXT("HelChamber"));
+    const FName HelDefeated(TEXT("HelDefeated"));
+    const FName InterOperationRegroup(TEXT("InterOperationRegroup"));
+    const FName ExecutionYard(TEXT("ExecutionYard"));
+    const FName BreakTheFormation(TEXT("BreakTheFormation"));
+    const FName CruelsChallenge(TEXT("CruelsChallenge"));
+    const FName CruelDefeated(TEXT("CruelDefeated"));
+    const FName FinalRoute(TEXT("FinalRoute"));
+}
+
+AOWChaosDualOperationProgression::AOWChaosDualOperationProgression()
+{
+    PrimaryActorTick.bCanEverTick = false;
+}
+
+bool AOWChaosDualOperationProgression::IsOnBeat(FName BeatId) const
+{
+    return IsValid(CampaignDirector) &&
+        CampaignDirector->GetCurrentChapterNumber() == 9 &&
+        CampaignDirector->GetCurrentBeatId() == BeatId;
+}
+
+bool AOWChaosDualOperationProgression::CompleteBeat(FName BeatId)
+{
+    return IsOnBeat(BeatId) && CampaignDirector->CompleteCurrentBeat(BeatId);
+}
+
+bool AOWChaosDualOperationProgression::RegisterHelEmitterDisabled(FName EmitterId)
+{
+    static const TArray<FName> Required = {
+        FName(TEXT("HelEmitterOne")),
+        FName(TEXT("HelEmitterTwo")),
+        FName(TEXT("HelEmitterThree"))
+    };
+    if (!IsOnBeat(ControlTheField) || !Required.Contains(EmitterId) ||
+        HelEmittersDisabled.Contains(EmitterId))
+    {
+        return false;
+    }
+
+    HelEmittersDisabled.Add(EmitterId);
+    OnOperationActionProgress.Broadcast(EmitterId, Required.Num() - HelEmittersDisabled.Num());
+    if (HelEmittersDisabled.Num() == Required.Num() &&
+        !CompleteBeat(ControlTheField))
+    {
+        HelEmittersDisabled.Remove(EmitterId);
+        return false;
+    }
+    return true;
+}
+
+bool AOWChaosDualOperationProgression::BeginHelChamber()
+{
+    return HelEmittersDisabled.Num() == 3 && CompleteBeat(HelChamber);
+}
+
+bool AOWChaosDualOperationProgression::NotifyHelDefeated()
+{
+    if (bHelDefeated || !CompleteBeat(HelDefeated))
+    {
+        return false;
+    }
+    bHelDefeated = true;
+    OnHelOperationCompleted();
+    return true;
+}
+
+bool AOWChaosDualOperationProgression::ConfirmInterOperationRegroup()
+{
+    return bHelDefeated && CompleteBeat(InterOperationRegroup);
+}
+
+bool AOWChaosDualOperationProgression::ConfirmExecutionYardEntered()
+{
+    return bHelDefeated && CompleteBeat(ExecutionYard);
+}
+
+bool AOWChaosDualOperationProgression::RegisterDeploymentLaneDisabled(FName LaneId)
+{
+    static const TArray<FName> Required = {
+        FName(TEXT("DeploymentLaneNorth")),
+        FName(TEXT("DeploymentLaneSouth"))
+    };
+    if (!IsOnBeat(BreakTheFormation) || !Required.Contains(LaneId) ||
+        DeploymentLanesDisabled.Contains(LaneId))
+    {
+        return false;
+    }
+
+    DeploymentLanesDisabled.Add(LaneId);
+    OnOperationActionProgress.Broadcast(LaneId, Required.Num() - DeploymentLanesDisabled.Num());
+    if (DeploymentLanesDisabled.Num() == Required.Num() &&
+        !CompleteBeat(BreakTheFormation))
+    {
+        DeploymentLanesDisabled.Remove(LaneId);
+        return false;
+    }
+    return true;
+}
+
+bool AOWChaosDualOperationProgression::BeginCruelChallenge()
+{
+    return DeploymentLanesDisabled.Num() == 2 && CompleteBeat(CruelsChallenge);
+}
+
+bool AOWChaosDualOperationProgression::NotifyCruelDefeated()
+{
+    if (bCruelDefeated || !CompleteBeat(CruelDefeated))
+    {
+        return false;
+    }
+    bCruelDefeated = true;
+    OnCruelOperationCompleted();
+    return true;
+}
+
+bool AOWChaosDualOperationProgression::ConfirmFinalRouteIntel()
+{
+    return bCruelDefeated && CompleteBeat(FinalRoute);
+}
