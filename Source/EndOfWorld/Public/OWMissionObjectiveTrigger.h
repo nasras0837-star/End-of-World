@@ -41,6 +41,9 @@ protected:
     UFUNCTION(BlueprintCallable, Category="Mission")
     void SetTriggerEnabled(bool bEnabled);
 
+    UFUNCTION(BlueprintCallable, Category="Mission")
+    void ResetTrigger();
+
     UFUNCTION(BlueprintPure, Category="Mission")
     FName GetObjectiveId() const { return ObjectiveId; }
 
