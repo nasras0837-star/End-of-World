@@ -96,11 +96,11 @@ Canonical beats: `TheQueensSignal`, `OuterCourt`, `SilentGallery`, `NoraTheQueen
 | TheQueensSignal | `NoraSignalTriangulated`; trace the Chapter 5 archive. |
 | OuterCourt | Outer-court encounter cleared. |
 | SilentGallery | `GalleryRouteCompleted` and authored lore triggers viewed; no lore trigger may reveal Todd's secret. |
-| NoraTheQueen | Dedicated Nora duel defeat event; she is defeated, not immediately allied. |
-| TheTurningPoint | `NoraSecured`; only Nora is captured among CHAOS commanders. |
-| TheConversations | Required dialogue milestones `SupremeHistoryDiscussed`, `FutureTimelineDiscussed`, `PinnacleDiscussed`, `AntiGenesisThreatDiscussed`. |
-| VoluntaryChoice | `NoraAllianceAccepted` from authored choice/story event; never mind-control or force the alliance. |
-| NewFormation | `NoraSquadIntegrationConfirmed`; Nora becomes available only after the voluntary alliance. |
+| NoraTheQueen | `AOWNoraAllianceProgression::NotifyNoraDefeated`; duel defeat must be real. |
+| TheTurningPoint | `AOWNoraAllianceProgression::ConfirmNoraCaptured`; only Nora is captured among CHAOS commanders. |
+| TheConversations | Four unique milestones enforced by `AOWNoraAllianceProgression`: `SupremeHistoryDiscussed`, `FutureTimelineDiscussed`, `PinnacleDiscussed`, `AntiGenesisThreatDiscussed`. |
+| VoluntaryChoice | `AOWNoraAllianceProgression::ConfirmVoluntaryAlliance`; requires capture and all conversation milestones. |
+| NewFormation | `AOWNoraAllianceProgression::ConfirmNewFormation`; Nora becomes available only after voluntary alliance. |
 
 ## Chapter 7 — The Brute
 
