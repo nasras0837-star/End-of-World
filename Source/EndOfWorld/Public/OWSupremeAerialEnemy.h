@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "OWSupremeAerialEnemy.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWAerialEnemyDefeatedNative, AOWSupremeAerialEnemy*, DefeatedEnemy);
+
 UENUM(BlueprintType)
 enum class EOWSupremeAerialEnemyType : uint8
 {
@@ -21,6 +23,9 @@ class ENDOFWORLD_API AOWSupremeAerialEnemy : public ACharacter
 
 public:
     AOWSupremeAerialEnemy();
+
+    UPROPERTY(BlueprintAssignable, Category="Supreme Aerial Enemy|Events")
+    FOWAerialEnemyDefeatedNative OnAerialEnemyDefeatedNative;
 
     UFUNCTION(BlueprintPure, Category="Supreme Aerial Enemy")
     EOWSupremeAerialEnemyType GetAerialEnemyType() const { return EnemyType; }
