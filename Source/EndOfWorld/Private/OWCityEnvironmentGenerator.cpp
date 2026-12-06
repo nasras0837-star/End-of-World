@@ -16,7 +16,8 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
     Super::OnConstruction(Transform);
     ClearGeneratedComponents();
 
-    if (!RoadTile && !SidewalkTile && !BuildingModule && !RubblePile &&
+    if (!RoadTile && !SidewalkTile && !BuildingModule && !StorefrontModule &&
+        !OfficeBuildingModule && !ResidentialBuildingModule && !RubblePile &&
         !WreckedVehicle && !AlienLandingStructure && !StreetLight &&
         !TrafficSignal && !UtilityPole && !StreetSign && !StreetFurniture)
     {
@@ -31,6 +32,9 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
     UHierarchicalInstancedStaticMeshComponent* Roads = CreateInstances(RoadTile, TEXT("GeneratedRoads"));
     UHierarchicalInstancedStaticMeshComponent* Sidewalks = CreateInstances(SidewalkTile, TEXT("GeneratedSidewalks"));
     UHierarchicalInstancedStaticMeshComponent* Buildings = CreateInstances(BuildingModule, TEXT("GeneratedBuildings"));
+    UHierarchicalInstancedStaticMeshComponent* Storefronts = CreateInstances(StorefrontModule, TEXT("GeneratedStorefronts"));
+    UHierarchicalInstancedStaticMeshComponent* Offices = CreateInstances(OfficeBuildingModule, TEXT("GeneratedOfficeBuildings"));
+    UHierarchicalInstancedStaticMeshComponent* Residences = CreateInstances(ResidentialBuildingModule, TEXT("GeneratedResidentialBuildings"));
     UHierarchicalInstancedStaticMeshComponent* Rubble = CreateInstances(RubblePile, TEXT("GeneratedRubble"));
     UHierarchicalInstancedStaticMeshComponent* Vehicles = CreateInstances(WreckedVehicle, TEXT("GeneratedVehicles"));
     UHierarchicalInstancedStaticMeshComponent* AlienStructures = CreateInstances(
@@ -106,14 +110,21 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
         }
     }
 
-    // Place traffic signals and street signs at both ends of the generated street.
-    // Mesh pivots should sit at ground level; adjust per-mesh offsets in a Blueprint
-    // child if the supplied production asset uses a different pivot convention.
+    // Place traffic signals at regular intersections and street signs near the opening/exit.
+    const int32 SignalSpacing = 6;
+    for (int32 SignalTile = 0; SignalTile < StreetTileCount; SignalTile += SignalSpacing)
+    {
+        const float SignalX = StartX + SignalTile * StreetTileLength;
+        for (const float Side : { -1.0f, 1.0f })
+        {
+            AddInstance(TrafficSignals,
+                FVector(SignalX, Side * (HalfStreet - 120.0f), 0.0f),
+                FRotator(0.0f, Side > 0.0f ? 180.0f : 0.0f, 0.0f));
+        }
+    }
+
     for (const float Side : { -1.0f, 1.0f })
     {
-        AddInstance(TrafficSignals,
-            FVector(StartX - StreetTileLength * 0.5f, Side * (HalfStreet - 120.0f), 0.0f),
-            FRotator(0.0f, Side > 0.0f ? 180.0f : 0.0f, 0.0f));
         AddInstance(StreetSigns,
             FVector(StartX + StreetTileLength * 0.5f,
                 Side * (HalfStreet + SidewalkWidth * 0.72f), 0.0f),
@@ -129,7 +140,23 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
             const float Y = Side * (HalfStreet + SidewalkWidth + BuildingDepth * 0.5f);
             const float Height = Random.FRandRange(0.8f, 1.35f) * BuildingHeightScale;
             const float Yaw = Side > 0.0f ? 180.0f : 0.0f;
-            AddInstance(Buildings, FVector(X, Y, 0.0f), FRotator(0.0f, Yaw, 0.0f),
+            UHierarchicalInstancedStaticMeshComponent* SelectedBuildings = Buildings;
+            switch (PairIndex % 3)
+            {
+            case 0:
+                SelectedBuildings = Storefronts ? Storefronts : Buildings;
+                break;
+            case 1:
+                SelectedBuildings = Offices ? Offices : Buildings;
+                break;
+            case 2:
+                SelectedBuildings = Residences ? Residences : Buildings;
+                break;
+            default:
+                break;
+            }
+
+            AddInstance(SelectedBuildings, FVector(X, Y, 0.0f), FRotator(0.0f, Yaw, 0.0f),
                 FVector(1.0f, 1.0f, Height));
         }
     }
