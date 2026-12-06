@@ -132,3 +132,12 @@ During combat, each LETHAL member rechecks the threat-to-protected-offset Visibi
 Cover scoring now adds penalties for positions too close to Mike and positions too close to the active threat. Exclusive cover occupancy continues to prevent multiple squad members claiming the same point. These rules encourage distributed support positions while keeping the squad's revive behavior as the higher priority. Tune `MinimumMikeSeparationAtCover` (default 480 units) and `CoverPressureDistance` for each arena scale.
 
 This remains heuristic behavior. Cover compromise must be signaled by authored destruction/impact logic; it is not inferred from arbitrary mesh damage. The pressure trigger uses proximity to the currently selected target, not a full incoming-projectile or suppression simulation. Alternate positions depend on available authored cover and NavMesh reachability.
+
+
+## Autonomous LETHAL leapfrog cover roles
+
+Cover selection now considers whether another squad member is already settled at a nearby cover point (within the configurable `CoverSupportRadius`, default 2,200 units from the active threat). A settled teammate counts only when physically close to that cover point's protected offset; a teammate merely travelling to cover does not count.
+
+Andre (Breacher) and Nora (Strategist, after joining LETHAL) are the forward-cover roles. Without a settled nearby cover teammate, their candidate scoring discourages overly aggressive positions. Once another member is established in cover, their scoring favors a closer covered lane, while still rejecting compromised, occupied, poorly oriented, unoccluded or excessively close-to-threat positions. Other roles retain a more conservative threat-distance preference, creating a support line while the breacher/strategist moves.
+
+This is autonomous position scoring, not a synchronized squad-wide turn scheduler. It does not yet verify that the settled teammate has a clear firing lane or force a specific teammate to remain as rear guard. The existing Mike-down/revive branch still preempts combat movement. Tune `CoverSupportRadius` and `ForwardAdvanceBias` (default 0.35) against actual arena scale and NavMesh paths.
