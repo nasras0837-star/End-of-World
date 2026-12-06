@@ -56,6 +56,8 @@ public:
     UFUNCTION(BlueprintCallable, Category="Progression")
     bool SelectClass(EOWPlayerClass NewClass);
     UFUNCTION(BlueprintCallable, Category="Progression")
+    void SetClassSelectionAvailable(bool bAvailable);
+    UFUNCTION(BlueprintCallable, Category="Progression")
     bool UnlockSkill(EOWPlayerSkill Skill);
     UFUNCTION(BlueprintCallable, Category="Progression")
     bool EquipSkill(EOWPlayerSkill Skill, int32 Slot);
@@ -73,9 +75,9 @@ public:
     UFUNCTION(BlueprintPure, Category="Progression|Combat")
     float GetMeleeDamageMultiplier() const { return bOverdriveActive ? 1.5f : 1.0f; }
     UFUNCTION(BlueprintPure, Category="Progression|Combat")
-    float GetExecutionThresholdBonus() const { return UnlockedSkills.Contains(EOWPlayerSkill::ExecutionerFocus) ? 0.15f : 0.0f; }
+    float GetExecutionThresholdBonus() const { return SelectedClass == EOWPlayerClass::Phantom && UnlockedSkills.Contains(EOWPlayerSkill::ExecutionerFocus) ? 0.15f : 0.0f; }
     UFUNCTION(BlueprintPure, Category="Progression|Combat")
-    float GetDamageReduction() const { return UnlockedSkills.Contains(EOWPlayerSkill::IronWill) ? 0.15f : 0.0f; }
+    float GetDamageReduction() const { return SelectedClass == EOWPlayerClass::Survivor && UnlockedSkills.Contains(EOWPlayerSkill::IronWill) ? 0.15f : 0.0f; }
 
     UFUNCTION(BlueprintImplementableEvent, Category="Progression|UI")
     void OnExperienceAwarded(int32 Amount, FName Reason, int32 NewTotalXP);
@@ -128,6 +130,7 @@ private:
     UPROPERTY(EditDefaultsOnly, Category="Progression|Combat")
     float AdrenalHealAmount = 100.0f;
 
+    bool bClassSelectionAvailable = false;
     bool bPhaseProtected = false;
     bool bOverdriveActive = false;
     FTimerHandle PhaseTimerHandle;
