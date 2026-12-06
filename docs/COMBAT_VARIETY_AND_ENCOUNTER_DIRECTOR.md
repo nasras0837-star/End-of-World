@@ -318,3 +318,14 @@ Not every chapter needs all seven beats in strict order, but long stretches of u
 ### Playtest measures
 
 For each encounter, record completion rate, deaths/retries, encounter duration, time spent stationary, route diversity, enemy-role exposure, repeated signature similarity, attacks avoided/countered, squad actions used, objective failures, and player-reported excitement/clarity. A metric is a diagnostic, not a substitute for player feedback. Revise encounters that are technically beatable but feel confusing, passive, unfair or interchangeable.
+
+
+## Implemented first-pass archetypes — 2026-12-05 source update
+
+The current `AOWSupremeInfantry` source now exposes four combat roles:
+- **Melee Assault:** direct pursuit and telegraphed close strike.
+- **Ranged Suppressor:** maintains preferred distance and uses a line-of-sight gated attack.
+- **Flanker:** faster lateral approach behavior that attempts to reach a side angle before striking.
+- **Bulwark:** slower, tougher heavy infantry with a longer, more damaging telegraphed melee attack.
+
+These are behavior prototypes using the shared infantry character class. They do not yet have unique meshes, armor silhouettes, locomotion sets, attack montages, shield mechanics, coordinated tactics, or bespoke audio/VFX. The Flanker needs NavMesh validation and tuning in an actual arena. The Bulwark is not yet a shield-bearing unit.
