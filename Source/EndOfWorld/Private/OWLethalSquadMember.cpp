@@ -299,18 +299,72 @@ void AOWLethalSquadMember::FinishMikeRevive()
     else if (IsValid(Mike)) Mike->ReleaseReviver(this);
 }
 
+float AOWLethalSquadMember::ScoreAutonomousCombatTarget(
+    const AOWSupremeInfantry* Candidate, const AActor* Player) const
+{
+    if (!IsValid(Candidate)) return -FLT_MAX;
+
+    const float SquadDistance = FVector::Dist(GetActorLocation(), Candidate->GetActorLocation());
+    if (SquadDistance > TargetSearchRadius) return -FLT_MAX;
+
+    const float MikeDistance = IsValid(Player)
+        ? FVector::Dist(Player->GetActorLocation(), Candidate->GetActorLocation())
+        : SquadDistance;
+    const float SquadProximity = 1.0f - FMath::Clamp(SquadDistance / TargetSearchRadius, 0.0f, 1.0f);
+    const float MikeProximity = 1.0f - FMath::Clamp(MikeDistance / TargetSearchRadius, 0.0f, 1.0f);
+
+    // Prefer threats near Mike, but preserve each teammate's combat identity so
+    // the whole squad does not always converge on the exact same nearest enemy.
+    float Score = (SquadProximity * 1.6f) + (MikeProximity * 2.0f);
+    if (Candidate->IsAttackTelegraphActive()) Score += 2.25f;
+    if (Candidate->GetHealthFraction() <= 0.35f) Score += 0.35f;
+
+    const EOWSupremeCombatRole EnemyRole = Candidate->GetCombatRole();
+    switch (SquadRole)
+    {
+    case EOWLethalRole::AndreBreacher:
+        if (EnemyRole == EOWSupremeCombatRole::MeleeAssault ||
+            EnemyRole == EOWSupremeCombatRole::Bulwark) Score += 1.1f;
+        break;
+    case EOWLethalRole::MarcelloHunter:
+    case EOWLethalRole::SofiaPrecision:
+        if (EnemyRole == EOWSupremeCombatRole::RangedSuppressor ||
+            EnemyRole == EOWSupremeCombatRole::Flanker) Score += 1.1f;
+        break;
+    case EOWLethalRole::HankHeavySupport:
+        if (EnemyRole == EOWSupremeCombatRole::RangedSuppressor ||
+            EnemyRole == EOWSupremeCombatRole::Bulwark) Score += 0.9f;
+        break;
+    case EOWLethalRole::NoraStrategist:
+        if (EnemyRole == EOWSupremeCombatRole::Flanker) Score += 0.8f;
+        break;
+    default:
+        break;
+    }
+
+    return Score;
+}
+
 void AOWLethalSquadMember::FindCombatTarget()
 {
     TArray<AActor*> Enemies;
     UGameplayStatics::GetAllActorsOfClass(this, AOWSupremeInfantry::StaticClass(), Enemies);
-    float BestDistance = FMath::Square(TargetSearchRadius);
+    const AActor* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
+    float BestScore = -FLT_MAX;
     AActor* Best = nullptr;
+
     for (AActor* Candidate : Enemies)
     {
         if (!IsValidCombatTarget(Candidate)) continue;
-        const float Distance = FVector::DistSquared(GetActorLocation(), Candidate->GetActorLocation());
-        if (Distance < BestDistance) { BestDistance = Distance; Best = Candidate; }
+        const AOWSupremeInfantry* Infantry = Cast<AOWSupremeInfantry>(Candidate);
+        const float Score = ScoreAutonomousCombatTarget(Infantry, Player);
+        if (Score > BestScore)
+        {
+            BestScore = Score;
+            Best = Candidate;
+        }
     }
+
     CurrentTarget = Best;
 }
 
