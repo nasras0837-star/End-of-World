@@ -2,6 +2,13 @@
 
 `AOWOblivionCampaignProgression` connects the final encounter's authored phase outcomes and story ending to the exact Chapter 10 beat sequence.
 
+## Approach and phase gates
+
+- `ConfirmFinalOperationStarted` completes `FinalOperation` and triggers the final-operation presentation.
+- Three unique command-ring nodes (`CommandRingNorth`, `CommandRingSouth`, `CommandRingCore`) must be disabled to complete `BreakCommandRing`.
+- `ConfirmCitadelReached` completes `TheCitadel` and triggers the citadel-arrival presentation.
+- `BeginOblivionEncounter` is rejected until the citadel has been reached.
+
 ## Phase gates
 
 - `BeginOblivionEncounter` advances the encounter-introduction beat and starts the authored boss encounter.
