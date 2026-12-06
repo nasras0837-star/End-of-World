@@ -7,6 +7,8 @@
 class USceneComponent;
 class AOWPlayerCharacter;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWCarrierBossDefeatedNative, AOWInvasionCarrierBoss*, DefeatedBoss);
+
 UENUM(BlueprintType)
 enum class EOWCarrierBossPhase : uint8
 {
@@ -31,6 +33,18 @@ class ENDOFWORLD_API AOWInvasionCarrierBoss : public AActor
 
 public:
     AOWInvasionCarrierBoss();
+
+    UPROPERTY(BlueprintAssignable, Category="Boss|Carrier|Events")
+    FOWCarrierBossDefeatedNative OnCarrierBossDefeatedNative;
+
+    UFUNCTION(BlueprintCallable, Category="Boss|Carrier")
+    bool StartBossEncounter();
+
+    UFUNCTION(BlueprintPure, Category="Boss|Carrier")
+    bool IsBossEncounterActive() const { return bEncounterActive; }
+
+    UFUNCTION(BlueprintPure, Category="Boss|Carrier")
+    bool IsDefeated() const { return bDefeated; }
 
     UFUNCTION(BlueprintPure, Category="Boss|Carrier")
     float GetHealthFraction() const { return MaxHealth > 0.0f ? CurrentHealth / MaxHealth : 0.0f; }
@@ -100,6 +114,7 @@ private:
     bool bWeakPointExposed = false;
     bool bAttackPending = false;
     bool bDefeated = false;
+    bool bEncounterActive = false;
     FTimerHandle AttackTimer;
     FTimerHandle WindupTimer;
     FTimerHandle WeakPointTimer;
