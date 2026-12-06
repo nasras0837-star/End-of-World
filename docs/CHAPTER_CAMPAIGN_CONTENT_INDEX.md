@@ -51,3 +51,8 @@ See [Campaign Environment and Enemy Identity Bible](CAMPAIGN_ENVIRONMENT_AND_ENE
 ## Story-driven objective design
 
 - [Story-Driven Objective Design Bible](STORY_DRIVEN_OBJECTIVE_DESIGN_BIBLE.md) — campaign-wide five-question approval test, causal objective chains for all ten chapters, optional objective consequences, reusable objective data contract and anti-padding/canon gates. Every objective needs a story reason and visible gameplay/world-state payoff.
+
+
+## Player progression
+
+- [Mike Fate — Class, Level and Skill Progression](MIKE_CLASS_AND_SKILL_PROGRESSION.md) — four combat specializations, XP/level curve, unlockable attacks/passives, skill slots, Chapter 1 objective rewards and checkpoint persistence.
