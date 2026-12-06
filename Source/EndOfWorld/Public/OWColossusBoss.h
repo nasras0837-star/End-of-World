@@ -7,6 +7,7 @@
 class AOWColossusBoss;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWColossusDefeatedSignature, AOWColossusBoss*, DefeatedBoss);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOWColossusPhaseSignature, AOWColossusBoss*, Boss, int32, NewPhase);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOWColossusAttackTelegraphSignature, FName, AttackId, float, TelegraphSeconds);
 
 /**
  * Chapter 2 living-siege boss foundation.
@@ -26,6 +27,9 @@ public:
 
     UPROPERTY(BlueprintAssignable, Category="Colossus|Events")
     FOWColossusPhaseSignature OnColossusPhaseChanged;
+
+    UPROPERTY(BlueprintAssignable, Category="Colossus|Events")
+    FOWColossusAttackTelegraphSignature OnColossusAttackTelegraphNative;
 
     UFUNCTION(BlueprintCallable, Category="Colossus|Encounter")
     bool StartEncounter();
