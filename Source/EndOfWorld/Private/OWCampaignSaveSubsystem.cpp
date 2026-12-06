@@ -3,6 +3,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "OWCampaignSaveGame.h"
 #include "OWPlayerCharacter.h"
+#include "Engine/World.h"
+#include "TimerManager.h"
 
 const FString UOWCampaignSaveSubsystem::SaveSlotName = TEXT("END_OF_WORLD_CAMPAIGN");
 
@@ -25,7 +27,15 @@ bool UOWCampaignSaveSubsystem::SaveCheckpoint(AOWPlayerCharacter* Player,
     SaveObject->ActiveWeapon = Player->GetActiveWeaponForSave();
     SaveObject->CompletedObjectives = CompletedObjectives;
 
-    return UGameplayStatics::SaveGameToSlot(SaveObject, SaveSlotName, SaveUserIndex);
+    SaveObject->bIsAutoSave = false;
+    const bool bSaved = UGameplayStatics::SaveGameToSlot(SaveObject, SaveSlotName, SaveUserIndex);
+    if (bSaved)
+    {
+        CachedChapterIndex = ChapterIndex;
+        CachedProgressId = CheckpointId;
+        CachedCompletedObjectives = CompletedObjectives;
+    }
+    return bSaved;
 }
 
 bool UOWCampaignSaveSubsystem::LoadLatestCheckpoint(AOWPlayerCharacter* Player,
@@ -52,10 +62,72 @@ bool UOWCampaignSaveSubsystem::LoadLatestCheckpoint(AOWPlayerCharacter* Player,
     OutCheckpointId = SaveObject->CheckpointId;
     OutChapterIndex = SaveObject->ChapterIndex;
     OutCompletedObjectives = SaveObject->CompletedObjectives;
+    CachedChapterIndex = SaveObject->ChapterIndex;
+    CachedProgressId = SaveObject->CheckpointId;
+    CachedCompletedObjectives = SaveObject->CompletedObjectives;
     return true;
 }
 
 bool UOWCampaignSaveSubsystem::HasCheckpoint() const
 {
     return UGameplayStatics::DoesSaveGameExist(SaveSlotName, SaveUserIndex);
+}
+
+
+void UOWCampaignSaveSubsystem::StartAutoSave(AOWPlayerCharacter* Player)
+{
+    if (!IsValid(Player) || !GetWorld()) return;
+    AutoSavePlayer = Player;
+    if (UGameplayStatics::DoesSaveGameExist(SaveSlotName, SaveUserIndex))
+    {
+        UOWCampaignSaveGame* Existing = Cast<UOWCampaignSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName, SaveUserIndex));
+        if (IsValid(Existing) && Existing->SaveFormatVersion == 1 && Existing->ChapterIndex >= 1 && Existing->ChapterIndex <= 10 && !Existing->CheckpointId.IsNone())
+        {
+            CachedChapterIndex = Existing->ChapterIndex;
+            CachedProgressId = Existing->CheckpointId;
+            CachedCompletedObjectives = Existing->CompletedObjectives;
+        }
+    }
+    GetWorld()->GetTimerManager().ClearTimer(AutoSaveTimerHandle);
+    GetWorld()->GetTimerManager().SetTimer(AutoSaveTimerHandle, this, &UOWCampaignSaveSubsystem::HandleAutoSaveTimer, FMath::Max(10.0f, AutoSaveIntervalSeconds), true);
+}
+
+void UOWCampaignSaveSubsystem::StopAutoSave(AOWPlayerCharacter* Player)
+{
+    if (AutoSavePlayer.Get() != Player) return;
+    if (GetWorld()) GetWorld()->GetTimerManager().ClearTimer(AutoSaveTimerHandle);
+    AutoSavePlayer.Reset();
+}
+
+void UOWCampaignSaveSubsystem::SetAutoSaveProgress(int32 ChapterIndex, FName ProgressId, const TArray<FName>& CompletedObjectives)
+{
+    if (ChapterIndex < 1 || ChapterIndex > 10 || ProgressId.IsNone()) return;
+    CachedChapterIndex = ChapterIndex;
+    CachedProgressId = ProgressId;
+    CachedCompletedObjectives = CompletedObjectives;
+}
+
+bool UOWCampaignSaveSubsystem::SaveAutoSaveNow()
+{
+    AOWPlayerCharacter* Player = AutoSavePlayer.Get();
+    if (!IsValid(Player) || Player->IsDowned() || Player->IsKilled() || CachedProgressId.IsNone() || CachedChapterIndex < 1 || CachedChapterIndex > 10) return false;
+    UOWCampaignSaveGame* SaveObject = Cast<UOWCampaignSaveGame>(UGameplayStatics::CreateSaveGameObject(UOWCampaignSaveGame::StaticClass()));
+    if (!IsValid(SaveObject)) return false;
+    SaveObject->SaveFormatVersion = 1;
+    SaveObject->bIsAutoSave = true;
+    SaveObject->ChapterIndex = CachedChapterIndex;
+    SaveObject->CheckpointId = CachedProgressId;
+    SaveObject->PlayerTransform = Player->GetActorTransform();
+    SaveObject->PlayerHealth = Player->GetCurrentHealthForSave();
+    SaveObject->UnlockedWeapons = Player->GetUnlockedWeaponsForSave();
+    SaveObject->ActiveWeapon = Player->GetActiveWeaponForSave();
+    SaveObject->CompletedObjectives = CachedCompletedObjectives;
+    const bool bSaved = UGameplayStatics::SaveGameToSlot(SaveObject, SaveSlotName, SaveUserIndex);
+    Player->NotifyAutoSaveCompleted(bSaved);
+    return bSaved;
+}
+
+void UOWCampaignSaveSubsystem::HandleAutoSaveTimer()
+{
+    SaveAutoSaveNow();
 }
