@@ -70,7 +70,7 @@ void AOWEncounterDirector::PollEncounterCompletion()
     if (!bEncounterActive || !Waves.IsValidIndex(CurrentWaveIndex) || !GetWorld()) return;
     const FOWEncounterWave& Wave = Waves[CurrentWaveIndex];
 
-    while (CurrentSpawnIndex < Wave.Spawns.Num() && CountLivingEnemies() < MaxAliveEnemies)
+    while (CurrentSpawnIndex < Wave.Spawns.Num() && CountLivingEnemies() < FMath::Max(1, MaxAliveEnemies))
     {
         const FOWEncounterSpawn& Spawn = Wave.Spawns[CurrentSpawnIndex++];
         if (!Spawn.EnemyClass) continue;
