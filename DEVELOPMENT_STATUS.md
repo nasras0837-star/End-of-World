@@ -819,3 +819,10 @@ No UE5.4 compile, UHT validation, Blueprint wiring, level test or gameplay playt
 Added a Windows PC startup display profile preferring 3840×2160 borderless windowed output with a 60 FPS frame cap and VSync disabled. Updated the UE5 renderer baseline to use TSR, 100% screen percentage, Nanite project support, Lumen GI/reflections, Virtual Shadow Maps, extended auto-exposure range, bloom and ambient occlusion; motion blur is disabled by default for combat readability. Added Epic scalability defaults for capable hardware and a dedicated 4K/60 visual/performance standard with a 16.67 ms frame budget, representative test scenes, profiling metrics, scalability requirements and honest acceptance criteria.
 
 This is configuration and production-standard work only. It does not prove the game renders photorealistically or sustains 60 FPS. The options UI, lower-quality presets exposed to players, final art assets, hardware-specific tuning, UE5.4 compile, packaged build and real 4K performance profiling remain outstanding. Do not report 4K/60 as achieved until a representative gameplay build has been measured on the agreed reference PC.
+
+
+## 2026-12-05 Chapter 1 city rendering and culling pass
+
+Updated AOWCityEnvironmentGenerator to use hierarchical instanced static mesh components for repeated city geometry and set dressing. Added configurable start/end culling distances for small street signs and furniture (defaults 12,000/24,000 cm), a small-prop shadow toggle (off by default), and disabled overlap-event generation on generated instance components. Added docs/CHAPTER_1_CITY_RENDERING_AND_PERFORMANCE_PROFILE.md with mesh collision, culling, shadow and profiling guidance.
+
+This is a source-level rendering/authoring optimization only. HISM does not guarantee a measured FPS gain; final mesh LOD/Nanite behavior, collision, visual pop, lighting and GPU cost must be tested in UE5.4. No production assets or .umap were added. No Unreal Header Tool, UnrealBuildTool, editor, packaged build or 4K benchmark has been run. The 4K/60 target remains unverified.
