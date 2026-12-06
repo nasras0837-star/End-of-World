@@ -6,6 +6,7 @@
 
 class AAIController;
 class AOWSupremeInfantry;
+class AOWCoverPoint;
 
 UENUM(BlueprintType)
 enum class EOWLethalRole : uint8
@@ -70,6 +71,12 @@ public:
     UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Combat")
     void OnSquadWeaponFired(AActor* Target, FVector ImpactPoint, bool bHit);
 
+    UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Cover")
+    void OnSquadCoverStateChanged(AOWCoverPoint* CoverPoint, bool bInCover);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Cover")
+    void OnSquadCoverPeekRequested(AActor* Target);
+
     UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Squad")
     void OnSquadCommandChanged(EOWSquadCommand NewCommand);
 
@@ -94,6 +101,9 @@ private:
     void StopSquadMovement(AAIController* AI);
     bool IsValidCombatTarget(const AActor* Target) const;
     float ScoreAutonomousCombatTarget(const AOWSupremeInfantry* Candidate, const AActor* Player) const;
+    bool HasLineOfSightTo(const AActor* Target, const FVector& ObserverLocation) const;
+    AOWCoverPoint* FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation) const;
+    void ReleaseCurrentCover();
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
     EOWLethalRole SquadRole = EOWLethalRole::AndreBreacher;
@@ -131,6 +141,11 @@ private:
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> CurrentTarget;
+
+    UPROPERTY(Transient)
+    TObjectPtr<AOWCoverPoint> CurrentCoverPoint;
+
+    bool bCoverStateReported = false;
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> LastMoveActor;
