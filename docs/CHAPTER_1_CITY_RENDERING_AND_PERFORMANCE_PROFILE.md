@@ -47,3 +47,18 @@ Suggested Chapter 1 asset assignments:
 - Street furniture: bins, benches, barriers and small street fixtures.
 
 These are mesh assignment slots and placement logic, not assets supplied by this code change. The game still needs original or properly licensed high-quality meshes, PBR materials, decals, textures, LOD/Nanite setup, and editor validation.
+
+
+## Per-category PBR material overrides
+
+The generator now exposes optional material override arrays for roads, sidewalks, building facades, rubble, wrecked vehicles, alien structures and shared street dressing. Each array maps by material slot index to the assigned mesh's material slots. Leave an array entry empty to preserve that slot's material from the source mesh. Building overrides are shared across the generic, storefront, office and residential building components; street-dressing overrides are shared across lights, traffic signals, utility poles, signs and furniture.
+
+Suggested material authoring:
+- Roads: asphalt base color/roughness variation, aggregate normal detail, tire wear and painted lane markings as separate decal or mesh layers.
+- Sidewalks: concrete roughness, aggregate normal detail, expansion joints and edge grime.
+- Buildings: PBR facade sets with believable concrete/brick/glass response; use unique mesh material slots for major facade differences.
+- Rubble: varied concrete, exposed aggregate, dust and damaged rebar materials.
+- Vehicles: painted metal, glass, rubber and exposed/damaged metal as separate mesh material slots.
+- Alien structures: restrained non-human material language, emissive accents authored in the assigned material rather than a forced generic override.
+
+Material arrays override existing mesh slots only; they do not generate textures, decals, UVs, material instances or parameter variation between individual instances. Preserve the original mesh materials by leaving the corresponding override array empty. Check slot counts in the Static Mesh Editor before assigning overrides.
