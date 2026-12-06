@@ -833,3 +833,10 @@ This is a source-level rendering/authoring optimization only. HISM does not guar
 Extended AOWCityEnvironmentGenerator with separate optional StorefrontModule, OfficeBuildingModule and ResidentialBuildingModule mesh slots. Building pairs cycle deterministically through storefront, office and residential identities, falling back to the generic BuildingModule when a specialized slot is not assigned. Traffic signals now populate regular six-tile intersections on both sides of the street; street signs remain near the opening/exit. Updated the city rendering profile with asset assignment guidance.
 
 This provides configurable placement for a more varied opening street but does not create the actual meshes, storefront details, materials, decals, traffic simulation or finished level. Asset slots must be assigned in an editor Blueprint/actor instance and visually checked. No UE5.4 compile, editor validation, package or performance benchmark has been run.
+
+
+## 2026-12-05 Chapter 1 city PBR material authoring hooks
+
+Extended AOWCityEnvironmentGenerator with per-category material override arrays for road, sidewalk, building, rubble, wrecked-vehicle, alien-structure and street-dressing meshes. Material arrays map by mesh material slot index; null/empty entries preserve the source mesh's material. Building overrides are shared across generic/storefront/office/residential modules, and street-dressing overrides are shared across lights, signals, poles, signs and furniture. Added assignment guidance to docs/CHAPTER_1_CITY_RENDERING_AND_PERFORMANCE_PROFILE.md.
+
+This is an authoring hook only. No material assets, texture maps, decals, UVs, material instances, or per-instance variation were created. Mesh slot counts and material appearance need editor validation. No UE5.4 compile/UHT/editor/package/4K benchmark has been run.
