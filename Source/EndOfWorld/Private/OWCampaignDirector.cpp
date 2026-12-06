@@ -1,5 +1,7 @@
 #include "OWCampaignDirector.h"
 
+#include <initializer_list>
+
 #include "Engine/GameInstance.h"
 #include "OWCampaignSaveSubsystem.h"
 
