@@ -75,6 +75,7 @@ def make(entry):
         uv(name+"_Ear",(side*.105*s,0,head),(.022*s,.027*s,.04*s),skin,"head",P)
         uv(name+"_Eye",(side*.041*s,-.091*s,head+.012*s),(.018*s,.009*s,.012*s),eye,"head",P)
         uv(name+"_Brow",(side*.042*s,-.092*s,head+.033*s),(.026*s,.012*s,.009*s),hair,"head",P)
+        uv(name+"_Cheekbone",(side*.055*s,-.078*s,head-.035*s),(.035*s,.025*s,.028*s),skin,"head",P)
         x=side*sw; suf="L" if side>0 else "R"
         uv(name+"_Shoulder",(x,0,shoulder),(.095*b*s,.105*s,.10*s),skin,"upperarm."+suf,P)
         rod(name+"_UpperArm",(x,0,shoulder-.04*s),(side*(sw+.02*s),0,.56*H),limb,skin,"upperarm."+suf,P,limb*.82)
@@ -86,6 +87,12 @@ def make(entry):
         uv(name+"_Knee",(lx,-.004*s,.27*H),(.065*s,.07*s,.065*s),skin,"calf."+suf,P)
         rod(name+"_Calf",(lx,0,.27*H),(lx,-.01*s,.095*H),.058*b*s,skin,"calf."+suf,P,.043*s)
         uv(name+"_Boot",(lx,-.035*s,.055*H),(.07*s,.13*s,.055*s),armor if kind!="civilian" else dark,"foot."+suf,P)
+    # Subtle facial landmarks break the featureless mannequin look in the base-mesh stage.
+    uv(name+"_NoseBridge",(0,-.096*s,head-.018*s),(.018*s,.022*s,.045*s),skin,"head",P)
+    uv(name+"_NoseTip",(0,-.115*s,head-.052*s),(.024*s,.022*s,.018*s),skin,"head",P)
+    uv(name+"_UpperLip",(0,-.101*s,head-.083*s),(.032*s,.012*s,.009*s),skin,"head",P)
+    uv(name+"_LowerLip",(0,-.099*s,head-.095*s),(.029*s,.012*s,.008*s),skin,"head",P)
+    uv(name+"_Chin",(0,-.075*s,head-.112*s),(.045*s,.025*s,.025*s),skin,"head",P)
     if kind not in ("civilian","first","first_female"):
         uv(name+"_ChestPlate",(0,-.094*s,chest+.01*s),(.18*b*s,.035*s,.135*s),armor,"chest",P)
         uv(name+"_AbPlate",(0,-.088*s,waist),(.13*b*s,.025*s,.09*s),metal,"spine",P)
