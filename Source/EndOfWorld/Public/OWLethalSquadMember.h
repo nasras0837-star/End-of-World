@@ -105,6 +105,8 @@ private:
     AOWCoverPoint* FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation, const AOWCoverPoint* AvoidCover = nullptr) const;
     void ReleaseCurrentCover();
     bool IsCurrentCoverSafeAgainst(const AActor* Threat) const;
+    int32 CountNearbySquadMembersHoldingCover(const AActor* Threat) const;
+    bool IsForwardCoverRole() const;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
     EOWLethalRole SquadRole = EOWLethalRole::AndreBreacher;
@@ -153,6 +155,12 @@ private:
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Cover", meta=(AllowPrivateAccess="true", ClampMin="0.0"))
     float MinimumMikeSeparationAtCover = 480.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Cover", meta=(AllowPrivateAccess="true", ClampMin="500.0"))
+    float CoverSupportRadius = 2200.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Cover", meta=(AllowPrivateAccess="true", ClampMin="0.0"))
+    float ForwardAdvanceBias = 0.35f;
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> LastMoveActor;
