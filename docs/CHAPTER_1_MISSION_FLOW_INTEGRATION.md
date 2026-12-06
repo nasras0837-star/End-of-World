@@ -198,10 +198,10 @@ The first-contact encounter no longer owns a second overlap trigger. `AOWChapter
 
 `AOWMissionObjectiveTrigger::ConfigureObjective` assigns the one-shot `CityInvasion_Start` objective ID. `AOWChapterOneMissionFlow::ConfigureOpeningCityInvasion` builds the initial `CityInvasion` stage with narrative purpose, success consequence, failure/recovery consequence and a 150 XP reward, and marks the flow for automatic startup. On `BeginPlay`, the flow binds stage delegates, disables inactive triggers, starts Chapter 1 and activates the first objective. The graybox map-generation script now places the campaign director, mission flow, objective trigger and opening encounter and connects them through this configuration function.
 
-This only wires the opening combat beat. The next `CivilianRescue` and `LethalAssembles` stages are not yet configured because the generated map still needs authored civilian actors/interactions and squad rally/assembly setup. The `.umap` must still be generated in UE5.4 and validated there; this source change is not a playtest result.
+The editor generator now appends CivilianRescue, LethalAssembles and HoldTheLine after the opening combat beat. The `.umap` must still be generated in UE5.4 and validated there; this source change is not a playtest result.
 
 
-The current generated graybox configures only the opening `CityInvasion` beat. When that stage completes, the mission flow deliberately does **not** announce Chapter 1 completion: it checks `CampaignDirector->IsChapterComplete()` before broadcasting `OnChapterOneFlowCompleted`. If campaign beats remain but no corresponding stage has been authored, it logs a warning and waits for the next stage configuration. The civilian rescue and LETHAL assembly beats are not yet configured.
+The generated graybox now configures the first four Chapter 1 beats: CityInvasion, CivilianRescue, LethalAssembles and HoldTheLine. When the configured stages are exhausted, the mission flow deliberately does **not** announce Chapter 1 completion unless the campaign director confirms the chapter is complete. Later beats still need their own authored stage configuration.
 
 
 ## Civilian rescue stage implementation
@@ -216,7 +216,7 @@ This is a first-pass staging and progression scaffold, not a cinematic squad ent
 
 ## Current verification boundary
 
-The editor script now creates the city invasion, first Supreme encounter, three civilian rescue interactions, and four-member LETHAL rally stage in sequence. These are source and generator changes only. The script has not been run in Unreal Engine 5.4, the generated `.umap` does not exist in source control, and no compile, editor validation, NavMesh build or gameplay playthrough has been performed.
+The editor script now creates the city invasion, first Supreme encounter, three civilian rescue interactions, four-member LETHAL rally stage, and HoldTheLine defense trigger/objective in sequence. These are source and generator changes only. The script has not been run in Unreal Engine 5.4, the generated `.umap` does not exist in source control, and no compile, editor validation, NavMesh build or gameplay playthrough has been performed.
 
 
 ## Hold the Line defense objective implementation
