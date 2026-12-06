@@ -773,3 +773,12 @@ Added `AOWSupremeAerialEnemy`, a flying character-based enemy framework using Ch
 Aerial attacks use configurable range/damage/windup/cooldown, line-of-sight checks, Blueprint telegraph/resolution events and a second range/visibility check at attack resolution. The existing generic character encounter spawning can mix aerial enemies with Supreme infantry, alien creatures and ground war machines.
 
 Limits: no production aircraft models, flight animation, actual projectiles/bombs/missiles, explosive splash damage, advanced dogfighting, formation flight or obstacle avoidance. Needs Blueprint collision/altitude/flight tuning. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor or gameplay test has been run.
+
+
+## 2026-12-05 Campaign environment and enemy differentiation
+
+Added `docs/CAMPAIGN_ENVIRONMENT_AND_ENEMY_IDENTITY_BIBLE.md`, defining a distinct environment, enemy ecosystem and combat grammar for all ten chapters. Updated all ten chapter design documents with chapter-specific visual/enemy identity locks and explicit anti-repetition boundaries; linked the bible from the campaign content index.
+
+The identity matrix separates: first-contact modern city invasion; open-terrain living Colossus siege; autonomous industrial machine warfare; aerial boarding and moving dreadnought; subterranean biological pursuit; elegant Supreme command sanctuary; brutal fortress rescue; exposed cliffside relay warfare; Hel's temporal suppression facility versus Cruel's industrial execution yard; and Oblivion's spatial/temporal command citadel.
+
+Added production rules for enemy reuse, chapter-specific art kits, visual palettes, enemy silhouettes, encounter differentiation and approval checks. This is design documentation, not finished environments or chapter-exclusive assets. Environment art, unique enemy models/animations, encounters, VFX/audio, navigation, optimization and UE5.4 validation remain production work.
