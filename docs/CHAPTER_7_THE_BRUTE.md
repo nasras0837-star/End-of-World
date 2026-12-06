@@ -28,3 +28,12 @@ Sofia is safe, full team reunited, Brood defeated but not captured. Intelligence
 
 ## Unique combat identity
 Brutal arena brawl with simultaneous rescue stakes and squad-created openings. Not Nora's precision duel.
+
+## Chapter identity lock — brutal fortified stronghold and rescue
+
+**Environment signature:** Brood's fortress assembled from captured machinery and alien armor: breach trenches, battered industrial yards, heavy training spaces, holding sector, furnace-lit passages and a scarred boss arena. Use harsh work lights, smoke, impact damage and heavy physical materials.
+
+**Enemy signature:** aggressive close-range enforcers, heavy infantry, fortress defenders, breachers and Brood. Enemies push into the player's space and use heavy impacts, charges and coordinated pressure. Sofia's secured holding area remains a clear, protected story landmark.
+
+**Do not repeat:** this is a brutal rescue operation, not Nora's precision duel or the Colossus's open-terrain siege. Brood is defeated but not captured; Sofia is freed immediately after his defeat.
+
