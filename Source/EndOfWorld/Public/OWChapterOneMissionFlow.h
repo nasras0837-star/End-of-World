@@ -38,6 +38,8 @@ public:
     UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
     bool ConfigureOpeningCityInvasion(AOWCampaignDirector* InCampaignDirector,
         AOWMissionObjectiveTrigger* InObjectiveTrigger, AOWEncounterDirector* InOpeningEncounter);
+    UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
+    bool ConfigureCivilianRescueStage(AOWMissionObjectiveTrigger* InTrigger, AOWCivilianRescueObjective* InRescueObjective);
     UFUNCTION(BlueprintCallable, Category="Mission|Flow") bool StartChapterOne();
     UFUNCTION(BlueprintCallable, Category="Mission|Flow") bool CompleteCurrentStage();
     UFUNCTION(BlueprintPure, Category="Mission|Flow") int32 GetCurrentStageIndex() const { return CurrentStageIndex; }
