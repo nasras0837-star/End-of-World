@@ -9,6 +9,7 @@
 #include "OWChapterOneBriefingSequence.h"
 #include "OWHelicopterFireSupportObjective.h"
 #include "OWArmoredConvoyObjective.h"
+#include "OWCarrierApproachObjective.h"
 #include "OWPlayerCharacter.h"
 #include "Kismet/GameplayStatics.h"
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow() { PrimaryActorTick.bCanEverTick = false; }
@@ -30,6 +31,7 @@ void AOWChapterOneMissionFlow::BeginPlay()
         if (IsValid(Stage.MarshallBriefing)) Stage.MarshallBriefing->OnBriefingCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleMarshallBriefingCompleted);
         if (IsValid(Stage.HelicopterFireSupport)) Stage.HelicopterFireSupport->OnSupportRunCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleHelicopterSupportCompleted);
         if (IsValid(Stage.ArmoredConvoy)) Stage.ArmoredConvoy->OnConvoyRouteCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleArmoredConvoyCompleted);
+        if (IsValid(Stage.CarrierApproach)) Stage.CarrierApproach->OnApproachCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleCarrierApproachCompleted);
     }
     if (bStartAutomatically && !StartChapterOne())
     {
@@ -154,6 +156,24 @@ bool AOWChapterOneMissionFlow::ConfigureArmoredConvoyStage(AOWMissionObjectiveTr
     return true;
 }
 
+bool AOWChapterOneMissionFlow::ConfigureCarrierApproachStage(AOWMissionObjectiveTrigger* InTrigger, AOWCarrierApproachObjective* InApproachObjective)
+{
+    if (!IsValid(InTrigger) || !IsValid(InApproachObjective) || bFlowStarted || Stages.Num() != 7 ||
+        Stages[6].BeatId != FName(TEXT("ArmoredConvoy"))) return false;
+    FOWChapterOneMissionStage ApproachStage;
+    ApproachStage.BeatId = TEXT("CarrierApproach");
+    ApproachStage.ObjectiveTrigger = InTrigger;
+    ApproachStage.CarrierApproach = InApproachObjective;
+    ApproachStage.ObjectiveText = FText::FromString(TEXT("Advance to the invasion carrier and eliminate its forward guard force"));
+    ApproachStage.StoryPurpose = FText::FromString(TEXT("The armored convoy has broken through the ambush corridor. The carrier is still supporting the invasion; LETHAL must reach its forward approach zone and clear the defenders."));
+    ApproachStage.SuccessConsequence = FText::FromString(TEXT("The forward guard force is defeated and Mike reaches the carrier assault position."));
+    ApproachStage.FailureConsequence = FText::FromString(TEXT("The assault cannot proceed until the forward guard force is cleared and the approach route is reached."));
+    ApproachStage.ExperienceReward = 450;
+    ApproachStage.bCompleteOnTrigger = false;
+    Stages.Add(ApproachStage);
+    return true;
+}
+
 bool AOWChapterOneMissionFlow::StartChapterOne()
 {
     if (bFlowStarted || !IsValid(CampaignDirector) || Stages.IsEmpty()) return false;
@@ -231,6 +251,13 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         bWaitingForEncounter = true;
         if (!Stage.ArmoredConvoy->BeginConvoyRoute())
         { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 armored convoy stage '%s' could not start."), *Stage.BeatId.ToString()); }
+        return;
+    }
+    if (IsValid(Stage.CarrierApproach))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.CarrierApproach->BeginApproach())
+        { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 carrier approach stage '%s' could not start."), *Stage.BeatId.ToString()); }
         return;
     }
     if (IsValid(Stage.HoldTheLine))
@@ -325,6 +352,13 @@ void AOWChapterOneMissionFlow::HandleArmoredConvoyCompleted(AOWArmoredConvoyObje
 {
     if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
         Stages[CurrentStageIndex].ArmoredConvoy == CompletedObjective)
+    { bWaitingForEncounter = false; CompleteCurrentStage(); }
+}
+
+void AOWChapterOneMissionFlow::HandleCarrierApproachCompleted(AOWCarrierApproachObjective* CompletedObjective)
+{
+    if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
+        Stages[CurrentStageIndex].CarrierApproach == CompletedObjective)
     { bWaitingForEncounter = false; CompleteCurrentStage(); }
 }
 
