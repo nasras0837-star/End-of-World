@@ -27,3 +27,12 @@ LETHAL withdraws with the recovered search directive and a limited trace toward 
 
 ## Unique combat identity
 Machine roles, power-routing under fire, moving factory hazards and a squad-separation story event. Do not repeat the Colossus boss structure.
+
+## Chapter identity lock — autonomous industrial warfare
+
+**Environment signature:** concealed weapons complex in an industrial valley, with fabrication halls, robotic arms, conveyors, magnetic lifts, test chambers, maintenance shafts, power galleries and a vast assembly floor. Moving machinery, industrial acoustics and controlled power lighting are defining features.
+
+**Enemy signature:** autonomous Supreme sentries, Hunter Mechs, machine security units and the signature modular War Machine. Mechanical silhouettes, coordinated targeting, visible power links, production defenses and component vulnerabilities distinguish this chapter.
+
+**Do not repeat:** this is not the Colossus's biological siege or the carrier's aerial shield battle. The key verbs are reroute, sabotage, interrupt production and target mechanical components. Brood's ambush is a separate close-range story shock, not another machine boss phase.
+
