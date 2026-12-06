@@ -28,7 +28,7 @@ bool AOWEncounterDirector::StartEncounter()
     return true;
 }
 
-bool AOWEncounterDirector::ValidateEncounter() const
+bool AOWEncounterDirector::ValidateEncounter()
 {
     if (Waves.IsEmpty())
     {
