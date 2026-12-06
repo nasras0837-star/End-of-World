@@ -174,6 +174,42 @@ bool AOWChapterOneMissionFlow::ConfigureCarrierApproachStage(AOWMissionObjective
     return true;
 }
 
+bool AOWChapterOneMissionFlow::ConfigureCarrierBossStage(AOWMissionObjectiveTrigger* InTrigger, AOWInvasionCarrierBoss* InCarrierBoss)
+{
+    if (!IsValid(InTrigger) || !IsValid(InCarrierBoss) || bFlowStarted || Stages.Num() != 8 ||
+        Stages[7].BeatId != FName(TEXT("CarrierApproach"))) return false;
+    FOWChapterOneMissionStage BossStage;
+    BossStage.BeatId = TEXT("InvasionCarrierBoss");
+    BossStage.ObjectiveTrigger = InTrigger;
+    BossStage.CarrierBoss = InCarrierBoss;
+    BossStage.ObjectiveText = FText::FromString(TEXT("Destroy the invasion carrier's exposed core"));
+    BossStage.StoryPurpose = FText::FromString(TEXT("The carrier continues directing the assault on the city. Destroying it will break the local invasion command network."));
+    BossStage.SuccessConsequence = FText::FromString(TEXT("The carrier is disabled, the immediate invasion force loses coordination, and LETHAL can regroup."));
+    BossStage.FailureConsequence = FText::FromString(TEXT("The carrier remains active and continues striking the battlefield until its core is destroyed."));
+    BossStage.ExperienceReward = 600;
+    BossStage.bCompleteOnTrigger = false;
+    Stages.Add(BossStage);
+    return true;
+}
+
+bool AOWChapterOneMissionFlow::ConfigureAftermathStage(AOWMissionObjectiveTrigger* InTrigger)
+{
+    if (!IsValid(InTrigger) || bFlowStarted || Stages.Num() != 9 ||
+        Stages[8].BeatId != FName(TEXT("InvasionCarrierBoss"))) return false;
+    FOWChapterOneMissionStage AftermathStage;
+    AftermathStage.BeatId = TEXT("ChapterAftermath");
+    AftermathStage.ObjectiveTrigger = InTrigger;
+    AftermathStage.ObjectiveText = FText::FromString(TEXT("Regroup with LETHAL and secure the evacuation perimeter"));
+    AftermathStage.StoryPurpose = FText::FromString(TEXT("With the carrier defeated, the team must assess the damage, protect the survivors and prepare for the next threat."));
+    AftermathStage.SuccessConsequence = FText::FromString(TEXT("Chapter 1 closes with LETHAL regrouped and the next operation established."));
+    AftermathStage.FailureConsequence = FText::FromString(TEXT("The team cannot leave the area until the perimeter is secured and the immediate aftermath is addressed."));
+    AftermathStage.ExperienceReward = 300;
+    AftermathStage.bCompleteOnTrigger = true;
+    AftermathStage.bTriggerChapterAftermath = true;
+    Stages.Add(AftermathStage);
+    return true;
+}
+
 bool AOWChapterOneMissionFlow::StartChapterOne()
 {
     if (bFlowStarted || !IsValid(CampaignDirector) || Stages.IsEmpty()) return false;
@@ -288,6 +324,7 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 stage '%s' encounter could not start."), *Stage.BeatId.ToString()); }
         return;
     }
+    if (Stage.bTriggerChapterAftermath) OnChapterOneAftermathTriggered();
     if (Stage.bCompleteOnTrigger) CompleteCurrentStage();
 }
 void AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted(AOWLethalAssemblyObjective* CompletedObjective)
