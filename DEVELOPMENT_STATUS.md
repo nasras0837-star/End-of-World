@@ -1018,3 +1018,10 @@ Level setup still must place and assign the actors, call `BindToColossus`, autho
 Connected `AOWColossusSupportObjective` to `AOWCampaignDirector`. The objective now requires a valid Chapter 2 campaign director whose exact current beat is `BreakTheArmor` before it can start. After all assigned support emitters are disabled, it asks the director to complete that exact beat; only an accepted progression result exposes the Colossus weak point. The director then advances to `TheLastStand`, where the existing boss-defeat integration can complete the next beat. This prevents emitter destruction from bypassing the first four Chapter 2 objectives or opening the boss weak point out of sequence.
 
 Level authoring must assign the campaign director and must not create a second progression trigger for `BreakTheArmor`. Static source checks only; no Unreal Engine 5.4 compile, UHT, editor validation, map generation or gameplay test has been performed.
+
+
+## 2026-12-05 Chapter 2 — Broken Perimeter defense objective
+
+Added `AOWColossusPerimeterObjective`. Mike entering its player-only defense-line volume starts a configured `AOWEncounterDirector`, but only while the campaign is on Chapter 2 / `BrokenPerimeter`. The objective binds to the encounter completion delegate before starting; it completes `BrokenPerimeter` only after all configured waves have cleared and the campaign director accepts the exact beat. The start volume disables after success. The encounter director must not also be configured to complete this campaign beat independently.
+
+Added `docs/CHAPTER_2_BROKEN_PERIMETER_OBJECTIVE.md` and indexed it in the campaign content index. Level setup still needs the defensive-line placement, authored wave composition/spawn markers, HUD/radio presentation and squad tuning. Static source checks only; no Unreal Engine 5.4 compile, UHT, editor validation, map generation or gameplay test has been performed.
