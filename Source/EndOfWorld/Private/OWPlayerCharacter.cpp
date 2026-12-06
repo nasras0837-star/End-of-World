@@ -1,4 +1,5 @@
 #include "OWPlayerCharacter.h"
+#include "OWUpgradeMenuWidget.h"
 #include "OWCampaignSaveSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "OWSupremeInfantry.h"
@@ -19,6 +20,7 @@ AOWPlayerCharacter::AOWPlayerCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
     UpgradeComponent = CreateDefaultSubobject<UOWPlayerUpgradeComponent>(TEXT("PlayerUpgradeComponent"));
+    UpgradeMenuWidgetClass = UOWUpgradeMenuWidget::StaticClass();
 
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
 
@@ -89,6 +91,36 @@ int32 AOWPlayerCharacter::AwardCampaignXP(int32 Amount, FName Reason)
     return UpgradeComponent ? UpgradeComponent->AwardExperience(Amount, Reason) : 0;
 }
 
+void AOWPlayerCharacter::ToggleUpgradeMenu()
+{
+    if (bIsDowned || bIsKilled) return;
+    if (IsValid(ActiveUpgradeMenu) && ActiveUpgradeMenu->IsInViewport())
+    {
+        ActiveUpgradeMenu->CloseMenu();
+        ActiveUpgradeMenu = nullptr;
+        return;
+    }
+    OpenUpgradeMenu();
+}
+
+void AOWPlayerCharacter::OpenUpgradeMenu()
+{
+    APlayerController* PC = Cast<APlayerController>(GetController());
+    if (!PC || !UpgradeComponent || !UpgradeMenuWidgetClass) return;
+
+    ActiveUpgradeMenu = CreateWidget<UOWUpgradeMenuWidget>(PC, UpgradeMenuWidgetClass);
+    if (!IsValid(ActiveUpgradeMenu)) return;
+
+    ActiveUpgradeMenu->InitializeForPlayer(UpgradeComponent);
+    ActiveUpgradeMenu->AddToViewport(50);
+    PC->bShowMouseCursor = true;
+
+    FInputModeGameAndUI InputMode;
+    InputMode.SetWidgetToFocus(ActiveUpgradeMenu->TakeWidget());
+    InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+    PC->SetInputMode(InputMode);
+}
+
 void AOWPlayerCharacter::HealFromUpgrade(float Amount)
 {
     if (Amount <= 0.0f || bIsDowned || bIsKilled) return;
@@ -125,6 +157,7 @@ void AOWPlayerCharacter::BeginPlay()
 
 void AOWPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    if (IsValid(ActiveUpgradeMenu)) ActiveUpgradeMenu->RemoveFromParent();
     ExitCover();
     if (UGameInstance* GI = GetGameInstance())
         if (UOWCampaignSaveSubsystem* SaveSubsystem = GI->GetSubsystem<UOWCampaignSaveSubsystem>()) SaveSubsystem->StopAutoSave(this);
@@ -163,6 +196,7 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("SkillAbility2", IE_Pressed, this, &AOWPlayerCharacter::ActivateUpgradeSlot2);
     PlayerInputComponent->BindAction("SkillAbility3", IE_Pressed, this, &AOWPlayerCharacter::ActivateUpgradeSlot3);
     PlayerInputComponent->BindAction("SkillAbility4", IE_Pressed, this, &AOWPlayerCharacter::ActivateUpgradeSlot4);
+    PlayerInputComponent->BindAction("OpenUpgradeMenu", IE_Pressed, this, &AOWPlayerCharacter::ToggleUpgradeMenu);
 }
 
 void AOWPlayerCharacter::MoveForward(float Value)
