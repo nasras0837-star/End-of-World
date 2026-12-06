@@ -91,13 +91,18 @@ def rod(name,a,b,r,mat,bone,parts,r2=None):
 
 def make(entry):
     name,gender,H,B,sk,ac,hi,hs,hc,kind=entry; s=H/1.8; b=B
+    supreme_kinds=("supreme","boss","supreme_ruler","first","first_female","soldier","soldier_rifleman","soldier_heavy","soldier_flanker","soldier_specialist")
+    is_supreme=kind in supreme_kinds
+    # Canon: every Supreme has pale white skin and red eyes, including Oblivion and all CHAOS commanders.
+    if is_supreme:
+        sk=(.91,.89,.87,1)
     skin=material(name+"_Skin",sk,0,.62,surface="skin"); armor=material(name+"_Armor",ac,.72,.29,surface="armor")
     accent=material(name+"_Accent",hi,.45,.28,.35); hair=material(name+"_Hair",hc,.02,.48,surface="hair")
     dark=material(name+"_Undersuit",(.018,.022,.03,1),.18,.55)
     metal=material(name+"_Metal",(.22,.25,.29,1),.8,.24)
     eye=material(name+"_Sclera",(.78,.76,.72,1),0,.22,surface="eye")
-    iris_color=(.42,.012,.02,1) if kind in ("supreme","boss","supreme_ruler","soldier","soldier_rifleman","soldier_heavy","soldier_flanker","soldier_specialist","first","first_female") else (.035,.22,.48,1)
-    iris=material(name+"_Iris",iris_color,.12,.2,.22,"eye")
+    iris_color=(.92,.008,.018,1) if is_supreme else (.035,.22,.48,1)
+    iris=material(name+"_Iris",iris_color,.08,.18,.85 if is_supreme else .08,"eye")
     pupil=material(name+"_Pupil",(.004,.006,.009,1),.05,.12)
     P=[]; hip=.53*H; waist=.58*H; chest=.69*H; shoulder=.76*H; neck=.82*H; head=.90*H
     tw=.205*b*s; sw=.27*b*s; limb=.065*b*s
