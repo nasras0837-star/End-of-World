@@ -151,3 +151,8 @@ A character is approved only when:
 The repository already contains a photorealistic character art bible and an original character/enemy design standard, plus a procedural Blender base-mesh generator and a procedural/keyframe animation generator. The Blender generators have not been executed in this environment, and their output is not verified. No finished photorealistic Supreme enemy models, production textures, hair grooms, final rigs, Animation Blueprints or imported animation assets are claimed. No Unreal Engine 5.4 compilation, import or visual test has been performed.
 
 The first production asset should be a hero-quality Supreme Infantry benchmark. Once its anatomy, materials, armor, rig and gameplay presentation pass review, use the validated pipeline for role variants and then CHAOS commanders.
+
+
+## Canon-wide Supreme complexion and eye rule
+
+Every Supreme character, without exception, has pale white skin and red eyes. This applies to Supreme Infantry and all role variants, Nora, Brood, Artemis, Hel, Cruel, Oblivion, First One and SHE. Do not vary Supreme skin tone by rank, role, age, gender or lighting; lighting may change how it photographs but not the underlying pale complexion. Red eyes should be clearly red and may have a restrained supernatural glow while retaining realistic eye anatomy. Human characters and civilians keep their own established natural skin and eye colors.
