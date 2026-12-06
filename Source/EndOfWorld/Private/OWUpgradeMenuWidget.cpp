@@ -9,6 +9,12 @@
 #include "Components/ScrollBoxSlot.h"
 #include "Components/SizeBox.h"
 #include "Components/ScaleBox.h"
+#include "Components/Overlay.h"
+#include "Components/OverlaySlot.h"
+#include "NiagaraFunctionLibrary.h"
+#include "NiagaraSystem.h"
+#include "Sound/SoundBase.h"
+#include "Kismet/GameplayStatics.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
 #include "Components/VerticalBoxSlot.h"
@@ -31,6 +37,7 @@ namespace
 void UOWUpgradeMenuWidget::InitializeForPlayer(UOWPlayerUpgradeComponent* InProgression)
 {
     Progression = InProgression;
+    LastKnownLevel = IsValid(Progression) ? Progression->GetPlayerLevel() : 0;
     RefreshMenu();
 }
 
@@ -45,6 +52,19 @@ void UOWUpgradeMenuWidget::NativeConstruct()
 void UOWUpgradeMenuWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
     Super::NativeTick(MyGeometry, InDeltaTime);
+    if (LevelUpPresentationTime > 0.0f && LevelUpBanner)
+    {
+        LevelUpPresentationTime = FMath::Max(0.0f, LevelUpPresentationTime - InDeltaTime);
+        const float Elapsed = 2.4f - LevelUpPresentationTime;
+        const float FadeIn = FMath::Clamp(Elapsed / 0.22f, 0.0f, 1.0f);
+        const float FadeOut = FMath::Clamp(LevelUpPresentationTime / 0.32f, 0.0f, 1.0f);
+        const float Alpha = FMath::Min(FadeIn, FadeOut);
+        const float Pop = 0.88f + 0.12f * FMath::Clamp(Elapsed / 0.22f, 0.0f, 1.0f);
+        LevelUpBanner->SetRenderOpacity(Alpha);
+        LevelUpBanner->SetRenderScale(FVector2D(Pop, Pop));
+        if (LevelUpPresentationTime <= 0.0f)
+            LevelUpBanner->SetVisibility(ESlateVisibility::Collapsed);
+    }
     if (UnlockPulseTimeRemaining > 0.0f)
     {
         UnlockPulseTimeRemaining = FMath::Max(0.0f, UnlockPulseTimeRemaining - InDeltaTime);
@@ -220,8 +240,11 @@ void UOWUpgradeMenuWidget::BuildLayout()
     Root->SetPadding(FMargin(42.0f, 30.0f));
     DesignCanvas->SetContent(Root);
 
+    UOverlay* RootOverlay = WidgetTree->ConstructWidget<UOverlay>(UOverlay::StaticClass());
+    Root->SetContent(RootOverlay);
+
     UVerticalBox* Column = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
-    Root->SetContent(Column);
+    RootOverlay->AddChildToOverlay(Column);
     MainColumn = Column;
 
     UHorizontalBox* Header = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
@@ -295,6 +318,47 @@ void UOWUpgradeMenuWidget::BuildLayout()
     ScrollSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     SkillList = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
     Scroll->AddChild(SkillList);
+
+    LevelUpBanner = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass());
+    LevelUpBanner->SetBrushColor(FLinearColor(0.008f, 0.055f, 0.10f, 0.96f));
+    LevelUpBanner->SetPadding(FMargin(64.0f, 36.0f));
+    LevelUpBanner->SetVisibility(ESlateVisibility::Collapsed);
+    LevelUpBanner->SetRenderOpacity(0.0f);
+    LevelUpBannerText = MakeText(TEXT("LEVEL UP"), 58, AccentGreen);
+    LevelUpBannerText->SetJustification(ETextJustify::Center);
+    LevelUpBanner->SetContent(LevelUpBannerText);
+    UOverlaySlot* BannerSlot = RootOverlay->AddChildToOverlay(LevelUpBanner);
+    BannerSlot->SetHorizontalAlignment(HAlign_Center);
+    BannerSlot->SetVerticalAlignment(VAlign_Center);
+}
+
+void UOWUpgradeMenuWidget::PlayLevelUpPresentation(int32 NewLevel)
+{
+    if (LevelUpBanner && LevelUpBannerText)
+    {
+        LevelUpBannerText->SetText(FText::FromString(FString::Printf(TEXT("LEVEL %02d  •  NEW SKILL POINT"), NewLevel)));
+        LevelUpBanner->SetVisibility(ESlateVisibility::Visible);
+        LevelUpBanner->SetRenderOpacity(0.0f);
+        LevelUpBanner->SetRenderScale(FVector2D(0.88f, 0.88f));
+        LevelUpPresentationTime = 2.4f;
+    }
+
+    if (LevelUpSound)
+        UGameplayStatics::PlaySound2D(this, LevelUpSound);
+
+    if (LevelUpVFX)
+    {
+        if (APlayerController* PC = GetOwningPlayer())
+        {
+            if (APawn* OwnerPawn = PC->GetPawn())
+            {
+                UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+                    GetWorld(), LevelUpVFX, OwnerPawn->GetActorLocation(),
+                    OwnerPawn->GetActorRotation(), FVector(1.0f), true, true,
+                    ENCPoolMethod::AutoRelease, true);
+            }
+        }
+    }
 }
 
 void UOWUpgradeMenuWidget::RefreshMenu()
@@ -304,6 +368,10 @@ void UOWUpgradeMenuWidget::RefreshMenu()
     if (!SkillList) return;
 
     const int32 Level = Progression->GetPlayerLevel();
+    if (LastKnownLevel > 0 && Level > LastKnownLevel)
+        PlayLevelUpPresentation(Level);
+    LastKnownLevel = Level;
+
     const int32 XP = Progression->GetCurrentXP();
     const int32 Required = FMath::Max(1, Progression->GetXPToNextLevel());
     const int32 Points = Progression->GetAvailableSkillPoints();
