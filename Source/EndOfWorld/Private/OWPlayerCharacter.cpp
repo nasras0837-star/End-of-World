@@ -9,6 +9,8 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
 #include "GameFramework/PlayerController.h"
+#include "Engine/GameInstance.h"
+#include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
@@ -247,6 +249,7 @@ void AOWPlayerCharacter::ResetMissileCooldown()
 
 void AOWPlayerCharacter::Reload()
 {
+    if (bIsDowned || bIsKilled) return;
     // Reload input is retained for compatibility with existing input mappings,
     // but unlimited-ammo weapons do not require magazine cycling or refills.
     CurrentAmmo = MagazineSize;
@@ -263,6 +266,7 @@ void AOWPlayerCharacter::CompleteReload()
 
 void AOWPlayerCharacter::SwitchWeapon()
 {
+    if (bIsDowned || bIsKilled) return;
     if (bIsReloading || UnlockedWeapons.Num() == 0) return;
     StopFire();
     int32 Index = UnlockedWeapons.IndexOfByKey(ActiveWeapon);
@@ -285,6 +289,7 @@ void AOWPlayerCharacter::UnlockWeapon(EOWWeaponType Weapon)
 
 void AOWPlayerCharacter::Melee()
 {
+    if (bIsDowned || bIsKilled) return;
     if (!GetWorld()) return;
 
     const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 55.0f);
@@ -361,6 +366,7 @@ void AOWPlayerCharacter::CancelNukeThermalBladeExecution()
 
 void AOWPlayerCharacter::ToggleCover()
 {
+    if (bIsDowned || bIsKilled) return;
     if (bIsInCover) { ExitCover(); return; }
     if (!GetWorld()) return;
 
@@ -430,6 +436,7 @@ void AOWPlayerCharacter::MoveAlongCover(float Value)
 
 void AOWPlayerCharacter::Dodge()
 {
+    if (bIsDowned || bIsKilled) return;
     if (bIsInCover) ExitCover();
     if (!bCanDodge || !GetCharacterMovement()) return;
 
@@ -449,6 +456,7 @@ void AOWPlayerCharacter::StopBlock() { bIsBlocking = false; }
 
 void AOWPlayerCharacter::StartSprint()
 {
+    if (bIsDowned || bIsKilled) return;
     bIsSprinting = true;
     GetCharacterMovement()->MaxWalkSpeed = 760.0f;
 }
@@ -462,19 +470,93 @@ void AOWPlayerCharacter::StopSprint()
 float AOWPlayerCharacter::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
     AController* EventInstigator, AActor* DamageCauser)
 {
-    const float AdjustedDamage = bIsBlocking
-        ? DamageAmount * BlockDamageMultiplier
-        : DamageAmount;
+    if (bIsDowned || bIsKilled || DamageAmount <= 0.0f) return 0.0f;
 
+    const float AdjustedDamage = bIsBlocking ? DamageAmount * BlockDamageMultiplier : DamageAmount;
     const float AppliedDamage = Super::TakeDamage(AdjustedDamage, DamageEvent,
         EventInstigator, DamageCauser);
-
     CurrentHealth = FMath::Clamp(CurrentHealth - AppliedDamage, 0.0f, MaxHealth);
-    if (CurrentHealth <= 0.0f)
-    {
-        ExitCover();
-        DisableInput(nullptr);
-        GetCharacterMovement()->DisableMovement();
-    }
+    if (CurrentHealth <= 0.0f) EnterDownedState();
     return AppliedDamage;
+}
+
+void AOWPlayerCharacter::EnterDownedState()
+{
+    if (bIsDowned || bIsKilled) return;
+    ++KnockdownCount;
+    ExitCover();
+    StopFire();
+    StopBlock();
+    bIsDowned = true;
+    CurrentHealth = 0.0f;
+    ActiveReviver = nullptr;
+    GetCharacterMovement()->StopMovementImmediately();
+    GetCharacterMovement()->DisableMovement();
+    OnMikeKnockedDown(KnockdownCount);
+    if (KnockdownCount >= 3) { HandleFinalDeath(); return; }
+    OnSquadReviveStarted(nullptr);
+}
+
+bool AOWPlayerCharacter::TryClaimReviver(AOWLethalSquadMember* SquadMember)
+{
+    if (!bIsDowned || bIsKilled || !IsValid(SquadMember)) return false;
+    if (IsValid(ActiveReviver) && ActiveReviver != SquadMember) return false;
+    ActiveReviver = SquadMember;
+    OnSquadReviveStarted(SquadMember);
+    return true;
+}
+
+void AOWPlayerCharacter::ReleaseReviver(AOWLethalSquadMember* SquadMember)
+{
+    if (ActiveReviver == SquadMember) ActiveReviver = nullptr;
+}
+
+bool AOWPlayerCharacter::CompleteSquadRevive(AOWLethalSquadMember* SquadMember)
+{
+    if (!bIsDowned || bIsKilled || !IsValid(SquadMember) || ActiveReviver != SquadMember) return false;
+    bIsDowned = false;
+    ActiveReviver = nullptr;
+    CurrentHealth = FMath::Clamp(ReviveHealth, 1.0f, MaxHealth);
+    GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    EnableInput(Cast<APlayerController>(GetController()));
+    OnMikeRevived(KnockdownCount);
+    return true;
+}
+
+void AOWPlayerCharacter::HandleFinalDeath()
+{
+    if (bIsKilled) return;
+    bIsKilled = true;
+    bIsDowned = false;
+    ActiveReviver = nullptr;
+    ExitCover();
+    StopFire();
+    DisableInput(nullptr);
+    GetCharacterMovement()->StopMovementImmediately();
+    GetCharacterMovement()->DisableMovement();
+    OnMikeKilled();
+    GetWorldTimerManager().SetTimer(FinalDeathRespawnTimer, this,
+        &AOWPlayerCharacter::RespawnAtSavedCheckpoint, 2.5f, false);
+}
+
+void AOWPlayerCharacter::RespawnAtSavedCheckpoint()
+{
+    UGameInstance* GameInstance = GetGameInstance();
+    UOWCampaignSaveSubsystem* SaveSubsystem = GameInstance
+        ? GameInstance->GetSubsystem<UOWCampaignSaveSubsystem>() : nullptr;
+    FName CheckpointId;
+    int32 ChapterIndex = 0;
+    TArray<FName> CompletedObjectives;
+    const bool bRestored = SaveSubsystem &&
+        SaveSubsystem->LoadLatestCheckpoint(this, CheckpointId, ChapterIndex, CompletedObjectives);
+    if (bRestored)
+    {
+        bIsKilled = false;
+        bIsDowned = false;
+        KnockdownCount = 0;
+        ActiveReviver = nullptr;
+        GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+        EnableInput(Cast<APlayerController>(GetController()));
+    }
+    OnCheckpointRespawn(bRestored);
 }
