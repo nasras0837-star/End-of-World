@@ -24,6 +24,10 @@ public:
 
     UFUNCTION(BlueprintCallable, Category="Supreme|Combat|Nuke Thermal Blade")
     bool IsExecutionPending() const { return bExecutionPending; }
+    UFUNCTION(BlueprintPure, Category="Supreme|Combat")
+    bool IsAttackTelegraphActive() const { return bAttackPending; }
+    UFUNCTION(BlueprintPure, Category="Supreme|Combat")
+    EOWSupremeCombatRole GetCombatRole() const { return CombatRole; }
 
     UFUNCTION(BlueprintCallable, Category="Supreme|Combat|Nuke Thermal Blade")
     void ExecuteNukeThermalBlade();
@@ -70,6 +74,11 @@ protected:
 
     UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat")
     void OnAttackResolved(bool bHitPlayer);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Animation")
+    void OnEnemyDamaged(float AppliedDamage);
+    UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Animation")
+    void OnEnemyDefeated();
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Supreme|Combat|Nuke Thermal Blade")
     bool bExecutionPending = false;
