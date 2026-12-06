@@ -60,3 +60,8 @@ Transit rescue:
 
 ## Explicit limitations
 This actor generates graybox geometry and named transform markers only. It does not create a .umap, place itself in a level, add a PlayerStart, configure World Settings/GameMode, build NavMesh, create civilians, run rescue interactions, spawn enemies, simulate impact VFX/destruction, or connect mission-flow stages automatically. Train and vehicles are simple blockout masses. No UE 5.4 compile, editor launch or playtest has yet been performed.
+
+
+## Integrated editor map generation
+
+`Tools/Editor/Create-ChapterOneGrayboxMap.py` generates `/Game/Maps/ChapterOneGraybox` in Unreal Editor 5.4. It places `AOWChapterOneCityGraybox` at the origin, `AOWChapterOneCombatArena` beyond the transit exit, Mike's PlayerStart at the opening street, two lights and a broad NavMesh bounds volume. Run `Tools/Build/Build-UE54.ps1 -CreateChapterOneGrayboxMap` after the Editor target compiles. The generator validates required actor labels before saving. It does not configure mission flow or spawn combat/rescue actors; build navmesh and author those systems in the editor.
