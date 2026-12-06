@@ -165,10 +165,13 @@ void UOWUpgradeMenuWidget::BuildLayout()
         UButton* Button = MakeButton(GetClassName(Class).ToString());
         Button->OnClicked.AddLambda([this, Class]() { HandleSelectClass(Class); });
         Classes->AddChildToHorizontalBox(Button);
+        ClassButtons.Add(Button);
     }
 
     ClassStatusText = MakeText(TEXT("Select a specialization at a safehouse briefing station."), 14, MutedText);
     Column->AddChildToVerticalBox(ClassStatusText);
+    ClassDescriptionText = MakeText(TEXT(""), 14, MainText);
+    Column->AddChildToVerticalBox(ClassDescriptionText);
 
     UHorizontalBox* Slots = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
     Column->AddChildToVerticalBox(Slots);
@@ -177,6 +180,7 @@ void UOWUpgradeMenuWidget::BuildLayout()
         UButton* Button = MakeButton(FString::Printf(TEXT("SKILL SLOT %d"), Slot + 1));
         Button->OnClicked.AddLambda([this, Slot]() { HandleSelectSlot(Slot); });
         Slots->AddChildToHorizontalBox(Button);
+        SlotButtons.Add(Button);
     }
     SelectedSlotText = MakeText(TEXT("Choose a skill slot to equip an unlocked active ability."), 14, AccentGreen);
     Column->AddChildToVerticalBox(SelectedSlotText);
@@ -204,10 +208,29 @@ void UOWUpgradeMenuWidget::RefreshMenu()
     SkillPointsText->SetText(FText::FromString(FString::Printf(TEXT("AVAILABLE SKILL POINTS: %d"), Points)));
 
     const bool bAtStation = Progression->IsClassSelectionAvailable();
-    for (int32 Index = 0; Index < ClassButtons.Num(); ++Index)\n        if (ClassButtons[Index]) ClassButtons[Index]->SetIsEnabled(bAtStation);\n    ClassStatusText->SetText(FText::FromString(bAtStation
+    for (int32 Index = 0; Index < ClassButtons.Num(); ++Index)
+        if (ClassButtons[Index]) ClassButtons[Index]->SetIsEnabled(bAtStation);
+    ClassStatusText->SetText(FText::FromString(bAtStation
         ? FString::Printf(TEXT("CLASS CHANGE AVAILABLE  •  CURRENT: %s"), *GetClassName(Progression->GetSelectedClass()).ToString())
         : FString::Printf(TEXT("CURRENT CLASS: %s  •  CLASS CHANGES REQUIRE A SAFEHOUSE STATION"),
             *GetClassName(Progression->GetSelectedClass()).ToString())));
+    ClassDescriptionText->SetText(GetClassDescription(Progression->GetSelectedClass()));
+
+    const TArray<EOWPlayerSkill> CurrentSlots = Progression->GetEquippedSkillSlots();
+    for (int32 Index = 0; Index < SlotButtons.Num(); ++Index)
+    {
+        if (!SlotButtons[Index]) continue;
+        const EOWPlayerSkill EquippedSkill = CurrentSlots.IsValidIndex(Index) ? CurrentSlots[Index] : EOWPlayerSkill::None;
+        SlotButtons[Index]->SetBackgroundColor(Index == SelectedSlot
+            ? FLinearColor(0.02f, 0.32f, 0.48f, 1.0f) : FLinearColor(0.015f, 0.16f, 0.29f, 1.0f));
+        if (UTextBlock* SlotLabel = Cast<UTextBlock>(SlotButtons[Index]->GetContent()))
+            SlotLabel->SetText(FText::FromString(FString::Printf(TEXT("SLOT %d  •  %s"), Index + 1, *GetSkillName(EquippedSkill).ToString())));
+    }
+    if (SelectedSlotText)
+    {
+        const EOWPlayerSkill EquippedSkill = CurrentSlots.IsValidIndex(SelectedSlot) ? CurrentSlots[SelectedSlot] : EOWPlayerSkill::None;
+        SelectedSlotText->SetText(FText::FromString(FString::Printf(TEXT("SELECTED SLOT %d  •  %s"), SelectedSlot + 1, *GetSkillName(EquippedSkill).ToString())));
+    }
 
     SkillList->ClearChildren();
     const EOWPlayerClass CurrentClass = Progression->GetSelectedClass();
