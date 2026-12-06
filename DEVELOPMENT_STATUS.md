@@ -911,3 +911,8 @@ Added a standalone UOWLevelUpNotificationWidget path invoked directly by AOWPlay
 ## UE5.4 validation handoff
 
 Added `Tools/Build/Build-UE54.ps1` to compile the `EndOfWorldEditor` Win64 Development target using a local UE5.4 installation (`UE54_ROOT` or `-EngineRoot`), with optional editor launch. Repository inspection confirms the current root has no Content directory or authored `.umap` test level. Thus even after C++ compilation, there is not yet a playable level for resolution or controller testing. No UE5.4 executable is installed in the current development environment; no compile, editor launch, viewport inspection, packaged build or controller playtest has been performed.
+
+
+## Upgrade menu test-map authoring handoff
+
+Added `Tools/Editor/Create-UpgradeMenuTestMap.py`, an Unreal Editor Python script that creates `/Game/Maps/UpgradeMenuTest` with a collision floor, perimeter walls, three cover blocks, lighting, PlayerStart, NavMeshBoundsVolume, and the project's AOWGameMode. Enabled PythonScriptPlugin and EditorScriptingUtilities in the project descriptor. Extended `Tools/Build/Build-UE54.ps1` with `-CreateUpgradeTestMap` to invoke UnrealEditor-Cmd after the editor target build. These scripts have not been run because this environment has no UE5.4 installation. The generated `.umap` is not yet present in Git; generation must occur in a local UE5.4 editor environment and the resulting Content/Maps/UpgradeMenuTest.umap should then be committed. No gameplay, resolution or controller test has been performed.
