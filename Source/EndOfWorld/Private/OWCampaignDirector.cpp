@@ -57,7 +57,7 @@ AOWCampaignDirector::AOWCampaignDirector()
     AddChapter(7, TEXT("TheBrute"), TEXT("The Brute"), {
         TEXT("TheTrail"), TEXT("TheStronghold"), TEXT("SignsOfSofia"),
         TEXT("TheArena"), TEXT("BroodTheBrute"), TEXT("LethalOpening"),
-        TEXT("SofiaRescue"), TEXT("BattlefieldConversation"), TEXT("FullSquad")
+        TEXT("BroodDefeated"), TEXT("SofiaRescue"), TEXT("BattlefieldConversation"), TEXT("FullSquad")
     });
     AddChapter(8, TEXT("TheWarrior"), TEXT("The Warrior"), {
         TEXT("RelayIntercept"), TEXT("AcrossTheDivide"), TEXT("RelayNetwork"),
