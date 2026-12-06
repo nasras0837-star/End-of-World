@@ -95,6 +95,12 @@ int32 AOWPlayerCharacter::AwardCampaignXP(int32 Amount, FName Reason)
     return LevelsGained;
 }
 
+void AOWPlayerCharacter::RefreshUpgradeMenu()
+{
+    if (IsValid(ActiveUpgradeMenu) && ActiveUpgradeMenu->IsInViewport())
+        ActiveUpgradeMenu->RefreshMenu();
+}
+
 void AOWPlayerCharacter::ToggleUpgradeMenu()
 {
     if (bIsDowned || bIsKilled) return;
