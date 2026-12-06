@@ -789,3 +789,10 @@ Added production rules for enemy reuse, chapter-specific art kits, visual palett
 Added `docs/CHAPTER_1_URBAN_INVASION_GRAYBOX_AND_ENCOUNTER_SHEET.md`. It converts the Chapter 1 identity lock into a connected ten-zone city route, landmark and material direction, initial blockout dimensions, ten distinct encounter compositions, staged ScoutDrone/Interceptor/Striker use, Invasion Carrier phase staging, civilian/destruction guidance, Unreal authoring checklist and graybox acceptance tests. It explicitly keeps later-chapter Colossus/creature/mech/CHAOS enemy identities out of the opening chapter.
 
 This is a level-design and encounter-authoring specification only. No new level, assets, Blueprints, civilians, helicopter/convoy gameplay or encounters were created by this documentation change. The Chapter 1 playable-environment milestone remains unchecked. Unreal Engine 5.4 compile, editor validation, packaged build and gameplay tests remain outstanding.
+
+
+## 2026-12-05 Chapter 1 connected city graybox source
+
+Added AOWChapterOneCityGraybox, an editor-placeable C++ actor that constructs three connected, collidable spaces from Unreal's built-in cube mesh: the opening city street, first impact corridor, and transit-station rescue area. It includes named arrow markers for player start, first contact, enemy approaches, impact routes, station entry, two rescue pockets, train cover, and transit exit. Local +X is the intended forward travel direction; default layout scale is 1.
+
+This is graybox-generation source, not a finished or editor-placed level. The repository still has no verified Chapter 1 .umap; a designer must place the actor in a test map, add PlayerStart and gameplay actors, build NavMesh, connect the existing mission/rescue systems, and tune traversal/collision. The code has not been compiled with UE 5.4, opened in the editor, or playtested. The Chapter 1 graybox milestone remains incomplete until those checks pass.
