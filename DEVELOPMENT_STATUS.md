@@ -433,3 +433,10 @@ Extended the procedural character generator with low-profile swept hair-lock geo
 Added `docs/GORE_AND_BLOOD_PRESENTATION_STANDARD.md`. Canon is now explicit: all biologically Supreme enemies bleed green; Mike Fate and every LETHAL member bleed red. Human civilians and other human characters also bleed red for biological consistency. Mechanical enemies and armor-only hits do not produce biological blood. The specification calls for hit-location-aware Niagara effects, controlled decals, localized damage materials, selective gore intensity, and Full/Reduced/Off accessibility settings that do not alter gameplay.
 
 **Status and limitation:** this is a design and production specification only. Blood Niagara systems, decals, character damage materials, dismemberment/finisher presentation, settings UI, and Unreal Engine integration have not yet been implemented or tested. No Unreal Engine 5.4 build, visual test, or content-rating review has been performed.
+
+
+## 2026-12-05 character anatomy and armor blockout refinement
+
+Expanded `Tools/Blender/generate_end_of_world_characters.py` with more legible hand anatomy: palm forms, four separated tapered fingers, knuckle forms, thumb and fingertip forms. The new components are weighted to the existing hand bone; they are not yet independently articulated finger controls. Added overlapping armor blockout plates across the clavicle, ribs, biceps, forearms, thighs, shins and boot toes to create a more constructed layered silhouette while preserving the underlying joint regions.
+
+**Verification and limitations:** source-level inspection confirms the new geometry branches are present. Blender is unavailable in this environment, so the generator has not been executed; finger proportions, mesh intersections, material appearance, rig deformation and FBX export remain visually unverified. These remain procedural base-mesh refinements, not finished AAA character models. No Unreal Engine 5.4 import, compile, editor preview or gameplay test has been performed.
