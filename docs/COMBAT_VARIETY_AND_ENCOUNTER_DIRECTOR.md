@@ -250,3 +250,8 @@ Mike and every LETHAL member can use a broad arsenal, with weapon access expande
 
 ### Implementation boundary
 The current player C++ prototype adds weapon-type enumeration and a selectable unlock list. It starts with the two Nuke Thermal ranged weapons and exposes Blueprint events for weapon presentation, grenade throws, and missile launches. Shotgun uses multiple spread traces, sniper and machine gun have distinct damage profiles, and the machine gun repeats while fire is held. Grenade and missile projectile actors, impact explosions, visuals, sounds, meshes, animations, UI, persistent save integration, and LETHAL squad AI/loadouts still require implementation.
+
+
+## Blood color and gore presentation
+
+Follow `docs/GORE_AND_BLOOD_PRESENTATION_STANDARD.md` for all combat and cinematic damage feedback. Supreme biological enemies bleed green; Mike Fate, every LETHAL member, civilians, and other human characters bleed red. Armor-only hits, misses, robots, and machines produce no biological blood. Blood effects must be hit-location aware, brief/readable, and must not obscure aiming or attack telegraphs. Provide Full, Reduced, and Off presentation settings without changing gameplay or damage. Gore intensity is selective; extreme gore is not the default result of ordinary gunfire.
