@@ -3,6 +3,7 @@
 #include "OWCampaignDirector.h"
 #include "OWMissionObjectiveTrigger.h"
 #include "OWEncounterDirector.h"
+#include "OWInvasionCarrierBoss.h"
 
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow()
 {
@@ -26,6 +27,11 @@ void AOWChapterOneMissionFlow::BeginPlay()
         {
             Stage.Encounter->OnEncounterCompletedNative.AddDynamic(
                 this, &AOWChapterOneMissionFlow::HandleEncounterCompleted);
+        }
+        if (IsValid(Stage.CarrierBoss))
+        {
+            Stage.CarrierBoss->OnCarrierBossDefeatedNative.AddDynamic(
+                this, &AOWChapterOneMissionFlow::HandleCarrierBossDefeated);
         }
     }
 }
@@ -100,6 +106,20 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
     bStageTriggered = true;
     OnMissionStageTriggered(CurrentStageIndex, Stage.BeatId);
 
+    if (IsValid(Stage.CarrierBoss))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.CarrierBoss->StartBossEncounter())
+        {
+            bWaitingForEncounter = false;
+            Stage.ObjectiveTrigger->ResetTrigger();
+            UE_LOG(LogTemp, Warning,
+                TEXT("Chapter 1 boss stage '%s' could not start its carrier boss."),
+                *Stage.BeatId.ToString());
+        }
+        return;
+    }
+
     if (IsValid(Stage.Encounter))
     {
         // Set the wait state before StartEncounter: an empty/instant encounter can
@@ -118,6 +138,17 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
 
     if (Stage.bCompleteOnTrigger)
     {
+        CompleteCurrentStage();
+    }
+}
+
+void AOWChapterOneMissionFlow::HandleCarrierBossDefeated(AOWInvasionCarrierBoss* DefeatedBoss)
+{
+    if (bFlowStarted && bWaitingForEncounter &&
+        Stages.IsValidIndex(CurrentStageIndex) &&
+        Stages[CurrentStageIndex].CarrierBoss == DefeatedBoss)
+    {
+        bWaitingForEncounter = false;
         CompleteCurrentStage();
     }
 }
