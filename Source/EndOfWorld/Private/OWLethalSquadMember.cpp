@@ -52,6 +52,26 @@ void AOWLethalSquadMember::SetRole(EOWLethalRole NewRole)
     }
 }
 
+void AOWLethalSquadMember::SetTacticalOrder(EOWSquadTacticalOrder NewOrder, AActor* NewTarget, FVector WorldPosition)
+{
+    TacticalOrder = NewOrder;
+    TacticalTarget = NewTarget;
+    TacticalWorldPosition = WorldPosition;
+    bHasTacticalWorldPosition = !WorldPosition.IsNearlyZero();
+    if (NewOrder == EOWSquadTacticalOrder::PrecisionMark && IsValidCombatTarget(NewTarget))
+    {
+        CurrentTarget = NewTarget;
+    }
+    if (NewOrder == EOWSquadTacticalOrder::None) ClearTacticalOrder();
+}
+
+void AOWLethalSquadMember::ClearTacticalOrder()
+{
+    TacticalOrder = EOWSquadTacticalOrder::None;
+    TacticalTarget = nullptr;
+    bHasTacticalWorldPosition = false;
+}
+
 void AOWLethalSquadMember::SetSquadCommand(EOWSquadCommand NewCommand, AActor* NewTarget)
 {
     SquadCommand = NewCommand;
@@ -120,6 +140,52 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
         return;
     }
     GetWorldTimerManager().ClearTimer(ReviveTimer);
+
+    if (TacticalOrder == EOWSquadTacticalOrder::Defend && bHasTacticalWorldPosition)
+    {
+        GetWorldTimerManager().ClearTimer(FireTimer);
+        const float DistanceToPost = FVector::Dist(GetActorLocation(), TacticalWorldPosition);
+        if (DistanceToPost > 110.0f) RequestMoveToLocation(AI, TacticalWorldPosition, 75.0f);
+        else StopSquadMovement(AI);
+        if (IsValidCombatTarget(CurrentTarget) && FVector::Dist(GetActorLocation(), CurrentTarget->GetActorLocation()) <= CombatRange)
+        {
+            if (!GetWorldTimerManager().IsTimerActive(FireTimer))
+                GetWorldTimerManager().SetTimer(FireTimer, this, &AOWLethalSquadMember::FireAtTarget, FireInterval, true, 0.0f);
+        }
+        else FindCombatTarget();
+        return;
+    }
+
+    if (TacticalOrder == EOWSquadTacticalOrder::Flank && IsValidCombatTarget(TacticalTarget))
+    {
+        CurrentTarget = TacticalTarget;
+        const FVector ToTarget = (TacticalTarget->GetActorLocation() - GetActorLocation()).GetSafeNormal2D();
+        const FVector Side = FVector::CrossProduct(FVector::UpVector, ToTarget).GetSafeNormal();
+        const float SideSign = (GetUniqueID() % 2 == 0) ? 1.0f : -1.0f;
+        const FVector FlankPoint = TacticalTarget->GetActorLocation() + Side * 420.0f * SideSign;
+        if (FVector::Dist(GetActorLocation(), FlankPoint) > 120.0f) RequestMoveToLocation(AI, FlankPoint, 90.0f);
+        else StopSquadMovement(AI);
+        if (FVector::Dist(GetActorLocation(), TacticalTarget->GetActorLocation()) <= CombatRange && !GetWorldTimerManager().IsTimerActive(FireTimer))
+            GetWorldTimerManager().SetTimer(FireTimer, this, &AOWLethalSquadMember::FireAtTarget, FireInterval, true, 0.0f);
+        return;
+    }
+
+    if (TacticalOrder == EOWSquadTacticalOrder::Breach && IsValidCombatTarget(TacticalTarget))
+    {
+        CurrentTarget = TacticalTarget;
+        if (FVector::Dist(GetActorLocation(), TacticalTarget->GetActorLocation()) > 260.0f)
+            RequestMoveToActor(AI, TacticalTarget, 190.0f);
+        else
+        {
+            StopSquadMovement(AI);
+            if (!GetWorldTimerManager().IsTimerActive(FireTimer))
+                GetWorldTimerManager().SetTimer(FireTimer, this, &AOWLethalSquadMember::FireAtTarget, FireInterval, true, 0.0f);
+        }
+        return;
+    }
+
+    if (TacticalOrder == EOWSquadTacticalOrder::PrecisionMark && IsValidCombatTarget(TacticalTarget))
+        CurrentTarget = TacticalTarget;
 
     if (SquadCommand == EOWSquadCommand::HoldPosition)
     {
@@ -249,8 +315,26 @@ void AOWLethalSquadMember::FireAtTarget()
     Params.AddIgnoredActor(this);
     const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)
         && Hit.GetActor() == CurrentTarget;
+    float TacticalDamage = WeaponDamage;
+    float TacticalInterval = FireInterval;
+    if (TacticalOrder == EOWSquadTacticalOrder::Suppress)
+    {
+        TacticalDamage *= 0.65f;
+        TacticalInterval *= 0.55f;
+    }
+    else if (TacticalOrder == EOWSquadTacticalOrder::PrecisionMark)
+    {
+        TacticalDamage *= 1.5f;
+        TacticalInterval *= 1.25f;
+    }
     if (bHit)
-        UGameplayStatics::ApplyPointDamage(CurrentTarget, WeaponDamage,
+        UGameplayStatics::ApplyPointDamage(CurrentTarget, TacticalDamage,
             (End - Start).GetSafeNormal(), Hit, GetController(), this, UDamageType::StaticClass());
     OnSquadWeaponFired(CurrentTarget, bHit ? Hit.ImpactPoint : End, bHit);
+    if (TacticalOrder == EOWSquadTacticalOrder::Suppress || TacticalOrder == EOWSquadTacticalOrder::PrecisionMark)
+    {
+        GetWorldTimerManager().ClearTimer(FireTimer);
+        GetWorldTimerManager().SetTimer(FireTimer, this, &AOWLethalSquadMember::FireAtTarget,
+            FMath::Max(0.08f, TacticalInterval), true);
+    }
 }
