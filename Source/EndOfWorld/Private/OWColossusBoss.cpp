@@ -36,6 +36,7 @@ void AOWColossusBoss::ResetEncounter()
 
     CurrentHealth = FMath::Max(1.0f, MaxHealth);
     CurrentPhase = 1;
+    DamageAppliedThisExposure = 0.0f;
     bEncounterActive = false;
     bWeakPointExposed = false;
     bIsDefeated = false;
@@ -56,6 +57,7 @@ void AOWColossusBoss::ExposeWeakPoint(float ExposureSeconds)
         World->GetTimerManager().ClearTimer(ExposureTimerHandle);
     }
 
+    DamageAppliedThisExposure = 0.0f;
     bWeakPointExposed = true;
     OnColossusWeakPointStateChanged(true);
 
@@ -105,8 +107,17 @@ float AOWColossusBoss::TakeDamage(float DamageAmount, FDamageEvent const& Damage
         return 0.0f;
     }
 
-    const float AppliedDamage = FMath::Min(DamageAmount, CurrentHealth);
+    const float ExposureBudget = FMath::Max(1.0f, MaxDamagePerExposure);
+    const float RemainingExposureDamage = FMath::Max(0.0f, ExposureBudget - DamageAppliedThisExposure);
+    const float AppliedDamage = FMath::Min3(DamageAmount, CurrentHealth, RemainingExposureDamage);
+    if (AppliedDamage <= 0.0f)
+    {
+        CloseWeakPoint();
+        return 0.0f;
+    }
+
     CurrentHealth = FMath::Max(0.0f, CurrentHealth - AppliedDamage);
+    DamageAppliedThisExposure += AppliedDamage;
     CloseWeakPoint();
 
     if (CurrentHealth <= 0.0f)
