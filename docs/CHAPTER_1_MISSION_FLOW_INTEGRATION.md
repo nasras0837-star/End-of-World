@@ -51,3 +51,8 @@ Do not place both the legacy `AOWChapterOneDirector` and this flow as progressio
 ## Save/resume caution
 
 The campaign director stores chapter/beat metadata through the save subsystem, but a fully authored world-state restore (destroyed props, enemy wave state, civilian rescue state, vehicle state, boss phase, level streaming and active objective state) is not implemented. Save restoration must re-enable the matching stage and restore its world state before claiming seamless resume.
+
+
+## Verification status
+
+The code has received source-level inspection only. It has not been compiled with UnrealBuildTool or Unreal Header Tool, opened in Unreal Editor 5.4, validated in Blueprint, or playtested. No playable build is claimed.
