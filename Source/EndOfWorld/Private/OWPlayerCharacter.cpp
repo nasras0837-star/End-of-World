@@ -420,8 +420,11 @@ void AOWPlayerCharacter::MoveAlongCover(float Value)
         CurrentOffset + Value * GetCharacterMovement()->MaxWalkSpeed * GetWorld()->GetDeltaSeconds(),
         -CurrentCoverPoint->CoverHalfWidth, CurrentCoverPoint->CoverHalfWidth);
     const float Delta = DesiredOffset - CurrentOffset;
-    if (!FMath::IsNearlyZero(Delta))
-        AddMovementInput(Right, FMath::Sign(Delta));
+    const float MaxStep = GetCharacterMovement()->MaxWalkSpeed * GetWorld()->GetDeltaSeconds();
+    const float AllowedInput = MaxStep > KINDA_SMALL_NUMBER
+        ? FMath::Clamp(Delta / MaxStep, -1.0f, 1.0f) : 0.0f;
+    if (!FMath::IsNearlyZero(AllowedInput))
+        AddMovementInput(Right, AllowedInput);
 }
 
 void AOWPlayerCharacter::Dodge()
