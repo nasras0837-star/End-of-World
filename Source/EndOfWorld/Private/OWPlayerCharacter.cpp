@@ -129,6 +129,7 @@ void AOWPlayerCharacter::OpenUpgradeMenu()
     InputMode.SetWidgetToFocus(ActiveUpgradeMenu->TakeWidget());
     InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
     PC->SetInputMode(InputMode);
+    ActiveUpgradeMenu->FocusFirstAvailableControl(PC);
 }
 
 void AOWPlayerCharacter::HealFromUpgrade(float Amount)
