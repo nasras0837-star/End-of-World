@@ -59,6 +59,7 @@ public:
 protected:
     virtual void BeginPlay() override;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Flow") TObjectPtr<AOWCampaignDirector> CampaignDirector;
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Flow|Setup") bool bStartAutomatically = false;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Flow") TArray<FOWChapterOneMissionStage> Stages;
 private:
     void ActivateStage(int32 StageIndex);
