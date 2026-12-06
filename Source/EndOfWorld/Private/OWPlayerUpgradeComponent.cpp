@@ -1,6 +1,11 @@
 #include "OWPlayerUpgradeComponent.h"
 
 #include "OWPlayerCharacter.h"
+#include "OWSupremeInfantry.h"
+#include "OWAlienCreature.h"
+#include "OWSupremeWarMachine.h"
+#include "OWSupremeAerialEnemy.h"
+#include "OWInvasionCarrierBoss.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
 #include "Kismet/GameplayStatics.h"
@@ -189,14 +194,46 @@ bool UOWPlayerUpgradeComponent::ActivateEquippedSkill(int32 Slot)
     return true;
 }
 
+bool UOWPlayerUpgradeComponent::IsHostileTarget(const AActor* Target) const
+{
+    return IsValid(Target) && (Target->ActorHasTag(TEXT("Hostile")) ||
+        Target->IsA(AOWSupremeInfantry::StaticClass()) ||
+        Target->IsA(AOWAlienCreature::StaticClass()) ||
+        Target->IsA(AOWSupremeWarMachine::StaticClass()) ||
+        Target->IsA(AOWSupremeAerialEnemy::StaticClass()) ||
+        Target->IsA(AOWInvasionCarrierBoss::StaticClass()));
+}
+
 void UOWPlayerUpgradeComponent::ApplyRadialDamage(float Damage, float Radius)
 {
     AActor* Owner = GetOwner();
-    if (!IsValid(Owner) || !GetWorld()) return;
-    TArray<AActor*> IgnoredActors;
-    IgnoredActors.Add(Owner);
-    UGameplayStatics::ApplyRadialDamage(this, Damage, Owner->GetActorLocation(),
-        Radius, UDamageType::StaticClass(), IgnoredActors, Owner, Owner->GetInstigatorController(), true);
+    if (!IsValid(Owner) || !GetWorld() || Damage <= 0.0f || Radius <= 0.0f) return;
+
+    FCollisionObjectQueryParams ObjectTypes;
+    ObjectTypes.AddObjectTypesToQuery(ECC_Pawn);
+    ObjectTypes.AddObjectTypesToQuery(ECC_WorldDynamic);
+    TArray<FOverlapResult> Overlaps;
+    const FVector Origin = Owner->GetActorLocation() + FVector(0.0f, 0.0f, 40.0f);
+    GetWorld()->OverlapMultiByObjectType(Overlaps, Origin, FQuat::Identity,
+        ObjectTypes, FCollisionShape::MakeSphere(Radius));
+
+    TSet<AActor*> DamagedActors;
+    for (const FOverlapResult& Overlap : Overlaps)
+    {
+        AActor* Target = Overlap.GetActor();
+        if (!IsHostileTarget(Target) || DamagedActors.Contains(Target)) continue;
+
+        FHitResult VisibilityHit;
+        FCollisionQueryParams TraceParams(SCENE_QUERY_STAT(OWUpgradeRadialLOS), true, Owner);
+        const FVector TargetPoint = Target->GetActorLocation() + FVector(0.0f, 0.0f, 40.0f);
+        const bool bBlocked = GetWorld()->LineTraceSingleByChannel(
+            VisibilityHit, Origin, TargetPoint, ECC_Visibility, TraceParams);
+        if (bBlocked && VisibilityHit.GetActor() != Target) continue;
+
+        DamagedActors.Add(Target);
+        UGameplayStatics::ApplyDamage(Target, Damage, Owner->GetInstigatorController(),
+            Owner, UDamageType::StaticClass());
+    }
 }
 
 void UOWPlayerUpgradeComponent::ActivateKineticRush()
@@ -213,7 +250,7 @@ void UOWPlayerUpgradeComponent::ActivateKineticRush()
         ECC_Pawn, FCollisionShape::MakeSphere(115.0f), Params);
     TSet<AActor*> Damaged;
     for (const FHitResult& Hit : Hits)
-        if (AActor* Target = Hit.GetActor(); IsValid(Target) && !Damaged.Contains(Target))
+        if (AActor* Target = Hit.GetActor(); IsHostileTarget(Target) && !Damaged.Contains(Target))
         {
             Damaged.Add(Target);
             UGameplayStatics::ApplyDamage(Target, KineticRushDamage, Mike->GetController(), Mike, UDamageType::StaticClass());
