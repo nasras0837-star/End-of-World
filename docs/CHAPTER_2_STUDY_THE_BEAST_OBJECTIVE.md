@@ -5,7 +5,7 @@
 - Mike begins the study from a designated safe observation position while the Colossus encounter is active and the campaign is exactly on Chapter 2 / `StudyTheBeast`.
 - The Colossus now broadcasts native attack-telegraph events in addition to its existing Blueprint presentation event.
 - The study objective records distinct, designer-configured attack IDs. Repeated telegraphs of the same attack do not inflate progress.
-- The player must also reach a separate support-network scan position. The scan validates the assigned emitter actors are present and still active, then reports the network as identified.
+- The support-network scan volume starts disabled and activates only after the study phase begins, preventing the player from scanning ahead of the objective. The player must then reach a separate support-network scan position. The scan validates the assigned emitter actors are present and still active, then reports the network as identified.
 - The objective completes only after every required attack signature has been observed and the support network has been scanned. It advances only the exact `StudyTheBeast` beat.
 
 ## Suggested authored attack signatures
