@@ -34,3 +34,18 @@ LETHAL can locate Oblivion's command position and understands the stakes around 
 
 ## Unique combat identity
 Two operations, two boss grammars and a tactical regroup between them.
+
+## Chapter identity lock — two separate operations, two enemy doctrines
+
+### Hel operation: cold temporal suppression facility
+**Environment:** quiet, symmetrical, cold-toned chambers around a temporal restraint system; control galleries, containment fields, energy channels and timed hazard spaces. Precise lighting, restrained sound and visible field emitters establish control and tension.
+
+**Enemies:** restraint-field technicians, precision sentries, disciplined guards and trap-support units. They control routes, activate delayed hazards and create temporary denial zones. Hel's attacks are deliberate, timed and punishing when the player ignores environmental cues.
+
+### Cruel operation: industrial execution and deployment yard
+**Environment:** broad outdoor/industrial platforms, heavy deployment machinery, moving barriers, exposed lanes and hard industrial lighting. The space should feel loud, forceful and militarized—visually distinct from Hel's symmetrical interior.
+
+**Enemies:** heavy formation troops, aggressive pursuit units, armored enforcers and deployment guards. They advance directly, pressure cover and interrupt from heavy firing lanes. Cruel is relentless and forceful, not a trap-control specialist.
+
+**Do not repeat:** the two operations must not share the same arena kit, lighting palette, enemy lineup, attack rhythm or boss mechanics. Hel controls space and timing; Cruel drives direct aggression and heavy impact. Neither is captured.
+
