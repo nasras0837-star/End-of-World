@@ -108,6 +108,7 @@ float AOWSupremeAerialEnemy::TakeDamage(float DamageAmount, FDamageEvent const& 
         GetCharacterMovement()->DisableMovement();
         GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         OnAerialEnemyDefeated();
+        OnAerialEnemyDefeatedNative.Broadcast(this);
         SetLifeSpan(5.0f);
     }
     return AppliedDamage;
