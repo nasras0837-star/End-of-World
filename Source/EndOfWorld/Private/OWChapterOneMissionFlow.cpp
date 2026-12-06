@@ -69,6 +69,7 @@ void AOWChapterOneMissionFlow::ActivateStage(int32 StageIndex)
 
     CurrentStageIndex = StageIndex;
     bWaitingForEncounter = false;
+    bStageTriggered = false;
 
     for (int32 Index = 0; Index < Stages.Num(); ++Index)
     {
@@ -96,6 +97,7 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         return;
     }
 
+    bStageTriggered = true;
     OnMissionStageTriggered(CurrentStageIndex, Stage.BeatId);
 
     if (IsValid(Stage.Encounter))
@@ -113,7 +115,10 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         return;
     }
 
-    CompleteCurrentStage();
+    if (Stage.bCompleteOnTrigger)
+    {
+        CompleteCurrentStage();
+    }
 }
 
 void AOWChapterOneMissionFlow::HandleEncounterCompleted()
@@ -127,7 +132,7 @@ void AOWChapterOneMissionFlow::HandleEncounterCompleted()
 
 bool AOWChapterOneMissionFlow::CompleteCurrentStage()
 {
-    if (!bFlowStarted || bWaitingForEncounter ||
+    if (!bFlowStarted || bWaitingForEncounter || !bStageTriggered ||
         !Stages.IsValidIndex(CurrentStageIndex) || !IsValid(CampaignDirector))
     {
         return false;
