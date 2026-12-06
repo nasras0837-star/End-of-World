@@ -25,7 +25,21 @@ namespace
 void AOWNoraAllianceProgression::BeginPlay()
 {
     Super::BeginPlay();
-    if (!IsValid(CampaignDirector)) return;
+    if (IsValid(CampaignDirector))
+    {
+        CampaignDirector->OnBeatStarted.AddUniqueDynamic(this, &AOWNoraAllianceProgression::HandleCampaignBeatStarted);
+        RestoreProgressFromCampaign();
+    }
+}
+
+void AOWNoraAllianceProgression::HandleCampaignBeatStarted(int32 ChapterNumber, FName BeatId, int32 BeatIndex)
+{
+    if (ChapterNumber == 6) RestoreProgressFromCampaign();
+}
+
+void AOWNoraAllianceProgression::RestoreProgressFromCampaign()
+{
+    if (!IsValid(CampaignDirector) || CampaignDirector->GetCurrentChapterNumber() != 6) return;
     const TArray<FName> Completed = CampaignDirector->GetCompletedBeatIds();
     bNoraDefeated = Completed.Contains(NoraTheQueenBeat);
     bNoraCaptured = Completed.Contains(TurningPointBeat);
