@@ -66,7 +66,7 @@ A level gain now triggers a 2.4-second centered banner with a brief scale-in and
 
 ## Gameplay level-up notification
 
-Level-up feedback is no longer dependent on the upgrade menu being open. `AOWPlayerCharacter::AwardCampaignXP` creates or reuses a separate `UOWLevelUpNotificationWidget` whenever an XP award increases Mike's level. The notification sits above the normal menu/HUD layer and can be subclassed to assign a dedicated sound and Niagara effect. If a second level-up occurs while the notification is visible, the same widget updates to the newest level and restarts its animation. The upgrade menu also keeps its own level-up banner for progression changes observed while it is open.
+Level-up feedback is no longer dependent on the upgrade menu being open. `AOWPlayerCharacter::AwardCampaignXP` creates or reuses a separate `UOWLevelUpNotificationWidget` whenever an XP award increases Mike's level. The notification sits above the normal menu/HUD layer and can be subclassed to assign a dedicated sound and Niagara effect. If a second level-up occurs while the notification is visible, the same widget updates to the newest level and restarts its animation. When the upgrade menu is already open, its own banner presents the level-up and the standalone HUD notification is suppressed to avoid duplicate overlays.
 
 
 Controller focus correction: initial focus now skips disabled skill-action buttons and searches for the first enabled action, preventing the first locked ability from becoming the initial gamepad focus target.
