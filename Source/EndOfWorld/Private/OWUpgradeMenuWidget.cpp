@@ -15,6 +15,7 @@
 #include "Blueprint/WidgetTree.h"
 #include "Styling/CoreStyle.h"
 #include "GameFramework/PlayerController.h"
+#include "InputCoreTypes.h"
 
 namespace
 {
@@ -55,7 +56,7 @@ UTextBlock* UOWUpgradeMenuWidget::MakeText(const FString& Text, int32 Size, cons
     UTextBlock* Label = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
     Label->SetText(FText::FromString(Text));
     Label->SetColorAndOpacity(Color);
-    Label->SetFont(FCoreStyle::GetDefaultFontStyle("Regular", Size));
+    Label->SetFont(FCoreStyle::GetDefaultFontStyle(FName(TEXT("Regular")), Size));
     Label->SetAutoWrapText(true);
     return Label;
 }
