@@ -9,6 +9,16 @@ DIRECTOR = ROOT / "Source/EndOfWorld/Private/OWCampaignDirector.cpp"
 OBJECTIVE_H = ROOT / "Source/EndOfWorld/Public/OWCampaignBeatObjective.h"
 OBJECTIVE_CPP = ROOT / "Source/EndOfWorld/Private/OWCampaignBeatObjective.cpp"
 SAVE_CPP = ROOT / "Source/EndOfWorld/Private/OWCampaignSaveSubsystem.cpp"
+CHAPTER_BACKENDS = [
+    ("Chapter 3 War Machine", "Source/EndOfWorld/Public/OWWarMachineChapterObjective.h", "Source/EndOfWorld/Private/OWWarMachineChapterObjective.cpp"),
+    ("Chapter 4 Dreadnought grid", "Source/EndOfWorld/Public/OWDreadnoughtGridObjective.h", "Source/EndOfWorld/Private/OWDreadnoughtGridObjective.cpp"),
+    ("Chapter 5 Abomination adaptation", "Source/EndOfWorld/Public/OWAbominationAdaptationDirector.h", "Source/EndOfWorld/Private/OWAbominationAdaptationDirector.cpp"),
+    ("Chapter 6 Nora alliance", "Source/EndOfWorld/Public/OWNoraAllianceProgression.h", "Source/EndOfWorld/Private/OWNoraAllianceProgression.cpp"),
+    ("Chapter 7 Sofia rescue", "Source/EndOfWorld/Public/OWSofiaRescueProgression.h", "Source/EndOfWorld/Private/OWSofiaRescueProgression.cpp"),
+    ("Chapter 8 Artemis relay", "Source/EndOfWorld/Public/OWArtemisRelayObjective.h", "Source/EndOfWorld/Private/OWArtemisRelayObjective.cpp"),
+    ("Chapter 9 dual operations", "Source/EndOfWorld/Public/OWChaosDualOperationProgression.h", "Source/EndOfWorld/Private/OWChaosDualOperationProgression.cpp"),
+    ("Chapter 10 Oblivion finale", "Source/EndOfWorld/Public/OWOblivionCampaignProgression.h", "Source/EndOfWorld/Private/OWOblivionCampaignProgression.cpp"),
+]
 
 def require(condition, message):
     if not condition:
@@ -19,6 +29,7 @@ def require(condition, message):
 
 def main():
     files = [DIRECTOR, OBJECTIVE_H, OBJECTIVE_CPP, SAVE_CPP]
+    files.extend(ROOT / path for _, header, source in CHAPTER_BACKENDS for path in (header, source))
     missing = [str(p.relative_to(ROOT)) for p in files if not p.is_file()]
     if missing:
         print("Missing required files: " + ", ".join(missing))
@@ -56,8 +67,16 @@ def main():
                   "checkpoint loading restores the campaign director")
     ok &= require("ChapterNumber > 10" in save_cpp,
                   "save validation rejects chapters outside the ten-chapter campaign")
+    ok &= require("BroodDefeated" in director,
+                  "Chapter 7 separates encounter, squad opening and actual boss defeat")
+    for label, header, source in CHAPTER_BACKENDS:
+        header_text = (ROOT / header).read_text(encoding="utf-8")
+        source_text = (ROOT / source).read_text(encoding="utf-8")
+        ok &= require("UCLASS()" in header_text and "GENERATED_BODY()" in header_text and
+                      "CompleteCurrentBeat" in source_text,
+                      f"{label} backend is present and owns campaign progression")
     if ok:
-        print(f"\nCampaign backend static validation passed: {len(chapters)} chapters, {len(all_beats)} beats.")
+        print(f"\nCampaign backend static validation passed: {len(chapters)} chapters, {len(all_beats)} beats, {len(CHAPTER_BACKENDS)} chapter-specific backends.")
         return 0
     return 1
 
