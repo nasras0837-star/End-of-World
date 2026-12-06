@@ -782,3 +782,10 @@ Added `docs/CAMPAIGN_ENVIRONMENT_AND_ENEMY_IDENTITY_BIBLE.md`, defining a distin
 The identity matrix separates: first-contact modern city invasion; open-terrain living Colossus siege; autonomous industrial machine warfare; aerial boarding and moving dreadnought; subterranean biological pursuit; elegant Supreme command sanctuary; brutal fortress rescue; exposed cliffside relay warfare; Hel's temporal suppression facility versus Cruel's industrial execution yard; and Oblivion's spatial/temporal command citadel.
 
 Added production rules for enemy reuse, chapter-specific art kits, visual palettes, enemy silhouettes, encounter differentiation and approval checks. This is design documentation, not finished environments or chapter-exclusive assets. Environment art, unique enemy models/animations, encounters, VFX/audio, navigation, optimization and UE5.4 validation remain production work.
+
+
+## 2026-12-05 Chapter 1 urban invasion production sheet
+
+Added `docs/CHAPTER_1_URBAN_INVASION_GRAYBOX_AND_ENCOUNTER_SHEET.md`. It converts the Chapter 1 identity lock into a connected ten-zone city route, landmark and material direction, initial blockout dimensions, ten distinct encounter compositions, staged ScoutDrone/Interceptor/Striker use, Invasion Carrier phase staging, civilian/destruction guidance, Unreal authoring checklist and graybox acceptance tests. It explicitly keeps later-chapter Colossus/creature/mech/CHAOS enemy identities out of the opening chapter.
+
+This is a level-design and encounter-authoring specification only. No new level, assets, Blueprints, civilians, helicopter/convoy gameplay or encounters were created by this documentation change. The Chapter 1 playable-environment milestone remains unchecked. Unreal Engine 5.4 compile, editor validation, packaged build and gameplay tests remain outstanding.
