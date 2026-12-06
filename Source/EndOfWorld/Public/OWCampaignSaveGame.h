@@ -16,6 +16,9 @@ public:
     int32 SaveFormatVersion = 1;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Campaign|Save")
+    bool bIsAutoSave = false;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Campaign|Save")
     int32 ChapterIndex = 1;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Campaign|Save")
