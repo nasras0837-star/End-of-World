@@ -1,6 +1,7 @@
 param(
     [string]$EngineRoot = $env:UE54_ROOT,
-    [switch]$LaunchEditor
+    [switch]$LaunchEditor,
+    [switch]$CreateUpgradeTestMap
 )
 
 $ErrorActionPreference = "Stop"
@@ -17,6 +18,8 @@ if ([string]::IsNullOrWhiteSpace($EngineRoot)) {
 
 $BuildTool = Join-Path $EngineRoot "Engine\Build\BatchFiles\Build.bat"
 $Editor = Join-Path $EngineRoot "Engine\Binaries\Win64\UnrealEditor.exe"
+$EditorCmd = Join-Path $EngineRoot "Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+$MapScript = Join-Path $PSScriptRoot "..\Editor\Create-UpgradeMenuTestMap.py"
 
 if (-not (Test-Path $BuildTool)) {
     throw "Unreal Engine 5.4 Build.bat not found. Set UE54_ROOT to the UE_5.4 installation directory. Checked: $BuildTool"
@@ -32,6 +35,21 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "Editor target compiled successfully."
+
+if ($CreateUpgradeTestMap) {
+    if (-not (Test-Path $EditorCmd)) {
+        throw "UnrealEditor-Cmd.exe not found: $EditorCmd"
+    }
+    if (-not (Test-Path $MapScript)) {
+        throw "Test-map generation script not found: $MapScript"
+    }
+    Write-Host "Generating /Game/Maps/UpgradeMenuTest using the Unreal Editor Python API..."
+    & $EditorCmd $Project "-ExecutePythonScript=$MapScript" "-unattended" "-nop4" "-nosplash" "-nullrhi"
+    if ($LASTEXITCODE -ne 0) {
+        throw "Unreal Editor Python map generation failed with exit code $LASTEXITCODE"
+    }
+    Write-Host "Test-map generation command completed. Open the project and verify the saved map in the Content Browser."
+}
 
 if ($LaunchEditor) {
     if (-not (Test-Path $Editor)) {
