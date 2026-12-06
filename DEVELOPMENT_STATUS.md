@@ -952,3 +952,13 @@ Added `AOWChapterOneCivilian` interaction actors and configured a three-person r
 Added a four-member LETHAL rally stage for Andre, Marcello, Hank and Sofia. The map generator stages four `AOWLethalSquadMember` actors near the transit corridor and assigns their Breacher, Hunter, Heavy Support and Precision roles. They remain in a pre-assembly hold state until the `LethalAssembles` stage activates; then they resume following Mike. The assembly objective tracks each member entering the configured rally radius and completes only when all four are present. The stage awards 250 XP.
 
 This is still source-level integration with placeholder character actors. No production character meshes/animations, cinematic entrance, Captain Marshall scene, finished UI/VO, UE5.4 compile, map generation, navigation build or gameplay test has been performed. The editor-generated `.umap` is not committed.
+
+
+## 2026-12-05 civilian rescue interaction update
+
+- Added a shared player-owned rescue interaction target; civilian actors no longer bind their own independent key handlers.
+- Added keyboard **X** and gamepad **D-pad Left** for Interact.
+- Preserved **E** and gamepad **D-pad Down** for Nuke Thermal Blade execution.
+- The player interaction calls the nearby civilian's `TryRescue`, which delegates to the existing rescue objective's proximity, membership, and duplicate-rescue validation.
+- Added a Chapter 1 rescue interaction authoring guide.
+- This is source/configuration work only. The civilian still uses a temporary cube blockout mesh unless replaced by an authored character Blueprint. No Unreal Engine 5.4 compile, editor execution, input test, or gameplay test has been performed.
