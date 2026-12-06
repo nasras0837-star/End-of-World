@@ -1,0 +1,35 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "OWCoverPoint.generated.h"
+
+UCLASS()
+class ENDOFWORLD_API AOWCoverPoint : public AActor
+{
+    GENERATED_BODY()
+
+public:
+    AOWCoverPoint();
+
+    UFUNCTION(BlueprintPure, Category="Combat|Cover")
+    FVector GetCoverRightVector() const { return GetActorRightVector(); }
+
+    UFUNCTION(BlueprintPure, Category="Combat|Cover")
+    FVector GetCoverFacingVector() const { return GetActorForwardVector(); }
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Combat|Cover", meta=(ClampMin="100.0"))
+    float CoverHalfWidth = 220.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Combat|Cover")
+    bool bHighCover = true;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Combat|Cover")
+    bool bAllowVault = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Combat|Cover")
+    FVector PlayerOffset = FVector::ZeroVector;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Cover")
+    void OnCoverOccupied(AActor* Occupant, bool bOccupied);
+};
