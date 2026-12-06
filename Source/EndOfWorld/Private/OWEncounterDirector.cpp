@@ -3,6 +3,7 @@
 #include "Engine/World.h"
 #include "OWSupremeInfantry.h"
 #include "OWChapterOneCombatArena.h"
+#include "OWCampaignDirector.h"
 #include "TimerManager.h"
 
 AOWEncounterDirector::AOWEncounterDirector()
@@ -49,6 +50,10 @@ void AOWEncounterDirector::BeginNextWave()
         bEncounterActive = false;
         GetWorldTimerManager().ClearTimer(PollTimer);
         OnEncounterCompleted();
+        if (CampaignDirector && !CampaignBeatId.IsNone())
+        {
+            CampaignDirector->CompleteCurrentBeat(CampaignBeatId);
+        }
         return;
     }
 
