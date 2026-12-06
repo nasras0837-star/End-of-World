@@ -161,16 +161,16 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
 
     if (TacticalOrder == EOWSquadTacticalOrder::Defend && bHasTacticalWorldPosition)
     {
-        GetWorldTimerManager().ClearTimer(FireTimer);
         const float DistanceToPost = FVector::Dist(GetActorLocation(), TacticalWorldPosition);
         if (DistanceToPost > 110.0f) RequestMoveToLocation(AI, TacticalWorldPosition, 75.0f);
         else StopSquadMovement(AI);
+        if (!IsValidCombatTarget(CurrentTarget)) FindCombatTarget();
         if (IsValidCombatTarget(CurrentTarget) && FVector::Dist(GetActorLocation(), CurrentTarget->GetActorLocation()) <= CombatRange)
         {
             if (!GetWorldTimerManager().IsTimerActive(FireTimer))
                 GetWorldTimerManager().SetTimer(FireTimer, this, &AOWLethalSquadMember::FireAtTarget, FireInterval, true, 0.0f);
         }
-        else FindCombatTarget();
+        else GetWorldTimerManager().ClearTimer(FireTimer);
         return;
     }
 
