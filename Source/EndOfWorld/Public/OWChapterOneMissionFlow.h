@@ -38,6 +38,7 @@ struct FOWChapterOneMissionStage
     /** If false, Blueprint must call CompleteCurrentStage only after its real success condition. */
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Progression", meta=(ClampMin="0")) int32 ExperienceReward = 100;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission") bool bCompleteOnTrigger = true;
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission") bool bTriggerChapterAftermath = false;
 };
 UCLASS()
 class ENDOFWORLD_API AOWChapterOneMissionFlow : public AActor
@@ -61,6 +62,10 @@ public:
     UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
     bool ConfigureArmoredConvoyStage(AOWMissionObjectiveTrigger* InTrigger, AOWArmoredConvoyObjective* InConvoyObjective);
     UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
+    bool ConfigureCarrierBossStage(AOWMissionObjectiveTrigger* InTrigger, AOWInvasionCarrierBoss* InCarrierBoss);
+    UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
+    bool ConfigureAftermathStage(AOWMissionObjectiveTrigger* InTrigger);
+    UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
     bool ConfigureCarrierApproachStage(AOWMissionObjectiveTrigger* InTrigger, AOWCarrierApproachObjective* InApproachObjective);
     UFUNCTION(BlueprintCallable, Category="Mission|Flow") bool StartChapterOne();
     UFUNCTION(BlueprintCallable, Category="Mission|Flow") bool CompleteCurrentStage();
@@ -80,6 +85,8 @@ public:
     void OnMissionStageWorldStateChangeRequested(int32 StageIndex, FName BeatId, FText SuccessConsequence);
     UFUNCTION(BlueprintImplementableEvent, Category="Mission|Flow")
     void OnChapterOneFlowCompleted();
+    UFUNCTION(BlueprintImplementableEvent, Category="Mission|Flow|Cinematic")
+    void OnChapterOneAftermathTriggered();
 protected:
     virtual void BeginPlay() override;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Flow") TObjectPtr<AOWCampaignDirector> CampaignDirector;
