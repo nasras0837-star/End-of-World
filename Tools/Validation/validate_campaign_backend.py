@@ -69,12 +69,19 @@ def main():
                   "save validation rejects chapters outside the ten-chapter campaign")
     ok &= require("BroodDefeated" in director,
                   "Chapter 7 separates encounter, squad opening and actual boss defeat")
+    ok &= require("ConfirmFinalOperationStarted" in (ROOT / "Source/EndOfWorld/Public/OWOblivionCampaignProgression.h").read_text(encoding="utf-8") and
+                  "RegisterCommandRingNodeDisabled" in (ROOT / "Source/EndOfWorld/Private/OWOblivionCampaignProgression.cpp").read_text(encoding="utf-8") and
+                  "ConfirmCitadelReached" in (ROOT / "Source/EndOfWorld/Private/OWOblivionCampaignProgression.cpp").read_text(encoding="utf-8"),
+                  "Chapter 10 approach, command-ring and citadel gates are implemented")
     for label, header, source in CHAPTER_BACKENDS:
         header_text = (ROOT / header).read_text(encoding="utf-8")
         source_text = (ROOT / source).read_text(encoding="utf-8")
         ok &= require("UCLASS()" in header_text and "GENERATED_BODY()" in header_text and
                       "CompleteCurrentBeat" in source_text,
                       f"{label} backend is present and owns campaign progression")
+        if any(chapter in label for chapter in ("Chapter 6", "Chapter 7", "Chapter 9", "Chapter 10")):
+            ok &= require("BeginPlay" in header_text and "GetCompletedBeatIds" in source_text,
+                          f"{label} restores prior progression flags after checkpoint load")
     if ok:
         print(f"\nCampaign backend static validation passed: {len(chapters)} chapters, {len(all_beats)} beats, {len(CHAPTER_BACKENDS)} chapter-specific backends.")
         return 0
