@@ -48,6 +48,12 @@ void AOWSupremeInfantry::UpdateCombatBehavior()
         return;
     }
 
+    if (Player->IsDowned() || Player->IsKilled())
+    {
+        if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+        return;
+    }
+
     const float Distance = FVector::Dist(GetActorLocation(), Player->GetActorLocation());
     if (Distance > ChaseRange)
     {
@@ -109,8 +115,7 @@ void AOWSupremeInfantry::TryAttackPlayer()
     // Face the target before the telegraph so the windup communicates the attack direction.
     const FRotator DesiredRotation = FRotationMatrix::MakeFromX(
         FVector(ToPlayer.X, ToPlayer.Y, 0.0f)).Rotator();
-    SetActorRotation(FMath::RInterpTo(GetActorRotation(), DesiredRotation,
-        FMath::Max(0.01f, AttackWindup), 1.0f));
+    SetActorRotation(DesiredRotation);
 
     bCanAttack = false;
     bAttackPending = true;
