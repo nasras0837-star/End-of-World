@@ -40,6 +40,7 @@ The official title is **END OF WORLD**. The game is an original intellectual pro
 - [Game Design Document](docs/GAME_DESIGN_DOCUMENT.md)
 - [Story and 10-Chapter Campaign](docs/STORY_AND_CAMPAIGN.md)
 - [Characters and Factions](docs/CHARACTERS_AND_FACTIONS.md)
+- [Official Poster Character Model Reference](docs/POSTER_CHARACTER_MODEL_REFERENCE.md)
 - [Gameplay and Combat Systems](docs/GAMEPLAY_AND_COMBAT.md)
 - [Encounters and Boss Design](docs/ENCOUNTERS_AND_BOSSES.md)
 - [Production Roadmap](docs/PRODUCTION_ROADMAP.md)
