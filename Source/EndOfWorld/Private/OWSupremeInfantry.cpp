@@ -371,7 +371,7 @@ void AOWSupremeInfantry::ResolveAttack()
         const bool bHasClearLine = GetWorld()->LineTraceSingleByChannel(
             Hit, Start, End, ECC_Visibility, Params) && Hit.GetActor() == Player;
 
-        if (CombatRole != EOWSupremeCombatRole::RangedSuppressor)
+        if (CombatRole != EOWSupremeCombatRole::RangedSuppressor && CombatRole != EOWSupremeCombatRole::Sentinel)
         {
             // Melee must still be in range, facing Mike, and unobstructed when the
             // telegraphed strike resolves. Moving or dodging can beat the attack.
