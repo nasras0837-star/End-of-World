@@ -18,3 +18,7 @@
 This progression actor does not implement Hel's temporal traps, Cruel's aggressive boss AI, either level, or the separate operation's visuals/audio. Keep Hel's cold suppression facility and Cruel's industrial execution yard distinct.
 
 Static source review only; no UE5.4 compile/UHT/editor/boss/level-transition test.
+
+## Checkpoint restoration
+
+On BeginPlay, completed Hel and Cruel defeat states and previously completed emitter/lane sets are reconstructed from the campaign director's completed beats. A checkpoint after either operation preserves the correct handoff prerequisites.
