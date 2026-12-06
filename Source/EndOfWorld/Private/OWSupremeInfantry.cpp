@@ -41,6 +41,30 @@ void AOWSupremeInfantry::BeginPlay()
     {
         GetCharacterMovement()->MaxWalkSpeed = 280.0f;
     }
+    else if (CombatRole == EOWSupremeCombatRole::ShockTrooper)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = ShockChargeSpeed;
+        AttackRange = FMath::Max(AttackRange, 250.0f);
+        AttackDamage = FMath::Max(AttackDamage, 28.0f);
+        AttackWindup = FMath::Max(AttackWindup, 0.85f);
+        AttackCooldown = FMath::Max(AttackCooldown, 2.0f);
+    }
+    else if (CombatRole == EOWSupremeCombatRole::Sentinel)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = 220.0f;
+        PreferredCombatRange = FMath::Max(PreferredCombatRange, 1150.0f);
+        AttackDamage = FMath::Max(AttackDamage, 18.0f);
+        AttackCooldown = FMath::Max(AttackCooldown, 2.0f);
+    }
+    else if (CombatRole == EOWSupremeCombatRole::Warden)
+    {
+        GetCharacterMovement()->MaxWalkSpeed = 185.0f;
+        MaxHealth = FMath::Max(MaxHealth, 260.0f);
+        AttackDamage = FMath::Max(AttackDamage, 26.0f);
+        AttackRange = FMath::Max(AttackRange, 220.0f);
+        AttackWindup = FMath::Max(AttackWindup, 1.15f);
+        AttackCooldown = FMath::Max(AttackCooldown, 2.4f);
+    }
 
     CurrentHealth = MaxHealth;
     GetWorldTimerManager().SetTimer(
@@ -184,7 +208,7 @@ void AOWSupremeInfantry::UpdateCombatBehavior()
         return;
     }
 
-    const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor;
+    const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor || CombatRole == EOWSupremeCombatRole::Sentinel;
     if (AAIController* AI = Cast<AAIController>(GetController()))
     {
         if (CombatRole == EOWSupremeCombatRole::Flanker)
@@ -303,7 +327,7 @@ void AOWSupremeInfantry::TryAttackPlayer()
 
     const FVector ToPlayer = (Player->GetActorLocation() - GetActorLocation()).GetSafeNormal();
     const float Distance = FVector::Dist(GetActorLocation(), Player->GetActorLocation());
-    const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor;
+    const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor || CombatRole == EOWSupremeCombatRole::Sentinel;
     if ((!bRanged && Distance > AttackRange) ||
         (bRanged && Distance > PreferredCombatRange * 1.25f))
     {
