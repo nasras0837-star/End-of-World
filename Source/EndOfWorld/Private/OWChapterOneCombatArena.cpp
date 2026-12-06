@@ -79,25 +79,25 @@ void AOWChapterOneCombatArena::OnConstruction(const FTransform& Transform)
     // child actors are discoverable by the autonomous LETHAL cover query.
     const FVector FrontFacingOffset(190.0f, 0.0f, 0.0f);
     AddCoverPoint(TEXT("CoverPoint_Left_01"),
-        FVector(-HalfLength * 0.48f, -LaneOffset, CoverZ), 180.0f, 180.0f, FrontFacingOffset);
+        FVector(-HalfLength * 0.48f, -LaneOffset, 0.0f), 180.0f, 180.0f, FrontFacingOffset);
     AddCoverPoint(TEXT("CoverPoint_Left_02"),
-        FVector(-HalfLength * 0.08f, -LaneOffset * 0.72f, CoverZ), 180.0f, 240.0f, FrontFacingOffset);
+        FVector(-HalfLength * 0.08f, -LaneOffset * 0.72f, 0.0f), 180.0f, 240.0f, FrontFacingOffset);
     AddCoverPoint(TEXT("CoverPoint_Left_03"),
-        FVector(HalfLength * 0.28f, -LaneOffset, CoverZ), 180.0f, 200.0f, FrontFacingOffset);
+        FVector(HalfLength * 0.28f, -LaneOffset, 0.0f), 180.0f, 200.0f, FrontFacingOffset);
 
     AddCoverPoint(TEXT("CoverPoint_Center_01"),
-        FVector(-HalfLength * 0.30f, 0.0f, CoverZ), 180.0f, 220.0f, FrontFacingOffset);
+        FVector(-HalfLength * 0.30f, 0.0f, 0.0f), 180.0f, 220.0f, FrontFacingOffset);
     AddCoverPoint(TEXT("CoverPoint_Center_02"),
-        FVector(HalfLength * 0.05f, 0.0f, CoverZ), 180.0f, 260.0f, FrontFacingOffset);
+        FVector(HalfLength * 0.05f, 0.0f, 0.0f), 180.0f, 260.0f, FrontFacingOffset);
     AddCoverPoint(TEXT("CoverPoint_Center_03"),
-        FVector(HalfLength * 0.36f, 0.0f, CoverZ), 180.0f, 190.0f, FrontFacingOffset);
+        FVector(HalfLength * 0.36f, 0.0f, 0.0f), 180.0f, 190.0f, FrontFacingOffset);
 
     AddCoverPoint(TEXT("CoverPoint_Right_01"),
-        FVector(-HalfLength * 0.40f, LaneOffset, CoverZ), 180.0f, 200.0f, FrontFacingOffset);
+        FVector(-HalfLength * 0.40f, LaneOffset, 0.0f), 180.0f, 200.0f, FrontFacingOffset);
     AddCoverPoint(TEXT("CoverPoint_Right_02"),
-        FVector(-HalfLength * 0.02f, LaneOffset * 0.76f, CoverZ), 180.0f, 240.0f, FrontFacingOffset);
+        FVector(-HalfLength * 0.02f, LaneOffset * 0.76f, 0.0f), 180.0f, 240.0f, FrontFacingOffset);
     AddCoverPoint(TEXT("CoverPoint_Right_03"),
-        FVector(HalfLength * 0.34f, LaneOffset, CoverZ), 180.0f, 180.0f, FrontFacingOffset);
+        FVector(HalfLength * 0.34f, LaneOffset, 0.0f), 180.0f, 180.0f, FrontFacingOffset);
 
     // Low side barriers create alternate crossing points and prevent the
     // arena from reading as three sealed corridors.
