@@ -16,6 +16,8 @@ public:
     AOWHelicopterFireSupportObjective();
     UPROPERTY(BlueprintAssignable, Category="Mission|Helicopter")
     FOWHelicopterSupportCompleted OnSupportRunCompleted;
+    UFUNCTION(BlueprintCallable, Category="Mission|Helicopter|Setup")
+    bool ConfigureRequiredTargets(const TArray<AOWSupremeAerialEnemy*>& InTargets);
     UFUNCTION(BlueprintCallable, Category="Mission|Helicopter")
     bool BeginSupportRun();
     UFUNCTION(BlueprintPure, Category="Mission|Helicopter")
