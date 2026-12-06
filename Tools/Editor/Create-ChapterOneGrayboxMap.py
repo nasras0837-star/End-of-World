@@ -44,7 +44,9 @@ def main():
                                   unreal.Vector(0.0, 0.0, 0.0))
     city_invasion_trigger = spawn_required(objective_trigger_class, "CHAPTER 1 - CITY INVASION OBJECTIVE",
                                            unreal.Vector(12400.0, 0.0, 110.0))
+    city_invasion_trigger.modify()
     city_invasion_trigger.configure_objective("CityInvasion_Start")
+    mission_flow.modify()
     if not mission_flow.configure_opening_city_invasion(campaign_director, city_invasion_trigger, opening_encounter):
         raise RuntimeError("Could not configure the Chapter 1 CityInvasion mission stage")
     cube = unreal.EditorAssetLibrary.load_asset("/Engine/BasicShapes/Cube")
