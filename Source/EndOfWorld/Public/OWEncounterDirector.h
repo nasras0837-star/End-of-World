@@ -108,8 +108,8 @@ public:
     UFUNCTION(BlueprintCallable, Category="Encounter")
     bool StartEncounter();
 
-    UFUNCTION(BlueprintPure, Category="Encounter")
-    bool ValidateEncounter() const;
+    UFUNCTION(BlueprintCallable, Category="Encounter")
+    bool ValidateEncounter();
 
     UFUNCTION(BlueprintCallable, Category="Encounter")
     void ResetEncounter();
