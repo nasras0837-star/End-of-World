@@ -1,5 +1,6 @@
 #include "OWLethalSquadMember.h"
 #include "OWSupremeInfantry.h"
+#include "OWPlayerCharacter.h"
 
 #include "AIController.h"
 #include "Engine/World.h"
@@ -21,6 +22,13 @@ void AOWLethalSquadMember::BeginPlay()
     SetRole(SquadRole);
     GetWorldTimerManager().SetTimer(
         BehaviorTimer, this, &AOWLethalSquadMember::UpdateSquadBehavior, 0.35f, true);
+}
+
+void AOWLethalSquadMember::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+    GetWorldTimerManager().ClearTimer(ReviveTimer);
+    if (AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0))) Mike->ReleaseReviver(this);
+    Super::EndPlay(EndPlayReason);
 }
 
 void AOWLethalSquadMember::SetRole(EOWLethalRole NewRole)
@@ -64,6 +72,12 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
     AAIController* AI = Cast<AAIController>(GetController());
     if (!IsValid(Player) || !AI) return;
+    if (AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(Player); IsValid(Mike) && Mike->IsDowned())
+    {
+        AssistDownedMike(Mike);
+        return;
+    }
+    GetWorldTimerManager().ClearTimer(ReviveTimer);
 
     if (SquadCommand == EOWSquadCommand::HoldPosition)
     {
@@ -105,6 +119,43 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
         AI->MoveToLocation(Desired, 90.0f);
     else
         AI->StopMovement();
+}
+
+void AOWLethalSquadMember::AssistDownedMike(AActor* PlayerActor)
+{
+    AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(PlayerActor);
+    AAIController* AI = Cast<AAIController>(GetController());
+    if (!IsValid(Mike) || !AI) return;
+    GetWorldTimerManager().ClearTimer(FireTimer);
+    const float Distance = FVector::Dist(GetActorLocation(), Mike->GetActorLocation());
+    if (Distance > ReviveInteractionRange)
+    {
+        AI->MoveToActor(Mike, ReviveInteractionRange * 0.65f);
+        return;
+    }
+    AI->StopMovement();
+    if (Mike->TryClaimReviver(this))
+    {
+        if (!GetWorldTimerManager().IsTimerActive(ReviveTimer))
+        {
+            OnSquadMemberRevivingMike(true);
+            GetWorldTimerManager().SetTimer(ReviveTimer, this,
+                &AOWLethalSquadMember::FinishMikeRevive, FMath::Max(0.5f, ReviveChannelDuration), false);
+        }
+    }
+    else
+    {
+        OnSquadMemberProtectingMike();
+        const FVector GuardOffset = FVector(0.0f, (static_cast<int32>(SquadRole) % 2 == 0) ? 150.0f : -150.0f, 0.0f);
+        AI->MoveToLocation(Mike->GetActorLocation() + GuardOffset, 75.0f);
+    }
+}
+
+void AOWLethalSquadMember::FinishMikeRevive()
+{
+    AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0));
+    if (IsValid(Mike) && Mike->CompleteSquadRevive(this)) OnSquadMemberRevivingMike(false);
+    else if (IsValid(Mike)) Mike->ReleaseReviver(this);
 }
 
 void AOWLethalSquadMember::FindCombatTarget()
