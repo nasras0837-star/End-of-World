@@ -25,3 +25,10 @@ void AOWCoverPoint::ReleaseCover(AActor* Occupant)
     CurrentOccupant = nullptr;
     OnCoverOccupied(Occupant, false);
 }
+
+void AOWCoverPoint::SetCoverCompromised(bool bCompromised)
+{
+    if (bCoverCompromised == bCompromised) return;
+    bCoverCompromised = bCompromised;
+    OnCoverCompromisedChanged(bCoverCompromised);
+}
