@@ -24,6 +24,10 @@ struct FOWChapterOneMissionStage
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
     FText ObjectiveText;
+
+    /** If false, Blueprint gameplay must call CompleteCurrentStage after its success condition. */
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission", meta=(ToolTip="Disable for rescue, defense, interaction or other objectives that require a gameplay success condition."))
+    bool bCompleteOnTrigger = true;
 };
 
 /**
@@ -84,4 +88,5 @@ private:
     int32 CurrentStageIndex = INDEX_NONE;
     bool bFlowStarted = false;
     bool bWaitingForEncounter = false;
+    bool bStageTriggered = false;
 };
