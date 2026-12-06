@@ -3,6 +3,7 @@
 `AOWChaosDualOperationProgression` enforces two separate boss operations and the regroup between them.
 
 ## Hel operation
+- `ConfirmSilenceFacilityEntered` completes the initial facility-entry beat and triggers the authored infiltration presentation.
 - Three unique restraint emitters: `HelEmitterOne`, `HelEmitterTwo`, `HelEmitterThree`.
 - All three must be disabled during `ControlTheField`.
 - `BeginHelChamber` starts the Hel boss beat only after the field is controlled and broadcasts `OnBossEncounterStarted` plus `OnHelBossEncounterStarted`.
