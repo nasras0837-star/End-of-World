@@ -347,7 +347,7 @@ float AOWLethalSquadMember::ScoreAutonomousCombatTarget(
     if (!IsValid(Candidate)) return -TNumericLimits<float>::Max();
 
     const float SquadDistance = FVector::Dist(GetActorLocation(), Candidate->GetActorLocation());
-    if (SquadDistance > TargetSearchRadius) return -FLT_MAX;
+    if (SquadDistance > TargetSearchRadius) return -TNumericLimits<float>::Max();
 
     const float MikeDistance = IsValid(Player)
         ? FVector::Dist(Player->GetActorLocation(), Candidate->GetActorLocation())
@@ -392,7 +392,7 @@ void AOWLethalSquadMember::FindCombatTarget()
     TArray<AActor*> Enemies;
     UGameplayStatics::GetAllActorsOfClass(this, AOWSupremeInfantry::StaticClass(), Enemies);
     const AActor* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
-    float BestScore = -FLT_MAX;
+    float BestScore = -TNumericLimits<float>::Max();
     AActor* Best = nullptr;
 
     for (AActor* Candidate : Enemies)
