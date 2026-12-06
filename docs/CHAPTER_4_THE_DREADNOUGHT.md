@@ -28,3 +28,12 @@ LETHAL escapes with command/navigation intelligence and a lead toward a hidden e
 
 ## Unique combat identity
 An enemy warship is the battlefield. Do not repeat Chapter 1's helicopter/convoy sequences; the player boards and fights inside the enemy platform.
+
+## Chapter identity lock — aerial assault and moving warship
+
+**Environment signature:** storm-heavy forward base, exposed launch zone, colossal exterior hull, troop hangars, cargo bays, maintenance spines, navigation control and a shifting interior deck. Use aircraft wash, rain, cloud layers, hull scale, warning strobes and changing ship orientation.
+
+**Enemy signature:** aerial scouts/interceptors and strike craft, hangar deployment troops, shipboard security, mobile defense platforms and boarding-response units. Aerial units attack from external flight paths and launch bays; defenders use the ship's machinery and changing decks.
+
+**Do not repeat:** the dreadnought is a playable mobile military environment, not another city carrier boss fight. Emphasize boarding, vertical traversal, launch-system sabotage, shifting gravity cues and an escape through a destabilizing ship.
+
