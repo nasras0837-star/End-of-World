@@ -539,3 +539,6 @@ Created individual mission-design documents for Chapters 2–10 and a campaign c
 Chapter 1's existing mission plan remains the first playable priority. The index links all ten chapter documents and records campaign continuity checkpoints and production acceptance gates.
 
 **Scope and verification:** these are narrative and mission-design documents, not completed playable levels. No maps, mission Blueprints, final art, boss assets, voice performances, or chapter-specific gameplay implementations were created by this documentation work. No Unreal Engine 5.4 compile, editor run, chapter playthrough or packaged Windows build has been performed. Chapter 1 remains the first engineering target; the other chapters remain in design/production planning.
+
+
+Chapter 1's mission plan was also expanded to include the interactive helicopter and armored-convoy beats, arena marker integration, campaign secrecy guardrails, and the permanent unlimited-ammunition rule. A wording conflict inherited from the earlier draft ("ammo management") was corrected so Chapter 1 does not suggest ammo scarcity or ammo pickups.
