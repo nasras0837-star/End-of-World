@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "OWSupremeWarMachine.generated.h"
 
+class AOWSupremeWarMachine;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWWarMachineDefeatedNative, AOWSupremeWarMachine*, DefeatedMachine);
 
 UENUM(BlueprintType)
