@@ -199,7 +199,8 @@ void UOWUpgradeMenuWidget::BuildLayout()
 
     UScrollBox* Scroll = WidgetTree->ConstructWidget<UScrollBox>(UScrollBox::StaticClass());
     Scroll->SetScrollBarVisibility(ESlateVisibility::Visible);
-    Column->AddChildToVerticalBox(Scroll);
+    UVerticalBoxSlot* ScrollSlot = Column->AddChildToVerticalBox(Scroll);
+    ScrollSlot->SetSize(FSlateChildSize(ESlateSizeRule::Fill));
     SkillList = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
     Scroll->AddChild(SkillList);
 }
