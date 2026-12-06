@@ -20,6 +20,9 @@ public:
     FOWOblivionPhaseProgress OnBossPhaseActionAccepted;
 
     UFUNCTION(BlueprintCallable, Category="Chapter 10|Oblivion")
+    bool ConfirmFinalOperationStarted();
+    bool RegisterCommandRingNodeDisabled(FName NodeId);
+    bool ConfirmCitadelReached();
     bool BeginOblivionEncounter();
 
     UFUNCTION(BlueprintCallable, Category="Chapter 10|Oblivion")
@@ -48,6 +51,12 @@ protected:
     TObjectPtr<AOWCampaignDirector> CampaignDirector;
 
     UFUNCTION(BlueprintImplementableEvent, Category="Chapter 10|Oblivion|Presentation")
+    void OnFinalOperationStarted();
+    UFUNCTION(BlueprintImplementableEvent, Category="Chapter 10|Oblivion|Presentation")
+    void OnCommandRingBreached();
+    UFUNCTION(BlueprintImplementableEvent, Category="Chapter 10|Oblivion|Presentation")
+    void OnCitadelReached();
+    UFUNCTION(BlueprintImplementableEvent, Category="Chapter 10|Oblivion|Presentation")
     void OnOblivionEncounterActivated();
 
     UFUNCTION(BlueprintImplementableEvent, Category="Chapter 10|Oblivion|Presentation")
@@ -61,9 +70,13 @@ private:
     bool CompleteBeat(FName BeatId);
     int32 RemainingFor(const TSet<FName>& Completed, const TArray<FName>& Required) const;
 
+    TSet<FName> CommandRingNodes;
     TSet<FName> DominionAnchors;
     TSet<FName> TemporalObjectives;
     TSet<FName> LastCommandActions;
+    bool bFinalOperationStarted = false;
+    bool bCommandRingBreached = false;
+    bool bCitadelReached = false;
     bool bEncounterActivated = false;
     bool bOblivionEscaped = false;
     bool bFirstOneRevealed = false;
