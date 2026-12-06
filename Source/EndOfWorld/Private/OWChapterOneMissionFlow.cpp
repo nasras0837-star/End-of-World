@@ -73,6 +73,24 @@ bool AOWChapterOneMissionFlow::ConfigureCivilianRescueStage(AOWMissionObjectiveT
     return true;
 }
 
+bool AOWChapterOneMissionFlow::ConfigureLethalAssemblyStage(AOWMissionObjectiveTrigger* InTrigger, AOWLethalAssemblyObjective* InAssemblyObjective)
+{
+    if (!IsValid(InTrigger) || !IsValid(InAssemblyObjective) || bFlowStarted || Stages.Num() != 2 ||
+        Stages[1].BeatId != FName(TEXT("CivilianRescue"))) return false;
+    FOWChapterOneMissionStage AssemblyStage;
+    AssemblyStage.BeatId = TEXT("LethalAssembles");
+    AssemblyStage.ObjectiveTrigger = InTrigger;
+    AssemblyStage.SquadAssembly = InAssemblyObjective;
+    AssemblyStage.ObjectiveText = FText::FromString(TEXT("Rally Andre, Marcello, Hank and Sofia at the transit extraction point"));
+    AssemblyStage.StoryPurpose = FText::FromString(TEXT("The civilians are safe, but Mike cannot hold the withdrawal route alone. The LETHAL fireteam must regroup before the next Supreme push."));
+    AssemblyStage.SuccessConsequence = FText::FromString(TEXT("The four field operators regroup with Mike and resume autonomous squad support."));
+    AssemblyStage.FailureConsequence = FText::FromString(TEXT("The team remains scattered and the transit route is vulnerable until all four operators reach the rally point."));
+    AssemblyStage.ExperienceReward = 250;
+    AssemblyStage.bCompleteOnTrigger = false;
+    Stages.Add(AssemblyStage);
+    return true;
+}
+
 bool AOWChapterOneMissionFlow::StartChapterOne()
 {
     if (bFlowStarted || !IsValid(CampaignDirector) || Stages.IsEmpty()) return false;
