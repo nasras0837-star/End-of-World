@@ -12,6 +12,7 @@ class AOWHoldTheLineObjective;
 class AOWChapterOneBriefingSequence;
 class AOWHelicopterFireSupportObjective;
 class AOWArmoredConvoyObjective;
+class AOWCarrierApproachObjective;
 USTRUCT(BlueprintType)
 struct FOWChapterOneMissionStage
 {
@@ -26,6 +27,7 @@ struct FOWChapterOneMissionStage
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission") TObjectPtr<AOWChapterOneBriefingSequence> MarshallBriefing;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission") TObjectPtr<AOWHelicopterFireSupportObjective> HelicopterFireSupport;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission") TObjectPtr<AOWArmoredConvoyObjective> ArmoredConvoy;
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission") TObjectPtr<AOWCarrierApproachObjective> CarrierApproach;
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Narrative") FText ObjectiveText;
     /** Why this task is necessary in the current story situation. Required before the flow can start. */
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission|Narrative") FText StoryPurpose;
@@ -58,6 +60,8 @@ public:
     bool ConfigureHelicopterFireSupportStage(AOWMissionObjectiveTrigger* InTrigger, AOWHelicopterFireSupportObjective* InSupportObjective);
     UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
     bool ConfigureArmoredConvoyStage(AOWMissionObjectiveTrigger* InTrigger, AOWArmoredConvoyObjective* InConvoyObjective);
+    UFUNCTION(BlueprintCallable, Category="Mission|Flow|Setup")
+    bool ConfigureCarrierApproachStage(AOWMissionObjectiveTrigger* InTrigger, AOWCarrierApproachObjective* InApproachObjective);
     UFUNCTION(BlueprintCallable, Category="Mission|Flow") bool StartChapterOne();
     UFUNCTION(BlueprintCallable, Category="Mission|Flow") bool CompleteCurrentStage();
     UFUNCTION(BlueprintPure, Category="Mission|Flow") int32 GetCurrentStageIndex() const { return CurrentStageIndex; }
@@ -92,6 +96,7 @@ private:
     UFUNCTION() void HandleMarshallBriefingCompleted(AOWChapterOneBriefingSequence* CompletedSequence);
     UFUNCTION() void HandleHelicopterSupportCompleted(AOWHelicopterFireSupportObjective* CompletedObjective);
     UFUNCTION() void HandleArmoredConvoyCompleted(AOWArmoredConvoyObjective* CompletedObjective);
+    UFUNCTION() void HandleCarrierApproachCompleted(AOWCarrierApproachObjective* CompletedObjective);
     int32 CurrentStageIndex = INDEX_NONE;
     bool bFlowStarted = false;
     bool bWaitingForEncounter = false;
