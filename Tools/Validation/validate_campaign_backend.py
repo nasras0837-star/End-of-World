@@ -80,8 +80,9 @@ def main():
                       "CompleteCurrentBeat" in source_text,
                       f"{label} backend is present and owns campaign progression")
         if any(chapter in label for chapter in ("Chapter 6", "Chapter 7", "Chapter 9", "Chapter 10")):
-            ok &= require("BeginPlay" in header_text and "GetCompletedBeatIds" in source_text,
-                          f"{label} restores prior progression flags after checkpoint load")
+            ok &= require("BeginPlay" in header_text and "GetCompletedBeatIds" in source_text and
+                          "OnBeatStarted.AddUniqueDynamic" in source_text,
+                          f"{label} restores progression after campaign start and checkpoint loading")
     if ok:
         print(f"\nCampaign backend static validation passed: {len(chapters)} chapters, {len(all_beats)} beats, {len(CHAPTER_BACKENDS)} chapter-specific backends.")
         return 0
