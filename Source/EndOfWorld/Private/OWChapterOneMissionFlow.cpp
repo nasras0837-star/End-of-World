@@ -117,6 +117,7 @@ void AOWChapterOneMissionFlow::HandleEncounterCompleted()
 {
     if (bFlowStarted && bWaitingForEncounter)
     {
+        bWaitingForEncounter = false;
         CompleteCurrentStage();
     }
 }
