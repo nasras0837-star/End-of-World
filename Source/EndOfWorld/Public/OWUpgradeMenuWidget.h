@@ -8,6 +8,8 @@
 class UBorder;
 class UButton;
 class UProgressBar;
+class UScaleBox;
+class USizeBox;
 class UScrollBox;
 class UTextBlock;
 class UVerticalBox;
@@ -37,6 +39,7 @@ public:
 
 protected:
     virtual void NativeConstruct() override;
+    virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
     virtual FReply NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 
 private:
@@ -45,6 +48,21 @@ private:
 
     UPROPERTY(Transient)
     TObjectPtr<UVerticalBox> MainColumn;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UBorder>> SkillCards;
+
+    UPROPERTY(Transient)
+    TArray<EOWPlayerSkill> SkillCardSkills;
+
+    UPROPERTY(Transient)
+    TArray<EOWPlayerSkill> PreviousUnlockedSkills;
+
+    UPROPERTY(Transient)
+    TArray<EOWPlayerSkill> RecentUnlockSkills;
+
+    bool bHasUnlockBaseline = false;
+    float UnlockPulseTimeRemaining = 0.0f;
 
     UPROPERTY(Transient)
     TObjectPtr<UVerticalBox> SkillList;
@@ -92,4 +110,7 @@ private:
     static FText GetSkillName(EOWPlayerSkill Skill);
     static FText GetSkillDescription(EOWPlayerSkill Skill);
     static bool IsPassiveSkill(EOWPlayerSkill Skill);
+    static FText GetClassEmblem(EOWPlayerClass Class);
+    static FText GetSkillEmblem(EOWPlayerSkill Skill);
+    static FLinearColor GetClassAccent(EOWPlayerClass Class);
 };
