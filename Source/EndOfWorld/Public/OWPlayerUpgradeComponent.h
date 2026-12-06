@@ -47,9 +47,9 @@ public:
     UFUNCTION(BlueprintPure, Category="Progression")
     EOWPlayerClass GetSelectedClass() const { return SelectedClass; }
     UFUNCTION(BlueprintPure, Category="Progression")
-    const TArray<EOWPlayerSkill>& GetUnlockedSkills() const { return UnlockedSkills; }
+    TArray<EOWPlayerSkill> GetUnlockedSkills() const { return UnlockedSkills; }
     UFUNCTION(BlueprintPure, Category="Progression")
-    const TArray<EOWPlayerSkill>& GetEquippedSkillSlots() const { return EquippedSkillSlots; }
+    TArray<EOWPlayerSkill> GetEquippedSkillSlots() const { return EquippedSkillSlots; }
 
     UFUNCTION(BlueprintCallable, Category="Progression")
     int32 AwardExperience(int32 Amount, FName Reason);
