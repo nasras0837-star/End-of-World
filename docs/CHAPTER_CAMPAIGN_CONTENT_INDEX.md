@@ -2,6 +2,10 @@
 
 The campaign is designed as one connected 15–20 hour single-player story, with a target first-playthrough length of approximately 17h40m. Chapter 1 is the first playable production priority; the remaining chapters are now defined at mission-design level and will be produced in sequence after the Chapter 1 vertical slice is proven.
 
+## Ten-chapter backend authoring
+
+- [Ten-Chapter Backend Authoring Matrix](TEN_CHAPTER_BACKEND_AUTHORING_MATRIX.md) — canonical beat-by-beat backend acceptance requirements for all ten chapters, including squad/story continuity and progression ownership.
+
 ## Chapter design documents
 
 1. [Chapter 1 — The Day Earth Fell](CHAPTER_1_PLAN.md)
