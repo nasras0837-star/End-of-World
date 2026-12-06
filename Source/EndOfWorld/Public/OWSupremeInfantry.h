@@ -4,6 +4,9 @@
 #include "GameFramework/Character.h"
 #include "OWSupremeInfantry.generated.h"
 
+class AAIController;
+class AOWCoverPoint;
+
 UENUM(BlueprintType)
 enum class EOWSupremeCombatRole : uint8
 {
