@@ -711,3 +711,12 @@ Integrated autonomous cover selection with the greybox combat arena:
 - Updated integration documentation with approach-direction and production-geometry authoring requirements.
 
 Targeted static checks are performed for all nine generated cover actors, floor-level anchor placement, matching obstacle names/positions, child-actor cleanup, cover actor class assignment, and corrected Blueprint annotations. This remains an editor-generated greybox integration; it does not detect cover from arbitrary production meshes or automatically cover the elevated route/low barriers. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor construction-script validation, NavMesh validation, or gameplay test has been run.
+
+
+## 2026-12-05 LETHAL cover pressure and relocation
+
+Added a cover-compromise API to `AOWCoverPoint`: Blueprint can mark a point compromised when its obstacle is destroyed or no longer protective. Compromised points are excluded from future claims and broadcast a change event.
+
+LETHAL squad members now revalidate cover occlusion against the current threat. If the threat gains line of sight to the protected offset, the member abandons the unsafe point. Members also relocate when the selected threat closes inside configurable cover-pressure distance (default 520 units), and the abandoned point is excluded from the replacement search to prevent immediately reclaiming the same position. Cover scoring penalizes points too close to Mike and points too close to the threat; exclusive occupancy prevents teammates from stacking on one cover point. If no alternative is available, existing role-based combat positioning remains the fallback.
+
+Targeted static checks cover compromised-state API, candidate filtering, occlusion revalidation, close-pressure relocation, abandoned-point exclusion, Mike separation scoring, threat-distance scoring, exclusive occupancy reuse, and revive priority. This does not implement projectile suppression prediction, automatic destruction detection, full multi-agent path planning, or cover-animation assets. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation, or gameplay playtest has been run.
