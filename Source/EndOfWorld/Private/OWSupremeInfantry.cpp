@@ -196,9 +196,9 @@ void AOWSupremeInfantry::UpdateCombatBehavior()
             }
             else
             {
-                FVector Radial = (GetActorLocation() - Player->GetActorLocation()).GetSafeNormal2D();
-                if (Radial.IsNearlyZero()) Radial = -Player->GetActorForwardVector().GetSafeNormal2D();
                 const float OrbitSign = (GetUniqueID() % 2 == 0) ? 1.0f : -1.0f;
+                FVector Radial = -Player->GetActorForwardVector().GetSafeNormal2D();
+                if (Radial.IsNearlyZero()) Radial = FVector::BackwardVector;
                 Radial = Radial.RotateAngleAxis(OrbitSign * 68.0f, FVector::UpVector);
                 const FVector FlankPoint = Player->GetActorLocation() + Radial * FlankOrbitDistance;
                 RequestCombatMoveToLocation(AI, FlankPoint, 65.0f);
