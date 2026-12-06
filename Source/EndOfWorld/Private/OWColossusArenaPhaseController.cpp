@@ -29,6 +29,7 @@ void AOWColossusArenaPhaseController::BindToColossus(AOWColossusBoss* Boss)
     {
         ColossusBoss->OnColossusPhaseChanged.AddUniqueDynamic(
             this, &AOWColossusArenaPhaseController::HandleColossusPhaseChanged);
+        ApplyArenaPhase(ColossusBoss->GetCurrentPhase());
     }
 }
 
