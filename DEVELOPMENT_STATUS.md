@@ -1094,3 +1094,12 @@ Added `AOWWarMachineChapterObjective`:
 - Documents ownership so a second encounter actor does not attempt to complete the same beat.
 
 This connects boss defeat to campaign progression; it does not implement the modular boss fight, factory mission, search-directive recovery, or Brood/Sofia story sequence. Static review only; no UE5.4 compile/UHT/editor/map/playtest.
+
+
+## 2026-12-05 ten-chapter campaign backend continuation
+
+- Added a repository static validator at `Tools/Validation/validate_campaign_backend.py` and its usage/limitations guide.
+- Added `docs/TEN_CHAPTER_BACKEND_AUTHORING_MATRIX.md`, mapping every canonical beat in all ten chapters to backend acceptance signals, objective ownership and story continuity gates.
+- Updated checkpoint loading so a placed `AOWCampaignDirector` restores the saved chapter, next beat and completed-beat list before player state is moved. If a director exists but rejects the saved progression, checkpoint loading fails instead of silently loading a mismatched state. If no director is present, a warning is logged and the caller must restore progression when the campaign map initializes.
+- This materially improves cross-chapter progression authoring and checkpoint recovery, but it does not mean all chapter-specific mission actors, boss systems, maps, story triggers or Blueprint bindings are complete.
+- No Unreal Engine 5.4 compile/UHT/editor/map/playthrough test has been run.
