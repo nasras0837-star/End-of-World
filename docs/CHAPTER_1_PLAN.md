@@ -88,3 +88,32 @@ The Chapter 1 greybox arena uses three staggered lanes, crossing barriers, an el
 
 **Do not repeat:** this is the only chapter whose core identity is the sudden invasion of an ordinary modern city and its civilian evacuation. Its carrier finale is a flying weapons-platform encounter, not a biological or humanoid duel.
 
+
+
+## Story-purpose objective lock — no filler tasks
+
+Every Chapter 1 objective must create a direct cause for the next beat. The detailed ten-chapter standard is in STORY_DRIVEN_OBJECTIVE_DESIGN_BIBLE.md.
+
+| Objective | Why Mike must do it | What changes when it succeeds |
+|---|---|---|
+| Survive the first strike | The invasion has cut off the street and civilians are trapped nearby | Mike reaches survivors and the player understands the immediate human cost |
+| Open the blocked street | Civilians cannot reach the transit shelter through the damaged route | A traversable evacuation lane opens; obstacles are visibly cleared or bypassed |
+| Reach the transit shelter | Survivors have taken cover inside the station | Mike reaches the people who need help; station geography becomes part of the rescue |
+| Evacuate trapped civilians | The platform is exposed to advancing Supreme units | Identifiable survivors move to extraction; completion is tied to actual rescued actors |
+| Rally LETHAL | Mike cannot protect the evacuation corridor alone | Andre, Marcello, Hank and Sofia reunite as autonomous squad support |
+| Hold the evacuation corridor | Supreme troops are trying to cut off the people already saved | The withdrawal route remains usable and the team earns time for evacuation |
+| Reach Marshall | The local team needs a wider military picture and coordinated next move | Marshall receives field intelligence and gives a grounded operational briefing |
+| Provide helicopter fire support | Supreme threats prevent air support from protecting the convoy | Threats to aircraft/evacuees are removed and the helicopter can cover the route |
+| Get the armored convoy through | Survivors and wounded must leave the threatened district | The convoy reaches its destination or is forced into a credible dismount after damage |
+| Reach the carrier perimeter | Carrier deployments explain the coordinated enemy pressure | Mike reaches a viable attack position and sees the scale of the command platform |
+| Disable deployment systems | The carrier continues feeding troops into the local battle | Deployment is visibly disrupted; local threat decreases without ending the invasion |
+| Secure the aftermath | The team must confirm who survived and understand what the carrier represented | Survivors are accounted for and limited intelligence motivates the next chapter |
+
+### Chapter 1 implementation rules
+- The opening street, impact corridor and transit rescue are one connected rescue problem, not three disconnected arenas. The impact physically explains the blocked route and why the station becomes a shelter.
+- Rescue uses identifiable civilian actors and visible interaction/extraction. A counter alone is insufficient.
+- Combat encounters protect survivors, clear a route, stop a deployment, defend a vehicle or expose a carrier system. Remove waves that do none of these.
+- Helicopter targets visibly endanger the aircraft, convoy or evacuation route. Convoy gameplay protects actual transport and people, not simply survive a driving minigame.
+- Carrier systems have visible operational effects when disabled. Boss phases change carrier attack/deployment behavior; no unrelated console activation.
+- Optional emergency-beacon assistance improves extraction coordination and changes later radio dialogue, but never blocks main progression.
+- No objective implies Todd's secrets, GENESIS betrayal or knowledge unavailable to Mike and LETHAL. Mike and LETHAL retain unlimited ammunition.
