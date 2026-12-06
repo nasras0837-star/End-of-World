@@ -571,3 +571,17 @@ Extended the campaign framework into existing gameplay actors:
 Static source checks: 9/9 passed for the two optional bindings, include references, completion ordering, all-ten-chapter director retention and documentation. This is source inspection only—not a compiler result.
 
 Remaining blockers: no authored level Blueprint has been connected to these actors; no actual objective placements, wave configurations, boss success callbacks, chapter map transitions, dialogue/cinematics or assets have been authored in Unreal Editor. No UE5.4 build, editor session, automated gameplay test, hands-on playthrough or Windows package has been performed. The project is not yet a completed playable campaign.
+
+
+## 2026-12-05 campaign save/resume progression restoration
+
+Added `AOWCampaignDirector::RestoreProgress`:
+- Restores the chapter number, next active beat and completed beat IDs from a compatible saved progression record.
+- Validates the requested beat against that chapter's configured sequence; unknown beat IDs are rejected.
+- Recognizes the director's `CHAPTER_XX_COMPLETE` marker and restores completed-chapter/campaign state.
+- Emits chapter-started and either beat-started or chapter-completed events after restoration so Blueprint can reactivate the appropriate content.
+- Documented the required call after `UOWCampaignSaveSubsystem::LoadLatestCheckpoint` succeeds.
+
+This is a progression-state restore API. It does not automatically reconstruct destroyed enemies, objective actors, streamed maps, vehicle state, cinematic state or arbitrary world changes. A manually authored checkpoint ID that is not a campaign beat ID must be mapped by the game before calling RestoreProgress.
+
+Static source review only. Unreal Header Tool, UnrealBuildTool, editor validation and save/load playtests have not been run.
