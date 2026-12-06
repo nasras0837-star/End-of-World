@@ -83,7 +83,7 @@ Canonical beats: `DeadSignal`, `QuarantineLine`, `TheRecords`, `ContainmentFailu
 | TheRecords | `ResearchArchiveRecovered`; reveal Supreme experimentation, not Todd's private project. |
 | ContainmentFailure | `PowerControlRestored` and `ContainmentRouteOpened`; hazards change according to authored order. |
 | TheHuntBegins | `CreatureTrailConfirmed`; start the pursuit state. |
-| Adaptation | Distinct creature behavior responses observed; repeated player strategy may provoke adaptation but cannot cause arbitrary immunity. |
+| Adaptation | `AOWAbominationAdaptationDirector`; repeated ranged, melee and explosive tactics trigger distinct readable counter-adaptations without damage immunity. |
 | ContainTheAbomination | Dedicated creature boss defeat/containment event; do not rely on actor destruction alone. |
 | WhatTheExperimentsMean | `ResearchEvidenceSecured`; unlock Chapter 6 signal. |
 
