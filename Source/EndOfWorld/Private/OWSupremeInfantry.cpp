@@ -185,11 +185,13 @@ float AOWSupremeInfantry::TakeDamage(float DamageAmount, FDamageEvent const& Dam
     const float AppliedDamage = Super::TakeDamage(
         DamageAmount, DamageEvent, EventInstigator, DamageCauser);
     CurrentHealth = FMath::Clamp(CurrentHealth - AppliedDamage, 0.0f, MaxHealth);
+    if (AppliedDamage > 0.0f) OnEnemyDamaged(AppliedDamage);
     if (CurrentHealth <= 0.0f)
     {
         GetWorldTimerManager().ClearTimer(BehaviorTimer);
         GetWorldTimerManager().ClearTimer(AttackTimer);
         GetWorldTimerManager().ClearTimer(AttackWindupTimer);
+        OnEnemyDefeated();
         Destroy();
     }
     return AppliedDamage;
