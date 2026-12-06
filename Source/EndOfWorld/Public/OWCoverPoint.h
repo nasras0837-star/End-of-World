@@ -28,6 +28,18 @@ public:
     bool bAllowVault = false;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Combat|Cover")
+    bool bCoverCompromised = false;
+
+    UFUNCTION(BlueprintCallable, Category="Combat|Cover")
+    void SetCoverCompromised(bool bCompromised);
+
+    UFUNCTION(BlueprintPure, Category="Combat|Cover")
+    bool IsCoverCompromised() const { return bCoverCompromised; }
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Combat|Cover")
+    void OnCoverCompromisedChanged(bool bCompromised);
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Combat|Cover")
     FVector PlayerOffset = FVector::ZeroVector;
 
     UFUNCTION(BlueprintPure, Category="Combat|Cover")
