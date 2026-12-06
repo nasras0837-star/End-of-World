@@ -89,6 +89,66 @@ def core_clips():
                      forearm_L=(-65,0,0), forearm_R=(-65,0,0), spine=(14,0,0),
                      head=(-4,0,0))),
         ], True, ["locomotion", "sprint"]),
+        clip("EOW_Cover_Enter", [
+            (1, pose(spine=(4,0,0), thigh_L=(-12,0,0), thigh_R=(-12,0,0),
+                     upperarm_L=(12,0,-18), upperarm_R=(12,0,18))),
+            (6, pose(spine=(18,0,0), thigh_L=(28,0,0), thigh_R=(28,0,0),
+                     calf_L=(-35,0,0), calf_R=(-35,0,0),
+                     upperarm_L=(25,0,-20), upperarm_R=(25,0,20))),
+            (12, pose(spine=(8,0,0), thigh_L=(12,0,0), thigh_R=(12,0,0),
+                      calf_L=(-15,0,0), calf_R=(-15,0,0))),
+            (16, pose()),
+        ], False, ["cover", "transition"]),
+        clip("EOW_Cover_Idle", [
+            (1, pose(spine=(8,0,0), thigh_L=(12,0,0), thigh_R=(12,0,0),
+                     upperarm_L=(18,0,-20), upperarm_R=(18,0,20))),
+            (12, pose(spine=(8,0,0), thigh_L=(12,0,0), thigh_R=(12,0,0),
+                      upperarm_L=(18,0,-20), upperarm_R=(18,0,20))),
+        ], True, ["cover", "idle"]),
+        clip("EOW_Cover_Peek_Left", [
+            (1, pose(spine=(5,0,-5), chest=(0,0,-5), head=(0,0,-8))),
+            (5, pose(spine=(0,0,-24), chest=(0,0,-18), head=(0,0,-12),
+                     upperarm_L=(-32,0,-18), upperarm_R=(-40,0,12))),
+            (10, pose(spine=(0,0,-18), chest=(0,0,-14), head=(0,0,-10))),
+            (14, pose(spine=(8,0,0), chest=(0,0,0), head=(0,0,0))),
+        ], False, ["cover", "peek"]),
+        clip("EOW_Cover_Peek_Right", [
+            (1, pose(spine=(5,0,5), chest=(0,0,5), head=(0,0,8))),
+            (5, pose(spine=(0,0,24), chest=(0,0,18), head=(0,0,12),
+                     upperarm_L=(-40,0,-12), upperarm_R=(-32,0,18))),
+            (10, pose(spine=(0,0,18), chest=(0,0,14), head=(0,0,10))),
+            (14, pose(spine=(8,0,0), chest=(0,0,0), head=(0,0,0))),
+        ], False, ["cover", "peek"]),
+        clip("EOW_Weapon_Switch", [
+            (1, pose(upperarm_L=(-28,0,-18), upperarm_R=(-28,0,18),
+                     forearm_L=(-42,0,0), forearm_R=(-42,0,0))),
+            (7, pose(upperarm_L=(8,0,-30), upperarm_R=(8,0,30),
+                     forearm_L=(-75,0,0), forearm_R=(-75,0,0))),
+            (13, pose(upperarm_L=(-42,0,-18), upperarm_R=(-45,0,18),
+                      forearm_L=(-35,0,0), forearm_R=(-32,0,0))),
+            (18, pose(upperarm_L=(-42,0,-18), upperarm_R=(-45,0,18),
+                      forearm_L=(-35,0,0), forearm_R=(-32,0,0))),
+        ], False, ["weapon", "switch"]),
+        clip("EOW_Grenade_Throw", [
+            (1, pose(spine=(-8,0,-8), upperarm_R=(-55,0,20), forearm_R=(-85,0,0),
+                     upperarm_L=(-28,0,-15))),
+            (6, pose(spine=(-15,0,-12), upperarm_R=(25,0,35), forearm_R=(-110,0,0),
+                     upperarm_L=(-25,0,-15))),
+            (9, pose(spine=(18,0,18), chest=(12,0,12), upperarm_R=(-95,0,-20),
+                     forearm_R=(-18,0,0), thigh_L=(-12,0,0))),
+            (16, pose(spine=(4,0,0), upperarm_R=(-18,0,8), forearm_R=(-22,0,0))),
+            (20, pose()),
+        ], False, ["weapon", "throw"]),
+        clip("EOW_Blade_Parry_Counter", [
+            (1, pose(spine=(-5,0,0), upperarm_L=(-48,0,-28),
+                     upperarm_R=(-48,0,28), forearm_L=(-55,0,0), forearm_R=(-55,0,0))),
+            (4, pose(spine=(-12,0,0), upperarm_L=(-65,0,-30),
+                     upperarm_R=(-65,0,30), forearm_L=(-75,0,0), forearm_R=(-75,0,0))),
+            (8, pose(spine=(15,0,0), chest=(12,0,0), upperarm_R=(-100,0,-25),
+                     forearm_R=(-18,0,0), thigh_L=(-15,0,0))),
+            (14, pose(spine=(3,0,0), upperarm_R=(-22,0,8), forearm_R=(-25,0,0))),
+            (18, pose()),
+        ], False, ["melee", "parry"]),
         clip("EOW_Rifle_Aim_Idle", [
             (1, pose(upperarm_L=(-42,0,-18), upperarm_R=(-48,0,12),
                      forearm_L=(-35,0,-4), forearm_R=(-28,0,4),
@@ -305,6 +365,14 @@ def make_actions(rig, character):
     ):
         all_clips += supreme_clips()
     all_clips += boss_clips(character)
+    non_combat = {
+        "Todd_Lightfield", "Civilian_Male", "Civilian_Female",
+        "First_One", "SHE", "GENESIS_Avatar"
+    }
+    if character in non_combat:
+        blocked_tags = {"combat", "weapon", "melee", "defense", "enemy", "boss"}
+        all_clips = [entry for entry in all_clips
+                     if not blocked_tags.intersection(entry["tags"])]
     ad = rig.animation_data_create()
     ad.action = None
     for track in list(ad.nla_tracks):
