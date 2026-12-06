@@ -92,6 +92,15 @@ bool AOWCampaignBeatObjective::BeginObjective()
             this, &AOWCampaignBeatObjective::HandleEncounterCompleted);
         if (!RequiredEncounter->IsEncounterActive() && !RequiredEncounter->StartEncounter())
         {
+            RequiredEncounter->OnEncounterCompletedNative.RemoveDynamic(
+                this, &AOWCampaignBeatObjective::HandleEncounterCompleted);
+            for (AActor* Target : RequiredDestroyedTargets)
+            {
+                if (IsValid(Target))
+                {
+                    Target->OnDestroyed.RemoveDynamic(this, &AOWCampaignBeatObjective::HandleTargetDestroyed);
+                }
+            }
             bObjectiveActive = false;
             OnObjectiveRejected(FName(TEXT("EncounterStartFailed")));
             return false;
@@ -132,7 +141,7 @@ bool AOWCampaignBeatObjective::RegisterObjectiveAction(FName ActionId)
 
 void AOWCampaignBeatObjective::HandleTargetDestroyed(AActor* DestroyedActor)
 {
-    if (!bObjectiveActive || bObjectiveComplete || !IsValid(DestroyedActor) ||
+    if (!bObjectiveActive || bObjectiveComplete || !DestroyedActor ||
         !RequiredDestroyedTargets.Contains(DestroyedActor))
     {
         return;
