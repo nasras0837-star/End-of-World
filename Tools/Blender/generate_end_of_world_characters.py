@@ -36,12 +36,45 @@ ROSTER = [
 ("GENESIS_Avatar","N",2.05,1.02,(.20,.27,.34,1),(.035,.06,.085,1),(.10,.65,.95,1),"none",(.02,.02,.025,1),"android"),
 ]
 
-def material(name, color, metallic=0, rough=.48, emission=0):
+def material(name, color, metallic=0, rough=.48, emission=0, surface="generic"):
+    """Create a procedural PBR blockout material with subtle surface breakup."""
     m=bpy.data.materials.new(name); m.diffuse_color=color; m.use_nodes=True
-    p=m.node_tree.nodes.get("Principled BSDF"); p.inputs["Base Color"].default_value=color
-    p.inputs["Metallic"].default_value=metallic; p.inputs["Roughness"].default_value=rough
+    nodes=m.node_tree.nodes; links=m.node_tree.links
+    p=nodes.get("Principled BSDF")
+    p.inputs["Base Color"].default_value=color
+    p.inputs["Metallic"].default_value=metallic
+    p.inputs["Roughness"].default_value=rough
     if emission:
-        p.inputs["Emission Color"].default_value=color; p.inputs["Emission Strength"].default_value=emission
+        socket=p.inputs.get("Emission Color") or p.inputs.get("Emission")
+        if socket: socket.default_value=color
+        strength=p.inputs.get("Emission Strength")
+        if strength: strength.default_value=emission
+    if surface=="skin":
+        subsurface=p.inputs.get("Subsurface Weight") or p.inputs.get("Subsurface")
+        if subsurface: subsurface.default_value=.075
+        radius=p.inputs.get("Subsurface Radius")
+        if radius: radius.default_value=(1.0,.42,.24)
+        scale=p.inputs.get("Subsurface Scale")
+        if scale: scale.default_value=.075
+        specular=p.inputs.get("Specular IOR Level") or p.inputs.get("Specular")
+        if specular: specular.default_value=.32
+    elif surface=="hair":
+        anisotropic=p.inputs.get("Anisotropic IOR Level") or p.inputs.get("Anisotropic")
+        if anisotropic: anisotropic.default_value=.28
+    elif surface=="eye":
+        coat=p.inputs.get("Coat Weight") or p.inputs.get("Clearcoat")
+        if coat: coat.default_value=.32
+        coat_rough=p.inputs.get("Coat Roughness") or p.inputs.get("Clearcoat Roughness")
+        if coat_rough: coat_rough.default_value=.08
+    tex=nodes.new("ShaderNodeTexNoise")
+    tex.inputs["Scale"].default_value=105 if surface=="skin" else 165
+    tex.inputs["Detail"].default_value=3.0
+    tex.inputs["Roughness"].default_value=.72
+    bump=nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value=.075 if surface=="skin" else .035
+    bump.inputs["Distance"].default_value=.009 if surface=="skin" else .003
+    links.new(tex.outputs["Fac"],bump.inputs["Height"])
+    links.new(bump.outputs["Normal"],p.inputs["Normal"])
     return m
 
 def uv(name, loc, scale, mat, bone, parts):
@@ -58,11 +91,11 @@ def rod(name,a,b,r,mat,bone,parts,r2=None):
 
 def make(entry):
     name,gender,H,B,sk,ac,hi,hs,hc,kind=entry; s=H/1.8; b=B
-    skin=material(name+"_Skin",sk,0,.62); armor=material(name+"_Armor",ac,.62,.3)
-    accent=material(name+"_Accent",hi,.45,.28,.35); hair=material(name+"_Hair",hc,.02,.72)
+    skin=material(name+"_Skin",sk,0,.62,surface="skin"); armor=material(name+"_Armor",ac,.72,.29,surface="armor")
+    accent=material(name+"_Accent",hi,.45,.28,.35); hair=material(name+"_Hair",hc,.02,.48,surface="hair")
     dark=material(name+"_Undersuit",(.018,.022,.03,1),.18,.55)
     metal=material(name+"_Metal",(.22,.25,.29,1),.8,.24)
-    eye=material(name+"_Eyes",(.9,.025,.035,1) if kind in ("supreme","boss","supreme_ruler","soldier","soldier_rifleman","soldier_heavy","soldier_flanker","soldier_specialist","first","first_female") else (.08,.55,1,1),.15,.2,2)
+    eye=material(name+"_Eyes",(.9,.025,.035,1) if kind in ("supreme","boss","supreme_ruler","soldier","soldier_rifleman","soldier_heavy","soldier_flanker","soldier_specialist","first","first_female") else (.08,.55,1,1),.15,.16,1.2,"eye")
     P=[]; hip=.53*H; waist=.58*H; chest=.69*H; shoulder=.76*H; neck=.82*H; head=.90*H
     tw=.205*b*s; sw=.27*b*s; limb=.065*b*s
     uv(name+"_Pelvis",(0,0,hip),(.15*b*s,.105*s,.105*s),dark,"pelvis",P)
