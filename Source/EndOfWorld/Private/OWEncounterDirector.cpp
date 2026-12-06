@@ -234,7 +234,7 @@ void AOWEncounterDirector::ResetEncounter()
     GetWorldTimerManager().ClearTimer(WaveTimer);
     GetWorldTimerManager().ClearTimer(PollTimer);
     GetWorldTimerManager().ClearTimer(SpawnTimer);
-    for (AOWSupremeInfantry* Enemy : SpawnedEnemies)
+    for (ACharacter* Enemy : SpawnedEnemies)
         if (IsValid(Enemy)) Enemy->Destroy();
     SpawnedEnemies.Reset();
     CurrentWaveIndex = INDEX_NONE;
