@@ -16,7 +16,7 @@ Fight through a devastated urban district, protect civilians, and reach the evac
 Bring Andre Johnson (THE TANK), Marcello Sanchez (THE HUNTER), Hank Wilson (THE MACHINE), and Sofia Bella (THE SHADOW) into the mission. Introduce squad presence, tactical callouts, and combat roles.
 
 ### 4. Hold the Line
-Defend the evacuation point against escalating Supreme infantry attacks. Introduce cover, flanking pressure, squad support, ammo management, and objective defense.
+Defend the evacuation point against escalating Supreme infantry attacks. Introduce cover, flanking pressure, squad support, unlimited-ammunition combat, and objective defense.
 
 ### 5. Reach Marshall
 Push toward the military command position. Captain Marshall provides mission intelligence and directs the next operation.
@@ -50,7 +50,7 @@ Chapter 1's city must look like a believable contemporary Earth location transfo
 - Traversal between cover and combat positions; cover-based firing and blind-fire only after dedicated implementation and testing.
 - Enemy infantry archetypes with readable combat behaviors.
 - LETHAL squad follow, formation, combat support, and basic tactical responses.
-- Health, ammunition, objectives, checkpoints, and save progress.
+- Health, weapon switching, objectives, checkpoints, and save progress. Mike and every LETHAL member have unlimited ammunition; do not create ammo pickups, scarcity, or empty-magazine gating.
 - Dialogue, cinematic transitions, and mission progression.
 - Carrier boss phases with changing attacks, hazards, weak points, and squad interaction.
 
@@ -67,3 +67,15 @@ Chapter 1's city must look like a believable contemporary Earth location transfo
 ## Acceptance criteria
 
 Chapter 1 is not complete until a player can launch the Windows build, play from the opening through the finale without developer intervention, complete all objectives, defeat the carrier through its intended mechanics, and reach the chapter-ending cinematic. Critical progression blockers must be resolved.
+
+## Chapter 1 expanded production beats
+
+The full chapter should include the interactive helicopter fire-support sequence and armored-truck convoy sequence in addition to the opening mission beats. The helicopter section is active player-controlled gunnery with LETHAL aboard, target priorities and readable incoming threats. The convoy is a moving combat sequence with ambushes, roadblocks and a damaged-vehicle dismount back into on-foot combat. Neither is a passive cutscene.
+
+The Chapter 1 greybox arena uses three staggered lanes, crossing barriers, an elevated flank route, and named enemy approach/objective markers. Named spawn markers can now be referenced by encounter-wave spawn entries through the Encounter Director. The director also exposes each wave's configured squad opportunity to Blueprint. Level designers must still assign the arena actor, marker names, encounter waves, and actual squad responses.
+
+## Canonical continuity
+- Mike and all LETHAL members have unlimited ammunition. Weapons may have cadence, reload animation for presentation if desired, heat or cooldown, recoil and blast-risk balancing, but no ammunition depletion or ammo pickups.
+- The opening GENESIS introduction, Todd's ancient Supreme discovery, his public cover story and the three-year time jump precede the invasion.
+- Todd alone knows Project HUMAN EVOLUTION and his secret GENESIS plans. Mike, Marshall, every LETHAL member and Nora remain unaware through the campaign ending.
+- Chapter 1 does not reveal GENESIS's future betrayal or android project; those revelations are reserved for after Part 3.
