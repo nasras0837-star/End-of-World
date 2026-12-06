@@ -89,3 +89,12 @@ A new `AOWChapterOneCombatArena` actor creates a fast iteration blockout:
 - Editable arena dimensions, cover height/thickness and route toggles.
 
 Place the actor in a Chapter 1 test map and tune its dimensions against the player capsule and camera. Build navigation after the geometry is generated. The arrow markers are designer references; copy their transforms into encounter spawn entries or create authored spawn actors. No automatic director binding, objective logic, destructible cover, final art, or playability is claimed yet.
+
+
+## Arena spawn and squad-opportunity wiring
+
+The arena marker system is now connected at source level to the encounter director. Assign the placed arena actor to the director's `SpawnMarkerSource`, then set each wave spawn's `SpawnMarkerName` to one of the generated marker component names (for example `Spawn_Front_Left`, `Spawn_Rear_Right`, or `Spawn_Elevated_Flank`). A valid named marker supplies the spawn transform; otherwise the spawn entry's manually authored transform is retained.
+
+Each wave also broadcasts its `EOWEncounterSquadOpportunity` through `OnEncounterSquadOpportunity`. A Blueprint can use that event to coordinate squad support actions, but no autonomous tactical squad behavior is implied by the callback alone.
+
+The existing `AOWMissionObjectiveTrigger` and `AOWCoverPoint` classes can be placed manually in the map and wired to mission/cover Blueprints. They are not automatically created by the arena actor. In particular, greybox cover collision is not yet a complete player cover mechanic; cover entry, edge transitions, vaulting, animation and AI cover selection remain separate work.
