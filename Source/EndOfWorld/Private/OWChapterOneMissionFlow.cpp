@@ -55,6 +55,24 @@ bool AOWChapterOneMissionFlow::ConfigureOpeningCityInvasion(
     bStartAutomatically = true;
     return true;
 }
+bool AOWChapterOneMissionFlow::ConfigureCivilianRescueStage(AOWMissionObjectiveTrigger* InTrigger, AOWCivilianRescueObjective* InRescueObjective)
+{
+    if (!IsValid(InTrigger) || !IsValid(InRescueObjective) || bFlowStarted || Stages.Num() != 1 ||
+        Stages[0].BeatId != FName(TEXT("CityInvasion"))) return false;
+    FOWChapterOneMissionStage RescueStage;
+    RescueStage.BeatId = TEXT("CivilianRescue");
+    RescueStage.ObjectiveTrigger = InTrigger;
+    RescueStage.CivilianRescue = InRescueObjective;
+    RescueStage.ObjectiveText = FText::FromString(TEXT("Rescue the civilians trapped near the transit route"));
+    RescueStage.StoryPurpose = FText::FromString(TEXT("The first assault is cleared, but civilians remain stranded in the exposed transit corridor."));
+    RescueStage.SuccessConsequence = FText::FromString(TEXT("The rescued civilians reach cover and the route is clear for LETHAL to regroup."));
+    RescueStage.FailureConsequence = FText::FromString(TEXT("The rescue route remains exposed until the remaining civilians are brought to safety."));
+    RescueStage.ExperienceReward = 200;
+    RescueStage.bCompleteOnTrigger = false;
+    Stages.Add(RescueStage);
+    return true;
+}
+
 bool AOWChapterOneMissionFlow::StartChapterOne()
 {
     if (bFlowStarted || !IsValid(CampaignDirector) || Stages.IsEmpty()) return false;
