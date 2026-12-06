@@ -405,3 +405,10 @@ Enhanced the Blender character generator's material helper with separate skin, a
 **Status and limitations:** this is procedural shader scaffolding, not finished scanned or hand-authored PBR texture work. Production texture maps, material calibration, scale validation, hair grooms, detailed sculpts and lighting review remain outstanding. Blender is not installed here, so no shader graph has been rendered or validated in Blender; no Unreal Engine 5.4 import or visual test has been performed.
 
 The character face blockout was also improved with separate sclera, iris and pupil meshes. Supreme characters use a restrained red iris; human/non-Supreme entries use a subdued blue starter iris. This remains a blockout: detailed eyelids, tear lines, corneal depth, iris texture, facial rigging and gaze animation are not complete.
+
+
+## 2026-12-05 universal Supreme appearance correction
+
+Updated the procedural character generator so every Supreme category receives the same pale-white skin base color and clearly red, emissive irises. This includes Supreme infantry and all role variants, Nora, Brood, Artemis, Hel, Cruel, Oblivion, First One and SHE. Human characters and civilians retain their individual skin/eye palettes. Updated the photorealistic Supreme enemy production bible to make this a canon-wide non-negotiable rule.
+
+**Verification:** source inspection confirms the shared Supreme classification controls the skin override and red iris material; human/non-Supreme entries retain their separate palette. This is not a rendered preview: Blender is unavailable here, so no generated model/material was visually validated and no Unreal Engine 5.4 import or test was performed.
