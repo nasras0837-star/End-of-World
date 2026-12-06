@@ -9,3 +9,8 @@ blender --background --python generate_end_of_world_characters.py
 Included: Mike Fate, Captain Marshall, Andre Johnson, Marcello Sanchez, Hank Wilson, Sofia Bella, Nora, Todd Lightfield, Brood, Artemis, Hel, Cruel, Oblivion, First One, SHE, Supreme Infantry, male/female civilian archetypes, and a GENESIS avatar.
 
 **Production status:** these are procedural rigged base meshes/blockouts with material assignments and a shared humanoid bone naming convention. They are not finished AAA sculpts. They still require anatomy/face sculpting, topology and retopology review, UVs, texture maps, groom/hair refinement, detailed clothing/armor, facial rigs, corrective deformation, animation validation, LODs, collision setup, and Unreal Engine 5.4 import testing. Blender is not installed in the current development environment, so the generator has not yet been run here and no generated .blend/.fbx outputs are claimed as validated.
+
+
+## Supreme infantry visual benchmark variants
+
+The roster generator now creates four distinct Supreme infantry base-mesh entries: rifleman, heavy infantry, flanker and specialist. They share the humanoid foundation and faction material language, but receive role-specific armor geometry: chest rig/pouches for rifleman; reinforced collar, shoulder shells, forearm and thigh guards plus rear reactor housing for heavy; slimmer shoulder armor and forearm ridges for flanker; and a sensor backpack/antenna for specialist. These are still procedural blockout details, not finished production armor, weapons or photorealistic models. Run the generator in Blender and inspect proportions, mesh intersections, weights, pivots and FBX exports before using the assets.
