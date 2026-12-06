@@ -181,7 +181,7 @@ void AOWSupremeInfantry::ResetAttack()
 float AOWSupremeInfantry::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
     AController* EventInstigator, AActor* DamageCauser)
 {
-    if (bExecutionPending) return 0.0f;
+    if (bExecutionPending || CurrentHealth <= 0.0f) return 0.0f;
     const float AppliedDamage = Super::TakeDamage(
         DamageAmount, DamageEvent, EventInstigator, DamageCauser);
     CurrentHealth = FMath::Clamp(CurrentHealth - AppliedDamage, 0.0f, MaxHealth);
@@ -191,8 +191,11 @@ float AOWSupremeInfantry::TakeDamage(float DamageAmount, FDamageEvent const& Dam
         GetWorldTimerManager().ClearTimer(BehaviorTimer);
         GetWorldTimerManager().ClearTimer(AttackTimer);
         GetWorldTimerManager().ClearTimer(AttackWindupTimer);
+        if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+        GetCharacterMovement()->DisableMovement();
+        GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         OnEnemyDefeated();
-        Destroy();
+        SetLifeSpan(3.0f);
     }
     return AppliedDamage;
 }
