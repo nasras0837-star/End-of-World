@@ -91,7 +91,9 @@ void AOWColossusBoss::SignalAttackTelegraph(FName AttackId, float TelegraphSecon
 {
     if (bEncounterActive && !bIsDefeated && !AttackId.IsNone())
     {
-        OnColossusAttackTelegraph(AttackId, FMath::Max(0.0f, TelegraphSeconds));
+        const float SafeTelegraphSeconds = FMath::Max(0.0f, TelegraphSeconds);
+        OnColossusAttackTelegraphNative.Broadcast(AttackId, SafeTelegraphSeconds);
+        OnColossusAttackTelegraph(AttackId, SafeTelegraphSeconds);
     }
 }
 
