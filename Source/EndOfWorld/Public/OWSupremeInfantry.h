@@ -43,6 +43,10 @@ protected:
     void TryAttackPlayer();
     void ResolveAttack();
     void ResetAttack();
+    void RequestCombatMoveToActor(AAIController* AI, AActor* Target, float AcceptanceRadius);
+    void RequestCombatMoveToLocation(AAIController* AI, const FVector& Goal, float AcceptanceRadius);
+    void StopCombatMovement(AAIController* AI);
+    bool HasClearAttackLineToPlayer(const AActor* Player) const;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Supreme|Combat")
     EOWSupremeCombatRole CombatRole = EOWSupremeCombatRole::MeleeAssault;
@@ -71,6 +75,15 @@ protected:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|AI")
     float ChaseRange = 2200.0f;
 
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|AI", meta=(ClampMin="100.0"))
+    float FlankOrbitDistance = 190.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|AI", meta=(ClampMin="100.0"))
+    float RangedLateralRepositionDistance = 420.0f;
+
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Supreme|AI", meta=(ClampMin="50.0"))
+    float MovementGoalRefreshDistance = 180.0f;
+
     UFUNCTION(BlueprintImplementableEvent, Category="Supreme|Combat")
     void OnAttackTelegraph();
 
@@ -93,4 +106,7 @@ protected:
     FTimerHandle BehaviorTimer;
     FTimerHandle AttackTimer;
     FTimerHandle AttackWindupTimer;
+    TWeakObjectPtr<AActor> LastMoveActor;
+    FVector LastMoveLocation = FVector::ZeroVector;
+    bool bHasMoveRequest = false;
 };
