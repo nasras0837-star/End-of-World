@@ -6,6 +6,9 @@
 #include "OWUpgradeMenuWidget.generated.h"
 
 class UBorder;
+class UOverlay;
+class USoundBase;
+class UNiagaraSystem;
 class UButton;
 class UProgressBar;
 class UScaleBox;
@@ -48,6 +51,21 @@ private:
 
     UPROPERTY(Transient)
     TObjectPtr<UVerticalBox> MainColumn;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UBorder> LevelUpBanner;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UTextBlock> LevelUpBannerText;
+
+    UPROPERTY(EditDefaultsOnly, Category="Progression|Presentation")
+    TObjectPtr<USoundBase> LevelUpSound;
+
+    UPROPERTY(EditDefaultsOnly, Category="Progression|Presentation")
+    TObjectPtr<UNiagaraSystem> LevelUpVFX;
+
+    int32 LastKnownLevel = 0;
+    float LevelUpPresentationTime = 0.0f;
 
     UPROPERTY(Transient)
     TArray<TObjectPtr<UBorder>> SkillCards;
@@ -100,6 +118,7 @@ private:
     int32 SelectedSlot = 0;
 
     void BuildLayout();
+    void PlayLevelUpPresentation(int32 NewLevel);
     void HandleSelectClass(EOWPlayerClass NewClass);
     void HandleSelectSlot(int32 Slot);
     void HandleSelectSkill(EOWPlayerSkill Skill);
