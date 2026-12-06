@@ -699,3 +699,15 @@ Extended `AOWLethalSquadMember` and `AOWCoverPoint` with a first-pass autonomous
 Targeted static source checks: 16/16 passed for cover discovery, occupancy, threat-facing checks, occlusion, scoring, movement, threat-side peeking, release behavior, documentation, and the absence of player-facing cover commands.
 
 Limitations: cover points must be placed and configured by level designers; collision geometry and NavMesh must be valid. This is not yet a complete cover-animation system or dynamic destructible-cover solution. Full path-cost optimization, capsule-clearance validation, root-motion alignment, and actual in-editor cover testing remain outstanding. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation, or gameplay playtest has been run. The changes are committed to `development/chapter-1-foundation`; PR #1 remains draft/open/unmerged.
+
+
+## 2026-12-05 Chapter 1 arena cover-point integration
+
+Integrated autonomous cover selection with the greybox combat arena:
+- `AOWChapterOneCombatArena` now creates nine `AOWCoverPoint` child actors corresponding to the nine generated full-height collision cover blocks, distributed across left, center and right lanes.
+- Each generated cover actor is placed at floor height, faces the initial front approach, and receives a protected-side offset, half-width matching its lane obstacle, and high-cover metadata.
+- Generated child actor components are tracked and destroyed/rebuilt with the arena's other construction-generated components.
+- Corrected `AOWCoverPoint` Blueprint annotations so `CanBeClaimedBy` is BlueprintPure and `TryClaimCover` is BlueprintCallable without duplicate UFUNCTION metadata.
+- Updated integration documentation with approach-direction and production-geometry authoring requirements.
+
+Targeted static checks are performed for all nine generated cover actors, floor-level anchor placement, matching obstacle names/positions, child-actor cleanup, cover actor class assignment, and corrected Blueprint annotations. This remains an editor-generated greybox integration; it does not detect cover from arbitrary production meshes or automatically cover the elevated route/low barriers. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor construction-script validation, NavMesh validation, or gameplay test has been run.
