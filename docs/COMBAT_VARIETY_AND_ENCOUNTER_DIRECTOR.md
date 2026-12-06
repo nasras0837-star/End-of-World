@@ -351,3 +351,14 @@ Expanded `AOWSupremeInfantry` role behavior:
 Movement requests are cached and only refreshed when the target/goal changes materially, reducing path resets from the 0.3-second behavior update. Attack telegraphs are not started through blocked lines of sight; the attack still rechecks line of sight at resolution, preserving dodge/cover counterplay. Cover occupancy is shared with LETHAL, so both sides cannot claim the same point simultaneously.
 
 This pass does not add enemy attacks against LETHAL members: their damage/health response system is not yet implemented. It also does not add squad-level enemy coordination, suppression debuffs, dynamic destructible-cover sensing beyond the existing compromised flag, or authored flank/peek animations. Enemy cover behavior depends on correctly oriented cover points and a valid NavMesh.
+
+
+## Expanded Supreme and alien creature enemy roster
+
+Added Supreme infantry roles Shock Trooper, Sentinel and Warden. Shock Troopers use faster close-range pressure and a longer, readable heavy strike; Sentinels are slow long-range ranged-cover specialists; Wardens are very durable, slow frontline enforcers.
+
+Added the `AOWAlienCreature` character base with Stalker (offset ambush), Pouncer (fast heavy approach), Spitter (ranged lane repositioning), Ravager (heavy brute) and Swarmer (fast, fragile individual) profiles. The class exposes Blueprint hooks for attack telegraphs/resolution, damage, defeat and Supreme-control state.
+
+Generalized encounter spawn classes and living-enemy tracking from Supreme infantry to `ACharacter`, so authored waves can mix Supreme and creature Blueprint subclasses while retaining existing staggered spawn pacing, validation, spawn markers and completion polling.
+
+The alien-control state is a lore-consistent authoring hook: susceptible alien creatures default to Supreme-controlled; humans remain outside this system. No human mind-control functionality is present. This pass does not yet include creature projectiles, pack coordination, attacks against LETHAL, production character assets, animations, VFX/audio or completed Blueprint enemy subclasses. No UE5.4 compile/editor/NavMesh/gameplay test has been run.
