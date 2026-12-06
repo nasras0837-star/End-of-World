@@ -6,6 +6,7 @@
 #include "OWCivilianRescueObjective.h"
 #include "OWLethalAssemblyObjective.h"
 #include "OWHoldTheLineObjective.h"
+#include "OWChapterOneBriefingSequence.h"
 #include "OWPlayerCharacter.h"
 #include "Kismet/GameplayStatics.h"
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow() { PrimaryActorTick.bCanEverTick = false; }
@@ -24,6 +25,7 @@ void AOWChapterOneMissionFlow::BeginPlay()
         if (IsValid(Stage.CivilianRescue)) Stage.CivilianRescue->OnRescueCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleCivilianRescueCompleted);
         if (IsValid(Stage.SquadAssembly)) Stage.SquadAssembly->OnAssemblyCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted);
         if (IsValid(Stage.HoldTheLine)) Stage.HoldTheLine->OnDefenseCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleHoldTheLineCompleted);
+        if (IsValid(Stage.MarshallBriefing)) Stage.MarshallBriefing->OnBriefingCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleMarshallBriefingCompleted);
     }
     if (bStartAutomatically && !StartChapterOne())
     {
@@ -112,6 +114,24 @@ bool AOWChapterOneMissionFlow::ConfigureHoldTheLineStage(AOWMissionObjectiveTrig
     return true;
 }
 
+bool AOWChapterOneMissionFlow::ConfigureMarshallBriefingStage(AOWMissionObjectiveTrigger* InTrigger, AOWChapterOneBriefingSequence* InBriefingSequence)
+{
+    if (!IsValid(InTrigger) || !IsValid(InBriefingSequence) || bFlowStarted || Stages.Num() != 4 ||
+        Stages[3].BeatId != FName(TEXT("HoldTheLine"))) return false;
+    FOWChapterOneMissionStage BriefingStage;
+    BriefingStage.BeatId = TEXT("ReachMarshall");
+    BriefingStage.ObjectiveTrigger = InTrigger;
+    BriefingStage.MarshallBriefing = InBriefingSequence;
+    BriefingStage.ObjectiveText = FText::FromString(TEXT("Reach Captain Marshall's command position"));
+    BriefingStage.StoryPurpose = FText::FromString(TEXT("The evacuation corridor is secure for now. Mike needs Marshall's wider battlefield picture and the next operational assignment."));
+    BriefingStage.SuccessConsequence = FText::FromString(TEXT("Marshall receives the field report, briefs LETHAL, and directs the team toward the next operation."));
+    BriefingStage.FailureConsequence = FText::FromString(TEXT("Until Mike reaches command, LETHAL has no coordinated route or reliable picture of the wider assault."));
+    BriefingStage.ExperienceReward = 200;
+    BriefingStage.bCompleteOnTrigger = false;
+    Stages.Add(BriefingStage);
+    return true;
+}
+
 bool AOWChapterOneMissionFlow::StartChapterOne()
 {
     if (bFlowStarted || !IsValid(CampaignDirector) || Stages.IsEmpty()) return false;
@@ -170,6 +190,13 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 squad assembly stage '%s' could not start."), *Stage.BeatId.ToString()); }
         return;
     }
+    if (IsValid(Stage.MarshallBriefing))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.MarshallBriefing->BeginBriefing())
+        { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 Marshall briefing stage '%s' could not start."), *Stage.BeatId.ToString()); }
+        return;
+    }
     if (IsValid(Stage.HoldTheLine))
     {
         bWaitingForEncounter = true;
@@ -223,6 +250,13 @@ void AOWChapterOneMissionFlow::HandleHoldTheLineCompleted(AOWHoldTheLineObjectiv
 {
     if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
         Stages[CurrentStageIndex].HoldTheLine == CompletedObjective)
+    { bWaitingForEncounter = false; CompleteCurrentStage(); }
+}
+
+void AOWChapterOneMissionFlow::HandleMarshallBriefingCompleted(AOWChapterOneBriefingSequence* CompletedSequence)
+{
+    if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
+        Stages[CurrentStageIndex].MarshallBriefing == CompletedSequence)
     { bWaitingForEncounter = false; CompleteCurrentStage(); }
 }
 
