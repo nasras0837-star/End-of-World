@@ -558,3 +558,16 @@ Added `AOWCampaignDirector`:
 The shared director is a progression framework, not ten playable chapters. Level Blueprints still need to bind beat IDs to real objectives, encounters, maps, cinematics, boss content and chapter transitions. The existing `AOWChapterOneDirector` remains for the earlier Chapter 1-only prototype; do not run both progression authorities in the same level. The shared director's Chapter 1 sequence is expanded to include ReachMarshall and ChapterAftermath, so existing level Blueprint bindings must be migrated when adopting it.
 
 Static source review only; no Unreal Header Tool, UnrealBuildTool, Unreal Editor, Blueprint validation, gameplay test or Windows package has been run. The environment still lacks a verified Unreal Engine 5.4 installation. Do not claim this source is compiled or playable.
+
+
+## 2026-12-05 campaign progression gameplay bindings
+
+Extended the campaign framework into existing gameplay actors:
+- `AOWMissionObjectiveTrigger` can optionally reference the campaign director and a campaign beat ID. A player overlap requests completion of that active beat; if the campaign director rejects it, the one-shot trigger remains available and does not broadcast completion.
+- `AOWEncounterDirector` can optionally reference the campaign director and a beat ID. It requests beat completion only after all configured waves have spawned and all spawned enemies have been eliminated.
+- Existing Blueprint events remain available. Unbound triggers/encounters continue to operate without campaign progression coupling.
+- Updated the integration guide with assignment and sequencing rules.
+
+Static source checks: 9/9 passed for the two optional bindings, include references, completion ordering, all-ten-chapter director retention and documentation. This is source inspection only—not a compiler result.
+
+Remaining blockers: no authored level Blueprint has been connected to these actors; no actual objective placements, wave configurations, boss success callbacks, chapter map transitions, dialogue/cinematics or assets have been authored in Unreal Editor. No UE5.4 build, editor session, automated gameplay test, hands-on playthrough or Windows package has been performed. The project is not yet a completed playable campaign.
