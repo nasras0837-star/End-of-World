@@ -929,3 +929,10 @@ Added `Tools/Editor/Create-ChapterOneGrayboxMap.py` and a `-CreateChapterOneGray
 
 
 The integrated Chapter 1 map generator now also creates a collision-enabled floor beneath the combat arena, aligned with the city street ground plane. The actor is included in pre-save validation.
+
+
+## 2026-12-05 Chapter 1 first-contact encounter source
+
+Added `AOWChapterOneOpeningEncounter`, a specialized encounter director that waits for Mike to enter a one-shot first-contact trigger near the end of the city-to-transit route. It resolves the Chapter 1 combat arena and spawns a staggered three-Supreme-infantry wave from the left, center and right front markers. Its inherited `OnEncounterCompletedNative` delegate is compatible with the `CityInvasion` stage in `AOWChapterOneMissionFlow`; the flow remains the progression authority. The Chapter 1 map-generation script now places this actor and validates its presence. Also corrected encounter reset cleanup to iterate the stored `ACharacter` instances using their actual base type.
+
+This is a source and editor-script integration, not a verified playable encounter. The `.umap` is not generated or committed until the script runs in Unreal Engine 5.4. Enemy presentation, navigation baking, mission-flow stage configuration, HUD/VO, squad behavior tuning and playtesting remain outstanding. No UE5.4 compile, editor execution or gameplay test has been performed.
