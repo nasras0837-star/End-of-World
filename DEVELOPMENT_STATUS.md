@@ -1128,3 +1128,15 @@ Added `AOWAbominationAdaptationDirector`:
 - Adaptation is a behavior change, never arbitrary invulnerability or damage immunity.
 
 Actual creature AI, behavior tree, animations, attacks, pursuit spaces, boss damage model and containment encounter remain to be authored and tested. No UE5.4 compile/UHT/editor/AI playtest.
+
+
+## 2026-12-05 Chapter 6 Nora alliance progression
+
+Added `AOWNoraAllianceProgression`:
+- Enforces Nora duel defeat, capture, required dialogue milestones, voluntary alliance and squad integration in exact Chapter 6 beat order.
+- Requires four distinct conversations: Supreme history, witnessed future timeline, Pinnacle, and the anti-GENESIS threat.
+- Emits separate events for voluntary alliance acceptance and actual squad integration.
+- Nora is not added to the squad before the voluntary alliance; the sequence does not use mind control or coercion.
+- Preserves the secrecy boundary: no Todd Project HUMAN EVOLUTION or secret GENESIS plans are disclosed.
+
+The Nora duel, cinematics, dialogue content, roster implementation and squad AI remain separate authored systems. No UE5.4 compile/UHT/editor/cinematic/squad test.
