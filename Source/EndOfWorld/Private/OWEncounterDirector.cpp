@@ -26,6 +26,19 @@ bool AOWEncounterDirector::StartEncounter()
     return true;
 }
 
+int32 AOWEncounterDirector::CountSignatureDifferences(
+    const FOWEncounterWave& A, const FOWEncounterWave& B) const
+{
+    int32 Differences = 0;
+    Differences += A.Arena != B.Arena ? 1 : 0;
+    Differences += A.Objective != B.Objective ? 1 : 0;
+    Differences += A.ThreatDirection != B.ThreatDirection ? 1 : 0;
+    Differences += A.Hazard != B.Hazard ? 1 : 0;
+    Differences += A.MovementDemand != B.MovementDemand ? 1 : 0;
+    Differences += A.SquadOpportunity != B.SquadOpportunity ? 1 : 0;
+    return Differences;
+}
+
 void AOWEncounterDirector::BeginNextWave()
 {
     if (!bEncounterActive) return;
@@ -38,12 +51,46 @@ void AOWEncounterDirector::BeginNextWave()
         return;
     }
 
+    if (CurrentWaveIndex > 0)
+    {
+        const FOWEncounterWave& Previous = Waves[CurrentWaveIndex - 1];
+        const FOWEncounterWave& Current = Waves[CurrentWaveIndex];
+        const int32 Differences = CountSignatureDifferences(Previous, Current);
+        if (Differences < FMath::Clamp(MinimumSignatureDifferences, 0, 6))
+        {
+            OnEncounterVarietyWarning(Previous.WaveId, Current.WaveId, Differences);
+        }
+    }
+
     const float Delay = FMath::Max(0.0f, Waves[CurrentWaveIndex].DelayAfterPreviousWave);
     if (Delay > KINDA_SMALL_NUMBER)
+    {
         GetWorldTimerManager().SetTimer(WaveTimer, this,
-            &AOWEncounterDirector::SpawnCurrentWave, Delay, false);
+            &AOWEncounterDirector::TelegraphCurrentWave, Delay, false);
+    }
     else
+    {
+        TelegraphCurrentWave();
+    }
+}
+
+void AOWEncounterDirector::TelegraphCurrentWave()
+{
+    if (!bEncounterActive || !Waves.IsValidIndex(CurrentWaveIndex)) return;
+
+    const FOWEncounterWave& Wave = Waves[CurrentWaveIndex];
+    const float LeadTime = FMath::Max(0.0f, ReinforcementTelegraphLeadTime);
+    OnEncounterReinforcementsTelegraphed(Wave.WaveId, CurrentWaveIndex, LeadTime);
+
+    if (LeadTime > KINDA_SMALL_NUMBER)
+    {
+        GetWorldTimerManager().SetTimer(WaveTimer, this,
+            &AOWEncounterDirector::SpawnCurrentWave, LeadTime, false);
+    }
+    else
+    {
         SpawnCurrentWave();
+    }
 }
 
 void AOWEncounterDirector::SpawnCurrentWave()
@@ -70,10 +117,14 @@ void AOWEncounterDirector::PollEncounterCompletion()
     if (!bEncounterActive || !Waves.IsValidIndex(CurrentWaveIndex) || !GetWorld()) return;
     const FOWEncounterWave& Wave = Waves[CurrentWaveIndex];
 
-    while (CurrentSpawnIndex < Wave.Spawns.Num() && CountLivingEnemies() < FMath::Max(1, MaxAliveEnemies))
+    while (CurrentSpawnIndex < Wave.Spawns.Num() &&
+        CountLivingEnemies() < FMath::Max(1, MaxAliveEnemies))
     {
         const FOWEncounterSpawn& Spawn = Wave.Spawns[CurrentSpawnIndex++];
         if (!Spawn.EnemyClass) continue;
+
+        // Spawn transforms are authored by the encounter designer. Blueprint telegraph
+        // events must make the approach readable before these actors enter the fight.
         AOWSupremeInfantry* Enemy = GetWorld()->SpawnActor<AOWSupremeInfantry>(
             Spawn.EnemyClass, Spawn.SpawnTransform);
         if (IsValid(Enemy)) SpawnedEnemies.Add(Enemy);
