@@ -41,14 +41,14 @@ void UOWUpgradeMenuWidget::NativeConstruct()
     RefreshMenu();
 }
 
-FReply UOWUpgradeMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
+FReply UOWUpgradeMenuWidget::NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
 {
-    if (InKeyEvent.GetKey() == EKeys::Escape)
+    if (InKeyEvent.GetKey() == EKeys::Escape || InKeyEvent.GetKey() == EKeys::Gamepad_FaceButton_Right)
     {
         CloseMenu();
         return FReply::Handled();
     }
-    return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
+    return Super::NativeOnPreviewKeyDown(InGeometry, InKeyEvent);
 }
 
 UTextBlock* UOWUpgradeMenuWidget::MakeText(const FString& Text, int32 Size, const FLinearColor& Color)
@@ -66,6 +66,9 @@ UButton* UOWUpgradeMenuWidget::MakeButton(const FString& Label)
     UButton* Button = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass());
     Button->SetBackgroundColor(FLinearColor(0.015f, 0.16f, 0.29f, 1.0f));
     Button->SetPadding(FMargin(10.0f, 8.0f));
+    Button->SetIsFocusable(true);
+    Button->OnHovered.AddLambda([Button]() { Button->SetBackgroundColor(FLinearColor(0.02f, 0.32f, 0.48f, 1.0f)); });
+    Button->OnUnhovered.AddLambda([Button]() { Button->SetBackgroundColor(FLinearColor(0.015f, 0.16f, 0.29f, 1.0f)); });
     UTextBlock* Text = MakeText(Label, 16, MainText);
     Text->SetJustification(ETextJustify::Center);
     Button->SetContent(Text);
@@ -257,6 +260,7 @@ void UOWUpgradeMenuWidget::RefreshMenu()
     }
 
     SkillList->ClearChildren();
+    SkillActionButtons.Reset();
     const EOWPlayerClass CurrentClass = Progression->GetSelectedClass();
     TArray<EOWPlayerSkill> ClassSkills;
     switch (CurrentClass)
@@ -301,9 +305,48 @@ void UOWUpgradeMenuWidget::RefreshMenu()
             ActionButton->SetIsEnabled(bUnlocked || bCanUnlock);
             ActionButton->OnClicked.AddLambda([this, Skill]() { HandleSelectSkill(Skill); });
             CardColumn->AddChildToVerticalBox(ActionButton);
+            SkillActionButtons.Add(ActionButton);
         }
         SkillList->AddChildToVerticalBox(Card);
     }
+}
+
+void UOWUpgradeMenuWidget::FocusFirstAvailableControl(APlayerController* PlayerController)
+{
+    if (!PlayerController) return;
+
+    UButton* FocusTarget = nullptr;
+    if (Progression && Progression->IsClassSelectionAvailable())
+    {
+        for (UButton* Button : ClassButtons)
+        {
+            if (Button && Button->GetIsEnabled())
+            {
+                FocusTarget = Button;
+                break;
+            }
+        }
+    }
+
+    if (!FocusTarget)
+    {
+        for (UButton* Button : SlotButtons)
+        {
+            if (Button && Button->GetIsEnabled())
+            {
+                FocusTarget = Button;
+                break;
+            }
+        }
+    }
+
+    if (!FocusTarget && SkillActionButtons.Num() > 0)
+        FocusTarget = SkillActionButtons[0];
+
+    if (FocusTarget)
+        FocusTarget->SetUserFocus(PlayerController);
+    else
+        SetUserFocus(PlayerController);
 }
 
 void UOWUpgradeMenuWidget::HandleSelectClass(EOWPlayerClass NewClass)
