@@ -1,7 +1,6 @@
 #include "OWSupremeInfantry.h"
 
 #include "AIController.h"
-#include "Engine/World.h"
 #include "Components/CapsuleComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -48,10 +47,17 @@ void AOWSupremeInfantry::BeginPlay()
         BehaviorTimer, this, &AOWSupremeInfantry::UpdateCombatBehavior, 0.3f, true);
 }
 
-void AOWSupremeInfantry::ReleaseEnemyCover()\n{\n    if (IsValid(CurrentCoverPoint)) CurrentCoverPoint->ReleaseCover(this);\n    CurrentCoverPoint = nullptr;\n}\n\nvoid AOWSupremeInfantry::ExecuteNukeThermalBlade()
+void AOWSupremeInfantry::ReleaseEnemyCover()
+{
+    if (IsValid(CurrentCoverPoint)) CurrentCoverPoint->ReleaseCover(this);
+    CurrentCoverPoint = nullptr;
+}
+
+void AOWSupremeInfantry::ExecuteNukeThermalBlade()
 {
     if (bExecutionPending || CurrentHealth <= 0.0f) return;
-    ReleaseEnemyCover();\n    bExecutionPending = true;
+    ReleaseEnemyCover();
+    bExecutionPending = true;
     CurrentHealth = 0.0f;
     GetWorldTimerManager().ClearTimer(BehaviorTimer);
     GetWorldTimerManager().ClearTimer(AttackTimer);
@@ -165,17 +171,16 @@ void AOWSupremeInfantry::UpdateCombatBehavior()
 
     if (Player->IsDowned() || Player->IsKilled())
     {
-        if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+        if (AAIController* AI = Cast<AAIController>(GetController())) StopCombatMovement(AI);
+        ReleaseEnemyCover();
         return;
     }
 
     const float Distance = FVector::Dist(GetActorLocation(), Player->GetActorLocation());
     if (Distance > ChaseRange)
     {
-        if (AAIController* AI = Cast<AAIController>(GetController()))
-        {
-            AI->StopMovement();
-        }
+        if (AAIController* AI = Cast<AAIController>(GetController())) StopCombatMovement(AI);
+        ReleaseEnemyCover();
         return;
     }
 
