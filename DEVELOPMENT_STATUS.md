@@ -1199,3 +1199,9 @@ Added explicit runtime-to-Blueprint handoff events:
 - Chapter 9 Hel and Cruel boss-start methods now emit a typed encounter-start delegate and distinct Blueprint presentation events after their prerequisite objectives and exact campaign beats are accepted.
 
 These events enable level-authored boss activation, cinematic/audio/VFX presentation and AI startup; they do not create the boss actors or implement their combat logic. No UE5.4 compile/UHT/editor/playtest.
+
+## 2026-12-05 Chapter 6–10 checkpoint-state reconciliation
+
+Added BeginPlay restoration to the Nora, Sofia/Brood, Hel/Cruel and Oblivion progression actors. Their persistent story/phase flags are rebuilt from `AOWCampaignDirector::GetCompletedBeatIds()` after checkpoint loading. Chapter 7's Brood defeat now checks the completed `LethalOpening` beat rather than relying on transient action counters, avoiding a softlock when loading directly into `BroodDefeated`.
+
+The static campaign validator now checks these checkpoint-rehydration paths and Chapter 10's approach gates. This is validation logic only; it has not been executed in an Unreal checkout. No UE5.4 compile or playtest has run.
