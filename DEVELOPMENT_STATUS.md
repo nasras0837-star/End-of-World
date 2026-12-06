@@ -879,3 +879,10 @@ Limitations: no finished UI artwork, class/skill icons, animation, sound, contro
 ### Progression menu static verification
 
 Fetched the final menu, player, station, input, module and documentation files back from the development branch. All 21 targeted source-content checks passed, covering UMG dependencies, four classes, XP/level UI, unlock/equip flow, passive skills, four slots, safehouse-gated class switching, Tab/Escape controls, input-mode restoration, station overlap events, XP refresh, max-level presentation, scroll panel setup, and documentation consistency. This is a source-content consistency check only; it is not a C++ compile, Unreal Header Tool run, editor launch, or gameplay test.
+
+
+### Progression menu controller navigation extension
+
+Made every generated menu button focusable and added a predictable initial focus target: class selectors when Mike is inside a class-selection station, otherwise the equipped-skill slot row. The player controller moves focus into the widget after switching to Game-and-UI input mode. The widget handles preview-key Escape and gamepad B/FaceButton_Right to close even when a child button owns focus. Added a Gamepad Menu/Start mapping for opening the menu, and on-screen navigation hints for D-pad/left-stick, A/confirm and B/back. Existing keyboard Tab, Escape and mouse interaction remain available. Selected class and slot highlights are no longer overwritten by generic hover callbacks.
+
+This is an implementation pass based on standard UMG focus navigation; actual controller behavior still requires testing in UE5.4 on target gamepads. No Unreal compile, editor launch or packaged controller test has been performed.
