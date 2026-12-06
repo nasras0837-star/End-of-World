@@ -22,15 +22,7 @@ void AOWChapterOneMissionFlow::BeginPlay()
         if (IsValid(Stage.Encounter)) Stage.Encounter->OnEncounterCompletedNative.AddDynamic(this, &AOWChapterOneMissionFlow::HandleEncounterCompleted);
         if (IsValid(Stage.CarrierBoss)) Stage.CarrierBoss->OnCarrierBossDefeatedNative.AddDynamic(this, &AOWChapterOneMissionFlow::HandleCarrierBossDefeated);
         if (IsValid(Stage.CivilianRescue)) Stage.CivilianRescue->OnRescueCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleCivilianRescueCompleted);
-    
-    if (IsValid(Stage.HoldTheLine))
-    {
-        bWaitingForEncounter = true;
-        if (!Stage.HoldTheLine->BeginDefense())
-        { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 defense stage '%s' could not start."), *Stage.BeatId.ToString()); }
-        return;
-    }
-    if (IsValid(Stage.SquadAssembly)) Stage.SquadAssembly->OnAssemblyCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted);
+        if (IsValid(Stage.SquadAssembly)) Stage.SquadAssembly->OnAssemblyCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted);
         if (IsValid(Stage.HoldTheLine)) Stage.HoldTheLine->OnDefenseCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleHoldTheLineCompleted);
     }
     if (bStartAutomatically && !StartChapterOne())
@@ -38,6 +30,7 @@ void AOWChapterOneMissionFlow::BeginPlay()
         UE_LOG(LogTemp, Error, TEXT("Chapter 1 mission flow was configured for automatic start but could not start."));
     }
 }
+
 bool AOWChapterOneMissionFlow::ConfigureOpeningCityInvasion(
     AOWCampaignDirector* InCampaignDirector,
     AOWMissionObjectiveTrigger* InObjectiveTrigger,
@@ -175,6 +168,13 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         bWaitingForEncounter = true;
         if (!Stage.SquadAssembly->BeginAssemblyObjective())
         { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 squad assembly stage '%s' could not start."), *Stage.BeatId.ToString()); }
+        return;
+    }
+    if (IsValid(Stage.HoldTheLine))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.HoldTheLine->BeginDefense())
+        { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 defense stage '%s' could not start."), *Stage.BeatId.ToString()); }
         return;
     }
     if (IsValid(Stage.CivilianRescue))
