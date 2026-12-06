@@ -9,6 +9,8 @@ MISSION_FLOW_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneMissionFlow"
 OBJECTIVE_TRIGGER_CLASS_PATH = "/Script/EndOfWorld.OWMissionObjectiveTrigger"
 CIVILIAN_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneCivilian"
 RESCUE_OBJECTIVE_CLASS_PATH = "/Script/EndOfWorld.OWCivilianRescueObjective"
+LETHAL_MEMBER_CLASS_PATH = "/Script/EndOfWorld.OWLethalSquadMember"
+LETHAL_ASSEMBLY_CLASS_PATH = "/Script/EndOfWorld.OWLethalAssemblyObjective"
 GAME_MODE_CLASS_PATH = "/Script/EndOfWorld.OWGameMode"
 
 def spawn_required(actor_class, label, location, rotation=unreal.Rotator(0.0, 0.0, 0.0)):
@@ -32,8 +34,10 @@ def main():
     objective_trigger_class = unreal.load_class(None, OBJECTIVE_TRIGGER_CLASS_PATH)
     civilian_class = unreal.load_class(None, CIVILIAN_CLASS_PATH)
     rescue_objective_class = unreal.load_class(None, RESCUE_OBJECTIVE_CLASS_PATH)
+    lethal_member_class = unreal.load_class(None, LETHAL_MEMBER_CLASS_PATH)
+    lethal_assembly_class = unreal.load_class(None, LETHAL_ASSEMBLY_CLASS_PATH)
     game_mode_class = unreal.load_class(None, GAME_MODE_CLASS_PATH)
-    if not city_class or not arena_class or not opening_encounter_class or not campaign_director_class or not mission_flow_class or not objective_trigger_class or not civilian_class or not rescue_objective_class:
+    if not city_class or not arena_class or not opening_encounter_class or not campaign_director_class or not mission_flow_class or not objective_trigger_class or not civilian_class or not rescue_objective_class or not lethal_member_class or not lethal_assembly_class:
         raise RuntimeError("Could not load Chapter 1 graybox C++ classes. Compile the EndOfWorldEditor target first.")
 
     city = spawn_required(city_class, "CHAPTER 1 - CITY TO TRANSIT GRAYBOX",
@@ -69,6 +73,23 @@ def main():
     mission_flow.modify()
     if not mission_flow.configure_civilian_rescue_stage(rescue_trigger, rescue_objective):
         raise RuntimeError("Could not append the CivilianRescue mission stage")
+
+    assembly_objective = spawn_required(lethal_assembly_class, "CHAPTER 1 - LETHAL ASSEMBLY OBJECTIVE", unreal.Vector(16600.0, 0.0, 0.0))
+    assembly_trigger = spawn_required(objective_trigger_class, "CHAPTER 1 - LETHAL ASSEMBLY TRIGGER", unreal.Vector(16000.0, 0.0, 110.0))
+    assembly_trigger.modify()
+    assembly_trigger.configure_objective("LethalAssembles_Start")
+    squad_members = []
+    squad_positions = (unreal.Vector(14900.0, -650.0, 100.0), unreal.Vector(15100.0, -220.0, 100.0), unreal.Vector(15100.0, 220.0, 100.0), unreal.Vector(14900.0, 650.0, 100.0))
+    squad_labels = ("ANDRE - BREACHER", "MARCELLO - HUNTER", "HANK - HEAVY SUPPORT", "SOFIA - PRECISION")
+    for label, location in zip(squad_labels, squad_positions):
+        member = spawn_required(lethal_member_class, "LETHAL - " + label, location)
+        squad_members.append(member)
+    assembly_objective.modify()
+    if not assembly_objective.configure_required_members(squad_members):
+        raise RuntimeError("Could not configure the four LETHAL assembly members")
+    mission_flow.modify()
+    if not mission_flow.configure_lethal_assembly_stage(assembly_trigger, assembly_objective):
+        raise RuntimeError("Could not append the LethalAssembles mission stage")
 
     cube = unreal.EditorAssetLibrary.load_asset("/Engine/BasicShapes/Cube")
     if not cube:
@@ -106,6 +127,12 @@ def main():
         "CHAPTER 1 - RESCUE CIVILIAN 1",
         "CHAPTER 1 - RESCUE CIVILIAN 2",
         "CHAPTER 1 - RESCUE CIVILIAN 3",
+        "CHAPTER 1 - LETHAL ASSEMBLY OBJECTIVE",
+        "CHAPTER 1 - LETHAL ASSEMBLY TRIGGER",
+        "LETHAL - ANDRE - BREACHER",
+        "LETHAL - MARCELLO - HUNTER",
+        "LETHAL - HANK - HEAVY SUPPORT",
+        "LETHAL - SOFIA - PRECISION",
         "CHAPTER 1 - COMBAT ARENA FLOOR",
         "MIKE - CHAPTER 1 OPENING",
         "CHAPTER 1 - KEY LIGHT",
@@ -121,7 +148,7 @@ def main():
         raise RuntimeError("Failed to save Chapter 1 map")
     unreal.log("Saved Chapter 1 graybox map: " + LEVEL_PATH)
     unreal.log("City street, combat arena, campaign director, auto-starting CityInvasion mission flow, objective trigger and first Supreme encounter are present.")
-    unreal.log_warning("After the Supreme encounter, Mike reaches the rescue trigger and presses E near each of three civilians. LETHAL arrival/assembly, vehicles, navigation build, cinematic assets and encounter playtesting still require editor authoring and validation.")
+    unreal.log_warning("After the Supreme encounter, Mike reaches the rescue trigger and presses E near each of three civilians. After rescue, the four LETHAL operators follow Mike toward the rally trigger and must enter the rally radius. Character meshes, animations, Marshall command scene, vehicles, navigation build and encounter playtesting still require editor authoring and validation.")
 
 if __name__ == "__main__":
     main()
