@@ -990,3 +990,10 @@ This is objective/progression logic, not a finished vehicle escort. Vehicle mode
 Added `AOWCarrierApproachObjective` and integrated the `CarrierApproach` mission stage after `ArmoredConvoy`. The objective starts a configured forward-guard `AOWEncounterDirector`, tracks ordered approach checkpoints, requires Mike to reach each checkpoint within the configured radius, and locks the final checkpoint until the guard encounter completes. Only reaching the final checkpoint after the encounter is cleared advances the mission beat.
 
 The actual carrier exterior, traversal environment, authored encounter waves/spawn markers, squad traversal behavior, camera/radio presentation, and boss arena transition still require level/content authoring. No Unreal Engine 5.4 compile, editor validation, or playtest has been performed.
+
+
+## 2026-12-05 Chapter 2 — Colossus boss gameplay foundation
+
+Added `AOWColossusBoss` as a Chapter 2 living-siege boss foundation. The encounter must be explicitly activated; the creature rejects damage while armored and only accepts damage during a timed weak-point exposure. Accepted damage closes the opening, health thresholds signal three combat phases, attack telegraphs and weak-point state are exposed to Blueprint presentation, and defeat disables the actor and broadcasts a progression event.
+
+This is not a finished boss fight. Creature mesh/rig, attack animations and collision windows, weak-point visuals, arena destruction, infantry support, squad actions, objective/HUD integration and level placement remain to be authored. Source-level review only; no Unreal Engine 5.4 compile, UHT, editor launch or gameplay test has been performed.
