@@ -1,4 +1,6 @@
 #include "OWChapterOneDirector.h"
+#include "OWCampaignSaveSubsystem.h"
+#include "Engine/GameInstance.h"
 
 AOWChapterOneDirector::AOWChapterOneDirector()
 {
@@ -31,6 +33,7 @@ void AOWChapterOneDirector::StartChapter()
     }
 
     CurrentBeatIndex = 0;
+    CompletedBeatIds.Reset();
     bChapterComplete = false;
     OnBeatStarted.Broadcast(BeatSequence[CurrentBeatIndex], CurrentBeatIndex);
 }
@@ -51,7 +54,18 @@ bool AOWChapterOneDirector::CompleteBeat(FName BeatId)
     }
 
     OnBeatCompleted.Broadcast(BeatId, CurrentBeatIndex);
+    CompletedBeatIds.AddUnique(BeatId);
     ++CurrentBeatIndex;
+
+    if (UGameInstance* GI = GetGameInstance())
+    {
+        if (UOWCampaignSaveSubsystem* SaveSubsystem = GI->GetSubsystem<UOWCampaignSaveSubsystem>())
+        {
+            const FName ProgressId = BeatSequence.IsValidIndex(CurrentBeatIndex)
+                ? BeatSequence[CurrentBeatIndex] : BeatId;
+            SaveSubsystem->SetAutoSaveProgress(1, ProgressId, CompletedBeatIds);
+        }
+    }
 
     if (!BeatSequence.IsValidIndex(CurrentBeatIndex))
     {
