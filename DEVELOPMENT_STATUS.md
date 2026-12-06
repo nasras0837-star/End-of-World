@@ -1140,3 +1140,14 @@ Added `AOWNoraAllianceProgression`:
 - Preserves the secrecy boundary: no Todd Project HUMAN EVOLUTION or secret GENESIS plans are disclosed.
 
 The Nora duel, cinematics, dialogue content, roster implementation and squad AI remain separate authored systems. No UE5.4 compile/UHT/editor/cinematic/squad test.
+
+
+## 2026-12-05 Chapter 7 Brood defeat and Sofia rescue backend
+
+Added `AOWSofiaRescueProgression`:
+- Separates boss encounter start, squad-created opening, Brood's actual defeat, Sofia's rescue, battlefield conversation and full-squad restoration.
+- Requires Andre, Marcello, Hank and Nora's distinct support actions before Brood's defeat is accepted.
+- Sofia cannot be freed before the defeat event; the rescue event fires immediately after the exact rescue beat is accepted.
+- Brood remains defeated, not captured.
+
+The campaign director's Chapter 7 sequence now includes an explicit `BroodDefeated` beat between `LethalOpening` and `SofiaRescue`, matching the in-fight squad opening and immediate rescue continuity. No UE5.4 compile/UHT/editor/boss/rescue/cinematic test.
