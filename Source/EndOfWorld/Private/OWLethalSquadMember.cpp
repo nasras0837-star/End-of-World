@@ -1,6 +1,7 @@
 #include "OWLethalSquadMember.h"
 #include "OWSupremeInfantry.h"
 #include "OWPlayerCharacter.h"
+#include "OWCoverPoint.h"
 
 #include "AIController.h"
 #include "Engine/World.h"
@@ -27,6 +28,7 @@ void AOWLethalSquadMember::BeginPlay()
 void AOWLethalSquadMember::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
     GetWorldTimerManager().ClearTimer(ReviveTimer);
+    ReleaseCurrentCover();
     if (AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0))) Mike->ReleaseReviver(this);
     Super::EndPlay(EndPlayReason);
 }
@@ -156,6 +158,74 @@ bool AOWLethalSquadMember::IsValidCombatTarget(const AActor* Target) const
     return IsValid(Infantry) && !Infantry->IsActorBeingDestroyed() && Infantry->GetHealthFraction() > 0.0f;
 }
 
+bool AOWLethalSquadMember::HasLineOfSightTo(const AActor* Target, const FVector& ObserverLocation) const
+{
+    if (!IsValid(Target) || !GetWorld()) return false;
+    const FVector Start = ObserverLocation + FVector(0.0f, 0.0f, 65.0f);
+    const FVector End = Target->GetActorLocation() + FVector(0.0f, 0.0f, 55.0f);
+    FHitResult Hit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(LETHALCoverVisibility), true, this);
+    Params.AddIgnoredActor(this);
+    return !GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)
+        || Hit.GetActor() == Target;
+}
+
+AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation) const
+{
+    if (!IsValid(Threat) || !GetWorld()) return nullptr;
+
+    TArray<AActor*> CoverActors;
+    UGameplayStatics::GetAllActorsOfClass(this, AOWCoverPoint::StaticClass(), CoverActors);
+    AOWCoverPoint* BestCover = nullptr;
+    float BestScore = TNumericLimits<float>::Max();
+
+    for (AActor* Actor : CoverActors)
+    {
+        AOWCoverPoint* Candidate = Cast<AOWCoverPoint>(Actor);
+        if (!IsValid(Candidate) || !Candidate->CanBeClaimedBy(const_cast<AOWLethalSquadMember*>(this))) continue;
+
+        const FVector SafeLocation = Candidate->GetActorLocation() + Candidate->PlayerOffset;
+        const float Distance = FVector::Dist2D(GetActorLocation(), SafeLocation);
+        if (Distance > 1700.0f) continue;
+
+        const FVector ToThreat = (Threat->GetActorLocation() - Candidate->GetActorLocation()).GetSafeNormal2D();
+        const float Facing = FVector::DotProduct(Candidate->GetCoverFacingVector().GetSafeNormal2D(), ToThreat);
+        if (Facing < 0.25f) continue;
+
+        FHitResult CoverHit;
+        FCollisionQueryParams Params(SCENE_QUERY_STAT(LETHALCoverCandidate), true, this);
+        Params.AddIgnoredActor(this);
+        Params.AddIgnoredActor(Threat);
+        const FVector ThreatEye = Threat->GetActorLocation() + FVector(0.0f, 0.0f, 65.0f);
+        const FVector ProtectedPoint = SafeLocation + FVector(0.0f, 0.0f, 65.0f);
+        const bool bBlocked = GetWorld()->LineTraceSingleByChannel(
+            CoverHit, ThreatEye, ProtectedPoint, ECC_Visibility, Params);
+        if (!bBlocked) continue;
+
+        float Score = Distance + (1.0f - Facing) * 420.0f;
+        if (Candidate->bHighCover) Score -= 90.0f;
+        if (Candidate == CurrentCoverPoint) Score -= 180.0f;
+        if (Score < BestScore)
+        {
+            BestScore = Score;
+            BestCover = Candidate;
+            OutSafeLocation = SafeLocation;
+        }
+    }
+    return BestCover;
+}
+
+void AOWLethalSquadMember::ReleaseCurrentCover()
+{
+    if (IsValid(CurrentCoverPoint))
+    {
+        CurrentCoverPoint->ReleaseCover(this);
+        OnSquadCoverStateChanged(CurrentCoverPoint, false);
+    }
+    CurrentCoverPoint = nullptr;
+    bCoverStateReported = false;
+}
+
 void AOWLethalSquadMember::StopSquadMovement(AAIController* AI)
 {
     if (IsValid(AI)) AI->StopMovement();
@@ -270,11 +340,63 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     if (IsValid(CurrentTarget))
     {
         const float Distance = FVector::Dist(GetActorLocation(), CurrentTarget->GetActorLocation());
+        FVector CoverLocation = FVector::ZeroVector;
+        const bool bCurrentlyProtected = IsValid(CurrentCoverPoint) &&
+            !HasLineOfSightTo(CurrentTarget, GetActorLocation());
+        if (!bCurrentlyProtected && HasLineOfSightTo(CurrentTarget, GetActorLocation()))
+        {
+            FVector CandidateLocation = FVector::ZeroVector;
+            AOWCoverPoint* CandidateCover = FindBestCoverPoint(CurrentTarget, CandidateLocation);
+            if (IsValid(CandidateCover) && CandidateCover != CurrentCoverPoint)
+            {
+                if (CandidateCover->TryClaimCover(this))
+                {
+                    ReleaseCurrentCover();
+                    CurrentCoverPoint = CandidateCover;
+                    CoverLocation = CandidateLocation;
+                }
+            }
+        }
+        if (IsValid(CurrentCoverPoint))
+        {
+            CoverLocation = CurrentCoverPoint->GetActorLocation() + CurrentCoverPoint->PlayerOffset;
+            const float CoverDistance = FVector::Dist2D(GetActorLocation(), CoverLocation);
+            if (CoverDistance > 145.0f)
+            {
+                GetWorldTimerManager().ClearTimer(FireTimer);
+                RequestMoveToLocation(AI, CoverLocation, 85.0f);
+                return;
+            }
+
+            StopSquadMovement(AI);
+            if (!bCoverStateReported)
+            {
+                bCoverStateReported = true;
+                OnSquadCoverStateChanged(CurrentCoverPoint, true);
+            }
+            const FVector PeekStart = GetActorLocation()
+                + CurrentCoverPoint->GetCoverRightVector() * (CurrentCoverPoint->CoverHalfWidth * 0.82f);
+            const bool bPeekHasLine = HasLineOfSightTo(CurrentTarget, PeekStart);
+            if (bPeekHasLine && Distance <= CombatRange)
+            {
+                OnSquadCoverPeekRequested(CurrentTarget);
+                if (!GetWorldTimerManager().IsTimerActive(FireTimer))
+                    GetWorldTimerManager().SetTimer(FireTimer, this,
+                        &AOWLethalSquadMember::FireAtTarget, FireInterval, true, 0.0f);
+            }
+            else
+            {
+                GetWorldTimerManager().ClearTimer(FireTimer);
+                OnSquadCoverPeekRequested(CurrentTarget);
+            }
+            return;
+        }
+
         const FVector FiringPosition = GetCombatPosition(CurrentTarget, Player);
         const float PositionError = FVector::Dist2D(GetActorLocation(), FiringPosition);
 
-        // Move to a role-specific firing lane instead of converging on one point
-        // beside Mike or standing directly on top of the enemy.
+        // No authored cover point is reachable/available: preserve the role-based
+        // firing lane, but never repeatedly repath while already travelling.
         if (PositionError > 190.0f)
         {
             GetWorldTimerManager().ClearTimer(FireTimer);
@@ -424,7 +546,12 @@ void AOWLethalSquadMember::FireAtTarget()
         return;
     }
 
-    const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 65.0f);
+    FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 65.0f);
+    if (IsValid(CurrentCoverPoint))
+    {
+        Start += CurrentCoverPoint->GetCoverRightVector()
+            * (CurrentCoverPoint->CoverHalfWidth * 0.82f);
+    }
     const FVector End = CurrentTarget->GetActorLocation() + FVector(0.0f, 0.0f, 55.0f);
     FHitResult Hit;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(LETHALSquadFire), true, this);
