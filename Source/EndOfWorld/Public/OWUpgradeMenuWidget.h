@@ -11,6 +11,7 @@ class UProgressBar;
 class UScrollBox;
 class UTextBlock;
 class UVerticalBox;
+class APlayerController;
 
 /**
  * Native, runtime-built dark sci-fi class and skill-tree screen for Mike.
