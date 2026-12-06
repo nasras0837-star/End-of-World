@@ -40,3 +40,10 @@ The procedural face now includes separate upper and lower eyelid arcs around eac
 The generator now adds several low-profile swept hair locks across the front/top hair cap, plus tapered rear locks for long-hair styles. These are head-weighted mesh forms intended to break up the smooth cap silhouette while keeping hair close to the scalp; they are not strand groom or final hair cards. The armor shader now uses finer procedural noise, a slightly stronger micro-normal treatment, and a narrow roughness range variation to suggest a manufactured surface without making the finish excessively noisy.
 
 These remain procedural blockout materials and geometry. Production strand grooming, hairline work, UVs, texture maps, edge wear masks, and Blender/Unreal lighting calibration remain outstanding. The generator has not been run in Blender in this environment.
+
+
+## Hand anatomy and layered armor blockout refinement
+
+The procedural generator now builds each hand from a palm, four individually separated tapered finger forms, knuckle forms, a thumb and fingertip forms instead of one undifferentiated hand sphere. These components currently share the hand bone; individual finger bones and pose/deformation testing remain a later rigging task.
+
+The baseline armor pass now adds overlapping clavicle, rib, bicep, forearm, thigh, shin and boot-toe plates with the intention of preserving visible joint gaps and a more constructed silhouette. These are geometry blockout additions, not final production armor sculpts or retopologized assets.
