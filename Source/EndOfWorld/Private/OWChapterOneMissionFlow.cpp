@@ -7,6 +7,7 @@
 #include "OWLethalAssemblyObjective.h"
 #include "OWHoldTheLineObjective.h"
 #include "OWChapterOneBriefingSequence.h"
+#include "OWHelicopterFireSupportObjective.h"
 #include "OWPlayerCharacter.h"
 #include "Kismet/GameplayStatics.h"
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow() { PrimaryActorTick.bCanEverTick = false; }
@@ -26,6 +27,7 @@ void AOWChapterOneMissionFlow::BeginPlay()
         if (IsValid(Stage.SquadAssembly)) Stage.SquadAssembly->OnAssemblyCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted);
         if (IsValid(Stage.HoldTheLine)) Stage.HoldTheLine->OnDefenseCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleHoldTheLineCompleted);
         if (IsValid(Stage.MarshallBriefing)) Stage.MarshallBriefing->OnBriefingCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleMarshallBriefingCompleted);
+        if (IsValid(Stage.HelicopterFireSupport)) Stage.HelicopterFireSupport->OnSupportRunCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleHelicopterSupportCompleted);
     }
     if (bStartAutomatically && !StartChapterOne())
     {
@@ -197,6 +199,13 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 Marshall briefing stage '%s' could not start."), *Stage.BeatId.ToString()); }
         return;
     }
+    if (IsValid(Stage.HelicopterFireSupport))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.HelicopterFireSupport->BeginSupportRun())
+        { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 helicopter fire-support stage '%s' could not start."), *Stage.BeatId.ToString()); }
+        return;
+    }
     if (IsValid(Stage.HoldTheLine))
     {
         bWaitingForEncounter = true;
@@ -253,10 +262,35 @@ void AOWChapterOneMissionFlow::HandleHoldTheLineCompleted(AOWHoldTheLineObjectiv
     { bWaitingForEncounter = false; CompleteCurrentStage(); }
 }
 
+bool AOWChapterOneMissionFlow::ConfigureHelicopterFireSupportStage(AOWMissionObjectiveTrigger* InTrigger, AOWHelicopterFireSupportObjective* InSupportObjective)
+{
+    if (!IsValid(InTrigger) || !IsValid(InSupportObjective) || bFlowStarted || Stages.Num() != 5 ||
+        Stages[4].BeatId != FName(TEXT("ReachMarshall"))) return false;
+    FOWChapterOneMissionStage SupportStage;
+    SupportStage.BeatId = TEXT("HelicopterFireSupport");
+    SupportStage.ObjectiveTrigger = InTrigger;
+    SupportStage.HelicopterFireSupport = InSupportObjective;
+    SupportStage.ObjectiveText = FText::FromString(TEXT("From the helicopter, destroy the marked Supreme aircraft threatening the evacuation route"));
+    SupportStage.StoryPurpose = FText::FromString(TEXT("Marshall has secured an extraction helicopter. Supreme aircraft are closing on the evacuation corridor; LETHAL must clear the immediate air threat during the flight."));
+    SupportStage.SuccessConsequence = FText::FromString(TEXT("The marked hostile aircraft are destroyed and the helicopter can continue toward the armored convoy route."));
+    SupportStage.FailureConsequence = FText::FromString(TEXT("The air threat remains active until every assigned hostile aircraft is destroyed; the flight cannot advance."));
+    SupportStage.ExperienceReward = 350;
+    SupportStage.bCompleteOnTrigger = false;
+    Stages.Add(SupportStage);
+    return true;
+}
+
 void AOWChapterOneMissionFlow::HandleMarshallBriefingCompleted(AOWChapterOneBriefingSequence* CompletedSequence)
 {
     if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
         Stages[CurrentStageIndex].MarshallBriefing == CompletedSequence)
+    { bWaitingForEncounter = false; CompleteCurrentStage(); }
+}
+
+void AOWChapterOneMissionFlow::HandleHelicopterSupportCompleted(AOWHelicopterFireSupportObjective* CompletedObjective)
+{
+    if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
+        Stages[CurrentStageIndex].HelicopterFireSupport == CompletedObjective)
     { bWaitingForEncounter = false; CompleteCurrentStage(); }
 }
 
