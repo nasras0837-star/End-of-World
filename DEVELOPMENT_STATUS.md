@@ -461,3 +461,12 @@ Added `docs/CHAPTER_1_PLAYABLE_ENVIRONMENT_COMBAT_INTEGRATION.md` to sequence th
 ## 2026-12-05 source correction follow-up
 
 Corrected the skin roughness node setup so it executes inside the primary skin material branch; it is no longer an unreachable duplicate conditional. Updated the hand-rig comment to reflect that finger and thumb geometry is weighted to dedicated first-pass articulation bones. This was a source review/correction, not a Blender runtime test.
+
+
+## 2026-12-05 campaign-wide combat drama and anti-repetition standard
+
+Expanded `docs/COMBAT_VARIETY_AND_ENCOUNTER_DIRECTOR.md` with a ten-chapter encounter identity matrix, campaign-wide dramatic pacing curve, encounter signature schema for anti-repeat tracking, fairness/fun acceptance checklist, and playtest measures. Each chapter now has a distinct intended combat identity: urban invasion and vehicles; giant-creature weak-point battles; adaptive war-machine fights; vertical dreadnought assault; evolving hybrid pursuit; Nora's precision duel; Brood's weaponless physical boss fight and Sofia rescue; Artemis's ranged/close-combat relay battle; separate Hel and Cruel boss encounters; and Oblivion's final multi-phase confrontation.
+
+The director's future anti-repeat logic must compare arena geometry, objectives, enemy roles, threat direction, environmental mechanics, movement demand and squad opportunities. Adjacent encounters should vary at least two major dimensions before reusing a familiar pattern. Story-critical boss mechanics remain authored and deterministic. Chapter pacing should alternate high-intensity combat with traversal, rescue, dialogue, discovery and aftermath rather than padding with repetitive waves.
+
+**Status:** this is an expanded design and acceptance standard, not an implemented encounter director or completed set of fights. Existing enemy behavior remains prototype-level. The signature tracker, full enemy archetypes, squad AI, boss mechanics, authored encounter maps, animation/VFX/audio and playtest telemetry still need implementation. No Unreal Engine 5.4 compile or gameplay test has been run.
