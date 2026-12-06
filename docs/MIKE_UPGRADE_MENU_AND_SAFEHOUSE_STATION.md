@@ -2,7 +2,7 @@
 
 ## Runtime menu
 
-`UOWUpgradeMenuWidget` is a native UMG `UUserWidget` that builds its layout at runtime. It can be used as-is or subclassed by a project UMG Blueprint for art direction and animation. The initial native presentation uses a dark navy panel, electric-blue headings and green progression highlights to match END OF WORLD's established interface direction.
+`UOWUpgradeMenuWidget` is a native UMG `UUserWidget` that builds its layout at runtime. It can be used as-is or subclassed by a project UMG Blueprint for art direction and animation. The native presentation uses a dark navy command-console frame, electric-blue information hierarchy and high-contrast progression highlights. Each specialization has its own color-coded emblem and identity card; each ability has a distinct glyph plate. A responsive 2560×1440 design canvas scales to fit the viewport, including 4K output and narrower aspect ratios. Newly unlocked ability cards receive a short green pulse highlight.
 
 The menu presents:
 - Mike's current level, XP progress bar, XP required for the next level and unspent skill points.
@@ -45,10 +45,15 @@ The module now depends on UMG, Slate and SlateCore. The player character owns th
 
 ## Remaining production work
 
-- Create final UI art assets, ability icons, class portraits, animated level-up and unlock transitions, sound and controller navigation.
+- Replace the native emblem/glyph artwork with final commissioned class portraits and production icon textures; add a full level-up transition, sound and controller remapping.
 - Validate gamepad directional navigation, confirmation and Back behavior on supported controllers; add remapping and accessibility scaling.
 - Add safehouse meshes, station interaction animation and environmental presentation.
 - Consider responsive layout testing at 16:9, ultrawide and 4K UI scale.
 - Run Unreal Header Tool, UnrealBuildTool, UE5.4 editor validation and packaged input/UI tests.
 
 No Unreal Engine 5.4 compile or in-editor visual test has yet been performed. The C++ widget and station should be treated as uncompiled until those checks pass.
+
+
+## Visual interface production pass
+
+The native UMG screen now uses a 2560×1440 design canvas inside a scale-to-fit root, with class identity cards, unique color-coded specialization emblems, individual ability glyph plates, and a brief green pulse on newly unlocked ability cards. These are lightweight native UI symbols rather than finished character portrait artwork or imported texture assets. The pass is intended to establish the final layout and information hierarchy before production art is commissioned/imported. No visual result is claimed until the screen is opened and checked in UE5.4 at 1080p, 1440p, 4K and ultrawide resolutions.
