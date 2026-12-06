@@ -5,6 +5,8 @@
 #include "OWInvasionCarrierBoss.h"
 #include "OWCivilianRescueObjective.h"
 #include "OWLethalAssemblyObjective.h"
+#include "OWPlayerCharacter.h"
+#include "Kismet/GameplayStatics.h"
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow() { PrimaryActorTick.bCanEverTick = false; }
 void AOWChapterOneMissionFlow::BeginPlay()
 {
@@ -121,6 +123,9 @@ bool AOWChapterOneMissionFlow::CompleteCurrentStage()
     const FOWChapterOneMissionStage& CompletedStage = Stages[CompletedIndex];
     const FName CompletedBeat = CompletedStage.BeatId;
     if (!CampaignDirector->CompleteCurrentBeat(CompletedBeat)) return false;
+    if (CompletedStage.ExperienceReward > 0)
+        if (AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0)))
+            Mike->AwardCampaignXP(CompletedStage.ExperienceReward, CompletedBeat);
     // Blueprint applies the concrete world response after the actual success condition.
     OnMissionStageWorldStateChangeRequested(CompletedIndex, CompletedBeat, CompletedStage.SuccessConsequence);
     OnMissionStageCompleted(CompletedIndex, CompletedBeat);
