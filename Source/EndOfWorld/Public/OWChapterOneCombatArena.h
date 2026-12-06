@@ -6,6 +6,8 @@
 
 class UArrowComponent;
 class UBoxComponent;
+class UChildActorComponent;
+class AOWCoverPoint;
 class USceneComponent;
 
 /**
@@ -57,8 +59,13 @@ private:
     UPROPERTY(Transient)
     TArray<TObjectPtr<UArrowComponent>> GeneratedMarkers;
 
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UChildActorComponent>> GeneratedCoverPoints;
+
     void ClearGeneratedComponents();
     UBoxComponent* AddBlockoutBox(FName Name, const FVector& Location,
         const FVector& HalfExtent, const FRotator& Rotation = FRotator::ZeroRotator);
     UArrowComponent* AddMarker(FName Name, const FVector& Location, float Yaw);
+    UChildActorComponent* AddCoverPoint(FName Name, const FVector& Location, float Yaw,
+        float HalfWidth, const FVector& ProtectedOffset);
 };
