@@ -79,7 +79,15 @@ void AOWChapterOneMissionFlow::ActivateStage(int32 StageIndex)
     {
         CurrentStageIndex = INDEX_NONE;
         bWaitingForEncounter = false;
-        OnChapterOneFlowCompleted();
+        if (IsValid(CampaignDirector) && CampaignDirector->IsChapterComplete())
+        {
+            OnChapterOneFlowCompleted();
+        }
+        else
+        {
+            UE_LOG(LogTemp, Warning,
+                TEXT("Chapter 1 mission-flow stages are exhausted while campaign beats remain. Configure the next stage before continuing."));
+        }
         return;
     }
     CurrentStageIndex = StageIndex;
