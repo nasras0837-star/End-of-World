@@ -233,3 +233,10 @@ Verification: source updates are committed but have not been compiled, launched,
 
 
 Checkpoint actor integration: added `AOWCheckpointTrigger`, an authored box-overlap actor that accepts only Mike, calls the Game Instance save subsystem, and exposes a Blueprint success/failure event. Configure a unique checkpoint ID, chapter index, and completed objective IDs per placed trigger. The trigger retries if saving fails and saves once after success. It is not yet wired into a playable map.
+
+
+## 2026-12-05 continuation: authored tactical cover foundation
+
+Added `AOWCoverPoint` as a level-designer-authored cover anchor with configurable usable width, high/low cover metadata, optional vault-intent metadata, player offset, and exclusive occupancy claim/release events. Added Mike's cover entry/exit and traversal foundation: C searches nearby authored anchors, claims the nearest valid point on the approach side, snaps the player to the anchor, faces outward, and clamps left/right movement to the anchor width. C exits cover; dodge exits cover; death and EndPlay release occupancy. Blueprint receives `OnCoverStateChanged` for animation/camera/UI presentation. C is bound in `Config/DefaultInput.ini`.
+
+Added `docs/COVER_SYSTEM_INTEGRATION.md` describing level authoring and test requirements. This remains a foundation: automatic cover detection, corner transitions, cover-to-cover movement, vaulting, blind fire, aim peeking, suppression reactions, destructible cover, and squad cover tactics are not implemented. Cover anchors do not provide physical wall geometry; place them against real collision-enabled environment meshes. No Unreal 5.4 compile or gameplay test has been performed.
