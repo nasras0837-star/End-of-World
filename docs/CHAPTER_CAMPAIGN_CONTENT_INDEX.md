@@ -22,6 +22,7 @@ The campaign is designed as one connected 15–20 hour single-player story, with
 4. [Chapter 4 — The Dreadnought](CHAPTER_4_THE_DREADNOUGHT.md)
    - [Chapter 4 deployment-grid objective](CHAPTER_4_DREADNOUGHT_GRID_OBJECTIVE.md)
 5. [Chapter 5 — The Abomination](CHAPTER_5_THE_ABOMINATION.md)
+   - [Chapter 5 adaptive combat backend](CHAPTER_5_ABOMINATION_ADAPTATION_BACKEND.md)
 6. [Chapter 6 — The Queen](CHAPTER_6_THE_QUEEN.md)
 7. [Chapter 7 — The Brute](CHAPTER_7_THE_BRUTE.md)
 8. [Chapter 8 — The Warrior](CHAPTER_8_THE_WARRIOR.md)
