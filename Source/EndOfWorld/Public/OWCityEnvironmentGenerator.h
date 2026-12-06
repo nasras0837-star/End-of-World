@@ -36,6 +36,15 @@ protected:
     TObjectPtr<UStaticMesh> BuildingModule;
 
     UPROPERTY(EditAnywhere, Category="City|Meshes")
+    TObjectPtr<UStaticMesh> StorefrontModule;
+
+    UPROPERTY(EditAnywhere, Category="City|Meshes")
+    TObjectPtr<UStaticMesh> OfficeBuildingModule;
+
+    UPROPERTY(EditAnywhere, Category="City|Meshes")
+    TObjectPtr<UStaticMesh> ResidentialBuildingModule;
+
+    UPROPERTY(EditAnywhere, Category="City|Meshes")
     TObjectPtr<UStaticMesh> RubblePile;
 
     UPROPERTY(EditAnywhere, Category="City|Meshes")
