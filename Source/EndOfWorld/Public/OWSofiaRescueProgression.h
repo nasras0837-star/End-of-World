@@ -53,7 +53,7 @@ protected:
 
 private:
     bool IsOnBeat(FName BeatId) const;
-    bool CompleteBeat(FName BeatId);
+    bool CompleteBeat(FName BeatId) const;
     int32 GetRemainingOpeningActions() const;
 
     TSet<FName> CompletedOpeningActions;
