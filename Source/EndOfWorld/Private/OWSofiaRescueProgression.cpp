@@ -23,6 +23,18 @@ namespace
     }
 }
 
+void AOWSofiaRescueProgression::BeginPlay()
+{
+    Super::BeginPlay();
+    if (!IsValid(CampaignDirector)) return;
+    const TArray<FName> Completed = CampaignDirector->GetCompletedBeatIds();
+    bBroodEncounterStarted = Completed.Contains(BroodEncounterBeat);
+    bBroodDefeated = Completed.Contains(BroodDefeatedBeat);
+    bSofiaFreed = Completed.Contains(SofiaRescueBeat);
+    bConversationComplete = Completed.Contains(BattlefieldConversationBeat);
+    bFullSquadRestored = Completed.Contains(FullSquadBeat);
+}
+
 AOWSofiaRescueProgression::AOWSofiaRescueProgression()
 {
     PrimaryActorTick.bCanEverTick = false;
@@ -78,7 +90,8 @@ bool AOWSofiaRescueProgression::RegisterLethalOpeningAction(FName ActionId)
 
 bool AOWSofiaRescueProgression::NotifyBroodDefeated()
 {
-    if (bBroodDefeated || GetRemainingOpeningActions() != 0 ||
+    if (bBroodDefeated || !IsValid(CampaignDirector) ||
+        !CampaignDirector->GetCompletedBeatIds().Contains(LethalOpeningBeat) ||
         !CompleteBeat(BroodDefeatedBeat))
     {
         return false;
