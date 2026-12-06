@@ -1,6 +1,7 @@
 #include "OWColossusSupportObjective.h"
 
 #include "OWColossusBoss.h"
+#include "OWCampaignDirector.h"
 #include "OWColossusSupportEmitter.h"
 
 AOWColossusSupportObjective::AOWColossusSupportObjective()
@@ -10,8 +11,13 @@ AOWColossusSupportObjective::AOWColossusSupportObjective()
 
 bool AOWColossusSupportObjective::BeginSupportObjective()
 {
-    if (bStarted || !IsValid(Colossus) || RequiredEmitters.IsEmpty())
+    if (bStarted || !IsValid(Colossus) || !IsValid(CampaignDirector) ||
+        CampaignDirector->GetCurrentChapterNumber() != 2 ||
+        CampaignDirector->GetCurrentBeatId() != CampaignBeatId ||
+        CampaignBeatId != FName(TEXT("BreakTheArmor")) || RequiredEmitters.IsEmpty())
     {
+        UE_LOG(LogTemp, Warning,
+            TEXT("Colossus support objective requires Chapter 2 / BreakTheArmor and valid boss, campaign director and emitters."));
         return false;
     }
 
@@ -82,6 +88,18 @@ void AOWColossusSupportObjective::CompleteSupportNetwork()
 {
     if (bComplete || !IsValid(Colossus) || !Colossus->IsEncounterActive())
     {
+        return;
+    }
+
+    // The campaign director is the single authority for objective order. Do not
+    // expose the boss weak point unless it accepts the exact expected beat.
+    if (!IsValid(CampaignDirector) ||
+        CampaignDirector->GetCurrentChapterNumber() != 2 ||
+        CampaignDirector->GetCurrentBeatId() != CampaignBeatId ||
+        !CampaignDirector->CompleteCurrentBeat(CampaignBeatId))
+    {
+        UE_LOG(LogTemp, Warning,
+            TEXT("Colossus support network is disabled, but campaign progression rejected BreakTheArmor; weak point remains closed."));
         return;
     }
 
