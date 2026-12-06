@@ -1,23 +1,12 @@
 #include "OWChapterOneOpeningEncounter.h"
 
-#include "Components/BoxComponent.h"
 #include "OWChapterOneCombatArena.h"
-#include "OWPlayerCharacter.h"
 #include "OWSupremeInfantry.h"
 #include "Kismet/GameplayStatics.h"
 
 AOWChapterOneOpeningEncounter::AOWChapterOneOpeningEncounter()
 {
     PrimaryActorTick.bCanEverTick = false;
-
-    FirstContactTrigger = CreateDefaultSubobject<UBoxComponent>(TEXT("FirstContactTrigger"));
-    SetRootComponent(FirstContactTrigger);
-    FirstContactTrigger->SetBoxExtent(FVector(300.0f, 900.0f, 250.0f));
-    FirstContactTrigger->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
-    FirstContactTrigger->SetCollisionObjectType(ECC_WorldDynamic);
-    FirstContactTrigger->SetCollisionResponseToAllChannels(ECR_Ignore);
-    FirstContactTrigger->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
-    FirstContactTrigger->SetGenerateOverlapEvents(true);
 
     OpeningSupremeClass = AOWSupremeInfantry::StaticClass();
 
@@ -57,31 +46,8 @@ void AOWChapterOneOpeningEncounter::BeginPlay()
             UGameplayStatics::GetActorOfClass(this, AOWChapterOneCombatArena::StaticClass()));
     }
     SpawnMarkerSource = Arena;
-    FirstContactTrigger->OnComponentBeginOverlap.AddDynamic(
-        this, &AOWChapterOneOpeningEncounter::HandleFirstContactOverlap);
-
-    Super::BeginPlay();
-}
-
-void AOWChapterOneOpeningEncounter::HandleFirstContactOverlap(
-    UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-    UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
-    const FHitResult& SweepResult)
-{
-    if (bFirstContactConsumed || !Cast<AOWPlayerCharacter>(OtherActor))
-    {
-        return;
-    }
-
     if (!IsValid(Arena))
     {
-        UE_LOG(LogTemp, Error, TEXT("Chapter 1 first-contact encounter has no combat arena; encounter was not started."));
-        return;
+        UE_LOG(LogTemp, Error, TEXT("Chapter 1 first-contact encounter could not find its combat arena."));
     }
-
-    if (StartEncounter())
-    {
-        bFirstContactConsumed = true;
-        FirstContactTrigger->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-    }
-}
+    Super::BeginPlay();
