@@ -73,6 +73,9 @@ protected:
     void OnCruelOperationCompleted();
 
 private:
+    UFUNCTION()
+    void HandleCampaignBeatStarted(int32 ChapterNumber, FName BeatId, int32 BeatIndex);
+    void RestoreProgressFromCampaign();
     bool IsOnBeat(FName BeatId) const;
     bool CompleteBeat(FName BeatId);
     TSet<FName> HelEmittersDisabled;
