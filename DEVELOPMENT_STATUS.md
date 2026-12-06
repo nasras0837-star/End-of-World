@@ -796,3 +796,10 @@ This is a level-design and encounter-authoring specification only. No new level,
 Added AOWChapterOneCityGraybox, an editor-placeable C++ actor that constructs three connected, collidable spaces from Unreal's built-in cube mesh: the opening city street, first impact corridor, and transit-station rescue area. It includes named arrow markers for player start, first contact, enemy approaches, impact routes, station entry, two rescue pockets, train cover, and transit exit. Local +X is the intended forward travel direction; default layout scale is 1.
 
 This is graybox-generation source, not a finished or editor-placed level. The repository still has no verified Chapter 1 .umap; a designer must place the actor in a test map, add PlayerStart and gameplay actors, build NavMesh, connect the existing mission/rescue systems, and tune traversal/collision. The code has not been compiled with UE 5.4, opened in the editor, or playtested. The Chapter 1 graybox milestone remains incomplete until those checks pass.
+
+
+## 2026-12-05 Story-driven objective design standard
+
+Added docs/STORY_DRIVEN_OBJECTIVE_DESIGN_BIBLE.md with a five-question approval test for every objective, objective categories and presentation rules, causal mission objective chains for all ten chapters, meaningful optional-task consequences, a reusable objective data contract, anti-padding gates and canon safeguards. Expanded Chapter 1's plan with an explicit purpose and success consequence for every objective, and linked the bible from the campaign index.
+
+This is campaign design documentation, not implementation of all objectives. Existing mission-flow stages provide progression hooks, but actual success conditions, world-state changes, dialogue, optional branches, save/resume behavior and objective presentation still require authored gameplay and playtesting. Chapter 1 remains the first implementation priority. No Unreal Engine 5.4 compile or playtest is claimed.
