@@ -43,6 +43,7 @@ int32 UOWPlayerUpgradeComponent::AwardExperience(int32 Amount, FName Reason)
             XPToNextLevel = GetXPRequirementForLevel(PlayerLevel);
         }
     }
+    OnExperienceAwarded(Amount, Reason, CurrentXP);
     OnProgressionChanged(PlayerLevel, CurrentXP, XPToNextLevel, AvailableSkillPoints);
     return LevelsGained;
 }
