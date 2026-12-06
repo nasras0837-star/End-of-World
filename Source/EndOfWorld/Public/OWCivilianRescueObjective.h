@@ -22,6 +22,9 @@ public:
     UPROPERTY(BlueprintAssignable, Category="Mission|Rescue|Events")
     FOWCivilianRescueCompleted OnRescueCompleted;
 
+    UFUNCTION(BlueprintCallable, Category="Mission|Rescue|Setup")
+    bool ConfigureCiviliansToRescue(const TArray<AActor*>& InCivilians, int32 InRequiredCount = 3);
+
     UFUNCTION(BlueprintCallable, Category="Mission|Rescue")
     bool BeginRescueObjective();
 
