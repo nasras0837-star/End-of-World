@@ -338,3 +338,16 @@ The first source implementation now records six authored dimensions per wave: ar
 Each wave also passes through a telegraph phase before spawn. A Blueprint event receives the wave ID/index and configurable lead time (default 2.5 seconds) to present a dropship approach, breach warning, lights, audio cue or squad callout. This provides a clear presentation hook; the actual audiovisual telegraph must still be authored in Blueprint. Spawn transforms remain manually authored and must be placed outside immediate player view and inside valid navigation/spawn areas.
 
 This is not yet a dynamic encounter selector, automatic spawn safety validator, or tested gameplay system. It is a controllable authored-wave foundation.
+
+
+## Supreme infantry adaptive combat movement
+
+Expanded `AOWSupremeInfantry` role behavior:
+- **Melee Assault:** closes directly and only begins a strike when Mike is in range with a clear attack line.
+- **Flanker:** uses a faster, shorter-windup attack rhythm and approaches through a role/instance-stable offset orbit rather than a direct straight-line rush.
+- **Ranged Suppressor:** attempts to claim an available, threat-facing `AOWCoverPoint`, navigates to its protected offset, and attacks from a lateral peek trace origin. It abandons compromised cover or cover under close pressure. If no suitable cover exists, it maintains standoff distance and makes a lateral reposition when its attack lane is blocked.
+- **Bulwark:** remains the slower, more durable, harder-hitting direct pressure archetype.
+
+Movement requests are cached and only refreshed when the target/goal changes materially, reducing path resets from the 0.3-second behavior update. Attack telegraphs are not started through blocked lines of sight; the attack still rechecks line of sight at resolution, preserving dodge/cover counterplay. Cover occupancy is shared with LETHAL, so both sides cannot claim the same point simultaneously.
+
+This pass does not add enemy attacks against LETHAL members: their damage/health response system is not yet implemented. It also does not add squad-level enemy coordination, suppression debuffs, dynamic destructible-cover sensing beyond the existing compromised flag, or authored flank/peek animations. Enemy cover behavior depends on correctly oriented cover points and a valid NavMesh.
