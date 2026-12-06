@@ -106,11 +106,16 @@ bool UOWPlayerUpgradeComponent::IsSkillAvailableForClass(EOWPlayerSkill Skill) c
     }
 }
 
+bool UOWPlayerUpgradeComponent::CanUnlockSkill(EOWPlayerSkill Skill) const
+{
+    return Skill != EOWPlayerSkill::None && IsSkillAvailableForClass(Skill) &&
+        PlayerLevel >= GetSkillRequiredLevel(Skill) && AvailableSkillPoints > 0 &&
+        !UnlockedSkills.Contains(Skill);
+}
+
 bool UOWPlayerUpgradeComponent::UnlockSkill(EOWPlayerSkill Skill)
 {
-    if (Skill == EOWPlayerSkill::None || !IsSkillAvailableForClass(Skill) ||
-        PlayerLevel < GetSkillRequiredLevel(Skill) || AvailableSkillPoints <= 0 ||
-        UnlockedSkills.Contains(Skill))
+    if (!CanUnlockSkill(Skill))
     {
         return false;
     }
