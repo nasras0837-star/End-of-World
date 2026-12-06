@@ -100,9 +100,12 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
 
     if (IsValid(Stage.Encounter))
     {
-        bWaitingForEncounter = Stage.Encounter->StartEncounter();
-        if (!bWaitingForEncounter)
+        // Set the wait state before StartEncounter: an empty/instant encounter can
+        // broadcast completion synchronously from its initial wave poll.
+        bWaitingForEncounter = true;
+        if (!Stage.Encounter->StartEncounter())
         {
+            bWaitingForEncounter = false;
             UE_LOG(LogTemp, Warning,
                 TEXT("Chapter 1 stage '%s' could not start its configured encounter."),
                 *Stage.BeatId.ToString());
