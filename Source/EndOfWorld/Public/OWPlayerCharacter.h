@@ -28,6 +28,7 @@ class UCameraComponent;
 class AOWCoverPoint;
 class AOWLethalSquadMember;
 class UOWUpgradeMenuWidget;
+class UOWLevelUpNotificationWidget;
 
 UCLASS()
 class ENDOFWORLD_API AOWPlayerCharacter : public ACharacter
@@ -349,6 +350,12 @@ private:
     TSubclassOf<UOWUpgradeMenuWidget> UpgradeMenuWidgetClass;
     UPROPERTY(Transient)
     TObjectPtr<UOWUpgradeMenuWidget> ActiveUpgradeMenu;
+
+    UPROPERTY(EditDefaultsOnly, Category="Progression|UI")
+    TSubclassOf<UOWLevelUpNotificationWidget> LevelUpNotificationWidgetClass;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UOWLevelUpNotificationWidget> ActiveLevelUpNotification;
 
     void EnterDownedState();
     void HandleFinalDeath();
