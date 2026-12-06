@@ -210,6 +210,10 @@ def make(entry):
         for c in list(obj.users_collection): c.objects.unlink(obj)
         coll.objects.link(obj)
     mesh["character_name"]=name
+if is_supreme:
+    mesh["supreme_biology"]="Pale white skin; red eyes"
+    mesh["skin_palette"]=(.91,.89,.87,1)
+    mesh["eye_iris_palette"]=(.92,.008,.018,1)
     mesh["production_stage"]="Rigged procedural base mesh; sculpt, retopo, facial rig, UV and texture polish required"
     bpy.ops.object.select_all(action="DESELECT"); rig.select_set(True); mesh.select_set(True); bpy.context.view_layer.objects.active=rig
     bpy.ops.export_scene.fbx(filepath=os.path.join(OUT,name+".fbx"),use_selection=True,object_types={"ARMATURE","MESH"},apply_unit_scale=True,add_leaf_bones=False,bake_anim=False)
