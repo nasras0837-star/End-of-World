@@ -1070,3 +1070,15 @@ Static source assertions verified phase-specific attack lists, phase-aware selec
 Added `AOWColossusArenaPhaseController` in `OWColossusArenaPhaseController.h/.cpp`. It binds to the boss's phase-change delegate, synchronizes if bound after the boss has already advanced, and applies Phase 2/3 transitions once and in order. Each transition can trigger assigned `AOWCityDestructionSetPiece` actors and enable/disable authored route, cover and traversal actors through visibility/collision changes. Added a Blueprint presentation event for camera, lighting, ambience, music and HUD responses. Added a dedicated level-integration guide and linked it from the Colossus gameplay guide.
 
 Static source assertions verified boss binding/unbinding, late-bind phase synchronization, initial route state, one-time ordered transitions, phase-specific destruction and actor state changes, and Blueprint presentation hook. Unreal Engine 5.4 compile/UHT, editor validation, actual level actor assignment, navigation rebuild, Blueprint presentation and gameplay tests remain outstanding. Destruction assets and navmesh updates are still level-authoring responsibilities.
+
+
+## 2026-12-05 reusable campaign objective backend
+
+Added `AOWCampaignBeatObjective` as a reusable progression node for authored objectives across the ten-chapter campaign:
+- Starts from a player-only volume (or explicit Blueprint call) and validates the exact configured chapter/beat before activation.
+- Can combine an encounter completion event, a list of required actor destructions, and unique authored action IDs.
+- Rejects invalid/duplicate target and action configuration; reports remaining requirements through a native Blueprint-assignable progress event.
+- Completes only its configured beat through the shared `AOWCampaignDirector`; it does not let the encounter independently advance the same beat.
+- Includes a documentation guide for level authoring and clear limits.
+
+This is a reusable backend primitive, not the bespoke mechanics or authored content for all ten chapters. Dedicated systems remain necessary for major bosses, route choices, rescue logic, stealth/security, machinery hazards, moving ship traversal, Nora's alliance, Sofia's rescue, and final temporal events. Static source review only; no Unreal Engine 5.4 compile/UHT, editor, map, automated gameplay, or packaged-build test has been run.
