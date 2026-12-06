@@ -17,8 +17,15 @@ void AOWInvasionCarrierBoss::BeginPlay()
 {
     Super::BeginPlay();
     CurrentHealth = MaxHealth;
+}
+
+bool AOWInvasionCarrierBoss::StartBossEncounter()
+{
+    if (bDefeated || bEncounterActive || !GetWorld()) return false;
+    bEncounterActive = true;
     GetWorldTimerManager().SetTimer(AttackTimer, this,
-        &AOWInvasionCarrierBoss::BeginAttack, AttackInterval, false);
+        &AOWInvasionCarrierBoss::BeginAttack, FMath::Max(0.1f, AttackInterval), false);
+    return true;
 }
 
 void AOWInvasionCarrierBoss::ChooseNextAttack()
@@ -38,7 +45,7 @@ void AOWInvasionCarrierBoss::ChooseNextAttack()
 
 void AOWInvasionCarrierBoss::BeginAttack()
 {
-    if (bDefeated || bAttackPending) return;
+    if (!bEncounterActive || bDefeated || bAttackPending) return;
     ChooseNextAttack();
     bAttackPending = true;
     OnBossAttackTelegraph(CurrentAttack);
@@ -141,7 +148,9 @@ float AOWInvasionCarrierBoss::TakeDamage(float DamageAmount, FDamageEvent const&
         GetWorldTimerManager().ClearTimer(AttackTimer);
         GetWorldTimerManager().ClearTimer(WindupTimer);
         GetWorldTimerManager().ClearTimer(WeakPointTimer);
+        bEncounterActive = false;
         OnBossDefeated();
+        OnCarrierBossDefeatedNative.Broadcast(this);
         SetLifeSpan(8.0f);
     }
     return AppliedDamage;
