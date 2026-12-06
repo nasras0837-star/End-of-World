@@ -30,3 +30,20 @@ The Chapter 1 modular city generator now uses hierarchical instanced static mesh
 - Small-prop culling may need adjustment to prevent noticeable pop-in.
 - Generated collision still depends on the assigned mesh collision. This change does not build NavMesh or author cover, rescue interactions, civilians or mission logic.
 - The source has not been compiled with Unreal Engine 5.4, validated with Unreal Header Tool, opened in the editor, packaged, or benchmarked. The 4K/60 target remains unverified.
+
+
+## Urban building variation and intersection dressing
+
+The city generator exposes separate optional mesh slots for storefront, office-building and residential-building modules. Building pairs cycle through those three identities in a deterministic sequence. If a specialized slot is empty, its placement falls back to the generic BuildingModule; if both are empty, that placement is skipped. This allows a level artist to assign distinct silhouettes and facade kits without requiring code changes.
+
+Traffic signals are now placed at regular six-tile intervals on both sides of the road rather than only at the street ends. Street signs remain near the opening/exit. Assign actual intersection signal meshes and confirm their orientation/pivot in the editor.
+
+Suggested Chapter 1 asset assignments:
+- Storefront: ground-floor retail frontage, awnings, display windows and signage integrated into the mesh or child kit.
+- Office: taller glass/concrete commercial facade with varied window bays.
+- Residential: lower-rise brick/concrete facade with balconies or varied window rhythm.
+- Generic building: fallback block or mixed-use structure.
+- Traffic signal: complete signal assembly with a ground-level pivot.
+- Street furniture: bins, benches, barriers and small street fixtures.
+
+These are mesh assignment slots and placement logic, not assets supplied by this code change. The game still needs original or properly licensed high-quality meshes, PBR materials, decals, textures, LOD/Nanite setup, and editor validation.
