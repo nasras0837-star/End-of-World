@@ -118,8 +118,18 @@ void AOWColossusBoss::SignalAttackTelegraph(FName AttackId, float TelegraphSecon
 
 FName AOWColossusBoss::ChooseNextAttackPattern() const
 {
+    const TArray<FName>* PhasePatterns = &PhaseOneAttackIds;
+    if (CurrentPhase == 2)
+    {
+        PhasePatterns = &PhaseTwoAttackIds;
+    }
+    else if (CurrentPhase >= 3)
+    {
+        PhasePatterns = &PhaseThreeAttackIds;
+    }
+
     TArray<FName> AvailablePatterns;
-    for (const FName PatternId : AttackPatternIds)
+    for (const FName PatternId : *PhasePatterns)
     {
         if (!PatternId.IsNone() && PatternId != LastAttackPatternId)
         {
@@ -129,7 +139,7 @@ FName AOWColossusBoss::ChooseNextAttackPattern() const
 
     if (AvailablePatterns.IsEmpty())
     {
-        for (const FName PatternId : AttackPatternIds)
+        for (const FName PatternId : *PhasePatterns)
         {
             if (!PatternId.IsNone())
             {
@@ -162,7 +172,7 @@ void AOWColossusBoss::BeginNextAttackCycle()
     }
 
     LastAttackPatternId = AttackId;
-    SignalAttackTelegraph(AttackId, 1.6f);
+    SignalAttackTelegraph(AttackId, GetCurrentPhaseTelegraphSeconds());
     OnColossusAttackExecutionRequested(AttackId, CurrentPhase);
 }
 
@@ -174,7 +184,26 @@ void AOWColossusBoss::CompleteAttackRecovery()
     }
 
     bAttackCycleInProgress = false;
-    ExposeWeakPoint(NextWeakPointExposureSeconds);
+    ExposeWeakPoint(GetCurrentPhaseExposureSeconds());
+}
+
+
+float AOWColossusBoss::GetCurrentPhaseExposureSeconds() const
+{
+    if (CurrentPhase >= 3)
+    {
+        return PhaseThreeExposureSeconds;
+    }
+    return CurrentPhase == 2 ? PhaseTwoExposureSeconds : PhaseOneExposureSeconds;
+}
+
+float AOWColossusBoss::GetCurrentPhaseTelegraphSeconds() const
+{
+    if (CurrentPhase >= 3)
+    {
+        return PhaseThreeTelegraphSeconds;
+    }
+    return CurrentPhase == 2 ? PhaseTwoTelegraphSeconds : PhaseOneTelegraphSeconds;
 }
 
 float AOWColossusBoss::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
