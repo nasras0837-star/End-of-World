@@ -45,6 +45,7 @@ void AOWClassSelectionStation::HandlePlayerEntered(UPrimitiveComponent* Overlapp
     AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(OtherActor);
     if (!IsValid(Mike) || !Mike->GetUpgradeComponent()) return;
     Mike->GetUpgradeComponent()->SetClassSelectionAvailable(true);
+    Mike->RefreshUpgradeMenu();
     OnMikeEnteredClassSelectionStation(Mike, StationName);
 }
 
@@ -54,5 +55,6 @@ void AOWClassSelectionStation::HandlePlayerLeft(UPrimitiveComponent* OverlappedC
     AOWPlayerCharacter* Mike = Cast<AOWPlayerCharacter>(OtherActor);
     if (!IsValid(Mike) || !Mike->GetUpgradeComponent()) return;
     Mike->GetUpgradeComponent()->SetClassSelectionAvailable(false);
+    Mike->RefreshUpgradeMenu();
     OnMikeLeftClassSelectionStation(Mike);
 }
