@@ -5,6 +5,7 @@
 #include "OWClassSelectionStation.generated.h"
 
 class UBoxComponent;
+class UPrimitiveComponent;
 class AOWPlayerCharacter;
 
 /** Safehouse/briefing-room trigger that temporarily authorizes Mike to change specialization. */
