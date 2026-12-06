@@ -320,3 +320,9 @@ The standard explicitly rejects Gears of War-like enemy presentation and close i
 A required concept workflow now calls for multiple original explorations, black-silhouette reviews, roster differentiation, canon checks, and an originality review before production modeling.
 
 **Status:** art-direction and review standard only. No new finished character concepts, sculpts, textures, rigs, animations, or Unreal Engine assets were created by this documentation change. The procedural Blender base-mesh generator remains unexecuted in this environment. No UE5.4 compile, import, or visual test is claimed.
+
+## 2026-12-05 Supreme combat fairness pass
+
+Updated `AOWSupremeInfantry` attack resolution so melee strikes must still be within range, face Mike within a defined forward arc, and have an unobstructed visibility trace when the telegraph resolves. Mike can now evade a committed melee strike by moving out of range or behind blocking geometry; an attack that misses still triggers its resolved/miss presentation event and normal cooldown. Ranged attacks also use a shared clear-line-of-sight check at resolution. Enemy behavior pauses pursuit/attack attempts while Mike is downed or killed, avoiding repeated attacks against a recovery state that already rejects damage.
+
+This is a source-level fairness improvement only. It requires authored telegraph animations, readable attack effects, collision-channel setup, and playtesting to tune the facing arc, range, windup, and cooldown. The source has not been compiled or tested in Unreal Engine 5.4.
