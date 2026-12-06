@@ -95,7 +95,10 @@ def make(entry):
     accent=material(name+"_Accent",hi,.45,.28,.35); hair=material(name+"_Hair",hc,.02,.48,surface="hair")
     dark=material(name+"_Undersuit",(.018,.022,.03,1),.18,.55)
     metal=material(name+"_Metal",(.22,.25,.29,1),.8,.24)
-    eye=material(name+"_Eyes",(.9,.025,.035,1) if kind in ("supreme","boss","supreme_ruler","soldier","soldier_rifleman","soldier_heavy","soldier_flanker","soldier_specialist","first","first_female") else (.08,.55,1,1),.15,.16,1.2,"eye")
+    eye=material(name+"_Sclera",(.78,.76,.72,1),0,.22,surface="eye")
+    iris_color=(.42,.012,.02,1) if kind in ("supreme","boss","supreme_ruler","soldier","soldier_rifleman","soldier_heavy","soldier_flanker","soldier_specialist","first","first_female") else (.035,.22,.48,1)
+    iris=material(name+"_Iris",iris_color,.12,.2,.22,"eye")
+    pupil=material(name+"_Pupil",(.004,.006,.009,1),.05,.12)
     P=[]; hip=.53*H; waist=.58*H; chest=.69*H; shoulder=.76*H; neck=.82*H; head=.90*H
     tw=.205*b*s; sw=.27*b*s; limb=.065*b*s
     uv(name+"_Pelvis",(0,0,hip),(.15*b*s,.105*s,.105*s),dark,"pelvis",P)
@@ -107,6 +110,8 @@ def make(entry):
     for side in (-1,1):
         uv(name+"_Ear",(side*.105*s,0,head),(.022*s,.027*s,.04*s),skin,"head",P)
         uv(name+"_Eye",(side*.041*s,-.091*s,head+.012*s),(.018*s,.009*s,.012*s),eye,"head",P)
+        uv(name+"_Iris",(side*.041*s,-.099*s,head+.012*s),(.008*s,.0035*s,.008*s),iris,"head",P)
+        uv(name+"_Pupil",(side*.041*s,-.102*s,head+.012*s),(.0035*s,.0018*s,.0045*s),pupil,"head",P)
         uv(name+"_Brow",(side*.042*s,-.092*s,head+.033*s),(.026*s,.012*s,.009*s),hair,"head",P)
         uv(name+"_Cheekbone",(side*.055*s,-.078*s,head-.035*s),(.035*s,.025*s,.028*s),skin,"head",P)
         x=side*sw; suf="L" if side>0 else "R"
