@@ -3,6 +3,8 @@
 #include "Components/ArrowComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/ChildActorComponent.h"
+#include "OWCoverPoint.h"
 
 bool AOWChapterOneCombatArena::GetSpawnMarkerTransform(FName MarkerName, FTransform& OutTransform) const
 {
@@ -72,6 +74,30 @@ void AOWChapterOneCombatArena::OnConstruction(const FTransform& Transform)
     AddBlockoutBox(TEXT("Cover_Right_03"),
         FVector(HalfLength * 0.34f, LaneOffset, CoverZ),
         FVector(180.0f, CoverThickness, CoverHeight));
+
+    // Each generated collision obstacle receives a child cover actor. The
+    // child actors are discoverable by the autonomous LETHAL cover query.
+    const FVector FrontFacingOffset(190.0f, 0.0f, 0.0f);
+    AddCoverPoint(TEXT("CoverPoint_Left_01"),
+        FVector(-HalfLength * 0.48f, -LaneOffset, CoverZ), 180.0f, 180.0f, FrontFacingOffset);
+    AddCoverPoint(TEXT("CoverPoint_Left_02"),
+        FVector(-HalfLength * 0.08f, -LaneOffset * 0.72f, CoverZ), 180.0f, 240.0f, FrontFacingOffset);
+    AddCoverPoint(TEXT("CoverPoint_Left_03"),
+        FVector(HalfLength * 0.28f, -LaneOffset, CoverZ), 180.0f, 200.0f, FrontFacingOffset);
+
+    AddCoverPoint(TEXT("CoverPoint_Center_01"),
+        FVector(-HalfLength * 0.30f, 0.0f, CoverZ), 180.0f, 220.0f, FrontFacingOffset);
+    AddCoverPoint(TEXT("CoverPoint_Center_02"),
+        FVector(HalfLength * 0.05f, 0.0f, CoverZ), 180.0f, 260.0f, FrontFacingOffset);
+    AddCoverPoint(TEXT("CoverPoint_Center_03"),
+        FVector(HalfLength * 0.36f, 0.0f, CoverZ), 180.0f, 190.0f, FrontFacingOffset);
+
+    AddCoverPoint(TEXT("CoverPoint_Right_01"),
+        FVector(-HalfLength * 0.40f, LaneOffset, CoverZ), 180.0f, 200.0f, FrontFacingOffset);
+    AddCoverPoint(TEXT("CoverPoint_Right_02"),
+        FVector(-HalfLength * 0.02f, LaneOffset * 0.76f, CoverZ), 180.0f, 240.0f, FrontFacingOffset);
+    AddCoverPoint(TEXT("CoverPoint_Right_03"),
+        FVector(HalfLength * 0.34f, LaneOffset, CoverZ), 180.0f, 180.0f, FrontFacingOffset);
 
     // Low side barriers create alternate crossing points and prevent the
     // arena from reading as three sealed corridors.
@@ -160,6 +186,31 @@ UArrowComponent* AOWChapterOneCombatArena::AddMarker(
     return Marker;
 }
 
+
+UChildActorComponent* AOWChapterOneCombatArena::AddCoverPoint(
+    FName Name, const FVector& Location, float Yaw, float HalfWidth, const FVector& ProtectedOffset)
+{
+    UChildActorComponent* Component = NewObject<UChildActorComponent>(this, Name);
+    if (!Component) return nullptr;
+
+    Component->SetupAttachment(SceneRoot);
+    Component->SetRelativeLocation(Location);
+    Component->SetRelativeRotation(FRotator(0.0f, Yaw, 0.0f));
+    Component->SetChildActorClass(AOWCoverPoint::StaticClass());
+    Component->SetMobility(EComponentMobility::Static);
+    AddInstanceComponent(Component);
+    Component->RegisterComponent();
+
+    if (AOWCoverPoint* CoverActor = Cast<AOWCoverPoint>(Component->GetChildActor()))
+    {
+        CoverActor->CoverHalfWidth = HalfWidth;
+        CoverActor->bHighCover = true;
+        CoverActor->PlayerOffset = ProtectedOffset;
+    }
+    GeneratedCoverPoints.Add(Component);
+    return Component;
+}
+
 void AOWChapterOneCombatArena::ClearGeneratedComponents()
 {
     for (UBoxComponent* Component : GeneratedBlockout)
@@ -181,4 +232,15 @@ void AOWChapterOneCombatArena::ClearGeneratedComponents()
         }
     }
     GeneratedMarkers.Empty();
+
+    for (UChildActorComponent* Component : GeneratedCoverPoints)
+    {
+        if (IsValid(Component))
+        {
+            Component->DestroyChildActor();
+            RemoveInstanceComponent(Component);
+            Component->DestroyComponent();
+        }
+    }
+    GeneratedCoverPoints.Empty();
 }
