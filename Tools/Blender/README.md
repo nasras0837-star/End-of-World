@@ -47,3 +47,10 @@ These remain procedural blockout materials and geometry. Production strand groom
 The procedural generator now builds each hand from a palm, four individually separated tapered finger forms, knuckle forms, a thumb and fingertip forms instead of one undifferentiated hand sphere. These components currently share the hand bone; individual finger bones and pose/deformation testing remain a later rigging task.
 
 The baseline armor pass now adds overlapping clavicle, rib, bicep, forearm, thigh, shin and boot-toe plates with the intention of preserving visible joint gaps and a more constructed silhouette. These are geometry blockout additions, not final production armor sculpts or retopologized assets.
+
+
+## Articulated hand rig and generator validation
+
+The hand blockout now has separate finger and thumb bones parented to each hand bone. Palm geometry remains weighted to the hand; each finger's knuckle, tapered finger form and fingertip are weighted to its own finger bone, and the thumb is weighted to a dedicated thumb bone. This is a first-pass articulation rig, not a final animator-ready hand: joint segmentation, IK, skinning deformation, corrective shapes and pose-library review remain necessary.
+
+A Blender-side validation function now runs for every generated character before FBX export. It checks non-empty mesh topology, armature presence/binding, required body and hand bones, corresponding weighted vertex groups, and the Supreme biology metadata rule. The root transform bone is required in the armature but correctly does not require a skinned vertex group.
