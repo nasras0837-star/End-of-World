@@ -61,6 +61,11 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
     UHierarchicalInstancedStaticMeshComponent* StreetProps = CreateInstances(
         StreetFurniture, TEXT("GeneratedStreetFurniture"),
         SmallPropStartCullDistance, SmallPropEndCullDistance);
+    ApplyMaterialOverrides(StreetLights, StreetPropMaterialOverrides);
+    ApplyMaterialOverrides(TrafficSignals, StreetPropMaterialOverrides);
+    ApplyMaterialOverrides(UtilityPoles, StreetPropMaterialOverrides);
+    ApplyMaterialOverrides(StreetSigns, StreetPropMaterialOverrides);
+    ApplyMaterialOverrides(StreetProps, StreetPropMaterialOverrides);
 
     for (int32 TileIndex = 0; TileIndex < StreetTileCount; ++TileIndex)
     {
