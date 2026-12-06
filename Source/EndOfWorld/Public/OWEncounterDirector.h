@@ -6,6 +6,7 @@
 
 class AOWSupremeInfantry;
 class AOWChapterOneCombatArena;
+class AOWCampaignDirector;
 
 UENUM(BlueprintType)
 enum class EOWEncounterArena : uint8
@@ -137,6 +138,13 @@ protected:
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Encounter|Spawn")
     TObjectPtr<AOWChapterOneCombatArena> SpawnMarkerSource;
+
+    /** Optional: complete this campaign beat when all encounter waves are cleared. */
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Encounter|Campaign")
+    TObjectPtr<AOWCampaignDirector> CampaignDirector;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Encounter|Campaign")
+    FName CampaignBeatId = NAME_None;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Encounter", meta=(ClampMin="0.1"))
     float CompletionPollInterval = 0.5f;
