@@ -456,3 +456,8 @@ Refined the procedural character generator with additional facial anatomy blocko
 Added `docs/CHAPTER_1_PLAYABLE_ENVIRONMENT_COMBAT_INTEGRATION.md` to sequence the next playable Chapter 1 work: connected city greybox, objective flow, infantry roles, LETHAL support, interactive helicopter/convoy sections, carrier encounter, autosave and acceptance gates. The document records the existing C++ foundations and the remaining Blueprint/content wiring; it does not claim a finished level or playable vertical slice.
 
 **Verification:** the generator source was updated through GitHub and the expected new anatomy/material sections were confirmed in the committed text. Blender and Unreal Engine 5.4 are not installed/available in this environment. The generator has not been run; no .blend/.fbx assets have been produced or visually checked. No Unreal compile, editor import, gameplay, performance or Windows packaging test has been performed.
+
+
+## 2026-12-05 source correction follow-up
+
+Corrected the skin roughness node setup so it executes inside the primary skin material branch; it is no longer an unreachable duplicate conditional. Updated the hand-rig comment to reflect that finger and thumb geometry is weighted to dedicated first-pass articulation bones. This was a source review/correction, not a Blender runtime test.
