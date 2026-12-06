@@ -1,0 +1,25 @@
+name: Campaign Backend Validation
+
+on:
+  push:
+    branches:
+      - development/chapter-1-foundation
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  campaign-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate ten-chapter campaign backend
+        run: python Tools/Validation/validate_campaign_backend.py
