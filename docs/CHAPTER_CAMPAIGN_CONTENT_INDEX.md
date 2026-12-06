@@ -39,3 +39,6 @@ Every chapter must pass these gates before it can be called playable:
 8. Packaged Windows build tested and performance profiled.
 
 A written chapter design is not a playable chapter. Do not mark content complete until the implementation and tests are recorded.
+## Campaign-wide visual and enemy differentiation
+
+See [Campaign Environment and Enemy Identity Bible](CAMPAIGN_ENVIRONMENT_AND_ENEMY_IDENTITY_BIBLE.md) for the ten-chapter environment/enemy matrix, distinct chapter combat identities, enemy reuse rules, anti-repetition approval gate and per-chapter art-production requirements. Each chapter design document also carries its own identity lock.
