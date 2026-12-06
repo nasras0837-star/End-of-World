@@ -2,6 +2,7 @@
 #include "OWUpgradeMenuWidget.h"
 #include "OWLevelUpNotificationWidget.h"
 #include "OWCampaignSaveSubsystem.h"
+#include "OWChapterOneCivilian.h"
 #include "Engine/GameInstance.h"
 #include "OWSupremeInfantry.h"
 #include "OWCoverPoint.h"
@@ -50,6 +51,25 @@ AOWPlayerCharacter::AOWPlayerCharacter()
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->bUsePawnControlRotation = false;
     FollowCamera->SetFieldOfView(DefaultCameraFOV);
+}
+
+void AOWPlayerCharacter::SetNearbyRescueCivilian(AOWChapterOneCivilian* Civilian)
+{
+    if (IsValid(Civilian) && !Civilian->IsRescued())
+        NearbyRescueCivilian = Civilian;
+}
+
+void AOWPlayerCharacter::ClearNearbyRescueCivilian(AOWChapterOneCivilian* Civilian)
+{
+    if (NearbyRescueCivilian == Civilian)
+        NearbyRescueCivilian = nullptr;
+}
+
+void AOWPlayerCharacter::InteractWithNearbyCivilian()
+{
+    if (bIsDowned || bIsKilled || !IsValid(NearbyRescueCivilian))
+        return;
+    NearbyRescueCivilian->TryRescue();
 }
 
 void AOWPlayerCharacter::RestoreCampaignState(float SavedHealth,
@@ -211,6 +231,7 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("SwitchWeapon", IE_Pressed, this, &AOWPlayerCharacter::SwitchWeapon);
     PlayerInputComponent->BindAction("Melee", IE_Pressed, this, &AOWPlayerCharacter::Melee);
     PlayerInputComponent->BindAction("NukeThermalExecution", IE_Pressed, this, &AOWPlayerCharacter::TryNukeThermalBladeExecution);
+    PlayerInputComponent->BindAction("Interact", IE_Pressed, this, &AOWPlayerCharacter::InteractWithNearbyCivilian);
     PlayerInputComponent->BindAction("Dodge", IE_Pressed, this, &AOWPlayerCharacter::Dodge);
     PlayerInputComponent->BindAction("Block", IE_Pressed, this, &AOWPlayerCharacter::StartBlock);
     PlayerInputComponent->BindAction("Block", IE_Released, this, &AOWPlayerCharacter::StopBlock);
