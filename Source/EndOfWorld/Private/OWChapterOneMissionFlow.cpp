@@ -108,6 +108,7 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         if (!Stage.Encounter->StartEncounter())
         {
             bWaitingForEncounter = false;
+            Stage.ObjectiveTrigger->ResetTrigger();
             UE_LOG(LogTemp, Warning,
                 TEXT("Chapter 1 stage '%s' could not start its configured encounter."),
                 *Stage.BeatId.ToString());
