@@ -168,7 +168,7 @@ void AOWPlayerCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 
 void AOWPlayerCharacter::Fire()
 {
-    if (!Controller || !GetWorld() || bIsDowned || bIsKilled) return;
+    if (!Controller || !GetWorld() || bIsDowned || bIsKilled || bIsBlocking) return;
     OnPlayerFireAnimationRequested(ActiveWeapon);
     CurrentAmmo = MagazineSize; // Unlimited-ammo campaign rule.
     if (ActiveWeapon == EOWWeaponType::MissileLauncher) { FireMissile(); return; }
@@ -323,6 +323,7 @@ void AOWPlayerCharacter::Melee()
 {
     if (bIsDowned || bIsKilled) return;
     if (!GetWorld()) return;
+    StopAim();
     OnPlayerMeleeAnimationRequested();
 
     const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 55.0f);
@@ -428,6 +429,7 @@ void AOWPlayerCharacter::ToggleCover()
     }
 
     if (!IsValid(BestCover) || !BestCover->TryClaimCover(this)) return;
+    StopAim();
     const FVector TargetLocation = BestCover->GetActorLocation() + BestCover->PlayerOffset;
     if (!SetActorLocation(TargetLocation, true))
     {
@@ -557,6 +559,7 @@ void AOWPlayerCharacter::StopBlock()
 void AOWPlayerCharacter::StartSprint()
 {
     if (bIsDowned || bIsKilled || bIsInCover || bIsBlocking || !GetCharacterMovement()) return;
+    StopAim();
     bIsSprinting = true;
     GetCharacterMovement()->MaxWalkSpeed = 680.0f;
 }
