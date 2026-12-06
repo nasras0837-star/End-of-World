@@ -1,0 +1,298 @@
+#include "OWUpgradeMenuWidget.h"
+
+#include "Components/Border.h"
+#include "Components/Button.h"
+#include "Components/HorizontalBox.h"
+#include "Components/HorizontalBoxSlot.h"
+#include "Components/ProgressBar.h"
+#include "Components/ScrollBox.h"
+#include "Components/ScrollBoxSlot.h"
+#include "Components/SizeBox.h"
+#include "Components/TextBlock.h"
+#include "Components/VerticalBox.h"
+#include "Components/VerticalBoxSlot.h"
+#include "Components/Widget.h"
+#include "Blueprint/WidgetTree.h"
+#include "GameFramework/PlayerController.h"
+
+namespace
+{
+    const FLinearColor PanelColor(0.008f, 0.018f, 0.045f, 0.97f);
+    const FLinearColor CardColor(0.018f, 0.045f, 0.085f, 0.98f);
+    const FLinearColor AccentBlue(0.02f, 0.55f, 1.0f, 1.0f);
+    const FLinearColor AccentGreen(0.08f, 0.95f, 0.68f, 1.0f);
+    const FLinearColor MainText(0.88f, 0.95f, 1.0f, 1.0f);
+    const FLinearColor MutedText(0.42f, 0.63f, 0.78f, 1.0f);
+}
+
+void UOWUpgradeMenuWidget::InitializeForPlayer(UOWPlayerUpgradeComponent* InProgression)
+{
+    Progression = InProgression;
+    RefreshMenu();
+}
+
+void UOWUpgradeMenuWidget::NativeConstruct()
+{
+    Super::NativeConstruct();
+    BuildLayout();
+    RefreshMenu();
+}
+
+UTextBlock* UOWUpgradeMenuWidget::MakeText(const FString& Text, int32 Size, const FLinearColor& Color)
+{
+    UTextBlock* Label = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
+    Label->SetText(FText::FromString(Text));
+    Label->SetColorAndOpacity(Color);
+    Label->SetFont(FSlateFontInfo());
+    Label->SetAutoWrapText(true);
+    return Label;
+}
+
+UButton* UOWUpgradeMenuWidget::MakeButton(const FString& Label)
+{
+    UButton* Button = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass());
+    Button->SetBackgroundColor(FLinearColor(0.015f, 0.16f, 0.29f, 1.0f));
+    UTextBlock* Text = MakeText(Label, 16, MainText);
+    Text->SetJustification(ETextJustify::Center);
+    Button->SetContent(Text);
+    return Button;
+}
+
+FText UOWUpgradeMenuWidget::GetClassName(EOWPlayerClass Class)
+{
+    switch (Class)
+    {
+    case EOWPlayerClass::Vanguard: return FText::FromString(TEXT("VANGUARD"));
+    case EOWPlayerClass::Phantom: return FText::FromString(TEXT("PHANTOM"));
+    case EOWPlayerClass::Tactician: return FText::FromString(TEXT("TACTICIAN"));
+    case EOWPlayerClass::Survivor: return FText::FromString(TEXT("SURVIVOR"));
+    default: return FText::FromString(TEXT("UNKNOWN"));
+    }
+}
+
+FText UOWUpgradeMenuWidget::GetClassDescription(EOWPlayerClass Class)
+{
+    switch (Class)
+    {
+    case EOWPlayerClass::Vanguard: return FText::FromString(TEXT("Frontline breaker • explosive melee • crowd control"));
+    case EOWPlayerClass::Phantom: return FText::FromString(TEXT("Precision combat • evasive defense • blade executions"));
+    case EOWPlayerClass::Tactician: return FText::FromString(TEXT("Weapon mastery • damage overdrive • thermal shockwaves"));
+    case EOWPlayerClass::Survivor: return FText::FromString(TEXT("Combat endurance • emergency recovery • damage resistance"));
+    default: return FText::GetEmpty();
+    }
+}
+
+FText UOWUpgradeMenuWidget::GetSkillName(EOWPlayerSkill Skill)
+{
+    switch (Skill)
+    {
+    case EOWPlayerSkill::KineticRush: return FText::FromString(TEXT("KINETIC RUSH"));
+    case EOWPlayerSkill::Groundbreaker: return FText::FromString(TEXT("GROUNDBREAKER"));
+    case EOWPlayerSkill::PhaseDodge: return FText::FromString(TEXT("PHASE DODGE"));
+    case EOWPlayerSkill::ExecutionerFocus: return FText::FromString(TEXT("EXECUTIONER FOCUS"));
+    case EOWPlayerSkill::Overdrive: return FText::FromString(TEXT("OVERDRIVE"));
+    case EOWPlayerSkill::ShockwaveGrenade: return FText::FromString(TEXT("SHOCKWAVE PULSE"));
+    case EOWPlayerSkill::AdrenalSurge: return FText::FromString(TEXT("ADRENAL SURGE"));
+    case EOWPlayerSkill::IronWill: return FText::FromString(TEXT("IRON WILL"));
+    default: return FText::FromString(TEXT("LOCKED"));
+    }
+}
+
+FText UOWUpgradeMenuWidget::GetSkillDescription(EOWPlayerSkill Skill)
+{
+    switch (Skill)
+    {
+    case EOWPlayerSkill::KineticRush: return FText::FromString(TEXT("Level 2 • Charge 900 cm through a hostile lane, dealing 85 damage. Cooldown: 12 sec."));
+    case EOWPlayerSkill::Groundbreaker: return FText::FromString(TEXT("Level 5 • Strike the ground, dealing 110 damage in a 550 cm radius. Cooldown: 18 sec."));
+    case EOWPlayerSkill::PhaseDodge: return FText::FromString(TEXT("Level 2 • Become immune to incoming damage for 1.25 seconds. Cooldown: 16 sec."));
+    case EOWPlayerSkill::ExecutionerFocus: return FText::FromString(TEXT("Level 5 • PASSIVE • Raises eligible Supreme infantry blade-execution threshold to 60% health."));
+    case EOWPlayerSkill::Overdrive: return FText::FromString(TEXT("Level 2 • Deal 50% more ranged and melee damage for 10 seconds. Cooldown: 25 sec."));
+    case EOWPlayerSkill::ShockwaveGrenade: return FText::FromString(TEXT("Level 5 • Release a Nuke Thermal pulse for 95 damage in a 475 cm radius. Cooldown: 14 sec."));
+    case EOWPlayerSkill::AdrenalSurge: return FText::FromString(TEXT("Level 2 • Restore up to 100 health. Cooldown: 30 sec."));
+    case EOWPlayerSkill::IronWill: return FText::FromString(TEXT("Level 5 • PASSIVE • Reduce incoming damage by 15%."));
+    default: return FText::GetEmpty();
+    }
+}
+
+bool UOWUpgradeMenuWidget::IsPassiveSkill(EOWPlayerSkill Skill)
+{
+    return Skill == EOWPlayerSkill::ExecutionerFocus || Skill == EOWPlayerSkill::IronWill;
+}
+
+void UOWUpgradeMenuWidget::BuildLayout()
+{
+    if (!WidgetTree || WidgetTree->RootWidget) return;
+
+    UBorder* Root = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass());
+    Root->SetBrushColor(PanelColor);
+    Root->SetPadding(FMargin(26.0f));
+    WidgetTree->RootWidget = Root;
+
+    UVerticalBox* Column = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
+    Root->SetContent(Column);
+    MainColumn = Column;
+
+    UHorizontalBox* Header = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
+    Column->AddChildToVerticalBox(Header);
+    UTextBlock* Title = MakeText(TEXT("MIKE FATE  /  COMBAT EVOLUTION"), 30, AccentBlue);
+    Header->AddChildToHorizontalBox(Title);
+    UButton* Close = MakeButton(TEXT("CLOSE  [ESC]"));
+    Close->OnClicked.AddLambda([this]() { CloseMenu(); });
+    Header->AddChildToHorizontalBox(Close);
+
+    Column->AddChildToVerticalBox(MakeText(TEXT("SPECIALIZATIONS  •  LEVEL  •  SKILL TREE"), 15, MutedText));
+
+    LevelText = MakeText(TEXT("LEVEL 01"), 23, MainText);
+    Column->AddChildToVerticalBox(LevelText);
+    XPText = MakeText(TEXT("0 / 100 XP"), 14, MutedText);
+    Column->AddChildToVerticalBox(XPText);
+    XPProgress = WidgetTree->ConstructWidget<UProgressBar>(UProgressBar::StaticClass());
+    XPProgress->SetFillColorAndOpacity(AccentBlue);
+    XPProgress->SetPercent(0.0f);
+    Column->AddChildToVerticalBox(XPProgress);
+
+    SkillPointsText = MakeText(TEXT("AVAILABLE SKILL POINTS: 0"), 17, AccentGreen);
+    Column->AddChildToVerticalBox(SkillPointsText);
+
+    UHorizontalBox* Classes = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
+    Column->AddChildToVerticalBox(Classes);
+    const EOWPlayerClass ClassOptions[] = { EOWPlayerClass::Vanguard, EOWPlayerClass::Phantom,
+        EOWPlayerClass::Tactician, EOWPlayerClass::Survivor };
+    for (EOWPlayerClass Class : ClassOptions)
+    {
+        UButton* Button = MakeButton(GetClassName(Class).ToString());
+        Button->OnClicked.AddLambda([this, Class]() { HandleSelectClass(Class); });
+        Classes->AddChildToHorizontalBox(Button);
+    }
+
+    ClassStatusText = MakeText(TEXT("Select a specialization at a safehouse briefing station."), 14, MutedText);
+    Column->AddChildToVerticalBox(ClassStatusText);
+
+    UHorizontalBox* Slots = WidgetTree->ConstructWidget<UHorizontalBox>(UHorizontalBox::StaticClass());
+    Column->AddChildToVerticalBox(Slots);
+    for (int32 Slot = 0; Slot < 4; ++Slot)
+    {
+        UButton* Button = MakeButton(FString::Printf(TEXT("SKILL SLOT %d"), Slot + 1));
+        Button->OnClicked.AddLambda([this, Slot]() { HandleSelectSlot(Slot); });
+        Slots->AddChildToHorizontalBox(Button);
+    }
+    SelectedSlotText = MakeText(TEXT("Choose a skill slot to equip an unlocked active ability."), 14, AccentGreen);
+    Column->AddChildToVerticalBox(SelectedSlotText);
+
+    UScrollBox* Scroll = WidgetTree->ConstructWidget<UScrollBox>(UScrollBox::StaticClass());
+    Scroll->SetScrollBarVisibility(ESlateVisibility::Visible);
+    Column->AddChildToVerticalBox(Scroll);
+    SkillList = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
+    Scroll->AddChild(SkillList);
+}
+
+void UOWUpgradeMenuWidget::RefreshMenu()
+{
+    if (!Progression || !WidgetTree) return;
+    if (!MainColumn) BuildLayout();
+    if (!SkillList) return;
+
+    const int32 Level = Progression->GetPlayerLevel();
+    const int32 XP = Progression->GetCurrentXP();
+    const int32 Required = FMath::Max(1, Progression->GetXPToNextLevel());
+    const int32 Points = Progression->GetAvailableSkillPoints();
+    LevelText->SetText(FText::FromString(FString::Printf(TEXT("LEVEL %02d  /  30"), Level)));
+    XPText->SetText(FText::FromString(FString::Printf(TEXT("%d / %d XP TO NEXT LEVEL"), XP, Required)));
+    XPProgress->SetPercent(FMath::Clamp(static_cast<float>(XP) / Required, 0.0f, 1.0f));
+    SkillPointsText->SetText(FText::FromString(FString::Printf(TEXT("AVAILABLE SKILL POINTS: %d"), Points)));
+
+    const bool bAtStation = Progression->IsClassSelectionAvailable();
+    ClassStatusText->SetText(FText::FromString(bAtStation
+        ? FString::Printf(TEXT("CLASS CHANGE AVAILABLE  •  CURRENT: %s"), *GetClassName(Progression->GetSelectedClass()).ToString())
+        : FString::Printf(TEXT("CURRENT CLASS: %s  •  CLASS CHANGES REQUIRE A SAFEHOUSE STATION"),
+            *GetClassName(Progression->GetSelectedClass()).ToString())));
+
+    SkillList->ClearChildren();
+    const EOWPlayerClass CurrentClass = Progression->GetSelectedClass();
+    TArray<EOWPlayerSkill> ClassSkills;
+    switch (CurrentClass)
+    {
+    case EOWPlayerClass::Vanguard: ClassSkills = { EOWPlayerSkill::KineticRush, EOWPlayerSkill::Groundbreaker }; break;
+    case EOWPlayerClass::Phantom: ClassSkills = { EOWPlayerSkill::PhaseDodge, EOWPlayerSkill::ExecutionerFocus }; break;
+    case EOWPlayerClass::Tactician: ClassSkills = { EOWPlayerSkill::Overdrive, EOWPlayerSkill::ShockwaveGrenade }; break;
+    case EOWPlayerClass::Survivor: ClassSkills = { EOWPlayerSkill::AdrenalSurge, EOWPlayerSkill::IronWill }; break;
+    }
+
+    const TArray<EOWPlayerSkill> Unlocked = Progression->GetUnlockedSkills();
+    const TArray<EOWPlayerSkill> Equipped = Progression->GetEquippedSkillSlots();
+    for (EOWPlayerSkill Skill : ClassSkills)
+    {
+        const bool bUnlocked = Unlocked.Contains(Skill);
+        const bool bPassive = IsPassiveSkill(Skill);
+        const bool bCanUnlock = Progression->CanUnlockSkill(Skill);
+        const int32 NeededLevel = Progression->GetSkillRequiredLevel(Skill);
+
+        UBorder* Card = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass());
+        Card->SetBrushColor(CardColor);
+        Card->SetPadding(FMargin(14.0f));
+        UVerticalBox* CardColumn = WidgetTree->ConstructWidget<UVerticalBox>(UVerticalBox::StaticClass());
+        Card->SetContent(CardColumn);
+        CardColumn->AddChildToVerticalBox(MakeText(GetSkillName(Skill).ToString(), 19, AccentBlue));
+        CardColumn->AddChildToVerticalBox(MakeText(GetSkillDescription(Skill).ToString(), 14, MainText));
+
+        FString State = bUnlocked ? (bPassive ? TEXT("UNLOCKED  •  PASSIVE ACTIVE") : TEXT("UNLOCKED  •  READY TO EQUIP"))
+            : (Level < NeededLevel ? FString::Printf(TEXT("LOCKED  •  REQUIRES LEVEL %d"), NeededLevel)
+                : FString::Printf(TEXT("COST: 1 SKILL POINT  •  %s"), bCanUnlock ? TEXT("AVAILABLE") : TEXT("NEED A SKILL POINT")));
+        CardColumn->AddChildToVerticalBox(MakeText(State, 13, bUnlocked ? AccentGreen : MutedText));
+
+        if (!bPassive)
+        {
+            const int32 TargetSlot = SelectedSlot;
+            const bool bInSlot = Equipped.IsValidIndex(TargetSlot) && Equipped[TargetSlot] == Skill;
+            const FString Action = bUnlocked
+                ? (bInSlot ? FString::Printf(TEXT("EQUIPPED IN SLOT %d"), TargetSlot + 1)
+                    : FString::Printf(TEXT("EQUIP IN SLOT %d"), TargetSlot + 1))
+                : (bCanUnlock ? TEXT("UNLOCK SKILL") : TEXT("UNAVAILABLE"));
+            UButton* ActionButton = MakeButton(Action);
+            ActionButton->SetIsEnabled(bUnlocked || bCanUnlock);
+            ActionButton->OnClicked.AddLambda([this, Skill]() { HandleSelectSkill(Skill); });
+            CardColumn->AddChildToVerticalBox(ActionButton);
+        }
+        SkillList->AddChildToVerticalBox(Card);
+    }
+}
+
+void UOWUpgradeMenuWidget::HandleSelectClass(EOWPlayerClass NewClass)
+{
+    if (!Progression) return;
+    Progression->SelectClass(NewClass);
+    RefreshMenu();
+}
+
+void UOWUpgradeMenuWidget::HandleSelectSlot(int32 Slot)
+{
+    SelectedSlot = FMath::Clamp(Slot, 0, 3);
+    if (SelectedSlotText)
+    {
+        const TArray<EOWPlayerSkill> Equipped = Progression ? Progression->GetEquippedSkillSlots() : TArray<EOWPlayerSkill>();
+        const EOWPlayerSkill Skill = Equipped.IsValidIndex(SelectedSlot) ? Equipped[SelectedSlot] : EOWPlayerSkill::None;
+        SelectedSlotText->SetText(FText::FromString(FString::Printf(TEXT("SELECTED SLOT %d  •  %s"),
+            SelectedSlot + 1, *GetSkillName(Skill).ToString())));
+    }
+    RefreshMenu();
+}
+
+void UOWUpgradeMenuWidget::HandleSelectSkill(EOWPlayerSkill Skill)
+{
+    if (!Progression) return;
+    if (Progression->CanUnlockSkill(Skill))
+        Progression->UnlockSkill(Skill);
+    else if (Progression->GetUnlockedSkills().Contains(Skill) && !IsPassiveSkill(Skill))
+        Progression->EquipSkill(Skill, SelectedSlot);
+    RefreshMenu();
+}
+
+void UOWUpgradeMenuWidget::CloseMenu()
+{
+    if (APlayerController* PC = GetOwningPlayer())
+    {
+        PC->SetInputMode(FInputModeGameOnly());
+        PC->bShowMouseCursor = false;
+    }
+    RemoveFromParent();
+}
