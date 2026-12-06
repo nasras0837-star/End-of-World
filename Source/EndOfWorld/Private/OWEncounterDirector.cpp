@@ -50,6 +50,7 @@ void AOWEncounterDirector::BeginNextWave()
         bEncounterActive = false;
         GetWorldTimerManager().ClearTimer(PollTimer);
         OnEncounterCompleted();
+        OnEncounterCompletedNative.Broadcast();
         if (CampaignDirector && !CampaignBeatId.IsNone())
         {
             CampaignDirector->CompleteCurrentBeat(CampaignBeatId);
