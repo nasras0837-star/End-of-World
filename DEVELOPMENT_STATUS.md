@@ -521,3 +521,21 @@ Added `docs/ORIGINAL_SCORE_AND_INTERACTIVE_MUSIC_DIRECTION.md` and linked it fro
 Chapter 1's planned cue slate covers the ordinary city, Todd's hopeful GENESIS reveal, the three-year progress montage, invasion arrival, first firefight, civilian rescue, LETHAL assembly, defense, helicopter combat, convoy, carrier reveal, boss phases and aftermath. The opening GENESIS music must remain optimistic and must not foreshadow betrayal or the later android storyline.
 
 **Status:** design specification committed only. No music has been composed, recorded, licensed, imported, or integrated. No Unreal Engine 5.4 audio build or listening test has occurred.
+
+
+## 2026-12-05 ten-chapter campaign content creation
+
+Created individual mission-design documents for Chapters 2–10 and a campaign content index:
+- Chapter 2: The Colossus — military perimeter, evacuation, giant creature weak-point battle and deliberate-targeting evidence.
+- Chapter 3: War Machine — Supreme weapons facility, autonomous machine boss, Brood's ambush, Sofia's kidnapping and the established captivity scene with Oblivion.
+- Chapter 4: The Dreadnought — boarding assault, moving warship interior, deployment-grid sabotage and escape.
+- Chapter 5: The Abomination — hidden research complex, containment failures, pursuit and adaptive hybrid boss.
+- Chapter 6: The Queen — Nora's precision duel, capture and dialogue arc leading to her voluntary alliance.
+- Chapter 7: The Brute — Brood's heavy boss fight and Sofia's immediate rescue after his defeat; Brood is not captured.
+- Chapter 8: The Warrior — Artemis's vertical relay-network mission and mobile ranged/close-combat duel.
+- Chapter 9: The Torturer and The Executioner — separate Hel and Cruel operations, boss mechanics and limited post-fight revelations.
+- Chapter 10: Oblivion — three-phase final confrontation, Oblivion's escape, and revelation of the First One.
+
+Chapter 1's existing mission plan remains the first playable priority. The index links all ten chapter documents and records campaign continuity checkpoints and production acceptance gates.
+
+**Scope and verification:** these are narrative and mission-design documents, not completed playable levels. No maps, mission Blueprints, final art, boss assets, voice performances, or chapter-specific gameplay implementations were created by this documentation work. No Unreal Engine 5.4 compile, editor run, chapter playthrough or packaged Windows build has been performed. Chapter 1 remains the first engineering target; the other chapters remain in design/production planning.
