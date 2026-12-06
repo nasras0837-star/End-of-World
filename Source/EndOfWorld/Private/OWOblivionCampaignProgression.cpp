@@ -47,7 +47,21 @@ namespace
 void AOWOblivionCampaignProgression::BeginPlay()
 {
     Super::BeginPlay();
-    if (!IsValid(CampaignDirector)) return;
+    if (IsValid(CampaignDirector))
+    {
+        CampaignDirector->OnBeatStarted.AddUniqueDynamic(this, &AOWOblivionCampaignProgression::HandleCampaignBeatStarted);
+        RestoreProgressFromCampaign();
+    }
+}
+
+void AOWOblivionCampaignProgression::HandleCampaignBeatStarted(int32 ChapterNumber, FName BeatId, int32 BeatIndex)
+{
+    if (ChapterNumber == 10) RestoreProgressFromCampaign();
+}
+
+void AOWOblivionCampaignProgression::RestoreProgressFromCampaign()
+{
+    if (!IsValid(CampaignDirector) || CampaignDirector->GetCurrentChapterNumber() != 10) return;
     const TArray<FName> Completed = CampaignDirector->GetCompletedBeatIds();
     bFinalOperationStarted = Completed.Contains(FinalOperationBeat);
     bCommandRingBreached = Completed.Contains(BreakCommandRingBeat);
