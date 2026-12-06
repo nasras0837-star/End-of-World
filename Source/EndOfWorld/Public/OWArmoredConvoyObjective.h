@@ -19,6 +19,8 @@ public:
     UPROPERTY(BlueprintAssignable, Category="Mission|Convoy")
     FOWArmoredConvoyCompleted OnConvoyRouteCompleted;
 
+    UFUNCTION(BlueprintCallable, Category="Mission|Convoy|Setup")
+    bool ConfigureRoute(const TArray<AActor*>& InCheckpoints, const TArray<AOWSupremeWarMachine*>& InGroundThreats, const TArray<AOWSupremeAerialEnemy*>& InAirThreats);
     UFUNCTION(BlueprintCallable, Category="Mission|Convoy")
     bool BeginConvoyRoute();
 
