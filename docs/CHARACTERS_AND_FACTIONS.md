@@ -1,6 +1,6 @@
 # END OF WORLD — Characters and Factions
 
-This document records established character identities, roles, appearance direction, and knowledge boundaries. Do not invent undisclosed origins, powers, or secrets.
+This document records established character identities, roles, appearance direction, and knowledge boundaries. Do not invent undisclosed origins, powers, or secrets. The [Official Poster Character Model Reference](POSTER_CHARACTER_MODEL_REFERENCE.md) is the approved detailed visual target for the current character models.
 
 ## LETHAL — Earth's defenders
 
@@ -26,7 +26,7 @@ Captain Marshall organizes remaining human forces and provides orders, briefings
 
 ### Marcello Sanchez — THE HUNTER
 - Role: LETHAL hunter/tracker and combat specialist.
-- Appearance: Dominican male, rugged, defined features and almond-shaped dark eyes.
+- Appearance: Dominican male with a natural Spanish/Mediterranean appearance, warm light-to-medium olive complexion, rugged defined features, almond-shaped dark eyes, and dark hair/beard.
 - Armor: gold-accent combat armor and tactical headset.
 - Detailed weapon loadout is not yet fixed.
 
@@ -52,7 +52,7 @@ CHAOS consists of five elite commanders. All are humanoid Supreme beings. Boss s
 
 ### Nora — THE QUEEN
 - Role: Supreme commander; the only CHAOS member who can be captured.
-- Appearance: female humanoid alien commander; dark blue hair, powerful athletic/muscular physique, very pale skin, glowing red eyes.
+- Appearance: female humanoid alien commander; long red hair, powerful athletic/muscular physique, very pale skin, glowing red eyes.
 - Armor: dark armor with red energy accents.
 - Scale: 100%, the same physical scale as Mike and LETHAL, including in boss form.
 - Story: recurring dialogue with Mike evolves from enemy to questioning, discovery, shared purpose, and voluntary alliance. She joins LETHAL to help build a better future for humans and Supremes, free of domination and endless conquest.
@@ -84,7 +84,7 @@ CHAOS consists of five elite commanders. All are humanoid Supreme beings. Boss s
 
 ### Cruel — THE EXECUTIONER
 - Role: Supreme executioner.
-- Appearance: menacing male humanoid alien commander, long green hair, pale skin, red eyes.
+- Appearance: menacing male humanoid alien commander, pale skin, red eyes, bald or closely shaven head.
 - Armor: dark/red armor.
 - Scale: 115%.
 - Story rule: never captured. After defeat, a battlefield cinematic occurs at the fight location.
@@ -120,6 +120,6 @@ The First One used his advanced knowledge and power to create SHE, the first fem
 - They conquered civilizations and worlds across eras and manipulated time/history to suppress potential threats.
 
 ## Pinnacle
-The Supreme homeworld and capital. It is 100 times Earth's size, located at the physical center of the universe, and has extraordinarily powerful gravitational pull. Its gravitational influence helps balance and stabilize the universe; its existence and stability are essential to cosmic equilibrium. It is the seat of the Supreme Empire.
+The Supreme homeworld and capital. It is 100 times Earth's size, located at the physical center of the universe, and has extraordinarily powerful gravitational pull. Its gravitational influence helps balance and stabilize the universe; its existence and stability are essential to cosmic equilibrium.
 
 A possible GENESIS interaction with Pinnacle's gravitational forces has been discussed as a creative possibility, but is not established canon.
