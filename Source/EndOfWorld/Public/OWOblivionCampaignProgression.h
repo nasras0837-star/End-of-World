@@ -50,6 +50,8 @@ public:
     bool HasOblivionEscaped() const { return bOblivionEscaped; }
 
 protected:
+    virtual void BeginPlay() override;
+
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Chapter 10|Progression")
     TObjectPtr<AOWCampaignDirector> CampaignDirector;
 
