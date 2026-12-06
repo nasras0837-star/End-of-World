@@ -1082,3 +1082,15 @@ Added `AOWCampaignBeatObjective` as a reusable progression node for authored obj
 - Includes a documentation guide for level authoring and clear limits.
 
 This is a reusable backend primitive, not the bespoke mechanics or authored content for all ten chapters. Dedicated systems remain necessary for major bosses, route choices, rescue logic, stealth/security, machinery hazards, moving ship traversal, Nora's alliance, Sofia's rescue, and final temporal events. Static source review only; no Unreal Engine 5.4 compile/UHT, editor, map, automated gameplay, or packaged-build test has been run.
+
+
+## 2026-12-05 Chapter 3 War Machine boss progression
+
+Added `AOWWarMachineChapterObjective`:
+- Binds the existing War Machine defeat delegate to Chapter 3's exact `WarMachineBoss` beat.
+- Rejects activation outside the correct chapter/beat or with invalid actor references.
+- Handles the case where the assigned machine is already defeated when the objective activates.
+- Advances the shared campaign director only after it accepts the exact beat; emits an explicit accepted/rejected result.
+- Documents ownership so a second encounter actor does not attempt to complete the same beat.
+
+This connects boss defeat to campaign progression; it does not implement the modular boss fight, factory mission, search-directive recovery, or Brood/Sofia story sequence. Static review only; no UE5.4 compile/UHT/editor/map/playtest.
