@@ -1,6 +1,6 @@
 #include "OWCityEnvironmentGenerator.h"
 
-#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
 #include "Engine/StaticMesh.h"
 
@@ -28,23 +28,25 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
     const float TotalLength = StreetTileCount * StreetTileLength;
     const float StartX = -TotalLength * 0.5f + StreetTileLength * 0.5f;
 
-    UInstancedStaticMeshComponent* Roads = CreateInstances(RoadTile, TEXT("GeneratedRoads"));
-    UInstancedStaticMeshComponent* Sidewalks = CreateInstances(SidewalkTile, TEXT("GeneratedSidewalks"));
-    UInstancedStaticMeshComponent* Buildings = CreateInstances(BuildingModule, TEXT("GeneratedBuildings"));
-    UInstancedStaticMeshComponent* Rubble = CreateInstances(RubblePile, TEXT("GeneratedRubble"));
-    UInstancedStaticMeshComponent* Vehicles = CreateInstances(WreckedVehicle, TEXT("GeneratedVehicles"));
-    UInstancedStaticMeshComponent* AlienStructures = CreateInstances(
+    UHierarchicalInstancedStaticMeshComponent* Roads = CreateInstances(RoadTile, TEXT("GeneratedRoads"));
+    UHierarchicalInstancedStaticMeshComponent* Sidewalks = CreateInstances(SidewalkTile, TEXT("GeneratedSidewalks"));
+    UHierarchicalInstancedStaticMeshComponent* Buildings = CreateInstances(BuildingModule, TEXT("GeneratedBuildings"));
+    UHierarchicalInstancedStaticMeshComponent* Rubble = CreateInstances(RubblePile, TEXT("GeneratedRubble"));
+    UHierarchicalInstancedStaticMeshComponent* Vehicles = CreateInstances(WreckedVehicle, TEXT("GeneratedVehicles"));
+    UHierarchicalInstancedStaticMeshComponent* AlienStructures = CreateInstances(
         AlienLandingStructure, TEXT("GeneratedAlienStructures"));
-    UInstancedStaticMeshComponent* StreetLights = CreateInstances(
+    UHierarchicalInstancedStaticMeshComponent* StreetLights = CreateInstances(
         StreetLight, TEXT("GeneratedStreetLights"));
-    UInstancedStaticMeshComponent* TrafficSignals = CreateInstances(
+    UHierarchicalInstancedStaticMeshComponent* TrafficSignals = CreateInstances(
         TrafficSignal, TEXT("GeneratedTrafficSignals"));
-    UInstancedStaticMeshComponent* UtilityPoles = CreateInstances(
+    UHierarchicalInstancedStaticMeshComponent* UtilityPoles = CreateInstances(
         UtilityPole, TEXT("GeneratedUtilityPoles"));
-    UInstancedStaticMeshComponent* StreetSigns = CreateInstances(
-        StreetSign, TEXT("GeneratedStreetSigns"));
-    UInstancedStaticMeshComponent* StreetProps = CreateInstances(
-        StreetFurniture, TEXT("GeneratedStreetFurniture"));
+    UHierarchicalInstancedStaticMeshComponent* StreetSigns = CreateInstances(
+        StreetSign, TEXT("GeneratedStreetSigns"),
+        SmallPropStartCullDistance, SmallPropEndCullDistance);
+    UHierarchicalInstancedStaticMeshComponent* StreetProps = CreateInstances(
+        StreetFurniture, TEXT("GeneratedStreetFurniture"),
+        SmallPropStartCullDistance, SmallPropEndCullDistance);
 
     for (int32 TileIndex = 0; TileIndex < StreetTileCount; ++TileIndex)
     {
@@ -140,26 +142,29 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
     }
 }
 
-UInstancedStaticMeshComponent* AOWCityEnvironmentGenerator::CreateInstances(
-    UStaticMesh* Mesh, const FName& ComponentName)
+UHierarchicalInstancedStaticMeshComponent* AOWCityEnvironmentGenerator::CreateInstances(
+    UStaticMesh* Mesh, const FName& ComponentName, int32 StartCullDistance, int32 EndCullDistance)
 {
     if (!Mesh)
     {
         return nullptr;
     }
 
-    UInstancedStaticMeshComponent* Component =
-        NewObject<UInstancedStaticMeshComponent>(this, ComponentName);
+    UHierarchicalInstancedStaticMeshComponent* Component =
+        NewObject<UHierarchicalInstancedStaticMeshComponent>(this, ComponentName);
     Component->SetStaticMesh(Mesh);
     Component->SetupAttachment(SceneRoot);
     Component->SetMobility(EComponentMobility::Static);
+    Component->SetCastShadow(bCastShadowsFromSmallProps || StartCullDistance == 0);
+    Component->SetGenerateOverlapEvents(false);
+    Component->SetCullDistances(StartCullDistance, EndCullDistance);
     AddInstanceComponent(Component);
     Component->RegisterComponent();
     GeneratedComponents.Add(Component);
     return Component;
 }
 
-void AOWCityEnvironmentGenerator::AddInstance(UInstancedStaticMeshComponent* Component,
+void AOWCityEnvironmentGenerator::AddInstance(UHierarchicalInstancedStaticMeshComponent* Component,
     const FVector& Location, const FRotator& Rotation, const FVector& Scale)
 {
     if (!Component)
@@ -173,7 +178,7 @@ void AOWCityEnvironmentGenerator::AddInstance(UInstancedStaticMeshComponent* Com
 
 void AOWCityEnvironmentGenerator::ClearGeneratedComponents()
 {
-    for (UInstancedStaticMeshComponent* Component : GeneratedComponents)
+    for (UHierarchicalInstancedStaticMeshComponent* Component : GeneratedComponents)
     {
         if (IsValid(Component))
         {
