@@ -180,3 +180,12 @@ Failure consequences are stakes, not arbitrary punishment. If rescue or defense 
 ## Verification boundary
 
 Source and documentation inspection only. No UnrealBuildTool/UHT compile, Blueprint validation, level authoring or gameplay test has been run. New Blueprint events and required narrative fields still need wiring in the Chapter 1 level.
+
+
+## First-contact Supreme encounter actor
+
+`AOWChapterOneOpeningEncounter` is the Chapter 1 first-contact implementation built on the existing `AOWEncounterDirector`. The graybox map generator places it at world location `(12400, 0, 110)`, just before the transit/combat transition. Its player-only overlap volume starts the encounter once; it does not auto-start on level load.
+
+The actor resolves the placed `AOWChapterOneCombatArena` and uses its named front spawn markers. The first wave is a three-enemy Supreme infantry push from left, center and right approach lanes, with a short reinforcement telegraph and staggered spawns. The inherited `OnEncounterCompletedNative` delegate can be assigned to the `CityInvasion` stage in `AOWChapterOneMissionFlow`; the mission flow remains the single campaign progression authority. Do not also set a CampaignDirector/CampaignBeatId on this encounter.
+
+The actor uses the native `AOWSupremeInfantry` class by default. This is a gameplay/source prototype, not a finished visual encounter: enemy meshes, materials, animation, attack VFX/audio, squad response tuning, navmesh baking, objective HUD/VO and playtesting remain outstanding. The encounter is only placed when the editor map-generation script runs in UE5.4; no `.umap` is committed yet.
