@@ -874,3 +874,8 @@ Added placeable `AOWClassSelectionStation` with a configurable overlap volume. E
 Documentation: `docs/MIKE_UPGRADE_MENU_AND_SAFEHOUSE_STATION.md`.
 
 Limitations: no finished UI artwork, class/skill icons, animation, sound, controller navigation/remapping, authored safehouse meshes or station interaction sequence. The native layout has not been visually checked at 4K or ultrawide resolutions. No Unreal Header Tool, UnrealBuildTool, UE5.4 editor, packaged build or gameplay test has been run.
+
+
+### Progression menu static verification
+
+Fetched the final menu, player, station, input, module and documentation files back from the development branch. All 21 targeted source-content checks passed, covering UMG dependencies, four classes, XP/level UI, unlock/equip flow, passive skills, four slots, safehouse-gated class switching, Tab/Escape controls, input-mode restoration, station overlap events, XP refresh, max-level presentation, scroll panel setup, and documentation consistency. This is a source-content consistency check only; it is not a C++ compile, Unreal Header Tool run, editor launch, or gameplay test.
