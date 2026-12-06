@@ -30,7 +30,9 @@ The campaign is designed as one connected 15–20 hour single-player story, with
 8. [Chapter 8 — The Warrior](CHAPTER_8_THE_WARRIOR.md)
    - [Chapter 8 Artemis relay network objective](CHAPTER_8_ARTEMIS_RELAY_OBJECTIVE.md)
 9. [Chapter 9 — The Torturer and The Executioner](CHAPTER_9_THE_TORTURER_AND_THE_EXECUTIONER.md)
+   - [Chapter 9 Hel/Cruel dual-operation backend](CHAPTER_9_CHAOS_DUAL_OPERATION_BACKEND.md)
 10. [Chapter 10 — Oblivion](CHAPTER_10_OBLIVION.md)
+   - [Chapter 10 Oblivion phase and ending progression](CHAPTER_10_OBLIVION_PROGRESS_BACKEND.md)
 
 ## Shared campaign backend
 
