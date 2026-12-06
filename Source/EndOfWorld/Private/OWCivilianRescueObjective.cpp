@@ -7,6 +7,16 @@ AOWCivilianRescueObjective::AOWCivilianRescueObjective()
     PrimaryActorTick.bCanEverTick = false;
 }
 
+bool AOWCivilianRescueObjective::ConfigureCiviliansToRescue(const TArray<AActor*>& InCivilians, int32 InRequiredCount)
+{
+    if (bObjectiveStarted || bRescueComplete || InRequiredCount < 1 || InCivilians.Num() < InRequiredCount) return false;
+    for (AActor* Civilian : InCivilians) if (!IsValid(Civilian)) return false;
+    CiviliansToRescue.Reset();
+    for (AActor* Civilian : InCivilians) CiviliansToRescue.Add(Civilian);
+    RequiredRescueCount = InRequiredCount;
+    return true;
+}
+
 bool AOWCivilianRescueObjective::BeginRescueObjective()
 {
     if (bObjectiveStarted || bRescueComplete || CiviliansToRescue.Num() < RequiredRescueCount ||
