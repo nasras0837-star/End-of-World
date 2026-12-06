@@ -52,6 +52,8 @@ public:
     int32 AwardCampaignXP(int32 Amount, FName Reason);
     UFUNCTION(BlueprintCallable, Category="Progression|UI")
     void ToggleUpgradeMenu();
+    UFUNCTION(BlueprintCallable, Category="Progression|UI")
+    void RefreshUpgradeMenu();
 
     UFUNCTION(BlueprintPure, Category="Campaign|Save")
     float GetCurrentHealthForSave() const { return CurrentHealth; }
