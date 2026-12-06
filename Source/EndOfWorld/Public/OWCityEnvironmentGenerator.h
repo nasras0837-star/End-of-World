@@ -6,7 +6,7 @@
 
 class USceneComponent;
 class UStaticMesh;
-class UInstancedStaticMeshComponent;
+class UHierarchicalInstancedStaticMeshComponent;
 
 /**
  * Editor-time modular street layout helper.
@@ -104,12 +104,22 @@ protected:
     UPROPERTY(EditAnywhere, Category="City|Layout")
     int32 RandomSeed = 7123;
 
+    UPROPERTY(EditAnywhere, Category="City|Performance", meta=(ClampMin="0"))
+    int32 SmallPropStartCullDistance = 12000;
+
+    UPROPERTY(EditAnywhere, Category="City|Performance", meta=(ClampMin="0"))
+    int32 SmallPropEndCullDistance = 24000;
+
+    UPROPERTY(EditAnywhere, Category="City|Performance")
+    bool bCastShadowsFromSmallProps = false;
+
 private:
     UPROPERTY(Transient)
-    TArray<TObjectPtr<UInstancedStaticMeshComponent>> GeneratedComponents;
+    TArray<TObjectPtr<UHierarchicalInstancedStaticMeshComponent>> GeneratedComponents;
 
-    UInstancedStaticMeshComponent* CreateInstances(UStaticMesh* Mesh, const FName& ComponentName);
-    void AddInstance(UInstancedStaticMeshComponent* Component, const FVector& Location,
+    UHierarchicalInstancedStaticMeshComponent* CreateInstances(UStaticMesh* Mesh, const FName& ComponentName,
+        int32 StartCullDistance = 0, int32 EndCullDistance = 0);
+    void AddInstance(UHierarchicalInstancedStaticMeshComponent* Component, const FVector& Location,
         const FRotator& Rotation = FRotator::ZeroRotator,
         const FVector& Scale = FVector::OneVector);
     void ClearGeneratedComponents();
