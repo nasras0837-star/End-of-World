@@ -118,6 +118,12 @@ def make(entry):
         uv(name+"_Iris",(side*.041*s,-.099*s,head+.012*s),(.008*s,.0035*s,.008*s),iris,"head",P)
         uv(name+"_Pupil",(side*.041*s,-.102*s,head+.012*s),(.0035*s,.0018*s,.0045*s),pupil,"head",P)
         uv(name+"_Brow",(side*.042*s,-.092*s,head+.033*s),(.026*s,.012*s,.009*s),hair,"head",P)
+        # Separate upper/lower eyelid arcs frame the eye and keep the red iris readable.
+        ex=side*.041*s
+        rod(name+"_UpperEyelid_Outer",(ex-side*.019*s,-.101*s,head+.018*s),(ex,-.103*s,head+.024*s),.0038*s,skin,"head",P,.0032*s)
+        rod(name+"_UpperEyelid_Inner",(ex,-.103*s,head+.024*s),(ex+side*.019*s,-.101*s,head+.018*s),.0032*s,skin,"head",P,.0038*s)
+        rod(name+"_LowerEyelid_Outer",(ex-side*.019*s,-.100*s,head+.005*s),(ex,-.102*s,head+.001*s),.0032*s,skin,"head",P,.0028*s)
+        rod(name+"_LowerEyelid_Inner",(ex,-.102*s,head+.001*s),(ex+side*.019*s,-.100*s,head+.005*s),.0028*s,skin,"head",P,.0032*s)
         uv(name+"_Cheekbone",(side*.055*s,-.078*s,head-.035*s),(.035*s,.025*s,.028*s),skin,"head",P)
         x=side*sw; suf="L" if side>0 else "R"
         uv(name+"_Shoulder",(x,0,shoulder),(.095*b*s,.105*s,.10*s),skin,"upperarm."+suf,P)
@@ -210,10 +216,10 @@ def make(entry):
         for c in list(obj.users_collection): c.objects.unlink(obj)
         coll.objects.link(obj)
     mesh["character_name"]=name
-if is_supreme:
-    mesh["supreme_biology"]="Pale white skin; red eyes"
-    mesh["skin_palette"]=(.91,.89,.87,1)
-    mesh["eye_iris_palette"]=(.92,.008,.018,1)
+    if is_supreme:
+        mesh["supreme_biology"]="Pale white skin; red eyes"
+        mesh["skin_palette"]=(.91,.89,.87,1)
+        mesh["eye_iris_palette"]=(.92,.008,.018,1)
     mesh["production_stage"]="Rigged procedural base mesh; sculpt, retopo, facial rig, UV and texture polish required"
     bpy.ops.object.select_all(action="DESELECT"); rig.select_set(True); mesh.select_set(True); bpy.context.view_layer.objects.active=rig
     bpy.ops.export_scene.fbx(filepath=os.path.join(OUT,name+".fbx"),use_selection=True,object_types={"ARMATURE","MESH"},apply_unit_scale=True,add_leaf_bones=False,bake_anim=False)
