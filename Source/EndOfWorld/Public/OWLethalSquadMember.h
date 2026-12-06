@@ -72,6 +72,9 @@ public:
     UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Squad")
     void OnSquadCommandChanged(EOWSquadCommand NewCommand);
 
+    UFUNCTION(BlueprintImplementableEvent, Category="LETHAL|Squad|Tactics")
+    void OnSquadTacticalInteractionReached(EOWSquadTacticalOrder Order, AActor* Target);
+
 protected:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
