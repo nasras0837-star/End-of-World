@@ -840,3 +840,16 @@ This provides configurable placement for a more varied opening street but does n
 Extended AOWCityEnvironmentGenerator with per-category material override arrays for road, sidewalk, building, rubble, wrecked-vehicle, alien-structure and street-dressing meshes. Material arrays map by mesh material slot index; null/empty entries preserve the source mesh's material. Building overrides are shared across generic/storefront/office/residential modules, and street-dressing overrides are shared across lights, signals, poles, signs and furniture. Added assignment guidance to docs/CHAPTER_1_CITY_RENDERING_AND_PERFORMANCE_PROFILE.md.
 
 This is an authoring hook only. No material assets, texture maps, decals, UVs, material instances, or per-instance variation were created. Mesh slot counts and material appearance need editor validation. No UE5.4 compile/UHT/editor/package/4K benchmark has been run.
+
+
+## 2026-12-05 Mike class, XP and skill progression
+
+Added `UOWPlayerUpgradeComponent` with four Mike specializations (Vanguard, Phantom, Tactician, Survivor), level/XP progression capped at Level 30, one skill point per level, class-specific skill unlock/equip validation, four active skill slots and Blueprint progression/cooldown events. Level 2 and Level 5 unlock tiers are configured for each specialization.
+
+Implemented skills: Kinetic Rush (forward damaging surge), Groundbreaker (radial impact), Phase Dodge (temporary damage immunity), Executioner Focus (passive increase to Nuke Thermal Blade execution threshold), Overdrive (temporary 1.5x ranged/melee damage), Shockwave Grenade (radial pulse), Adrenal Surge (health restoration), and Iron Will (passive 15% damage reduction). Four keyboard actions (1–4) activate equipped slots. Mike's normal weapons, unlimited ammunition and existing campaign identity are preserved.
+
+Chapter 1 mission stages now expose an editable ExperienceReward (default 100 XP) and award the player XP only after CampaignDirector accepts stage completion. Optional objectives and later chapters can call AwardCampaignXP after their authored success conditions. Campaign save format version 2 stores level, XP, points, class, unlocked skills and equipped slots; version 1 saves remain loadable and migrate to the default progression state.
+
+Documentation: `docs/MIKE_CLASS_AND_SKILL_PROGRESSION.md`.
+
+Limitations: no class/skill-tree UI, safehouse restriction enforcement, gamepad skill mapping, later-chapter/optional objective reward wiring, finished ability animations/VFX/audio/camera, or balance playtest yet. XP reward defaults need designer tuning. No Unreal Header Tool, UnrealBuildTool, UE5.4 editor, packaged build or gameplay test has been run.
