@@ -71,3 +71,14 @@ Mike's starting weapon profiles are the Nuke Thermal Assault Rifle and Nuke Ther
 ## Unlimited ammunition
 
 Mike has unlimited ammunition: firing never decrements a magazine, there is no reload requirement, and no ammunition pickups/refills exist. Reload input is retained as a harmless compatibility action only. Implement squad AI with the same unlimited-ammunition rule; teammates must never stop firing due to ammunition depletion.
+
+
+## Upgrade menu validation map
+
+After compiling the Editor target, generate a basic UE5.4 test map with:
+
+```powershell
+.\Tools\Build\Build-UE54.ps1 -CreateUpgradeTestMap
+```
+
+The script uses the Unreal Editor Python API to create `/Game/Maps/UpgradeMenuTest` with a collision-enabled floor, perimeter walls, cover blocks, directional/sky lighting, a PlayerStart, and a NavMesh bounds volume. The map uses the project's `AOWGameMode`, which selects `AOWPlayerCharacter`. This is a graybox test environment, not a finished Chapter 1 level. Open it in the editor, build navigation, verify the pawn/input/UI and save the map before treating it as usable.
