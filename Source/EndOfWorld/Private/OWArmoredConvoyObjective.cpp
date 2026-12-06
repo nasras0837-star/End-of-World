@@ -20,6 +20,37 @@ void AOWArmoredConvoyObjective::BeginPlay()
             Threat->OnAerialEnemyDefeatedNative.AddDynamic(this, &AOWArmoredConvoyObjective::HandleAirThreatDefeated);
 }
 
+bool AOWArmoredConvoyObjective::ConfigureRoute(const TArray<AActor*>& InCheckpoints,
+    const TArray<AOWSupremeWarMachine*>& InGroundThreats,
+    const TArray<AOWSupremeAerialEnemy*>& InAirThreats)
+{
+    if (HasActorBegunPlay() || bRouteActive || bRouteCompleted || InCheckpoints.Num() < 2 ||
+        (InGroundThreats.IsEmpty() && InAirThreats.IsEmpty())) return false;
+    TSet<AActor*> UniqueActors;
+    for (AActor* Checkpoint : InCheckpoints)
+    {
+        if (!IsValid(Checkpoint) || UniqueActors.Contains(Checkpoint)) return false;
+        UniqueActors.Add(Checkpoint);
+    }
+    for (AOWSupremeWarMachine* Threat : InGroundThreats)
+    {
+        if (!IsValid(Threat) || UniqueActors.Contains(Threat)) return false;
+        UniqueActors.Add(Threat);
+    }
+    for (AOWSupremeAerialEnemy* Threat : InAirThreats)
+    {
+        if (!IsValid(Threat) || UniqueActors.Contains(Threat)) return false;
+        UniqueActors.Add(Threat);
+    }
+    RouteCheckpoints.Reset();
+    RequiredGroundThreats.Reset();
+    RequiredAirThreats.Reset();
+    for (AActor* Checkpoint : InCheckpoints) RouteCheckpoints.Add(Checkpoint);
+    for (AOWSupremeWarMachine* Threat : InGroundThreats) RequiredGroundThreats.Add(Threat);
+    for (AOWSupremeAerialEnemy* Threat : InAirThreats) RequiredAirThreats.Add(Threat);
+    return true;
+}
+
 bool AOWArmoredConvoyObjective::BeginConvoyRoute()
 {
     if (bRouteActive || bRouteCompleted || RouteCheckpoints.IsEmpty()) return false;
