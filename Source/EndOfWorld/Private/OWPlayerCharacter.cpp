@@ -1,5 +1,6 @@
 #include "OWPlayerCharacter.h"
 #include "OWUpgradeMenuWidget.h"
+#include "OWLevelUpNotificationWidget.h"
 #include "OWCampaignSaveSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "OWSupremeInfantry.h"
@@ -21,6 +22,7 @@ AOWPlayerCharacter::AOWPlayerCharacter()
     PrimaryActorTick.bCanEverTick = true;
     UpgradeComponent = CreateDefaultSubobject<UOWPlayerUpgradeComponent>(TEXT("PlayerUpgradeComponent"));
     UpgradeMenuWidgetClass = UOWUpgradeMenuWidget::StaticClass();
+    LevelUpNotificationWidgetClass = UOWLevelUpNotificationWidget::StaticClass();
 
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
 
@@ -90,6 +92,21 @@ int32 AOWPlayerCharacter::AwardCampaignXP(int32 Amount, FName Reason)
 {
     if (!UpgradeComponent) return 0;
     const int32 LevelsGained = UpgradeComponent->AwardExperience(Amount, Reason);
+    if (LevelsGained > 0)
+    {
+        APlayerController* PC = Cast<APlayerController>(GetController());
+        if (PC && LevelUpNotificationWidgetClass)
+        {
+            if (!IsValid(ActiveLevelUpNotification))
+                ActiveLevelUpNotification = CreateWidget<UOWLevelUpNotificationWidget>(PC, LevelUpNotificationWidgetClass);
+            if (IsValid(ActiveLevelUpNotification))
+            {
+                ActiveLevelUpNotification->InitializeForLevel(UpgradeComponent->GetPlayerLevel());
+                if (!ActiveLevelUpNotification->IsInViewport())
+                    ActiveLevelUpNotification->AddToViewport(90);
+            }
+        }
+    }
     if (IsValid(ActiveUpgradeMenu) && ActiveUpgradeMenu->IsInViewport())
         ActiveUpgradeMenu->RefreshMenu();
     return LevelsGained;
