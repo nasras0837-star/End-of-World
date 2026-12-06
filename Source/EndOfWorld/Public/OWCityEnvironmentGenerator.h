@@ -6,6 +6,7 @@
 
 class USceneComponent;
 class UStaticMesh;
+class UMaterialInterface;
 class UHierarchicalInstancedStaticMeshComponent;
 
 /**
@@ -68,6 +69,27 @@ protected:
     UPROPERTY(EditAnywhere, Category="City|Meshes")
     TObjectPtr<UStaticMesh> StreetFurniture;
 
+    UPROPERTY(EditAnywhere, Category="City|Materials")
+    TArray<TObjectPtr<UMaterialInterface>> RoadMaterialOverrides;
+
+    UPROPERTY(EditAnywhere, Category="City|Materials")
+    TArray<TObjectPtr<UMaterialInterface>> SidewalkMaterialOverrides;
+
+    UPROPERTY(EditAnywhere, Category="City|Materials")
+    TArray<TObjectPtr<UMaterialInterface>> BuildingMaterialOverrides;
+
+    UPROPERTY(EditAnywhere, Category="City|Materials")
+    TArray<TObjectPtr<UMaterialInterface>> RubbleMaterialOverrides;
+
+    UPROPERTY(EditAnywhere, Category="City|Materials")
+    TArray<TObjectPtr<UMaterialInterface>> VehicleMaterialOverrides;
+
+    UPROPERTY(EditAnywhere, Category="City|Materials")
+    TArray<TObjectPtr<UMaterialInterface>> AlienStructureMaterialOverrides;
+
+    UPROPERTY(EditAnywhere, Category="City|Materials")
+    TArray<TObjectPtr<UMaterialInterface>> StreetPropMaterialOverrides;
+
     UPROPERTY(EditAnywhere, Category="City|Layout", meta=(ClampMin="1", ClampMax="30"))
     int32 StreetTileCount = 12;
 
@@ -128,7 +150,7 @@ private:
 
     UHierarchicalInstancedStaticMeshComponent* CreateInstances(UStaticMesh* Mesh, const FName& ComponentName,
         int32 StartCullDistance = 0, int32 EndCullDistance = 0);
-    void AddInstance(UHierarchicalInstancedStaticMeshComponent* Component, const FVector& Location,
+    void ApplyMaterialOverrides(UHierarchicalInstancedStaticMeshComponent* Component,\n        const TArray<TObjectPtr<UMaterialInterface>>& Materials) const;\n    void AddInstance(UHierarchicalInstancedStaticMeshComponent* Component, const FVector& Location,
         const FRotator& Rotation = FRotator::ZeroRotator,
         const FVector& Scale = FVector::OneVector);
     void ClearGeneratedComponents();
