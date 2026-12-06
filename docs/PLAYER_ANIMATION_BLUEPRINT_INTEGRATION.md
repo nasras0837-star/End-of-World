@@ -104,3 +104,9 @@ Aim is bound to Right Mouse Button and the gamepad left trigger. While held, the
 - Use actual production skeletal meshes and retargeted motion-capture clips; do not treat placeholder blockout meshes as final assets.
 
 No animation clips or Animation Blueprint assets are included in this source change. No Unreal Engine 5.4 compile, editor preview or gameplay test has been performed.
+
+## Original authored animation source
+
+No motion-capture recordings are required for the first animation pass. Use `Tools/Blender/generate_end_of_world_animations.py` to create original keyframed animation takes on the project's humanoid base rigs. The first-pass library covers locomotion, aim/fire, melee, dodge, cover, weapon switch, grenade throw, parry, hit reactions, downed/death and selected enemy/boss signatures. The generated take names and import workflow are documented in `Tools/Blender/ANIMATION_GENERATOR_README.md`.
+
+These are not mocap recordings or final production performances. The Blender generator has not been executed in this environment; therefore no generated FBX/BLEND files are claimed. After generation, inspect skeleton orientation and every take, then create UE5.4 Blend Spaces, Animation Blueprints, Montages and notify windows. Validate gameplay hit timing independently from the animation until that integration is tested.
