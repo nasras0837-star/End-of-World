@@ -68,6 +68,9 @@ public:
     bool bIsBlocking = false;
 
     UPROPERTY(BlueprintReadOnly, Category="Animation|Combat")
+    bool bIsAiming = false;
+
+    UPROPERTY(BlueprintReadOnly, Category="Animation|Combat")
     bool bIsDowned = false;
 
     UPROPERTY(BlueprintReadOnly, Category="Animation|Combat")
