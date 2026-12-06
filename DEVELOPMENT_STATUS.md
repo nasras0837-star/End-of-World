@@ -629,3 +629,14 @@ This is objective state/flow code, not a finished civilian AI or escort system. 
 Added `AOWLethalAssemblyObjective` to validate a configured roster of squad-member actors, track unique arrivals within an authored rally radius, and broadcast completion after the required count reaches the rendezvous point. `AOWChapterOneMissionFlow` can start the assembly objective on the `LethalAssembles` beat and advances only when its completion event fires. Blueprint member logic must call `RegisterMemberAtRallyPoint` when a squad member reaches the rally point.
 
 This is roster/rally completion tracking, not autonomous squad navigation, formation behavior, character presentation, dialogue or full combat AI. Civilian rescue objective tracking was also added: configured civilian actors are rescued once each, the player must be within interaction range by default, and campaign progression waits for the required count. No UE5.4 compile, editor validation or gameplay test has been performed.
+
+
+
+## 2026-12-05 LETHAL squad combat/navigation reliability pass
+
+Improved `AOWLethalSquadMember` behavior:
+- Squad navigation requests are cached. Follow, pursuit, revive approach and guard-position movement are no longer reissued every 0.35-second behavior update unless the destination/target changes enough to justify a repath. This reduces avoidable path resets and jitter.
+- Added a shared combat-target validity check. Automatic target selection skips defeated/destroying Supreme infantry, and squad members drop invalid/dead explicit or automatic targets rather than continuing to chase or fire at them.
+- When an enemy is defeated, the member clears its firing timer and can acquire another living target on the next behavior update.
+
+This is still first-pass squad AI: it does not yet implement cover selection, coordinated suppression/flanking tactics, squad command UI, weapon-specific projectile presentation, animation synchronization, or robust target prioritization by threat. The behavior depends on a valid AI controller and NavMesh. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, navigation test or gameplay playtest has been run.
