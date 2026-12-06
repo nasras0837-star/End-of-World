@@ -8,7 +8,9 @@ UENUM(BlueprintType)
 enum class EOWSupremeCombatRole : uint8
 {
     MeleeAssault UMETA(DisplayName="Melee Assault"),
-    RangedSuppressor UMETA(DisplayName="Ranged Suppressor")
+    RangedSuppressor UMETA(DisplayName="Ranged Suppressor"),
+    Flanker UMETA(DisplayName="Flanker"),
+    Bulwark UMETA(DisplayName="Bulwark")
 };
 
 UCLASS()
