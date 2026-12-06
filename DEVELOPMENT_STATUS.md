@@ -742,3 +742,16 @@ Extended `AOWSupremeInfantry` with differentiated, movement-aware combat:
 - Attack line of sight is checked before telegraph and again at strike resolution, retaining player movement/dodge counterplay.
 
 Static source checks only. The enemy still targets Mike; attacks against LETHAL members, their health/damage reaction, squad-level Supreme coordination, suppression effects, and finished animation/VFX/audio remain unimplemented. Cover requires authored cover points, collision and NavMesh. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay playtest has been run.
+
+
+## 2026-12-05 expanded Supreme, alien and creature roster
+
+Added three Supreme infantry combat profiles to `AOWSupremeInfantry`: Shock Trooper (fast heavy close-range assault), Sentinel (slow long-range ranged-cover specialist), and Warden (very durable, slow frontline enforcer). Sentinel uses ranged range/strike resolution rather than melee rules.
+
+Added `AOWAlienCreature` with five selectable alien creature archetypes: Stalker (offset ambush), Pouncer (fast heavy approach), Spitter (ranged attacker with lateral lane repositioning), Ravager (high-health brute), and Swarmer (fast, low-health individual intended for group encounters). The class provides health/damage, timed behavior, attack telegraph/resolution, damage/defeat, and Supreme-control Blueprint hooks. Creature AI currently targets Mike only; control state is an authoring flag/event, not a complete mind-control system. Humans are not part of the Supreme-control mechanic.
+
+Generalized `AOWEncounterDirector` spawn classes and living-enemy tracking to `ACharacter`, allowing Supreme infantry and alien-creature Blueprint subclasses to share existing wave validation, spawn markers, staggered spawning, alive caps and completion polling.
+
+Documentation: `docs/ALIEN_AND_CREATURE_ENEMY_ROSTER.md`.
+
+Static source checks only. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay playtest has been run. Production creature/Supreme models, animation, weapons/projectiles, VFX, sound, pack coordination and attacks against LETHAL remain outstanding.
