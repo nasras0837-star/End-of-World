@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "OWSupremeWarMachine.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWWarMachineDefeatedNative, AOWSupremeWarMachine*, DefeatedMachine);
+
 UENUM(BlueprintType)
 enum class EOWSupremeWarMachineType : uint8
 {
@@ -21,6 +23,8 @@ class ENDOFWORLD_API AOWSupremeWarMachine : public ACharacter
 
 public:
     AOWSupremeWarMachine();
+    UPROPERTY(BlueprintAssignable, Category="Supreme War Machine|Events")
+    FOWWarMachineDefeatedNative OnWarMachineDefeatedNative;
 
     UFUNCTION(BlueprintPure, Category="Supreme War Machine")
     EOWSupremeWarMachineType GetWarMachineType() const { return MachineType; }
