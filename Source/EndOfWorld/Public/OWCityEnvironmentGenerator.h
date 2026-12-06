@@ -44,6 +44,21 @@ protected:
     UPROPERTY(EditAnywhere, Category="City|Meshes")
     TObjectPtr<UStaticMesh> AlienLandingStructure;
 
+    UPROPERTY(EditAnywhere, Category="City|Meshes")
+    TObjectPtr<UStaticMesh> StreetLight;
+
+    UPROPERTY(EditAnywhere, Category="City|Meshes")
+    TObjectPtr<UStaticMesh> TrafficSignal;
+
+    UPROPERTY(EditAnywhere, Category="City|Meshes")
+    TObjectPtr<UStaticMesh> UtilityPole;
+
+    UPROPERTY(EditAnywhere, Category="City|Meshes")
+    TObjectPtr<UStaticMesh> StreetSign;
+
+    UPROPERTY(EditAnywhere, Category="City|Meshes")
+    TObjectPtr<UStaticMesh> StreetFurniture;
+
     UPROPERTY(EditAnywhere, Category="City|Layout", meta=(ClampMin="1", ClampMax="30"))
     int32 StreetTileCount = 12;
 
@@ -76,6 +91,15 @@ protected:
 
     UPROPERTY(EditAnywhere, Category="City|Layout")
     bool bAddAlienLandingStructure = true;
+
+    UPROPERTY(EditAnywhere, Category="City|Layout", meta=(ClampMin="1", ClampMax="8"))
+    int32 StreetLightSpacingInTiles = 2;
+
+    UPROPERTY(EditAnywhere, Category="City|Layout", meta=(ClampMin="1", ClampMax="12"))
+    int32 UtilityPoleSpacingInTiles = 4;
+
+    UPROPERTY(EditAnywhere, Category="City|Layout")
+    float StreetFurnitureChance = 0.35f;
 
     UPROPERTY(EditAnywhere, Category="City|Layout")
     int32 RandomSeed = 7123;
