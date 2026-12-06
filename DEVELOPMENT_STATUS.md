@@ -1103,3 +1103,16 @@ This connects boss defeat to campaign progression; it does not implement the mod
 - Updated checkpoint loading so a placed `AOWCampaignDirector` restores the saved chapter, next beat and completed-beat list before player state is moved. If a director exists but rejects the saved progression, checkpoint loading fails instead of silently loading a mismatched state. If no director is present, a warning is logged and the caller must restore progression when the campaign map initializes.
 - This materially improves cross-chapter progression authoring and checkpoint recovery, but it does not mean all chapter-specific mission actors, boss systems, maps, story triggers or Blueprint bindings are complete.
 - No Unreal Engine 5.4 compile/UHT/editor/map/playthrough test has been run.
+
+
+## 2026-12-05 Chapter 4 deployment grid backend
+
+Added `AOWDreadnoughtGridObjective` for the Dreadnought's `BreakDeploymentGrid` beat:
+- Requires Chapter 4 and the exact `BreakDeploymentGrid` campaign beat.
+- Requires exactly three unique deployment nodes, defaulting to `GridNodeA`, `GridNodeB` and `GridNodeC`.
+- Rejects duplicate, unknown and out-of-order disable signals.
+- Advances the campaign only after all three nodes are disabled and the campaign director accepts the beat.
+- Rolls back the final node registration if progression is rejected, allowing a valid retry.
+- Blueprint events provide hooks for the three distinct sabotage spaces and presentation.
+
+This is progression logic, not the actual terminals, ship level, hazards, encounter waves or escape sequence. No Unreal Engine 5.4 compile/UHT/editor/map/playtest has been run.
