@@ -170,7 +170,7 @@ bool AOWLethalSquadMember::HasLineOfSightTo(const AActor* Target, const FVector&
         || Hit.GetActor() == Target;
 }
 
-AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation) const
+AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation, const AOWCoverPoint* AvoidCover) const
 {
     if (!IsValid(Threat) || !GetWorld()) return nullptr;
 
@@ -182,7 +182,7 @@ AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FV
     for (AActor* Actor : CoverActors)
     {
         AOWCoverPoint* Candidate = Cast<AOWCoverPoint>(Actor);
-        if (!IsValid(Candidate) || Candidate->IsCoverCompromised() ||
+        if (!IsValid(Candidate) || Candidate == AvoidCover || Candidate->IsCoverCompromised() ||
             !Candidate->CanBeClaimedBy(const_cast<AOWLethalSquadMember*>(this))) continue;
 
         const FVector SafeLocation = Candidate->GetActorLocation() + Candidate->PlayerOffset;
@@ -370,15 +370,17 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
         const float ThreatDistance = FVector::Dist2D(GetActorLocation(), CurrentTarget->GetActorLocation());
         const bool bUnderClosePressure = ThreatDistance < CoverPressureDistance;
         const bool bCurrentCoverSafe = IsCurrentCoverSafeAgainst(CurrentTarget);
+        AOWCoverPoint* AbandonedCover = nullptr;
         if (IsValid(CurrentCoverPoint) && (!bCurrentCoverSafe || bUnderClosePressure))
         {
+            AbandonedCover = CurrentCoverPoint;
             ReleaseCurrentCover();
         }
         const bool bCurrentlyProtected = IsValid(CurrentCoverPoint) && bCurrentCoverSafe;
         if (!bCurrentlyProtected && (HasLineOfSightTo(CurrentTarget, GetActorLocation()) || bUnderClosePressure))
         {
             FVector CandidateLocation = FVector::ZeroVector;
-            AOWCoverPoint* CandidateCover = FindBestCoverPoint(CurrentTarget, CandidateLocation);
+            AOWCoverPoint* CandidateCover = FindBestCoverPoint(CurrentTarget, CandidateLocation, AbandonedCover);
             if (IsValid(CandidateCover) && CandidateCover != CurrentCoverPoint && CandidateCover->TryClaimCover(this))
             {
                 ReleaseCurrentCover();
