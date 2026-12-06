@@ -4,7 +4,6 @@
 #include "OWEncounterDirector.h"
 #include "OWChapterOneOpeningEncounter.generated.h"
 
-class UBoxComponent;
 class AOWChapterOneCombatArena;
 
 /**
