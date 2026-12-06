@@ -676,3 +676,10 @@ Confirmed player-facing squad design: LETHAL remains an autonomous AI support te
 Added role-aware autonomous target scoring to `AOWLethalSquadMember`. Teammates now evaluate valid Supreme infantry using distance to Mike, distance to themselves, enemy attack telegraph state, and low-health finish opportunities. Role preferences differentiate support priorities: Andre favors melee attackers/Bulwarks; Marcello and Sofia favor ranged suppressors/flankers; Hank favors ranged suppressors/Bulwarks; Nora favors flankers. Current valid targets remain sticky until defeated/invalid, preventing rapid target switching. This is internal AI decision-making only; no player-issued orders, command wheel, or squad management UI is introduced.
 
 Static source checks are required; no Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay test has been run. Scoring weights and squad effectiveness need in-engine encounter tuning.
+
+
+## 2026-12-05 autonomous LETHAL combat positioning pass
+
+Added role-specific combat-position helpers to `AOWLethalSquadMember`. During autonomous engagements, members now calculate distinct firing lanes around their selected target using the Mike-to-target direction and a stable role-based angular offset. Andre closes to a breacher distance; Marcello and Sofia prefer longer precision positions; Hank, Marshall and Nora hold intermediate support distances. The desired radius is clamped to effective combat range. Members reposition when outside their slot tolerance and resume firing after reaching the position. This reduces squad bunching and creates more varied support angles without adding player commands.
+
+This is a position-selection heuristic, not a cover system. It does not yet score cover points, test visibility from candidate positions before moving, reserve slots against duplicate role instances, or guarantee path reachability. Requires NavMesh and in-engine encounter tuning. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, navigation validation or gameplay test has been run.
