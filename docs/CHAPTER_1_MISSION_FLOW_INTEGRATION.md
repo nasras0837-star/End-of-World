@@ -9,7 +9,7 @@
 1. Add one `AOWCampaignDirector` actor to the Chapter 1 persistent level.
 2. Add one `AOWChapterOneMissionFlow` actor and assign its Campaign Director reference.
 3. Populate the flow's `Stages` array in exact campaign order. Each entry needs a BeatId and an `AOWMissionObjectiveTrigger` reference. Use the default Chapter 1 IDs below.
-4. Optionally assign an `AOWEncounterDirector` for infantry waves, an `AOWInvasionCarrierBoss` for the Carrier boss stage, or an `AOWCivilianRescueObjective` for the civilian rescue stage, or an `AOWLethalAssemblyObjective` for the LETHAL rally stage. Assign only one special handler per stage.
+4. Optionally assign an `AOWEncounterDirector` for infantry waves, an `AOWInvasionCarrierBoss` for the Carrier boss stage, an `AOWCivilianRescueObjective` for civilian rescue, an `AOWLethalAssemblyObjective` for the LETHAL rally, or an `AOWHoldTheLineObjective` for the evacuation defense. Assign only one special handler per stage.
 5. Do not assign CampaignDirector/CampaignBeatId on the stage's objective trigger or encounter director when they are controlled by this flow. The flow is the sole progression authority.
 6. Call `StartChapterOne` from the level's authored start sequence (or a Blueprint begin-play gate after player possession and level readiness).
 7. Implement the flow's Blueprint events for HUD objective text, cinematics, VO, squad commands, mission scripting and transition presentation.
@@ -29,14 +29,15 @@
 | 8 | InvasionCarrierBoss | Invasion Carrier boss encounter | Encounter completion |
 | 9 | ChapterAftermath | Final aftermath and chapter handoff | Explicit: aftermath complete |
 
-Each stage must have its own placed trigger volume. For infantry combat stages, assign a configured Encounter Director. The trigger starts that encounter; the flow advances only when its completion event fires. For `CivilianRescue`, assign an `AOWCivilianRescueObjective` with the placed civilian actors and required rescue count; the flow waits for its completion event. For `LethalAssembles`, assign an `AOWLethalAssemblyObjective` with the required squad member actors and rally radius; have each member's Blueprint register at the rally point once it reaches the location. For `InvasionCarrierBoss`, assign the placed `AOWInvasionCarrierBoss` reference; the trigger starts its attack loop and the flow waits for the boss-defeated event. Set `bCompleteOnTrigger` false for stages whose gameplay condition must be met after entering the zone. For those stages, the level Blueprint calls `CompleteCurrentStage` only after the rescue, assembly, defense, vehicle sequence, or cinematic condition actually succeeds. Keep it true only for simple reach-this-location beats.
+Each stage must have its own placed trigger volume. For infantry combat stages, assign a configured Encounter Director. The trigger starts that encounter; the flow advances only when its completion event fires. For `CivilianRescue`, assign an `AOWCivilianRescueObjective` with the placed civilian actors and required rescue count; the flow waits for its completion event. For `LethalAssembles`, assign an `AOWLethalAssemblyObjective` with the required squad member actors and rally radius; the objective releases staged members and polls their positions until all four arrive. For `HoldTheLine`, assign an `AOWHoldTheLineObjective`; the flow starts its defense timer when the trigger is reached and waits for the objective's completion event. Register each spawned hostile that can contest the evacuation perimeter with RegisterThreat and call UnregisterThreat on defeat/despawn. Defense progress pauses while at least one registered hostile is inside the configured radius; progress resumes when the perimeter is clear. For `InvasionCarrierBoss`, assign the placed `AOWInvasionCarrierBoss` reference; the trigger starts its attack loop and the flow waits for the boss-defeated event. Set `bCompleteOnTrigger` false for stages whose gameplay condition must be met after entering the zone. For those stages, the level Blueprint calls `CompleteCurrentStage` only after the rescue, assembly, defense, vehicle sequence, or cinematic condition actually succeeds. Keep it true only for simple reach-this-location beats.
 
 ## Runtime behavior
 
 - BeginPlay binds stage trigger and encounter completion delegates and disables all stage triggers.
 - `StartChapterOne` validates stage references, starts campaign chapter 1, then enables only stage 0.
 - Reaching the active trigger raises `OnMissionStageTriggered`. If the stage has an encounter, it starts and the flow waits for the encounter completion delegate.
-- If a squad assembly objective is assigned, the flow starts it and waits until the required LETHAL members register inside the rally radius.
+- If a squad assembly objective is assigned, the flow starts it and waits until all four required LETHAL members arrive inside the rally radius.
+- If a Hold the Line objective is assigned, the flow starts the defense clock and waits for its completion event. Registered hostiles inside the defense radius pause progress; they do not reset already-earned defense time.
 - If a civilian rescue objective is assigned, the flow starts it and waits until the required number of civilians have been rescued.
 - If a carrier boss is assigned, the flow starts the boss encounter and waits for its native defeated event.
 - If no encounter or boss is assigned and `bCompleteOnTrigger` is true, the stage completes on overlap.
@@ -216,3 +217,12 @@ This is a first-pass staging and progression scaffold, not a cinematic squad ent
 ## Current verification boundary
 
 The editor script now creates the city invasion, first Supreme encounter, three civilian rescue interactions, and four-member LETHAL rally stage in sequence. These are source and generator changes only. The script has not been run in Unreal Engine 5.4, the generated `.umap` does not exist in source control, and no compile, editor validation, NavMesh build or gameplay playthrough has been performed.
+
+
+## Hold the Line defense objective implementation
+
+AOWHoldTheLineObjective is the first gameplay implementation of the evacuation-corridor defense beat. Its default defense duration is 90 seconds and its default contest radius is 1,800 Unreal units from the objective actor. When activated, it accumulates defense time only while no registered hostile actor is inside that radius. A contested perimeter pauses the clock; clearing the perimeter resumes progress rather than erasing time already earned. Progress and the current number of contesting hostiles are exposed to Blueprint every 0.25 seconds, with separate start, progress, and completion presentation events.
+
+The generated graybox map now places a HoldTheLine trigger and objective after the LETHAL assembly stage. The level's enemy-spawn/defeat Blueprints must call RegisterThreat(Actor) when an eligible hostile enters the defense encounter and UnregisterThreat(Actor) when it is defeated or removed. The objective also removes invalid actor references during its checks. It does not spawn enemies, identify hostile classes automatically, build a HUD, or create escalating waves; those remain level/encounter authoring responsibilities. Use a dedicated encounter director or Blueprint wave controller to produce the changing pressure required by the chapter design.
+
+This is a source-level objective and map-generator integration. The generator has not been run in Unreal Engine 5.4, the generated map is not committed, and no compile, editor validation, NavMesh build, or gameplay test has been performed.
