@@ -62,3 +62,11 @@ The native UMG screen now uses a 2560×1440 design canvas inside a scale-to-fit 
 ## Level-up presentation hooks
 
 A level gain now triggers a 2.4-second centered banner with a brief scale-in and fade-out. The widget exposes optional LevelUpSound and LevelUpVFX assets for assignment in a UMG Blueprint subclass: the sound plays as a 2D UI cue and the Niagara system is spawned at Mike's current world position. If either asset is unassigned, the banner still plays and the missing media is safely skipped. The repository does not yet contain a final authored level-up sound or Niagara asset; the asset slots must be populated in the editor. This presentation is triggered by the widget observing an increased player level during refresh.
+
+
+## Gameplay level-up notification
+
+Level-up feedback is no longer dependent on the upgrade menu being open. `AOWPlayerCharacter::AwardCampaignXP` creates or reuses a separate `UOWLevelUpNotificationWidget` whenever an XP award increases Mike's level. The notification sits above the normal menu/HUD layer and can be subclassed to assign a dedicated sound and Niagara effect. If a second level-up occurs while the notification is visible, the same widget updates to the newest level and restarts its animation. The upgrade menu also keeps its own level-up banner for progression changes observed while it is open.
+
+
+Controller focus correction: initial focus now skips disabled skill-action buttons and searches for the first enabled action, preventing the first locked ability from becoming the initial gamepad focus target.
