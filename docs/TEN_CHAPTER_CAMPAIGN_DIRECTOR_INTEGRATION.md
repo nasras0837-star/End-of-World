@@ -36,11 +36,20 @@
 - Getter functions expose current chapter, chapter ID, beat ID/index, completion state and completed beat IDs.
 - Chapter definitions are editable on the actor defaults; the built-in defaults contain all ten chapter sequences.
 
+## Direct objective and encounter bindings
+
+Two existing gameplay actors can now complete campaign beats without a custom Blueprint call:
+
+- **Mission trigger:** assign its optional `CampaignDirector` reference and `CampaignBeatId`. When the player overlaps the trigger, it asks the campaign director to complete that exact active beat. The one-shot trigger is consumed only if progression accepts the beat. The existing `OnObjectiveTriggered` event still broadcasts after acceptance. Leave the campaign reference or beat ID unset when the trigger is not responsible for campaign progression.
+- **Encounter director:** assign its optional `CampaignDirector` reference and `CampaignBeatId`. When every configured wave has spawned and all spawned enemies are gone, it asks the campaign director to complete the bound beat. Its existing `OnEncounterCompleted` Blueprint event still fires. Leave the binding unset for encounters that are optional or do not end a campaign beat.
+
+For both actors, bind only the beat that is active when the trigger/encounter completes. A rejected or mistimed beat ID is not silently advanced. Boss actors and bespoke objectives should call `CompleteCurrentBeat` only after their actual success condition is met; do not use a simple overlap to fake a boss defeat.
+
 ## Save integration
 When a chapter starts and when a beat completes, the director updates `UOWCampaignSaveSubsystem::SetAutoSaveProgress` with the current chapter, next beat (or chapter-complete marker), and completed beat IDs. This updates the autosave progress metadata. It does not itself write a save file immediately; the existing autosave timer or an explicit save action performs the write.
 
 ## Important boundaries
-- The director does not create or load maps, spawn enemies, run objectives, drive vehicles, implement boss AI, play cinematics, or author dialogue.
+- The director does not create or load maps, run objective logic, drive vehicles, implement boss AI, play cinematics, or author dialogue. The encounter director can spawn configured infantry waves, and mission triggers/encounters can optionally signal campaign beat completion, but designers must still author and connect the content.
 - Blueprint/level content must bind each beat ID to real game content and call `CompleteCurrentBeat` only after the objective has genuinely succeeded.
 - Use either `AOWCampaignDirector` for the campaign-wide flow or the legacy `AOWChapterOneDirector` for a Chapter 1-only prototype level. Do not run both as competing progression authorities in the same level.
 - The Chapter 1 default beat list here includes the full expanded production sequence. Its order differs from the earlier eight-beat Chapter 1 prototype director; migrate the level Blueprint to this list when adopting the shared director.
