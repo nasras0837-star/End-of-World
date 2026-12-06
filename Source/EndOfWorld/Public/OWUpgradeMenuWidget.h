@@ -33,7 +33,7 @@ public:
 
 protected:
     virtual void NativeConstruct() override;
-    virtual FReply NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
+    virtual FReply NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
 
 private:
     UPROPERTY(Transient)
@@ -67,6 +67,9 @@ private:
     TArray<TObjectPtr<UButton>> SlotButtons;
 
     UPROPERTY(Transient)
+    TArray<TObjectPtr<UButton>> SkillActionButtons;
+
+    UPROPERTY(Transient)
     TObjectPtr<UTextBlock> SelectedSlotText;
 
     UPROPERTY(Transient)
@@ -75,6 +78,7 @@ private:
     int32 SelectedSlot = 0;
 
     void BuildLayout();
+    void FocusFirstAvailableControl(APlayerController* PlayerController);
     void HandleSelectClass(EOWPlayerClass NewClass);
     void HandleSelectSlot(int32 Slot);
     void HandleSelectSkill(EOWPlayerSkill Skill);
