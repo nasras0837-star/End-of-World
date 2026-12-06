@@ -6,10 +6,14 @@ AOWCoverPoint::AOWCoverPoint()
     SetActorEnableCollision(false);
 }
 
+bool AOWCoverPoint::CanBeClaimedBy(AActor* Occupant) const
+{
+    return IsValid(Occupant) && (!IsValid(CurrentOccupant) || CurrentOccupant == Occupant);
+}
+
 bool AOWCoverPoint::TryClaimCover(AActor* Occupant)
 {
-    if (!IsValid(Occupant) || (IsValid(CurrentOccupant) && CurrentOccupant != Occupant))
-        return false;
+    if (!CanBeClaimedBy(Occupant)) return false;
     CurrentOccupant = Occupant;
     OnCoverOccupied(Occupant, true);
     return true;
