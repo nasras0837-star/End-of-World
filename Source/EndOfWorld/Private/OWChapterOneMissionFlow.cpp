@@ -5,6 +5,7 @@
 #include "OWEncounterDirector.h"
 #include "OWInvasionCarrierBoss.h"
 #include "OWCivilianRescueObjective.h"
+#include "OWLethalAssemblyObjective.h"
 
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow()
 {
@@ -38,6 +39,11 @@ void AOWChapterOneMissionFlow::BeginPlay()
         {
             Stage.CivilianRescue->OnRescueCompleted.AddDynamic(
                 this, &AOWChapterOneMissionFlow::HandleCivilianRescueCompleted);
+        }
+        if (IsValid(Stage.SquadAssembly))
+        {
+            Stage.SquadAssembly->OnAssemblyCompleted.AddDynamic(
+                this, &AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted);
         }
     }
 }
@@ -112,6 +118,20 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
     bStageTriggered = true;
     OnMissionStageTriggered(CurrentStageIndex, Stage.BeatId);
 
+    if (IsValid(Stage.SquadAssembly))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.SquadAssembly->BeginAssemblyObjective())
+        {
+            bWaitingForEncounter = false;
+            Stage.ObjectiveTrigger->ResetTrigger();
+            UE_LOG(LogTemp, Warning,
+                TEXT("Chapter 1 squad assembly stage '%s' could not start."),
+                *Stage.BeatId.ToString());
+        }
+        return;
+    }
+
     if (IsValid(Stage.CivilianRescue))
     {
         bWaitingForEncounter = true;
@@ -158,6 +178,17 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
 
     if (Stage.bCompleteOnTrigger)
     {
+        CompleteCurrentStage();
+    }
+}
+
+void AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted(AOWLethalAssemblyObjective* CompletedObjective)
+{
+    if (bFlowStarted && bWaitingForEncounter &&
+        Stages.IsValidIndex(CurrentStageIndex) &&
+        Stages[CurrentStageIndex].SquadAssembly == CompletedObjective)
+    {
+        bWaitingForEncounter = false;
         CompleteCurrentStage();
     }
 }
