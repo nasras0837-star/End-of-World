@@ -28,3 +28,7 @@ The First One remains the true ruler above the other Supreme rulers. Do not inve
 This actor does not implement Oblivion's health/damage/attack state machine, spatial/temporal effects, citadel, reinforcements, cinematics or dialogue assets. Boss phase events must call these progression methods only after actual gameplay criteria are met.
 
 Static source review only; no UE5.4 compile/UHT/editor/boss/ending test.
+
+## Checkpoint restoration
+
+On BeginPlay, final-operation, command-ring, citadel, encounter, Dominion, Temporal Rupture, Last Command, escape, revelation and epilogue state is reconstructed from completed campaign beats. The final boss sequence can resume at the saved next beat without requiring completed approach or phase gates again.
