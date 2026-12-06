@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
+#include "OWPlayerCharacter.h"
 #include "OWPlayerAnimInstance.generated.h"
 
 UENUM(BlueprintType)
@@ -73,9 +74,9 @@ public:
     bool bIsKilled = false;
 
     UPROPERTY(BlueprintReadOnly, Category="Animation|Combat")
-    uint8 ActiveWeaponType = 0;
+    EOWWeaponType ActiveWeaponType = EOWWeaponType::NukeThermalAssaultRifle;
 
 private:
     UPROPERTY(Transient)
-    TObjectPtr<class AOWPlayerCharacter> CachedPlayer;
+    TObjectPtr<AOWPlayerCharacter> CachedPlayer;
 };
