@@ -196,7 +196,7 @@ bool UOWPlayerUpgradeComponent::ActivateEquippedSkill(int32 Slot)
 
 bool UOWPlayerUpgradeComponent::IsHostileTarget(const AActor* Target) const
 {
-    return IsValid(Target) && (Target->ActorHasTag(TEXT("Hostile")) ||
+    return IsValid(Target) && (Target->ActorHasTag(FName(TEXT("Hostile"))) ||
         Target->IsA(AOWSupremeInfantry::StaticClass()) ||
         Target->IsA(AOWAlienCreature::StaticClass()) ||
         Target->IsA(AOWSupremeWarMachine::StaticClass()) ||
@@ -250,11 +250,22 @@ void UOWPlayerUpgradeComponent::ActivateKineticRush()
         ECC_Pawn, FCollisionShape::MakeSphere(115.0f), Params);
     TSet<AActor*> Damaged;
     for (const FHitResult& Hit : Hits)
-        if (AActor* Target = Hit.GetActor(); IsHostileTarget(Target) && !Damaged.Contains(Target))
-        {
-            Damaged.Add(Target);
-            UGameplayStatics::ApplyDamage(Target, KineticRushDamage, Mike->GetController(), Mike, UDamageType::StaticClass());
-        }
+    {
+        AActor* Target = Hit.GetActor();
+        if (!IsHostileTarget(Target) || Damaged.Contains(Target)) continue;
+
+        FHitResult VisibilityHit;
+        FCollisionQueryParams TraceParams(SCENE_QUERY_STAT(OWKineticRushLOS), true, Mike);
+        const FVector TargetPoint = Target->GetActorLocation() + FVector(0.0f, 0.0f, 40.0f);
+        const bool bBlocked = GetWorld()->LineTraceSingleByChannel(
+            VisibilityHit, Start + FVector(0.0f, 0.0f, 40.0f), TargetPoint,
+            ECC_Visibility, TraceParams);
+        if (bBlocked && VisibilityHit.GetActor() != Target) continue;
+
+        Damaged.Add(Target);
+        UGameplayStatics::ApplyDamage(Target, KineticRushDamage,
+            Mike->GetController(), Mike, UDamageType::StaticClass());
+    }
     Mike->LaunchCharacter(Direction * 1150.0f + FVector(0,0,120.0f), true, true);
 }
 
