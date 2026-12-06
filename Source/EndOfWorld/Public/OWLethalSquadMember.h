@@ -123,6 +123,7 @@ private:
 
     FVector TacticalWorldPosition = FVector::ZeroVector;
     bool bHasTacticalWorldPosition = false;
+    bool bTacticalInteractionReported = false;
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> CurrentTarget;
