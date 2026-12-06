@@ -4,7 +4,6 @@
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
-#include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -45,8 +44,8 @@ void AOWChapterOneCivilian::HandleInteractionBegin(UPrimitiveComponent*, AActor*
 {
     if (bRescued || !Cast<AOWPlayerCharacter>(OtherActor)) return;
     bPlayerInRange = true;
-    EnableInput(UGameplayStatics::GetPlayerController(this, 0));
-    if (InputComponent) InputComponent->BindKey(EKeys::E, IE_Pressed, this, &AOWChapterOneCivilian::HandleInteractPressed);
+    if (AOWPlayerCharacter* Player = Cast<AOWPlayerCharacter>(OtherActor))
+        Player->SetNearbyRescueCivilian(this);
     OnPlayerCanRescue(true);
 }
 
@@ -55,18 +54,21 @@ void AOWChapterOneCivilian::HandleInteractionEnd(UPrimitiveComponent*, AActor* O
 {
     if (!Cast<AOWPlayerCharacter>(OtherActor)) return;
     bPlayerInRange = false;
-    DisableInput(UGameplayStatics::GetPlayerController(this, 0));
+    if (AOWPlayerCharacter* Player = Cast<AOWPlayerCharacter>(OtherActor))
+        Player->ClearNearbyRescueCivilian(this);
     OnPlayerCanRescue(false);
 }
 
-void AOWChapterOneCivilian::HandleInteractPressed()
+bool AOWChapterOneCivilian::TryRescue()
 {
-    if (!bPlayerInRange || bRescued || !IsValid(RescueObjective)) return;
-    if (RescueObjective->RescueCivilian(this))
-    {
-        bRescued = true;
-        DisableInput(UGameplayStatics::GetPlayerController(this, 0));
-        OnPlayerCanRescue(false);
-        OnCivilianRescued();
-    }
+    if (!bPlayerInRange || bRescued || !IsValid(RescueObjective) ||
+        !RescueObjective->RescueCivilian(this))
+        return false;
+
+    bRescued = true;
+    if (AOWPlayerCharacter* Player = Cast<AOWPlayerCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
+        Player->ClearNearbyRescueCivilian(this);
+    OnPlayerCanRescue(false);
+    OnCivilianRescued();
+    return true;
 }
