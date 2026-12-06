@@ -108,6 +108,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Encounter")
     bool StartEncounter();
 
+    UFUNCTION(BlueprintPure, Category="Encounter")
+    bool ValidateEncounter() const;
+
     UFUNCTION(BlueprintCallable, Category="Encounter")
     void ResetEncounter();
 
@@ -116,6 +119,9 @@ public:
 
     UFUNCTION(BlueprintImplementableEvent, Category="Encounter")
     void OnEncounterStarted();
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Encounter|Validation")
+    void OnEncounterConfigurationInvalid(FName WaveId, int32 SpawnIndex);
 
     UFUNCTION(BlueprintImplementableEvent, Category="Encounter")
     void OnEncounterReinforcementsTelegraphed(FName WaveId, int32 WaveIndex, float LeadTime);
