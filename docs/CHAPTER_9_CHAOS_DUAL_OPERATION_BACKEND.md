@@ -23,3 +23,7 @@ Static source review only; no UE5.4 compile/UHT/editor/boss/level-transition tes
 ## Checkpoint restoration
 
 On BeginPlay, completed Hel and Cruel defeat states and previously completed emitter/lane sets are reconstructed from the campaign director's completed beats. A checkpoint after either operation preserves the correct handoff prerequisites.
+
+## Campaign director synchronization
+
+This progression actor listens for the campaign director's `OnBeatStarted` event and rebuilds persistent state from completed beats. State reconciliation therefore also runs when a save is restored after the actor has already begun play.
