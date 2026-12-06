@@ -470,3 +470,16 @@ Expanded `docs/COMBAT_VARIETY_AND_ENCOUNTER_DIRECTOR.md` with a ten-chapter enco
 The director's future anti-repeat logic must compare arena geometry, objectives, enemy roles, threat direction, environmental mechanics, movement demand and squad opportunities. Adjacent encounters should vary at least two major dimensions before reusing a familiar pattern. Story-critical boss mechanics remain authored and deterministic. Chapter pacing should alternate high-intensity combat with traversal, rescue, dialogue, discovery and aftermath rather than padding with repetitive waves.
 
 **Status:** this is an expanded design and acceptance standard, not an implemented encounter director or completed set of fights. Existing enemy behavior remains prototype-level. The signature tracker, full enemy archetypes, squad AI, boss mechanics, authored encounter maps, animation/VFX/audio and playtest telemetry still need implementation. No Unreal Engine 5.4 compile or gameplay test has been run.
+
+
+## 2026-12-05 Supreme infantry role differentiation — source implementation
+
+Expanded `EOWSupremeCombatRole` with two additional roles and implemented distinct first-pass behavior in `AOWSupremeInfantry`:
+
+- **Flanker:** faster movement; selects a consistent lateral approach point around Mike and attempts to close from the side rather than following the same direct pursuit line as basic melee infantry. Its shorter windup/cooldown create a faster pressure rhythm.
+- **Bulwark:** slower advance, higher minimum health and damage, a longer attack telegraph, and a slower attack cadence. This creates a deliberate heavy threat that should be outmaneuvered or interrupted rather than simply outrun in a straight line.
+- Existing **Melee Assault** and **Ranged Suppressor** roles remain available. Melee resolution now treats every non-suppressor role as a melee attacker, so the new archetypes use the telegraphed close-range strike path.
+
+Role tuning is still editable through Blueprint defaults. The flanker uses a deterministic side choice per spawned actor so retries remain learnable. The Bulwark is a first-pass heavy infantry archetype, not a fully armored shield unit yet.
+
+**Verification:** source edits were committed to the development branch. Static source inspection is the only validation performed; no Unreal Header Tool, C++ compile, navigation test, animation test, or gameplay test has been run in Unreal Engine 5.4. The Flanker requires a valid NavMesh and navigable lateral route; its behavior needs in-editor tuning to ensure it does not circle or bunch up.
