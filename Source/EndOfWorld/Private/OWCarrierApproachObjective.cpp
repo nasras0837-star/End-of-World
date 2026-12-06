@@ -16,6 +16,23 @@ void AOWCarrierApproachObjective::BeginPlay()
             &AOWCarrierApproachObjective::HandleGuardEncounterCompleted);
 }
 
+bool AOWCarrierApproachObjective::ConfigureApproach(const TArray<AActor*>& InCheckpoints,
+    AOWEncounterDirector* InGuardEncounter)
+{
+    if (HasActorBegunPlay() || bApproachActive || bApproachCompleted ||
+        InCheckpoints.Num() < 2 || !IsValid(InGuardEncounter)) return false;
+    TSet<AActor*> UniqueCheckpoints;
+    for (AActor* Checkpoint : InCheckpoints)
+    {
+        if (!IsValid(Checkpoint) || UniqueCheckpoints.Contains(Checkpoint)) return false;
+        UniqueCheckpoints.Add(Checkpoint);
+    }
+    ApproachCheckpoints.Reset();
+    for (AActor* Checkpoint : InCheckpoints) ApproachCheckpoints.Add(Checkpoint);
+    CarrierGuardEncounter = InGuardEncounter;
+    return true;
+}
+
 bool AOWCarrierApproachObjective::BeginApproach()
 {
     if (bApproachActive || bApproachCompleted || ApproachCheckpoints.IsEmpty() ||
