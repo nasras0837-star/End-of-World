@@ -387,3 +387,10 @@ Added `docs/PHOTOREALISTIC_SUPREME_ENEMY_PRODUCTION_BIBLE.md` as the detailed en
 The first production benchmark is a hero-quality Supreme Infantry character; only after that benchmark passes should role variants and CHAOS commanders proceed through the same pipeline.
 
 **Status and limitation:** this is a production bible, not completed enemy art. The existing Blender base-mesh and procedural/keyframe animation generators have not been executed here. No finished photorealistic enemy model, final texture set, groom, rig, Animation Blueprint, imported clip or in-engine visual has been created/verified by this update. No Unreal Engine 5.4 compile, import or visual test has been performed.
+
+
+## 2026-12-05 Supreme infantry benchmark blockout expansion
+
+Expanded `Tools/Blender/generate_end_of_world_characters.py` from one generic Supreme Infantry entry to four role-specific base-mesh entries: rifleman, heavy infantry, flanker and specialist. Added role-specific armor geometry to distinguish their silhouettes while retaining shared humanoid anatomy and faction styling. The generator README now describes these variants and their limitations.
+
+**Verification and limitations:** source inspection confirms all four roster entries and their role-specific geometry branches are present; delimiter counts are balanced. This is a source-level structural check only. Blender is not installed in this environment, so the generator was not executed and no `.blend` or `.fbx` assets were generated or inspected. These remain procedural base-mesh/blockout assets, not finished photorealistic enemies. No Unreal Engine 5.4 import, compile, visual review or gameplay test has been performed.
