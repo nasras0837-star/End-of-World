@@ -58,6 +58,8 @@ public:
     UFUNCTION(BlueprintCallable, Category="Progression")
     void SetClassSelectionAvailable(bool bAvailable);
     UFUNCTION(BlueprintPure, Category="Progression")
+    bool IsClassSelectionAvailable() const { return bClassSelectionAvailable; }
+    UFUNCTION(BlueprintPure, Category="Progression")
     bool CanUnlockSkill(EOWPlayerSkill Skill) const;
     UFUNCTION(BlueprintPure, Category="Progression")
     int32 GetSkillRequiredLevel(EOWPlayerSkill Skill) const;
