@@ -67,6 +67,42 @@ FVector AOWLethalSquadMember::GetFollowOffset() const
     return FVector(-Back, Side * FollowDistance, 0.0f);
 }
 
+void AOWLethalSquadMember::RequestMoveToActor(AAIController* AI, AActor* Target, float AcceptanceRadius)
+{
+    if (!IsValid(AI) || !IsValid(Target)) return;
+    const FVector Goal = Target->GetActorLocation();
+    const bool bNeedsRepath = !bHasMoveRequest || LastMoveActor != Target ||
+        FVector::DistSquared(LastMoveLocation, Goal) > FMath::Square(180.0f);
+    if (bNeedsRepath)
+    {
+        AI->MoveToActor(Target, AcceptanceRadius);
+        LastMoveActor = Target;
+        LastMoveLocation = Goal;
+        bHasMoveRequest = true;
+    }
+}
+
+void AOWLethalSquadMember::RequestMoveToLocation(AAIController* AI, const FVector& Goal, float AcceptanceRadius)
+{
+    if (!IsValid(AI)) return;
+    const bool bNeedsRepath = !bHasMoveRequest || LastMoveActor != nullptr ||
+        FVector::DistSquared(LastMoveLocation, Goal) > FMath::Square(140.0f);
+    if (bNeedsRepath)
+    {
+        AI->MoveToLocation(Goal, AcceptanceRadius);
+        LastMoveActor = nullptr;
+        LastMoveLocation = Goal;
+        bHasMoveRequest = true;
+    }
+}
+
+void AOWLethalSquadMember::StopSquadMovement(AAIController* AI)
+{
+    if (IsValid(AI)) AI->StopMovement();
+    LastMoveActor = nullptr;
+    bHasMoveRequest = false;
+}
+
 void AOWLethalSquadMember::UpdateSquadBehavior()
 {
     ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
@@ -82,7 +118,7 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     if (SquadCommand == EOWSquadCommand::HoldPosition)
     {
         GetWorldTimerManager().ClearTimer(FireTimer);
-        AI->StopMovement();
+        StopSquadMovement(AI);
         return;
     }
 
@@ -100,10 +136,10 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     {
         const float Distance = FVector::Dist(GetActorLocation(), CurrentTarget->GetActorLocation());
         if (Distance > CombatRange * 0.9f)
-            AI->MoveToActor(CurrentTarget, CombatRange * 0.75f);
+            RequestMoveToActor(AI, CurrentTarget, CombatRange * 0.75f);
         else
         {
-            AI->StopMovement();
+            StopSquadMovement(AI);
             if (!GetWorldTimerManager().IsTimerActive(FireTimer))
                 GetWorldTimerManager().SetTimer(FireTimer, this,
                     &AOWLethalSquadMember::FireAtTarget, FireInterval, true, 0.0f);
@@ -116,9 +152,9 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     GetWorldTimerManager().ClearTimer(FireTimer);
     const FVector Desired = Player->GetActorTransform().TransformPosition(GetFollowOffset());
     if (FVector::DistSquared(GetActorLocation(), Desired) > FMath::Square(FollowDistance))
-        AI->MoveToLocation(Desired, 90.0f);
+        RequestMoveToLocation(AI, Desired, 90.0f);
     else
-        AI->StopMovement();
+        StopSquadMovement(AI);
 }
 
 void AOWLethalSquadMember::AssistDownedMike(AActor* PlayerActor)
@@ -130,10 +166,10 @@ void AOWLethalSquadMember::AssistDownedMike(AActor* PlayerActor)
     const float Distance = FVector::Dist(GetActorLocation(), Mike->GetActorLocation());
     if (Distance > ReviveInteractionRange)
     {
-        AI->MoveToActor(Mike, ReviveInteractionRange * 0.65f);
+        RequestMoveToActor(AI, Mike, ReviveInteractionRange * 0.65f);
         return;
     }
-    AI->StopMovement();
+    StopSquadMovement(AI);
     if (Mike->TryClaimReviver(this))
     {
         if (!GetWorldTimerManager().IsTimerActive(ReviveTimer))
@@ -147,7 +183,7 @@ void AOWLethalSquadMember::AssistDownedMike(AActor* PlayerActor)
     {
         OnSquadMemberProtectingMike();
         const FVector GuardOffset = FVector(0.0f, (static_cast<int32>(SquadRole) % 2 == 0) ? 150.0f : -150.0f, 0.0f);
-        AI->MoveToLocation(Mike->GetActorLocation() + GuardOffset, 75.0f);
+        RequestMoveToLocation(AI, Mike->GetActorLocation() + GuardOffset, 75.0f);
     }
 }
 
@@ -166,7 +202,8 @@ void AOWLethalSquadMember::FindCombatTarget()
     AActor* Best = nullptr;
     for (AActor* Candidate : Enemies)
     {
-        if (!IsValid(Candidate)) continue;
+        const AOWSupremeInfantry* Infantry = Cast<AOWSupremeInfantry>(Candidate);
+        if (!IsValid(Infantry) || Infantry->IsActorBeingDestroyed() || Infantry->GetHealthFraction() <= 0.0f) continue;
         const float Distance = FVector::DistSquared(GetActorLocation(), Candidate->GetActorLocation());
         if (Distance < BestDistance) { BestDistance = Distance; Best = Candidate; }
     }
@@ -175,7 +212,9 @@ void AOWLethalSquadMember::FindCombatTarget()
 
 void AOWLethalSquadMember::FireAtTarget()
 {
-    if (!IsValid(CurrentTarget) || !GetWorld())
+    const AOWSupremeInfantry* TargetInfantry = Cast<AOWSupremeInfantry>(CurrentTarget);
+    if (!IsValid(TargetInfantry) || TargetInfantry->IsActorBeingDestroyed() ||
+        TargetInfantry->GetHealthFraction() <= 0.0f || !GetWorld())
     {
         GetWorldTimerManager().ClearTimer(FireTimer);
         return;
