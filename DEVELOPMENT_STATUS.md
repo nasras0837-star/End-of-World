@@ -1205,3 +1205,7 @@ These events enable level-authored boss activation, cinematic/audio/VFX presenta
 Added BeginPlay restoration to the Nora, Sofia/Brood, Hel/Cruel and Oblivion progression actors. Their persistent story/phase flags are rebuilt from `AOWCampaignDirector::GetCompletedBeatIds()` after checkpoint loading. Chapter 7's Brood defeat now checks the completed `LethalOpening` beat rather than relying on transient action counters, avoiding a softlock when loading directly into `BroodDefeated`.
 
 The static campaign validator now checks these checkpoint-rehydration paths and Chapter 10's approach gates. This is validation logic only; it has not been executed in an Unreal checkout. No UE5.4 compile or playtest has run.
+
+## 2026-12-05 Chapter 9 opening-beat handoff
+
+Added `ConfirmSilenceFacilityEntered` and the `OnSilenceFacilityEntered` Blueprint event so Chapter 9's opening facility-infiltration beat now has an explicit progression owner before Hel's restraint-network objective begins.
