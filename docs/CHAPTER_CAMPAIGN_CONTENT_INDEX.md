@@ -22,6 +22,10 @@ The campaign is designed as one connected 15–20 hour single-player story, with
 9. [Chapter 9 — The Torturer and The Executioner](CHAPTER_9_THE_TORTURER_AND_THE_EXECUTIONER.md)
 10. [Chapter 10 — Oblivion](CHAPTER_10_OBLIVION.md)
 
+## Shared campaign backend
+
+- [Reusable Campaign Beat Objective backend](CAMPAIGN_BEAT_OBJECTIVE_BACKEND.md) — strict-order objective node for encounter completion, target destruction and unique authored action requirements across Chapters 1–10.
+
 ## Chapter 1 production sheets
 
 - [Chapter 1 Urban Invasion Graybox and Encounter Production Sheet](CHAPTER_1_URBAN_INVASION_GRAYBOX_AND_ENCOUNTER_SHEET.md) — connected zone layout, landmark anchors, graybox dimensions, ten encounter compositions, aerial enemy pacing, carrier staging, authoring checklist and acceptance tests.
