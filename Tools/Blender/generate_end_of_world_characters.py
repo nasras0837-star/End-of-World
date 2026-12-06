@@ -102,6 +102,10 @@ def make(entry):
         for side in (-1,1): rod(name+"_ShoulderSpike",(side*.20*s,0,shoulder),(side*.32*s,0,shoulder+.17*s),.045*s,metal,"chest",P,.002*s)
     if kind=="android":
         for side in (-1,1): uv(name+"_TempleLight",(side*.085*s,-.07*s,head+.02*s),(.012*s,)*3,accent,"head",P)
+    # Assign each component's weights before joining so vertex-group data is preserved.
+    for src,bn in P:
+        vg=src.vertex_groups.new(name=bn)
+        vg.add(list(range(len(src.data.vertices))),1.0,"REPLACE")
     bpy.ops.object.select_all(action="DESELECT")
     for o,_ in P: o.select_set(True)
     bpy.context.view_layer.objects.active=P[0][0]; bpy.ops.object.join()
@@ -124,12 +128,6 @@ def make(entry):
         bone=ad.edit_bones.new(bn); bone.head=h; bone.tail=t
         if parent: bone.parent=ad.edit_bones[parent]
     bpy.ops.object.mode_set(mode="OBJECT")
-    offset=0
-    for src,bn in P:
-        vg=mesh.vertex_groups.get(bn) or mesh.vertex_groups.new(name=bn)
-        count=len(src.data.vertices)
-        if count: vg.add(list(range(offset,offset+count)),1.0,"REPLACE")
-        offset+=count
     mod=mesh.modifiers.new("Character_Skeleton","ARMATURE"); mod.object=rig; mesh.parent=rig
     coll=bpy.data.collections.new(name); bpy.context.scene.collection.children.link(coll)
     for obj in (mesh,rig):
