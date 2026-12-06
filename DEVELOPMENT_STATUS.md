@@ -290,3 +290,12 @@ This is a production specification, not a claim that final sounds or dialogue re
 Added `docs/PHOTOREALISTIC_CHARACTER_ART_BIBLE.md` establishing a non-negotiable live-action photorealism target for all characters: no cartoon, anime, comic-book, cel-shaded, toy-like, or exaggerated animated appearance. It defines realistic anatomy, facial structure, skin, eyes, hair, armor, clothing, PBR materials, natural facial/body performance, cinematic presentation, and Unreal Engine 5.4 review criteria. It preserves the approved identities and canon for Mike, Marshall, Andre, Marcello, Hank, Sofia, Nora, the CHAOS commanders, Oblivion, the First One, SHE, Todd, civilians, and Supreme infantry. The Supremes remain humanoid; their alien identity is conveyed through subtle biology, bearing, armor, and technology rather than monstrous proportions.
 
 This is an art-direction specification only. Finished photorealistic models, textures, hair, facial rigs, motion-capture performances, and engine integration have not yet been produced or reviewed. No Unreal Engine 5.4 character rendering test or build has been performed. See `docs/PHOTOREALISTIC_CHARACTER_ART_BIBLE.md`.
+
+## Blender character base-mesh generator
+
+- Added `Tools/Blender/generate_end_of_world_characters.py` and usage notes in `Tools/Blender/README.md`.
+- Generator roster: Mike Fate, Captain Marshall, Andre Johnson, Marcello Sanchez, Hank Wilson, Sofia Bella, Nora, Todd Lightfield, Brood, Artemis, Hel, Cruel, Oblivion, First One, SHE, Supreme Infantry, civilian male/female archetypes, and a GENESIS avatar.
+- Intended output: one Blender scene plus individual skeletal FBX exports with a shared humanoid bone naming convention and character-specific proportions/material assignments.
+- **Status:** generator source committed; not executed because Blender is not installed in the current environment. No generated .blend/.fbx files, successful Blender run, or Unreal Engine import/build/test is claimed.
+- These are procedural base meshes/blockouts, not finished AAA models. Sculpting, detailed anatomy/faces, retopology, UVs, PBR texture maps, detailed armor/clothing, groom/hair, facial rigs, corrective deformation, LODs, collision, animation validation, and UE5.4 import testing remain required.
+
