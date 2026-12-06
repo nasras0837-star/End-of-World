@@ -17,7 +17,7 @@
 
 AOWPlayerCharacter::AOWPlayerCharacter()
 {
-    PrimaryActorTick.bCanEverTick = false;
+    PrimaryActorTick.bCanEverTick = true;
 
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
 
@@ -37,13 +37,14 @@ AOWPlayerCharacter::AOWPlayerCharacter()
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
-    CameraBoom->TargetArmLength = 360.0f;
+    CameraBoom->TargetArmLength = DefaultCameraArmLength;
     CameraBoom->SocketOffset = FVector(0.0f, 65.0f, 70.0f);
     CameraBoom->bUsePawnControlRotation = true;
 
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->bUsePawnControlRotation = false;
+    FollowCamera->SetFieldOfView(DefaultCameraFOV);
 }
 
 void AOWPlayerCharacter::RestoreCampaignState(float SavedHealth,
@@ -70,6 +71,23 @@ void AOWPlayerCharacter::RestoreCampaignState(float SavedHealth,
     bIsReloading = false;
     bNukeThermalExecutionPending = false;
     PendingNukeThermalExecutionTarget = nullptr;
+}
+
+void AOWPlayerCharacter::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (CameraBoom)
+    {
+        const float TargetArm = bIsAiming ? AimCameraArmLength : DefaultCameraArmLength;
+        CameraBoom->TargetArmLength = FMath::FInterpTo(
+            CameraBoom->TargetArmLength, TargetArm, DeltaSeconds, CameraTransitionSpeed);
+    }
+    if (FollowCamera)
+    {
+        const float TargetFOV = bIsAiming ? AimCameraFOV : DefaultCameraFOV;
+        FollowCamera->SetFieldOfView(FMath::FInterpTo(
+            FollowCamera->FieldOfView, TargetFOV, DeltaSeconds, CameraTransitionSpeed));
+    }
 }
 
 void AOWPlayerCharacter::BeginPlay()
@@ -117,6 +135,8 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("Cover", IE_Pressed, this, &AOWPlayerCharacter::ToggleCover);
     PlayerInputComponent->BindAction("CoverPeek", IE_Pressed, this, &AOWPlayerCharacter::StartCoverPeek);
     PlayerInputComponent->BindAction("CoverPeek", IE_Released, this, &AOWPlayerCharacter::StopCoverPeek);
+    PlayerInputComponent->BindAction("Aim", IE_Pressed, this, &AOWPlayerCharacter::StartAim);
+    PlayerInputComponent->BindAction("Aim", IE_Released, this, &AOWPlayerCharacter::StopAim);
 }
 
 void AOWPlayerCharacter::MoveForward(float Value)
@@ -148,7 +168,8 @@ void AOWPlayerCharacter::LookUp(float Value) { AddControllerPitchInput(Value); }
 
 void AOWPlayerCharacter::Fire()
 {
-    if (!Controller || !GetWorld()) return;
+    if (!Controller || !GetWorld() || bIsDowned || bIsKilled) return;
+    OnPlayerFireAnimationRequested(ActiveWeapon);
     CurrentAmmo = MagazineSize; // Unlimited-ammo campaign rule.
     if (ActiveWeapon == EOWWeaponType::MissileLauncher) { FireMissile(); return; }
     if (ActiveWeapon == EOWWeaponType::AutomaticMachineGun)
@@ -278,9 +299,11 @@ void AOWPlayerCharacter::SwitchWeapon()
     if (bIsDowned || bIsKilled) return;
     if (bIsReloading || UnlockedWeapons.Num() == 0) return;
     StopFire();
+    const EOWWeaponType PreviousWeapon = ActiveWeapon;
     int32 Index = UnlockedWeapons.IndexOfByKey(ActiveWeapon);
     Index = (Index + 1) % UnlockedWeapons.Num();
     ActiveWeapon = UnlockedWeapons[Index];
+    OnPlayerWeaponSwitchAnimationRequested(PreviousWeapon, ActiveWeapon);
     bUsingSecondaryWeapon = ActiveWeapon == EOWWeaponType::NukeThermalLaser;
     if (ActiveWeapon == EOWWeaponType::NukeThermalAssaultRifle ||
         ActiveWeapon == EOWWeaponType::NukeThermalLaser)
@@ -300,6 +323,7 @@ void AOWPlayerCharacter::Melee()
 {
     if (bIsDowned || bIsKilled) return;
     if (!GetWorld()) return;
+    OnPlayerMeleeAnimationRequested();
 
     const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 55.0f);
     const FVector End = Start + GetActorForwardVector() * MeleeRange;
@@ -475,6 +499,25 @@ void AOWPlayerCharacter::StopCoverPeek()
     OnCoverPeekChanged(false, bWasHighCover);
 }
 
+void AOWPlayerCharacter::StartAim()
+{
+    if (bIsDowned || bIsKilled || bIsBlocking) return;
+    if (!bIsAiming)
+    {
+        bIsAiming = true;
+        OnPlayerAimChanged(true);
+    }
+}
+
+void AOWPlayerCharacter::StopAim()
+{
+    if (bIsAiming)
+    {
+        bIsAiming = false;
+        OnPlayerAimChanged(false);
+    }
+}
+
 void AOWPlayerCharacter::Dodge()
 {
     if (bIsDowned || bIsKilled || !bCanDodge || !GetCharacterMovement()) return;
@@ -488,6 +531,7 @@ void AOWPlayerCharacter::Dodge()
     bIsSprinting = false;
     if (GetCharacterMovement()) GetCharacterMovement()->MaxWalkSpeed = 500.0f;
     bCanDodge = false;
+    OnPlayerDodgeAnimationRequested(Direction);
     LaunchCharacter(Direction * DodgeStrength + FVector(0.0f, 0.0f, 65.0f), true, true);
     GetWorldTimerManager().SetTimer(DodgeTimerHandle, this,
         &AOWPlayerCharacter::ResetDodge, DodgeCooldown, false);
@@ -499,10 +543,13 @@ void AOWPlayerCharacter::StartBlock()
 {
     if (bIsDowned || bIsKilled) return;
     bIsBlocking = true;
+    bIsAiming = false;
+    OnPlayerBlockChanged(true);
 }
 
 void AOWPlayerCharacter::StopBlock()
 {
+    if (bIsBlocking) OnPlayerBlockChanged(false);
     bIsBlocking = false;
 }
 
@@ -528,6 +575,7 @@ float AOWPlayerCharacter::TakeDamage(float DamageAmount, FDamageEvent const& Dam
     const float AppliedDamage = Super::TakeDamage(AdjustedDamage, DamageEvent,
         EventInstigator, DamageCauser);
     CurrentHealth = FMath::Clamp(CurrentHealth - AppliedDamage, 0.0f, MaxHealth);
+    if (AppliedDamage > 0.0f) OnPlayerDamaged(AppliedDamage);
     if (CurrentHealth <= 0.0f) EnterDownedState();
     return AppliedDamage;
 }
@@ -540,6 +588,7 @@ void AOWPlayerCharacter::EnterDownedState()
     StopFire();
     StopBlock();
     StopSprint();
+    StopAim();
     bIsDowned = true;
     CurrentHealth = 0.0f;
     ActiveReviver = nullptr;
