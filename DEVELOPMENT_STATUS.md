@@ -597,3 +597,11 @@ Static source review only. Unreal Header Tool, UnrealBuildTool, editor validatio
 - Integration guide: `docs/CHAPTER_1_MISSION_FLOW_INTEGRATION.md`.
 - This is progression/orchestration code. It does not create the Chapter 1 map, finished combat encounters, rescue interactions, helicopter/convoy gameplay, the Invasion Carrier boss, art, animations, cinematics or dialogue.
 - Static source review only. Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, Blueprint validation and gameplay tests have not been run. No compiled or playable build is claimed.
+
+
+
+## 2026-12-05 Chapter 1 objective success gates
+
+Extended `FOWChapterOneMissionStage` with `bCompleteOnTrigger`. Simple reach-location stages can complete on overlap; rescue, squad assembly, defense, helicopter/convoy sequence, and aftermath stages can remain active until their authored Blueprint success condition calls `CompleteCurrentStage`. The flow now rejects manual completion before the active objective trigger has been reached. Updated the Chapter 1 integration guide with stage-by-stage completion modes and Blueprint responsibilities.
+
+This is a progression gate only; it does not itself implement civilian rescue AI, squad assembly, defense waves, helicopter/convoy gameplay or cinematics. Static source review only. No Unreal Header Tool, UnrealBuildTool, UE5.4 editor validation or gameplay test has been run.
