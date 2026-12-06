@@ -302,7 +302,7 @@ void AOWLethalSquadMember::FinishMikeRevive()
 float AOWLethalSquadMember::ScoreAutonomousCombatTarget(
     const AOWSupremeInfantry* Candidate, const AActor* Player) const
 {
-    if (!IsValid(Candidate)) return -FLT_MAX;
+    if (!IsValid(Candidate)) return -TNumericLimits<float>::Max();
 
     const float SquadDistance = FVector::Dist(GetActorLocation(), Candidate->GetActorLocation());
     if (SquadDistance > TargetSearchRadius) return -FLT_MAX;
