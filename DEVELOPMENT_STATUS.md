@@ -247,3 +247,14 @@ Added `docs/COVER_SYSTEM_INTEGRATION.md` describing level authoring and test req
 Added `AOWEncounterDirector` with editable wave/spawn data. Each spawn specifies a Supreme infantry Blueprint class and transform; each wave has an ID and delay. The director can be started from Blueprint or automatically on BeginPlay, broadcasts encounter/wave/completion events, caps simultaneously alive enemies, trickles remaining spawns as enemies are defeated, and supports reset/cleanup. Added `docs/ENCOUNTER_DIRECTOR_INTEGRATION.md` with Chapter 1 encounter authoring suggestions and validation steps.
 
 Limitations: the first pass spawns only `AOWSupremeInfantry` subclasses; no adaptive difficulty, spawn visibility checks, warning UI, boss/vehicle spawning, encounter save persistence, or squad flanking coordination. Spawn transforms and navigation must be authored and tested in the editor. Not compiled or tested in UE 5.4.
+
+
+## 2026-12-05 continuation: cover traversal, encounter waves, and Chapter 1 Carrier boss
+
+Added the first authored-anchor tactical cover foundation. `AOWCoverPoint` supports exclusive occupancy, usable width, high/low metadata, player offset, and Blueprint occupancy events. Mike can enter/exit with C, snap to the nearest authored point on its approach side, move laterally within its bounds, and leave cover on dodge, death, or teardown. Forward movement is disabled while attached to cover. See `docs/COVER_SYSTEM_INTEGRATION.md`. Corner transitions, vaulting, blind fire, peeking, destruction, and squad cover tactics remain future work.
+
+Added `AOWEncounterDirector` with editable multi-wave spawn data, per-wave delays, Blueprint lifecycle events, a configurable alive-enemy cap, staggered spawn processing, and reset cleanup. See `docs/ENCOUNTER_DIRECTOR_INTEGRATION.md`. It currently spawns only Supreme infantry subclasses and requires authored spawn transforms/navigation.
+
+Added `AOWInvasionCarrierBoss`, a Chapter 1 boss gameplay foundation with three health-threshold phases (65% and 30%), phase-dependent attack pool, telegraph/resolve Blueprint events, timed weak-point exposure, armored/exposed damage multipliers, prototype energy attacks and shockwave damage, and defeat event. See `docs/CHAPTER_1_INVASION_CARRIER_BOSS.md`. It requires a Blueprint child with mesh/collision, animations, VFX/audio, weak-point visuals, arena, HUD, and authored destruction sequence.
+
+Source review caught and corrected an obsolete encounter state flag before handoff. Basic brace/parenthesis balance checks on touched files passed, but these checks do not replace Unreal Header Tool or C++ compilation. None of the new systems has been compiled or tested in Unreal Engine 5.4.
