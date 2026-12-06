@@ -4,6 +4,8 @@
 #include "GameFramework/Character.h"
 #include "OWSupremeAerialEnemy.generated.h"
 
+class AOWSupremeAerialEnemy;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOWAerialEnemyDefeatedNative, AOWSupremeAerialEnemy*, DefeatedEnemy);
 
 UENUM(BlueprintType)
