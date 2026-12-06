@@ -7,6 +7,7 @@
 class AOWCampaignDirector;
 class AOWMissionObjectiveTrigger;
 class AOWEncounterDirector;
+class AOWInvasionCarrierBoss;
 
 USTRUCT(BlueprintType)
 struct FOWChapterOneMissionStage
@@ -21,6 +22,9 @@ struct FOWChapterOneMissionStage
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
     TObjectPtr<AOWEncounterDirector> Encounter;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
+    TObjectPtr<AOWInvasionCarrierBoss> CarrierBoss;
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
     FText ObjectiveText;
@@ -84,6 +88,9 @@ private:
 
     UFUNCTION()
     void HandleEncounterCompleted();
+
+    UFUNCTION()
+    void HandleCarrierBossDefeated(AOWInvasionCarrierBoss* DefeatedBoss);
 
     int32 CurrentStageIndex = INDEX_NONE;
     bool bFlowStarted = false;
