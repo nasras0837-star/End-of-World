@@ -656,3 +656,11 @@ The existing reinforcement telegraph hook and threat-direction wave metadata are
 Added Blueprint-callable temporary tactical orders to `AOWLethalSquadMember`: Suppress, Flank, Breach, PrecisionMark, Rescue, Defend and None/clear. Suppress and precision orders apply distinct firing cadence/damage profiles to an assigned standard Supreme infantry target. Flank moves to a lateral offset before engaging; Breach closes to short range; Defend moves to a supplied world-space post and engages nearby valid infantry; Rescue approaches an assigned actor and emits a one-shot Blueprint arrival event for the authored interaction. Mike's downed/revive response remains higher priority. Added integration notes for mapping encounter opportunities to these orders and clearing them when the authored opportunity ends.
 
 These orders are callable integration building blocks; the encounter Blueprint still needs to distribute orders to squad members. They do not implement actual cover selection, enemy suppression debuffs, civilian rescue/escort logic, or authored animations. Static source review only; no UE5.4 compile or playtest performed.
+
+
+
+## 2026-12-05 opening invasion encounter spawn pacing
+
+Updated `AOWEncounterDirector` to spawn each enemy in a wave on a staggered timer (configurable `SpawnInterval`, default 0.65s) while respecting the existing maximum-alive cap. Spawn marker names are now validated before encounter start; a missing marker source or unresolved marker rejects the configuration. A failed runtime actor spawn or marker lookup aborts the encounter and emits Blueprint diagnostics (`OnEncounterSpawnFailed`, `OnEncounterAborted`) rather than allowing an unspawned enemy to count as defeated. Reset now clears the staggered spawn timer as well as wave/poll timers. Added integration notes for pacing, telegraph coordination and recovery.
+
+This is a reusable spawn-sequencing improvement, not a completed authored city-invasion wave roster. Enemy Blueprint classes, exact wave composition, spawn marker placement, warning presentation, and squad order distribution still require level authoring. Source inspection/static checks only; no UE5.4 build or gameplay test.
