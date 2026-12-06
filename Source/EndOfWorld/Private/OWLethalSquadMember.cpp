@@ -202,6 +202,8 @@ AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FV
     UGameplayStatics::GetAllActorsOfClass(this, AOWCoverPoint::StaticClass(), CoverActors);
     AOWCoverPoint* BestCover = nullptr;
     float BestScore = TNumericLimits<float>::Max();
+    const bool bHasCoverSupport = CountNearbySquadMembersHoldingCover(Threat) > 0;
+    const bool bAdvanceRole = IsForwardCoverRole();
 
     for (AActor* Actor : CoverActors)
     {
