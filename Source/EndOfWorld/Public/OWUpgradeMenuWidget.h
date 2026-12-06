@@ -32,6 +32,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Progression|UI")
     void RefreshMenu();
 
+    UFUNCTION(BlueprintCallable, Category="Progression|UI")
+    void FocusFirstAvailableControl(APlayerController* PlayerController);
+
 protected:
     virtual void NativeConstruct() override;
     virtual FReply NativeOnPreviewKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent) override;
@@ -79,7 +82,6 @@ private:
     int32 SelectedSlot = 0;
 
     void BuildLayout();
-    void FocusFirstAvailableControl(APlayerController* PlayerController);
     void HandleSelectClass(EOWPlayerClass NewClass);
     void HandleSelectSlot(int32 Slot);
     void HandleSelectSkill(EOWPlayerSkill Skill);
