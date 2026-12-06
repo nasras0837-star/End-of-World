@@ -17,6 +17,7 @@ public:
     AOWChaosDualOperationProgression();
 
     UPROPERTY(BlueprintAssignable, Category="Chapter 9|Operations|Events")
+    FOWChaosOperationProgress OnBossEncounterStarted;
     FOWChaosOperationProgress OnOperationActionProgress;
 
     UFUNCTION(BlueprintCallable, Category="Chapter 9|Hel")
@@ -49,6 +50,12 @@ public:
 protected:
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Chapter 9|Progression")
     TObjectPtr<AOWCampaignDirector> CampaignDirector;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Chapter 9|Operations|Presentation")
+    void OnHelBossEncounterStarted();
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Chapter 9|Operations|Presentation")
+    void OnCruelBossEncounterStarted();
 
     UFUNCTION(BlueprintImplementableEvent, Category="Chapter 9|Operations|Presentation")
     void OnHelOperationCompleted();
