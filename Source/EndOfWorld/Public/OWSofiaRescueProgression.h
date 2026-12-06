@@ -51,6 +51,8 @@ public:
     bool IsSofiaFreed() const { return bSofiaFreed; }
 
 protected:
+    virtual void BeginPlay() override;
+
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Chapter 7|Progression")
     TObjectPtr<AOWCampaignDirector> CampaignDirector;
 
