@@ -28,11 +28,4 @@ protected:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Chapter 1|Opening Encounter")
     TSubclassOf<ACharacter> OpeningSupremeClass;
 
-private:
-    UFUNCTION()
-    void HandleFirstContactOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-        UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
-        const FHitResult& SweepResult);
-
-    bool bFirstContactConsumed = false;
 };
