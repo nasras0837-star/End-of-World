@@ -170,6 +170,30 @@ bool AOWLethalSquadMember::HasLineOfSightTo(const AActor* Target, const FVector&
         || Hit.GetActor() == Target;
 }
 
+bool AOWLethalSquadMember::IsForwardCoverRole() const
+{
+    return SquadRole == EOWLethalRole::AndreBreacher || SquadRole == EOWLethalRole::NoraStrategist;
+}
+
+int32 AOWLethalSquadMember::CountNearbySquadMembersHoldingCover(const AActor* Threat) const
+{
+    if (!GetWorld() || !IsValid(Threat)) return 0;
+    TArray<AActor*> SquadActors;
+    UGameplayStatics::GetAllActorsOfClass(this, AOWLethalSquadMember::StaticClass(), SquadActors);
+    int32 SupportCount = 0;
+    for (AActor* Actor : SquadActors)
+    {
+        const AOWLethalSquadMember* Teammate = Cast<AOWLethalSquadMember>(Actor);
+        if (!IsValid(Teammate) || Teammate == this || !IsValid(Teammate->CurrentCoverPoint)) continue;
+        const FVector TeammateCoverLocation = Teammate->CurrentCoverPoint->GetActorLocation()
+            + Teammate->CurrentCoverPoint->PlayerOffset;
+        if (FVector::Dist2D(Teammate->GetActorLocation(), TeammateCoverLocation) > 180.0f) continue;
+        if (FVector::Dist2D(TeammateCoverLocation, Threat->GetActorLocation()) > CoverSupportRadius) continue;
+        ++SupportCount;
+    }
+    return SupportCount;
+}
+
 AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation, const AOWCoverPoint* AvoidCover) const
 {
     if (!IsValid(Threat) || !GetWorld()) return nullptr;
@@ -214,6 +238,16 @@ AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FV
         const float ThreatSeparation = FVector::Dist2D(Threat->GetActorLocation(), SafeLocation);
         if (ThreatSeparation < CoverPressureDistance)
             Score += (CoverPressureDistance - ThreatSeparation) * 3.0f;
+
+        // Andre/Nora advance toward a new covered lane only when another
+        // teammate is already settled and able to provide supporting fire.
+        if (bAdvanceRole && bHasCoverSupport)
+            Score -= FMath::Min(ThreatSeparation, 1400.0f) * ForwardAdvanceBias;
+        else if (bAdvanceRole && !bHasCoverSupport && ThreatSeparation < 1050.0f)
+            Score += (1050.0f - ThreatSeparation) * 0.85f;
+        else if (!bAdvanceRole && ThreatSeparation < 1050.0f)
+            Score += (1050.0f - ThreatSeparation) * 0.45f;
+
         if (Candidate->bHighCover) Score -= 90.0f;
         if (Candidate == CurrentCoverPoint) Score -= 180.0f;
         if (Score < BestScore)
