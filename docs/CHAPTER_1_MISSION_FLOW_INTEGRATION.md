@@ -255,3 +255,9 @@ The map builder creates placeholder aerial targets for the helicopter objective,
 The boss-defeat event advances to the aftermath stage. Entering the aftermath trigger calls `OnChapterOneAftermathTriggered`, allowing a Level Blueprint to play the final regroup/transition sequence before the campaign beat is completed.
 
 This is editor-script source, not a generated level. The script has not been run in Unreal Editor. The placeholder carrier actor has no production carrier mesh; the helicopter/convoy vehicles, player transport, animations, VO, HUD, cinematic assets, navigation bake and playtest remain outstanding.
+
+## Map-builder orchestration test
+
+The CI suite now runs `Tools/Validation/test_chapter_one_map_builder.py` against a mocked Unreal Editor API. It confirms that the script requests `/Game/Maps/ChapterOneGraybox`, creates the required high-level actor set, assigns the carrier guard encounter to its separate arena, and calls the ten mission-stage configuration methods in campaign order. The current test run created 49 mocked actors and passed.
+
+This is not an Unreal Editor execution. The stub cannot validate reflected UFUNCTION names, property editability, component construction, actor overlap, navmesh, level save integrity or gameplay. Run `Tools/Editor/Create-ChapterOneGrayboxMap.py` in the actual UE5.4 Editor after compiling the project, then inspect the saved map and perform the full mission playthrough.
