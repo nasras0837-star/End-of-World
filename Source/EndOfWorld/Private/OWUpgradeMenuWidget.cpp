@@ -67,8 +67,6 @@ UButton* UOWUpgradeMenuWidget::MakeButton(const FString& Label)
     Button->SetBackgroundColor(FLinearColor(0.015f, 0.16f, 0.29f, 1.0f));
     Button->SetPadding(FMargin(10.0f, 8.0f));
     Button->SetIsFocusable(true);
-    Button->OnHovered.AddLambda([Button]() { Button->SetBackgroundColor(FLinearColor(0.02f, 0.32f, 0.48f, 1.0f)); });
-    Button->OnUnhovered.AddLambda([Button]() { Button->SetBackgroundColor(FLinearColor(0.015f, 0.16f, 0.29f, 1.0f)); });
     UTextBlock* Text = MakeText(Label, 16, MainText);
     Text->SetJustification(ETextJustify::Center);
     Button->SetContent(Text);
@@ -158,6 +156,7 @@ void UOWUpgradeMenuWidget::BuildLayout()
     Header->AddChildToHorizontalBox(Close);
 
     Column->AddChildToVerticalBox(MakeText(TEXT("SPECIALIZATIONS  •  LEVEL  •  SKILL TREE"), 15, MutedText));
+    Column->AddChildToVerticalBox(MakeText(TEXT("D-PAD / LEFT STICK: NAVIGATE     A / ENTER: SELECT     B / ESC: BACK"), 12, AccentGreen));
 
     LevelText = MakeText(TEXT("LEVEL 01"), 23, MainText);
     Column->AddChildToVerticalBox(LevelText);
