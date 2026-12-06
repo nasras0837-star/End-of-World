@@ -8,6 +8,8 @@ class AOWSupremeInfantry;
 class AOWChapterOneCombatArena;
 class AOWCampaignDirector;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOWEncounterCompletedNative);
+
 UENUM(BlueprintType)
 enum class EOWEncounterArena : uint8
 {
@@ -99,6 +101,9 @@ class ENDOFWORLD_API AOWEncounterDirector : public AActor
 
 public:
     AOWEncounterDirector();
+
+    UPROPERTY(BlueprintAssignable, Category="Encounter|Events")
+    FOWEncounterCompletedNative OnEncounterCompletedNative;
 
     UFUNCTION(BlueprintCallable, Category="Encounter")
     bool StartEncounter();
