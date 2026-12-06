@@ -19,3 +19,7 @@ Static source review only; no UE5.4 compile/UHT/editor/cinematic/squad playtest.
 ## Checkpoint restoration
 
 On BeginPlay, Nora's defeated, captured, allied and integrated flags are reconstructed from completed campaign beats. A checkpoint resuming at `VoluntaryChoice` or `NewFormation` recognizes earlier requirements rather than forcing the player to repeat completed story beats. In-progress conversation milestones can be repeated if the checkpoint was saved before the conversation beat completed.
+
+## Campaign director synchronization
+
+This progression actor listens for the campaign director's `OnBeatStarted` event and rebuilds persistent state from completed beats. State reconciliation therefore also runs when a save is restored after the actor has already begun play.
