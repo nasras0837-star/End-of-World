@@ -4,7 +4,8 @@
 #include "GameFramework/Actor.h"
 #include "OWEncounterDirector.generated.h"
 
-class AOWSupremeInfantry;\nclass AOWChapterOneCombatArena;
+class AOWSupremeInfantry;
+class AOWChapterOneCombatArena;
 
 UENUM(BlueprintType)
 enum class EOWEncounterArena : uint8
@@ -51,7 +52,10 @@ struct FOWEncounterSpawn
     TSubclassOf<AOWSupremeInfantry> EnemyClass;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Encounter")
-    FTransform SpawnTransform = FTransform::Identity;\n\n    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Encounter|Spawn")\n    FName SpawnMarkerName = NAME_None;
+    FTransform SpawnTransform = FTransform::Identity;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Encounter|Spawn")
+    FName SpawnMarkerName = NAME_None;
 };
 
 USTRUCT(BlueprintType)
@@ -113,6 +117,9 @@ public:
     UFUNCTION(BlueprintImplementableEvent, Category="Encounter")
     void OnEncounterWaveStarted(FName WaveId, int32 WaveIndex);
 
+    UFUNCTION(BlueprintImplementableEvent, Category="Encounter|Squad")
+    void OnEncounterSquadOpportunity(FName WaveId, EOWEncounterSquadOpportunity Opportunity);
+
     UFUNCTION(BlueprintImplementableEvent, Category="Encounter")
     void OnEncounterVarietyWarning(FName PreviousWaveId, FName CurrentWaveId, int32 DifferentSignatureDimensions);
 
@@ -127,6 +134,9 @@ protected:
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Encounter")
     bool bStartAutomatically = false;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Encounter|Spawn")
+    TObjectPtr<AOWChapterOneCombatArena> SpawnMarkerSource;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Encounter", meta=(ClampMin="0.1"))
     float CompletionPollInterval = 0.5f;
