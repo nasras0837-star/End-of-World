@@ -14,3 +14,10 @@ Included: Mike Fate, Captain Marshall, Andre Johnson, Marcello Sanchez, Hank Wil
 ## Supreme infantry visual benchmark variants
 
 The roster generator now creates four distinct Supreme infantry base-mesh entries: rifleman, heavy infantry, flanker and specialist. They share the humanoid foundation and faction material language, but receive role-specific armor geometry: chest rig/pouches for rifleman; reinforced collar, shoulder shells, forearm and thigh guards plus rear reactor housing for heavy; slimmer shoulder armor and forearm ridges for flanker; and a sensor backpack/antenna for specialist. These are still procedural blockout details, not finished production armor, weapons or photorealistic models. Run the generator in Blender and inspect proportions, mesh intersections, weights, pivots and FBX exports before using the assets.
+
+
+## Procedural material foundation
+
+The generator now builds distinct procedural material node setups for skin, armor, hair and eyes. Skin uses a restrained subsurface-scattering setting and fine noise-driven bump; armor uses a higher metallic response with subtle surface breakup; hair receives anisotropic response where the Blender Principled BSDF version exposes that socket; eyes use a glossy coat and restrained emissive response. The material helper checks alternate Principled BSDF socket names for Blender 3.6/4.x compatibility.
+
+These are starter procedural shaders, not final scanned PBR texture sets. Artists must still author/paint production base-color, roughness, normal, metallic and mask maps, tune scale under final lighting, and validate the exact Blender version. The generator has not been executed in this environment.
