@@ -8,9 +8,8 @@ class AOWChapterOneCombatArena;
 
 /**
  * First-contact encounter for the Chapter 1 city-to-transit route.
- * Mike crossing the trigger starts one deliberately readable Supreme infantry wave.
- * The encounter director owns spawning and completion; the mission flow can listen
- * to the inherited OnEncounterCompletedNative delegate.
+ * The Chapter 1 mission flow starts this encounter after its objective trigger fires.
+ * The encounter director owns spawning and completion.
  */
 UCLASS()
 class ENDOFWORLD_API AOWChapterOneOpeningEncounter : public AOWEncounterDirector
