@@ -22,9 +22,6 @@ public:
 protected:
     virtual void BeginPlay() override;
 
-    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Chapter 1|Opening Encounter")
-    TObjectPtr<UBoxComponent> FirstContactTrigger;
-
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Chapter 1|Opening Encounter")
     TObjectPtr<AOWChapterOneCombatArena> Arena;
 
