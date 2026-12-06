@@ -112,6 +112,8 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("Sprint", IE_Pressed, this, &AOWPlayerCharacter::StartSprint);
     PlayerInputComponent->BindAction("Sprint", IE_Released, this, &AOWPlayerCharacter::StopSprint);
     PlayerInputComponent->BindAction("Cover", IE_Pressed, this, &AOWPlayerCharacter::ToggleCover);
+    PlayerInputComponent->BindAction("CoverPeek", IE_Pressed, this, &AOWPlayerCharacter::StartCoverPeek);
+    PlayerInputComponent->BindAction("CoverPeek", IE_Released, this, &AOWPlayerCharacter::StopCoverPeek);
 }
 
 void AOWPlayerCharacter::MoveForward(float Value)
@@ -403,6 +405,7 @@ void AOWPlayerCharacter::ToggleCover()
 
     CurrentCoverPoint = BestCover;
     bIsInCover = true;
+    bIsPeekingFromCover = false;
     StopFire();
     StopSprint();
     GetCharacterMovement()->bOrientRotationToMovement = false;
@@ -413,6 +416,11 @@ void AOWPlayerCharacter::ToggleCover()
 void AOWPlayerCharacter::ExitCover()
 {
     if (!bIsInCover) return;
+    if (bIsPeekingFromCover)
+    {
+        bIsPeekingFromCover = false;
+        OnCoverPeekChanged(false, IsValid(CurrentCoverPoint) && CurrentCoverPoint->bHighCover);
+    }
     if (IsValid(CurrentCoverPoint)) CurrentCoverPoint->ReleaseCover(this);
     CurrentCoverPoint = nullptr;
     bIsInCover = false;
@@ -436,6 +444,27 @@ void AOWPlayerCharacter::MoveAlongCover(float Value)
         ? FMath::Clamp(Delta / MaxStep, -1.0f, 1.0f) : 0.0f;
     if (!FMath::IsNearlyZero(AllowedInput))
         AddMovementInput(Right, AllowedInput);
+}
+
+void AOWPlayerCharacter::StartCoverPeek()
+{
+    if (!bIsInCover || bIsPeekingFromCover || bIsDowned || bIsKilled ||
+        !IsValid(CurrentCoverPoint))
+    {
+        return;
+    }
+
+    bIsPeekingFromCover = true;
+    OnCoverPeekChanged(true, CurrentCoverPoint->bHighCover);
+}
+
+void AOWPlayerCharacter::StopCoverPeek()
+{
+    if (!bIsPeekingFromCover) return;
+
+    const bool bWasHighCover = IsValid(CurrentCoverPoint) && CurrentCoverPoint->bHighCover;
+    bIsPeekingFromCover = false;
+    OnCoverPeekChanged(false, bWasHighCover);
 }
 
 void AOWPlayerCharacter::Dodge()
