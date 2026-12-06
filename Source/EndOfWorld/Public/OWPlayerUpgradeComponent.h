@@ -78,6 +78,8 @@ public:
     float GetDamageReduction() const { return UnlockedSkills.Contains(EOWPlayerSkill::IronWill) ? 0.15f : 0.0f; }
 
     UFUNCTION(BlueprintImplementableEvent, Category="Progression|UI")
+    void OnExperienceAwarded(int32 Amount, FName Reason, int32 NewTotalXP);
+    UFUNCTION(BlueprintImplementableEvent, Category="Progression|UI")
     void OnProgressionChanged(int32 NewLevel, int32 NewXP, int32 XPRequired, int32 SkillPoints);
     UFUNCTION(BlueprintImplementableEvent, Category="Progression|UI")
     void OnSkillUnlocked(EOWPlayerSkill Skill);
