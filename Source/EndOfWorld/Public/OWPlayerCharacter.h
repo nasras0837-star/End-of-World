@@ -41,9 +41,14 @@ public:
     UFUNCTION(BlueprintPure, Category="Progression")
     UOWPlayerUpgradeComponent* GetUpgradeComponent() const { return UpgradeComponent; }
     UFUNCTION(BlueprintCallable, Category="Progression|Combat")
-    void ActivateUpgradeSlot(int32 Slot);
+    void ActivateUpgradeSlot1();
+    void ActivateUpgradeSlot2();
+    void ActivateUpgradeSlot3();
+    void ActivateUpgradeSlot4();
     UFUNCTION(BlueprintCallable, Category="Progression|Combat")
     void HealFromUpgrade(float Amount);
+    UFUNCTION(BlueprintCallable, Category="Progression")
+    int32 AwardCampaignXP(int32 Amount, FName Reason);
 
     UFUNCTION(BlueprintPure, Category="Campaign|Save")
     float GetCurrentHealthForSave() const { return CurrentHealth; }
