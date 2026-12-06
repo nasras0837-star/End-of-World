@@ -370,6 +370,11 @@ void AOWPlayerCharacter::CancelNukeThermalBladeExecution()
     PendingNukeThermalExecutionTarget = nullptr;
 }
 
+bool AOWPlayerCharacter::IsInHighCover() const
+{
+    return IsValid(CurrentCoverPoint) && CurrentCoverPoint->bHighCover;
+}
+
 void AOWPlayerCharacter::ToggleCover()
 {
     if (bIsDowned || bIsKilled) return;
