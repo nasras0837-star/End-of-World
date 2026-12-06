@@ -235,3 +235,23 @@ The Chapter 1 flow now supports a ReachMarshall stage through AOWChapterOneBrief
 The native actor does not fabricate dialogue, spawn a Marshall character, create cinematic cameras, or claim that a cutscene is already authored. Those are presentation responsibilities for a level/actor Blueprint. The intended story purpose is to let Mike report what happened at the evacuation corridor, let Marshall establish the wider military situation, and give LETHAL its next operational direction without revealing Todd's private GENESIS plans.
 
 The base graybox map generator now spawns the briefing actor and ReachMarshall trigger and calls ConfigureMarshallBriefingStage after ConfigureHoldTheLineStage. A separate Add-ChapterOneMarshallBriefing.py editor utility is also available for a map generated before this update; run it only when the base map lacks these actors. No Unreal Engine 5.4 compile, editor validation, cinematic capture, or playtest has been performed.
+
+## Current Chapter 1 graybox configuration update
+
+The editor map builder now configures all ten campaign beats in order:
+1. CityInvasion
+2. CivilianRescue
+3. LethalAssembles
+4. HoldTheLine
+5. ReachMarshall
+6. HelicopterFireSupport
+7. ArmoredConvoy
+8. CarrierApproach
+9. InvasionCarrierBoss
+10. ChapterAftermath
+
+The map builder creates placeholder aerial targets for the helicopter objective, ground/air ambush threats and sequential route markers for the convoy, a separate carrier-approach arena/guard encounter with checkpoints, a carrier boss actor and an aftermath trigger. The objective classes now expose validated setup methods so the map script can bind these references before play begins.
+
+The boss-defeat event advances to the aftermath stage. Entering the aftermath trigger calls `OnChapterOneAftermathTriggered`, allowing a Level Blueprint to play the final regroup/transition sequence before the campaign beat is completed.
+
+This is editor-script source, not a generated level. The script has not been run in Unreal Editor. The placeholder carrier actor has no production carrier mesh; the helicopter/convoy vehicles, player transport, animations, VO, HUD, cinematic assets, navigation bake and playtest remain outstanding.
