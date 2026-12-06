@@ -91,6 +91,36 @@ FVector AOWLethalSquadMember::GetFollowOffset() const
     return FVector(-Back, Side * FollowDistance, 0.0f);
 }
 
+float AOWLethalSquadMember::GetPreferredEngagementRadius() const
+{
+    switch (SquadRole)
+    {
+    case EOWLethalRole::AndreBreacher: return 260.0f;
+    case EOWLethalRole::MarcelloHunter: return 1050.0f;
+    case EOWLethalRole::HankHeavySupport: return 760.0f;
+    case EOWLethalRole::SofiaPrecision: return 1250.0f;
+    case EOWLethalRole::MarshallCommand: return 820.0f;
+    case EOWLethalRole::NoraStrategist: return 680.0f;
+    default: return 700.0f;
+    }
+}
+
+FVector AOWLethalSquadMember::GetCombatPosition(const AActor* Target, const AActor* Player) const
+{
+    if (!IsValid(Target)) return GetActorLocation();
+
+    FVector AwayFromTarget = IsValid(Player)
+        ? (Player->GetActorLocation() - Target->GetActorLocation()).GetSafeNormal2D()
+        : (GetActorLocation() - Target->GetActorLocation()).GetSafeNormal2D();
+    if (AwayFromTarget.IsNearlyZero()) AwayFromTarget = -Target->GetActorForwardVector().GetSafeNormal2D();
+
+    // Stable role-based arcs keep teammates from stacking on one firing point.
+    const float RoleAngle = static_cast<float>(static_cast<int32>(SquadRole)) * 52.0f;
+    const FVector SlotDirection = AwayFromTarget.RotateAngleAxis(RoleAngle, FVector::UpVector);
+    const float DesiredRadius = FMath::Min(GetPreferredEngagementRadius(), CombatRange * 0.78f);
+    return Target->GetActorLocation() + SlotDirection * DesiredRadius;
+}
+
 void AOWLethalSquadMember::RequestMoveToActor(AAIController* AI, AActor* Target, float AcceptanceRadius)
 {
     if (!IsValid(AI) || !IsValid(Target)) return;
@@ -240,17 +270,29 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     if (IsValid(CurrentTarget))
     {
         const float Distance = FVector::Dist(GetActorLocation(), CurrentTarget->GetActorLocation());
-        if (Distance > CombatRange * 0.9f)
-            RequestMoveToActor(AI, CurrentTarget, CombatRange * 0.75f);
+        const FVector FiringPosition = GetCombatPosition(CurrentTarget, Player);
+        const float PositionError = FVector::Dist2D(GetActorLocation(), FiringPosition);
+
+        // Move to a role-specific firing lane instead of converging on one point
+        // beside Mike or standing directly on top of the enemy.
+        if (PositionError > 190.0f)
+        {
+            GetWorldTimerManager().ClearTimer(FireTimer);
+            RequestMoveToLocation(AI, FiringPosition, 110.0f);
+        }
         else
         {
             StopSquadMovement(AI);
-            if (!GetWorldTimerManager().IsTimerActive(FireTimer))
+            if (Distance <= CombatRange && !GetWorldTimerManager().IsTimerActive(FireTimer))
                 GetWorldTimerManager().SetTimer(FireTimer, this,
                     &AOWLethalSquadMember::FireAtTarget, FireInterval, true, 0.0f);
         }
+
         if (Distance > TargetSearchRadius && SquadCommand != EOWSquadCommand::EngageTarget)
+        {
             CurrentTarget = nullptr;
+            GetWorldTimerManager().ClearTimer(FireTimer);
+        }
         return;
     }
 
