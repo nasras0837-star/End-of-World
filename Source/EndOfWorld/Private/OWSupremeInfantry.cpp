@@ -92,12 +92,25 @@ void AOWSupremeInfantry::TryAttackPlayer()
         return;
     }
 
-    const float Distance = FVector::Dist(GetActorLocation(), Player->GetActorLocation());
-    const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor;
-    if ((!bRanged && Distance > AttackRange) || (bRanged && Distance > PreferredCombatRange * 1.25f))
+    if (Player->IsDowned() || Player->IsKilled())
     {
         return;
     }
+
+    const FVector ToPlayer = (Player->GetActorLocation() - GetActorLocation()).GetSafeNormal();
+    const float Distance = FVector::Dist(GetActorLocation(), Player->GetActorLocation());
+    const bool bRanged = CombatRole == EOWSupremeCombatRole::RangedSuppressor;
+    if ((!bRanged && Distance > AttackRange) ||
+        (bRanged && Distance > PreferredCombatRange * 1.25f))
+    {
+        return;
+    }
+
+    // Face the target before the telegraph so the windup communicates the attack direction.
+    const FRotator DesiredRotation = FRotationMatrix::MakeFromX(
+        FVector(ToPlayer.X, ToPlayer.Y, 0.0f)).Rotator();
+    SetActorRotation(FMath::RInterpTo(GetActorRotation(), DesiredRotation,
+        FMath::Max(0.01f, AttackWindup), 1.0f));
 
     bCanAttack = false;
     bAttackPending = true;
@@ -113,38 +126,46 @@ void AOWSupremeInfantry::ResolveAttack()
         UGameplayStatics::GetPlayerCharacter(this, 0));
     bool bHitPlayer = false;
 
-    if (IsValid(Player))
+    if (IsValid(Player) && !Player->IsDowned() && !Player->IsKilled() && GetWorld())
     {
-        const float Distance = FVector::Dist(GetActorLocation(), Player->GetActorLocation());
+        const FVector ToPlayer = Player->GetActorLocation() - GetActorLocation();
+        const float Distance = ToPlayer.Size();
+        const FVector Direction = ToPlayer.GetSafeNormal();
+        const FVector FlatDirection = FVector(Direction.X, Direction.Y, 0.0f).GetSafeNormal();
+        const FVector FlatForward = FVector(GetActorForwardVector().X,
+            GetActorForwardVector().Y, 0.0f).GetSafeNormal();
+        const float FacingDot = FVector::DotProduct(FlatForward, FlatDirection);
+
+        const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
+        const FVector End = Player->GetActorLocation() + FVector(0.0f, 0.0f, 60.0f);
+        FHitResult Hit;
+        FCollisionQueryParams Params(SCENE_QUERY_STAT(SupremeAttackLineOfSight), true, this);
+        Params.AddIgnoredActor(this);
+        const bool bHasClearLine = GetWorld()->LineTraceSingleByChannel(
+            Hit, Start, End, ECC_Visibility, Params) && Hit.GetActor() == Player;
+
         if (CombatRole == EOWSupremeCombatRole::MeleeAssault)
         {
-            if (Distance <= AttackRange)
+            // Melee must still be in range, facing Mike, and unobstructed when the
+            // telegraphed strike resolves. Moving or dodging can beat the attack.
+            if (Distance <= AttackRange && FacingDot >= 0.35f && bHasClearLine)
             {
                 UGameplayStatics::ApplyDamage(Player, AttackDamage, GetController(), this,
                     UDamageType::StaticClass());
                 bHitPlayer = true;
             }
         }
-        else if (Distance <= PreferredCombatRange * 1.25f && GetWorld())
+        else if (Distance <= PreferredCombatRange * 1.25f && bHasClearLine)
         {
-            const FVector Start = GetActorLocation() + FVector(0.0f, 0.0f, 70.0f);
-            const FVector End = Player->GetActorLocation() + FVector(0.0f, 0.0f, 60.0f);
-            FHitResult Hit;
-            FCollisionQueryParams Params(SCENE_QUERY_STAT(SupremeRangedAttack), true, this);
-            Params.AddIgnoredActor(this);
-            if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)
-                && Hit.GetActor() == Player)
-            {
-                UGameplayStatics::ApplyDamage(Player, AttackDamage, GetController(), this,
-                    UDamageType::StaticClass());
-                bHitPlayer = true;
-            }
+            UGameplayStatics::ApplyDamage(Player, AttackDamage, GetController(), this,
+                UDamageType::StaticClass());
+            bHitPlayer = true;
         }
     }
 
     OnAttackResolved(bHitPlayer);
     GetWorldTimerManager().SetTimer(AttackTimer, this,
-        &AOWSupremeInfantry::ResetAttack, AttackCooldown, false);
+        &AOWSupremeInfantry::ResetAttack, FMath::Max(0.1f, AttackCooldown), false);
 }
 
 void AOWSupremeInfantry::ResetAttack()
