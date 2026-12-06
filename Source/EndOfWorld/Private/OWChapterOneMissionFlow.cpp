@@ -23,6 +23,37 @@ void AOWChapterOneMissionFlow::BeginPlay()
         if (IsValid(Stage.CivilianRescue)) Stage.CivilianRescue->OnRescueCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleCivilianRescueCompleted);
         if (IsValid(Stage.SquadAssembly)) Stage.SquadAssembly->OnAssemblyCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleSquadAssemblyCompleted);
     }
+    if (bStartAutomatically && !StartChapterOne())
+    {
+        UE_LOG(LogTemp, Error, TEXT("Chapter 1 mission flow was configured for automatic start but could not start."));
+    }
+}
+bool AOWChapterOneMissionFlow::ConfigureOpeningCityInvasion(
+    AOWCampaignDirector* InCampaignDirector,
+    AOWMissionObjectiveTrigger* InObjectiveTrigger,
+    AOWEncounterDirector* InOpeningEncounter)
+{
+    if (!IsValid(InCampaignDirector) || !IsValid(InObjectiveTrigger) || !IsValid(InOpeningEncounter) || bFlowStarted)
+    {
+        return false;
+    }
+
+    CampaignDirector = InCampaignDirector;
+    Stages.Reset();
+
+    FOWChapterOneMissionStage OpeningStage;
+    OpeningStage.BeatId = TEXT("CityInvasion");
+    OpeningStage.ObjectiveTrigger = InObjectiveTrigger;
+    OpeningStage.Encounter = InOpeningEncounter;
+    OpeningStage.ObjectiveText = FText::FromString(TEXT("Push through the first Supreme assault"));
+    OpeningStage.StoryPurpose = FText::FromString(TEXT("The invasion force has cut off the street. Clear a path before reaching the trapped civilians."));
+    OpeningStage.SuccessConsequence = FText::FromString(TEXT("The first Supreme assault is broken and the route to the transit rescue zone opens."));
+    OpeningStage.FailureConsequence = FText::FromString(TEXT("If the squad is overwhelmed, regroup behind the street barricades and re-engage; civilians remain exposed."));
+    OpeningStage.ExperienceReward = 150;
+    OpeningStage.bCompleteOnTrigger = false;
+    Stages.Add(OpeningStage);
+    bStartAutomatically = true;
+    return true;
 }
 bool AOWChapterOneMissionFlow::StartChapterOne()
 {
