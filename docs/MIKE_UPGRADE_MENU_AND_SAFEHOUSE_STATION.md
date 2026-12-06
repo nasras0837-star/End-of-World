@@ -70,3 +70,21 @@ Level-up feedback is no longer dependent on the upgrade menu being open. `AOWPla
 
 
 Controller focus correction: initial focus now skips disabled skill-action buttons and searches for the first enabled action, preventing the first locked ability from becoming the initial gamepad focus target.
+
+
+## Reproducible UE5.4 build entry point
+
+On Windows with Unreal Engine 5.4 installed, run PowerShell from the repository root:
+
+```powershell
+$env:UE54_ROOT = 'C:\Program Files\Epic Games\UE_5.4'
+.\Tools\Build\Build-UE54.ps1
+```
+
+To compile and then launch the project in the editor:
+
+```powershell
+.\Tools\Build\Build-UE54.ps1 -LaunchEditor
+```
+
+The script builds the `EndOfWorldEditor` Win64 Development target. It does not claim a gameplay test: the repository currently has no Content directory or authored test map. A playable test map and configured input/GameMode are prerequisites for in-editor controller validation.
