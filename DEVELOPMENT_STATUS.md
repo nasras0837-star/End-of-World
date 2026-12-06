@@ -613,3 +613,11 @@ This is a progression gate only; it does not itself implement civilian rescue AI
 Connected the existing `AOWInvasionCarrierBoss` to `AOWChapterOneMissionFlow`. The boss no longer begins attacking automatically at BeginPlay; the mission flow explicitly calls `StartBossEncounter` when the player reaches the assigned boss-stage trigger. The boss broadcasts a native defeat delegate, and the mission flow advances the `InvasionCarrierBoss` campaign beat only after that exact configured boss is defeated. A stage can reference either a standard infantry Encounter Director or the carrier boss actor.
 
 The boss remains a code prototype. Its actor currently has phase/weak-point health logic and attack telegraph/resolution hooks, but the full carrier mesh, collision/damageable hit zones, animated attacks, beam/salvo/shockwave VFX, actual reinforcement-drop spawning, arena presentation, sound and balance are not finished. No Unreal Engine compile, editor validation or gameplay test has been run.
+
+
+
+## 2026-12-05 Chapter 1 civilian rescue objective
+
+Added `AOWCivilianRescueObjective` to track a designer-assigned group of civilian actors and a required rescue count. The objective validates its configured references, can require Mike to be within an interaction radius, rejects duplicate or unlisted rescue targets, hides/disables collision for a successfully rescued actor, and broadcasts completion only when the required count is met. `AOWChapterOneMissionFlow` can now start this objective on the CivilianRescue stage and wait for its completion delegate before advancing the campaign beat. Blueprint interaction calls `RescueCivilian` only after its rescue action succeeds.
+
+This is objective state/flow code, not a finished civilian AI or escort system. Civilian meshes, animations, panic/flee behavior, navigation, voice/dialogue, extraction path, and world presentation remain to be authored. No UE5.4 compile/editor/gameplay test has been performed.
