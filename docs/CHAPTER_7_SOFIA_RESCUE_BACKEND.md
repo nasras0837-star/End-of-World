@@ -10,7 +10,7 @@ The boss fight must allow the four LETHAL support openings during combat before 
 
 ## Runtime contract
 
-- `BeginBroodEncounterBeat` completes the encounter-introduction beat and hands control to the boss fight.
+- `BeginBroodEncounterBeat` completes the encounter-introduction beat and broadcasts `OnBroodEncounterActivated` to start the authored boss fight.
 - Four unique support actions are required during the fight: `AndreInterrupt`, `MarcelloExposesArmor`, `HankDisablesRestraints`, `NoraCountersTechnique`.
 - `NotifyBroodDefeated` is rejected until the opening actions are complete and the exact defeat beat is active.
 - `ConfirmSofiaFreed` cannot run until Brood is defeated. It immediately emits `OnSofiaFreed` for the authored rescue sequence and squad availability.
