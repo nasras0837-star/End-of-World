@@ -41,6 +41,9 @@ class ENDOFWORLD_API AOWEncounterDirector : public AActor
 public:
     AOWEncounterDirector();
 
+protected:
+    virtual void BeginPlay() override;
+
     UFUNCTION(BlueprintCallable, Category="Encounter")
     bool StartEncounter();
 
@@ -59,7 +62,6 @@ public:
     UFUNCTION(BlueprintImplementableEvent, Category="Encounter")
     void OnEncounterCompleted();
 
-protected:
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Encounter")
     TArray<FOWEncounterWave> Waves;
 
@@ -74,6 +76,7 @@ protected:
 
 private:
     void BeginNextWave();
+    void SpawnCurrentWave();
     void PollEncounterCompletion();
     int32 CountLivingEnemies() const;
 
