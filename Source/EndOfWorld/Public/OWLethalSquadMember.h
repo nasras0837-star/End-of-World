@@ -90,6 +90,7 @@ private:
     void RequestMoveToLocation(AAIController* AI, const FVector& Goal, float AcceptanceRadius);
     void StopSquadMovement(AAIController* AI);
     bool IsValidCombatTarget(const AActor* Target) const;
+    float ScoreAutonomousCombatTarget(const AOWSupremeInfantry* Candidate, const AActor* Player) const;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
     EOWLethalRole SquadRole = EOWLethalRole::AndreBreacher;
