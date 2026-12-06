@@ -21,6 +21,9 @@ public:
     UPROPERTY(BlueprintAssignable, Category="Mission")
     FOWObjectiveTriggered OnObjectiveTriggered;
 
+    UFUNCTION(BlueprintCallable, Category="Mission|Setup")
+    void ConfigureObjective(FName InObjectiveId);
+
 protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mission")
     TObjectPtr<UBoxComponent> TriggerVolume;
