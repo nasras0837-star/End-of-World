@@ -68,7 +68,7 @@ Canonical beats: `CounterstrikeBriefing`, `UnderTheFlightPath`, `BoardingRun`, `
 | HangarWar | Hangar encounter cleared and `DeploymentMachineryDisabled`. |
 | TheShipMoves | `DeckShiftSurvived`, `NewCoverRouteReached`; movement cues precede deck/cover changes. |
 | CommandSpine | `HankInterfaceCompleted` while defense encounter is cleared; squad members support but do not replace Mike. |
-| BreakDeploymentGrid | `GridNodeAOffline`, `GridNodeBOffline`, `GridNodeCOffline`; three nodes in distinct spaces. |
+| BreakDeploymentGrid | `AOWDreadnoughtGridObjective`; unique `GridNodeA`, `GridNodeB`, `GridNodeC` disable signals across three distinct spaces. |
 | EscapeVector | `EscapeRouteReached` after the extraction encounter; fail/retry must not skip the escape. |
 | CommandTrail | `NavigationDataRecovered`; unlock Chapter 5 lead. |
 
