@@ -88,7 +88,11 @@ void AOWPlayerCharacter::ActivateUpgradeSlot4() { if (UpgradeComponent) UpgradeC
 
 int32 AOWPlayerCharacter::AwardCampaignXP(int32 Amount, FName Reason)
 {
-    return UpgradeComponent ? UpgradeComponent->AwardExperience(Amount, Reason) : 0;
+    if (!UpgradeComponent) return 0;
+    const int32 LevelsGained = UpgradeComponent->AwardExperience(Amount, Reason);
+    if (IsValid(ActiveUpgradeMenu) && ActiveUpgradeMenu->IsInViewport())
+        ActiveUpgradeMenu->RefreshMenu();
+    return LevelsGained;
 }
 
 void AOWPlayerCharacter::ToggleUpgradeMenu()
