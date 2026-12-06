@@ -329,3 +329,12 @@ The current `AOWSupremeInfantry` source now exposes four combat roles:
 - **Bulwark:** slower, tougher heavy infantry with a longer, more damaging telegraphed melee attack.
 
 These are behavior prototypes using the shared infantry character class. They do not yet have unique meshes, armor silhouettes, locomotion sets, attack montages, shield mechanics, coordinated tactics, or bespoke audio/VFX. The Flanker needs NavMesh validation and tuning in an actual arena. The Bulwark is not yet a shield-bearing unit.
+
+
+## Encounter director implementation update — authored signatures and readable arrivals
+
+The first source implementation now records six authored dimensions per wave: arena family, objective, threat direction, hazard, movement demand and squad opportunity. Adjacent waves are compared; a Blueprint warning event fires when fewer than the configured minimum dimensions differ (default two). This warns content authors rather than silently changing or skipping story-authored encounters.
+
+Each wave also passes through a telegraph phase before spawn. A Blueprint event receives the wave ID/index and configurable lead time (default 2.5 seconds) to present a dropship approach, breach warning, lights, audio cue or squad callout. This provides a clear presentation hook; the actual audiovisual telegraph must still be authored in Blueprint. Spawn transforms remain manually authored and must be placed outside immediate player view and inside valid navigation/spawn areas.
+
+This is not yet a dynamic encounter selector, automatic spawn safety validator, or tested gameplay system. It is a controllable authored-wave foundation.
