@@ -182,7 +182,8 @@ AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FV
     for (AActor* Actor : CoverActors)
     {
         AOWCoverPoint* Candidate = Cast<AOWCoverPoint>(Actor);
-        if (!IsValid(Candidate) || !Candidate->CanBeClaimedBy(const_cast<AOWLethalSquadMember*>(this))) continue;
+        if (!IsValid(Candidate) || Candidate->IsCoverCompromised() ||
+            !Candidate->CanBeClaimedBy(const_cast<AOWLethalSquadMember*>(this))) continue;
 
         const FVector SafeLocation = Candidate->GetActorLocation() + Candidate->PlayerOffset;
         const float Distance = FVector::Dist2D(GetActorLocation(), SafeLocation);
@@ -203,6 +204,16 @@ AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FV
         if (!bBlocked) continue;
 
         float Score = Distance + (1.0f - Facing) * 420.0f;
+        const AActor* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
+        if (IsValid(Player))
+        {
+            const float MikeSeparation = FVector::Dist2D(Player->GetActorLocation(), SafeLocation);
+            if (MikeSeparation < MinimumMikeSeparationAtCover)
+                Score += (MinimumMikeSeparationAtCover - MikeSeparation) * 2.2f;
+        }
+        const float ThreatSeparation = FVector::Dist2D(Threat->GetActorLocation(), SafeLocation);
+        if (ThreatSeparation < CoverPressureDistance)
+            Score += (CoverPressureDistance - ThreatSeparation) * 3.0f;
         if (Candidate->bHighCover) Score -= 90.0f;
         if (Candidate == CurrentCoverPoint) Score -= 180.0f;
         if (Score < BestScore)
@@ -213,6 +224,19 @@ AOWCoverPoint* AOWLethalSquadMember::FindBestCoverPoint(const AActor* Threat, FV
         }
     }
     return BestCover;
+}
+
+bool AOWLethalSquadMember::IsCurrentCoverSafeAgainst(const AActor* Threat) const
+{
+    if (!IsValid(CurrentCoverPoint) || !IsValid(Threat) || CurrentCoverPoint->IsCoverCompromised()) return false;
+    const FVector SafeLocation = CurrentCoverPoint->GetActorLocation() + CurrentCoverPoint->PlayerOffset;
+    FHitResult Hit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(LETHALCurrentCoverSafety), true, this);
+    Params.AddIgnoredActor(this);
+    Params.AddIgnoredActor(Threat);
+    const FVector ThreatEye = Threat->GetActorLocation() + FVector(0.0f, 0.0f, 65.0f);
+    const FVector ProtectedPoint = SafeLocation + FVector(0.0f, 0.0f, 65.0f);
+    return GetWorld() && GetWorld()->LineTraceSingleByChannel(Hit, ThreatEye, ProtectedPoint, ECC_Visibility, Params);
 }
 
 void AOWLethalSquadMember::ReleaseCurrentCover()
@@ -343,20 +367,23 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
     {
         const float Distance = FVector::Dist(GetActorLocation(), CurrentTarget->GetActorLocation());
         FVector CoverLocation = FVector::ZeroVector;
-        const bool bCurrentlyProtected = IsValid(CurrentCoverPoint) &&
-            !HasLineOfSightTo(CurrentTarget, GetActorLocation());
-        if (!bCurrentlyProtected && HasLineOfSightTo(CurrentTarget, GetActorLocation()))
+        const float ThreatDistance = FVector::Dist2D(GetActorLocation(), CurrentTarget->GetActorLocation());
+        const bool bUnderClosePressure = ThreatDistance < CoverPressureDistance;
+        const bool bCurrentCoverSafe = IsCurrentCoverSafeAgainst(CurrentTarget);
+        if (IsValid(CurrentCoverPoint) && (!bCurrentCoverSafe || bUnderClosePressure))
+        {
+            ReleaseCurrentCover();
+        }
+        const bool bCurrentlyProtected = IsValid(CurrentCoverPoint) && bCurrentCoverSafe;
+        if (!bCurrentlyProtected && (HasLineOfSightTo(CurrentTarget, GetActorLocation()) || bUnderClosePressure))
         {
             FVector CandidateLocation = FVector::ZeroVector;
             AOWCoverPoint* CandidateCover = FindBestCoverPoint(CurrentTarget, CandidateLocation);
-            if (IsValid(CandidateCover) && CandidateCover != CurrentCoverPoint)
+            if (IsValid(CandidateCover) && CandidateCover != CurrentCoverPoint && CandidateCover->TryClaimCover(this))
             {
-                if (CandidateCover->TryClaimCover(this))
-                {
-                    ReleaseCurrentCover();
-                    CurrentCoverPoint = CandidateCover;
-                    CoverLocation = CandidateLocation;
-                }
+                ReleaseCurrentCover();
+                CurrentCoverPoint = CandidateCover;
+                CoverLocation = CandidateLocation;
             }
         }
         if (IsValid(CurrentCoverPoint))
