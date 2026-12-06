@@ -8,31 +8,38 @@
 - The creature is armored by default. Damage is accepted only while its weak point is exposed.
 - Weak-point exposure has a configurable timed window and closes automatically.
 - Each accepted hit closes the window, requiring the player to wait for another authored opening.
-- Health thresholds report three distinct combat phases.
-- Defeat disables movement and collision and broadcasts a native progression event.
-- Blueprint presentation hooks report attack telegraphs and weak-point state changes.
+- Damage is capped at 1,800 per opening by default against 9,000 health, so support-network shutdown cannot instantly defeat the boss.
+- Three health phases are reported as health crosses configured percentage bands.
+- After each non-lethal opening closes—whether by a successful hit or timeout—the actor schedules another attack cycle.
+- The next attack is randomly selected from configurable pattern IDs. The selector avoids choosing the immediately previous pattern when another valid pattern is available.
+- The actor broadcasts the attack telegraph and invokes the Blueprint event `OnColossusAttackExecutionRequested(AttackId, CombatPhase)` so the authored attack animation/logic can run.
+- The attack Blueprint or animation notify must call `CompleteAttackRecovery` after the attack and recovery are finished. This opens the next short weak-point window. The next attack cycle is not advanced until that notify arrives.
+- If the boss is defeated, its pending attack timer is cleared, movement is disabled, collision is disabled, and the defeat delegate is broadcast.
 
 ## Intended Chapter 2 combat loop
 
-1. The Colossus telegraphs a stomp, sweeping limb, debris throw, or line attack.
-2. Mike moves to a readable safe lane and avoids the attack.
-3. A scripted creature recovery, squad action, or disabled support emitter creates a weak-point opening.
-4. Mike damages the exposed biological structure during the short window.
-5. The boss changes behavior and the arena's authored destruction state as it crosses phase thresholds.
-6. The final phase creates a brief coordinated squad opening; Mike must still land the decisive damage.
+1. Mike and LETHAL disable the support emitters, earning the first weak-point opening.
+2. Mike attacks the exposed biological structure. A successful hit closes the opening immediately; unused time also closes it.
+3. The Colossus pauses, selects a different attack pattern, and broadcasts a readable telegraph.
+4. The Blueprint attack implementation plays the appropriate attack (for example, GroundSlam, SiegePulse, ForwardCharge or DebrisSweep), including its hit window and recovery.
+5. At the end of the authored recovery, an animation notify calls `CompleteAttackRecovery`.
+6. The weak point opens for a short configurable window. Mike must reposition and deal damage before it closes.
+7. The loop continues with different attack patterns until the Colossus is defeated. Health phase events can change attack selection/presentation and trigger arena changes.
 
-The boss does not automatically create attacks, weak-point animations, arena destruction, infantry support, squad actions, or objective markers. Those are Blueprint/level responsibilities and must be authored. The current implementation is a real damage-gated boss foundation, not a complete playable boss fight.
+The C++ actor coordinates attack-cycle timing, pattern selection, telegraphs, recovery notification and weak-point windows. It does not itself animate limbs, apply area damage, spawn debris, build safe lanes, destroy arena geometry or author audiovisual effects. Those are Blueprint/level responsibilities.
 
 ## Level-authoring requirements
 
 - Create a very large original biological creature mesh and animation rig; do not reuse a machine/carrier silhouette.
-- Author stomp, sweep, debris throw and line-attack animations with clear anticipation and recovery.
-- Create a weak-point material/mesh state and connect it to `OnColossusWeakPointStateChanged`.
+- Create Blueprint implementations for each configured attack ID. Each must have clear anticipation, a gameplay hit window, damage/avoidance logic, and recovery.
+- Connect `OnColossusAttackExecutionRequested` to the matching attack animation/logic.
+- Call `CompleteAttackRecovery` from the appropriate animation notify or Blueprint completion point; failing to call it intentionally leaves the boss in its attack/recovery state with no new opening.
 - Connect attack IDs to attack animations, collision windows, Niagara/audio cues and safe-zone indicators.
+- Create a weak-point material/mesh state and connect it to `OnColossusWeakPointStateChanged`.
 - Bind phase changes to arena destruction set pieces and new traversal routes.
 - Bind `OnColossusDefeated` to the campaign beat completion only after the encounter's final state is presented.
 - Add Supreme infantry sparingly as pressure, not as repeated waves.
 
 ## Validation status
 
-Source-level review only. No Unreal Engine 5.4 compile, UHT pass, editor launch, animation integration, map authoring, or gameplay test has been performed.
+Static source assertions only. No Unreal Engine 5.4 compile, UHT pass, editor launch, Blueprint implementation, animation integration, map authoring, or gameplay test has been performed.
