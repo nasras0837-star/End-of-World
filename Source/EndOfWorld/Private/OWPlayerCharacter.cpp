@@ -528,6 +528,7 @@ void AOWPlayerCharacter::Dodge()
 
     StopFire();
     StopBlock();
+    StopAim();
     bIsSprinting = false;
     if (GetCharacterMovement()) GetCharacterMovement()->MaxWalkSpeed = 500.0f;
     bCanDodge = false;
@@ -542,8 +543,8 @@ void AOWPlayerCharacter::ResetDodge() { bCanDodge = true; }
 void AOWPlayerCharacter::StartBlock()
 {
     if (bIsDowned || bIsKilled) return;
+    StopAim();
     bIsBlocking = true;
-    bIsAiming = false;
     OnPlayerBlockChanged(true);
 }
 
