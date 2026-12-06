@@ -48,6 +48,7 @@ protected:
 private:
     UFUNCTION()
     void HandleEmitterDisabled(AOWColossusSupportEmitter* Emitter);
+    void CompleteSupportNetwork();
 
     UPROPERTY()
     TSet<TObjectPtr<AOWColossusSupportEmitter>> DisabledEmitters;
