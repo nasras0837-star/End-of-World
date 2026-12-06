@@ -683,3 +683,19 @@ Static source checks are required; no Unreal Header Tool, UnrealBuildTool, UE5.4
 Added role-specific combat-position helpers to `AOWLethalSquadMember`. During autonomous engagements, members now calculate distinct firing lanes around their selected target using the Mike-to-target direction and a stable role-based angular offset. Andre closes to a breacher distance; Marcello and Sofia prefer longer precision positions; Hank, Marshall and Nora hold intermediate support distances. The desired radius is clamped to effective combat range. Members reposition when outside their slot tolerance and resume firing after reaching the position. This reduces squad bunching and creates more varied support angles without adding player commands.
 
 This is a position-selection heuristic, not a cover system. It does not yet score cover points, test visibility from candidate positions before moving, reserve slots against duplicate role instances, or guarantee path reachability. Requires NavMesh and in-engine encounter tuning. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, navigation validation or gameplay test has been run.
+
+
+## 2026-12-05 autonomous LETHAL cover selection
+
+Extended `AOWLethalSquadMember` and `AOWCoverPoint` with a first-pass autonomous cover system:
+- Squad members discover nearby designer-placed cover points without player commands.
+- Cover candidates are filtered by availability, threat-facing orientation, distance, and a Visibility-channel occlusion trace from the enemy to the protected offset.
+- Candidates are scored by distance and alignment, with a small preference for high cover and the member's existing cover.
+- Cover points can be claimed by only one valid occupant. Squad members navigate to the configured protected offset and release cover when they leave combat, are removed, or prioritize reviving downed Mike.
+- At cover, the member checks a threat-facing lateral peek lane. Weapon traces use the same side offset; if that lane remains blocked, firing pauses while a Blueprint peek-presentation event is emitted.
+- Added Blueprint events for cover enter/exit state and peek presentation.
+- Updated the Chapter 1 integration guide with placement, orientation, collision, NavMesh, and fallback requirements.
+
+Targeted static source checks: 16/16 passed for cover discovery, occupancy, threat-facing checks, occlusion, scoring, movement, threat-side peeking, release behavior, documentation, and the absence of player-facing cover commands.
+
+Limitations: cover points must be placed and configured by level designers; collision geometry and NavMesh must be valid. This is not yet a complete cover-animation system or dynamic destructible-cover solution. Full path-cost optimization, capsule-clearance validation, root-motion alignment, and actual in-editor cover testing remain outstanding. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation, or gameplay playtest has been run. The changes are committed to `development/chapter-1-foundation`; PR #1 remains draft/open/unmerged.
