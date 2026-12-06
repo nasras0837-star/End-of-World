@@ -25,7 +25,7 @@ AOWColossusStudyObjective::AOWColossusStudyObjective()
     SupportScanVolume->SetupAttachment(RootComponent);
     SupportScanVolume->SetRelativeLocation(FVector(900.0f, 0.0f, 0.0f));
     SupportScanVolume->SetBoxExtent(FVector(350.0f, 350.0f, 220.0f));
-    SupportScanVolume->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    SupportScanVolume->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     SupportScanVolume->SetCollisionObjectType(ECC_WorldDynamic);
     SupportScanVolume->SetCollisionResponseToAllChannels(ECR_Ignore);
     SupportScanVolume->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
@@ -82,6 +82,8 @@ bool AOWColossusStudyObjective::BeginStudy()
     }
 
     bStudyStarted = true;
+    StudyStartVolume->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    SupportScanVolume->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
     Colossus->OnColossusAttackTelegraphNative.AddUniqueDynamic(
         this, &AOWColossusStudyObjective::HandleAttackTelegraph);
     return true;
