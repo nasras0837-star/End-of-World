@@ -240,3 +240,10 @@ Checkpoint actor integration: added `AOWCheckpointTrigger`, an authored box-over
 Added `AOWCoverPoint` as a level-designer-authored cover anchor with configurable usable width, high/low cover metadata, optional vault-intent metadata, player offset, and exclusive occupancy claim/release events. Added Mike's cover entry/exit and traversal foundation: C searches nearby authored anchors, claims the nearest valid point on the approach side, snaps the player to the anchor, faces outward, and clamps left/right movement to the anchor width. C exits cover; dodge exits cover; death and EndPlay release occupancy. Blueprint receives `OnCoverStateChanged` for animation/camera/UI presentation. C is bound in `Config/DefaultInput.ini`.
 
 Added `docs/COVER_SYSTEM_INTEGRATION.md` describing level authoring and test requirements. This remains a foundation: automatic cover detection, corner transitions, cover-to-cover movement, vaulting, blind fire, aim peeking, suppression reactions, destructible cover, and squad cover tactics are not implemented. Cover anchors do not provide physical wall geometry; place them against real collision-enabled environment meshes. No Unreal 5.4 compile or gameplay test has been performed.
+
+
+## 2026-12-05 continuation: multi-wave encounter director
+
+Added `AOWEncounterDirector` with editable wave/spawn data. Each spawn specifies a Supreme infantry Blueprint class and transform; each wave has an ID and delay. The director can be started from Blueprint or automatically on BeginPlay, broadcasts encounter/wave/completion events, caps simultaneously alive enemies, trickles remaining spawns as enemies are defeated, and supports reset/cleanup. Added `docs/ENCOUNTER_DIRECTOR_INTEGRATION.md` with Chapter 1 encounter authoring suggestions and validation steps.
+
+Limitations: the first pass spawns only `AOWSupremeInfantry` subclasses; no adaptive difficulty, spawn visibility checks, warning UI, boss/vehicle spawning, encounter save persistence, or squad flanking coordination. Spawn transforms and navigation must be authored and tested in the editor. Not compiled or tested in UE 5.4.
