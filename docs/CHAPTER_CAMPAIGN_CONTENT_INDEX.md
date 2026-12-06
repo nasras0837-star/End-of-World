@@ -9,6 +9,7 @@ The campaign is designed as one connected 15–20 hour single-player story, with
    - [Chapter 2 Colossus gameplay implementation foundation](CHAPTER_2_COLOSSUS_GAMEPLAY_IMPLEMENTATION.md)
    - [Chapter 2 Broken Perimeter objective](CHAPTER_2_BROKEN_PERIMETER_OBJECTIVE.md)
    - [Chapter 2 Evacuation Route objective](CHAPTER_2_EVACUATION_ROUTE_OBJECTIVE.md)
+   - [Chapter 2 First Sight objective](CHAPTER_2_FIRST_SIGHT_OBJECTIVE.md)
    - [Chapter 2 Colossus support-network objective](CHAPTER_2_COLOSSUS_SUPPORT_OBJECTIVE.md)
    - [Chapter 2 Colossus defeat and artifact recovery integration](CHAPTER_2_COLOSSUS_COMPLETION_INTEGRATION.md)
 3. [Chapter 3 — War Machine](CHAPTER_3_WAR_MACHINE.md)
