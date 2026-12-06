@@ -57,6 +57,9 @@ protected:
     TObjectPtr<AOWCampaignDirector> CampaignDirector;
 
 private:
+    UFUNCTION()
+    void HandleCampaignBeatStarted(int32 ChapterNumber, FName BeatId, int32 BeatIndex);
+    void RestoreProgressFromCampaign();
     bool IsOnBeat(FName BeatId) const;
     bool CompleteBeat(FName BeatId) const;
     int32 GetRemainingOpeningActions() const;
