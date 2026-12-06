@@ -87,6 +87,8 @@ private:
     void AssistDownedMike(AActor* PlayerActor);
     void FinishMikeRevive();
     FVector GetFollowOffset() const;
+    FVector GetCombatPosition(const AActor* Target, const AActor* Player) const;
+    float GetPreferredEngagementRadius() const;
     void RequestMoveToActor(AAIController* AI, AActor* Target, float AcceptanceRadius);
     void RequestMoveToLocation(AAIController* AI, const FVector& Goal, float AcceptanceRadius);
     void StopSquadMovement(AAIController* AI);
