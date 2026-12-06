@@ -812,3 +812,10 @@ Extended FOWChapterOneMissionStage with required ObjectiveText, StoryPurpose, Su
 The consequence hook is a deliberate Blueprint authoring handoff: level logic must implement the actual visible state change (evacuation route opens, survivors move, enemy deployment stops, convoy progresses, etc.). It does not automatically perform those changes. The Chapter 1 mission-flow integration guide now documents required fields, event wiring, and per-beat consequence examples.
 
 No UE5.4 compile, UHT validation, Blueprint wiring, level test or gameplay playtest has been performed. Existing placed/Blueprint-configured stage arrays must be populated with the new narrative fields before StartChapterOne will succeed.
+
+
+## 2026-12-05 4K / 60 FPS graphics and performance baseline
+
+Added a Windows PC startup display profile preferring 3840×2160 borderless windowed output with a 60 FPS frame cap and VSync disabled. Updated the UE5 renderer baseline to use TSR, 100% screen percentage, Nanite project support, Lumen GI/reflections, Virtual Shadow Maps, extended auto-exposure range, bloom and ambient occlusion; motion blur is disabled by default for combat readability. Added Epic scalability defaults for capable hardware and a dedicated 4K/60 visual/performance standard with a 16.67 ms frame budget, representative test scenes, profiling metrics, scalability requirements and honest acceptance criteria.
+
+This is configuration and production-standard work only. It does not prove the game renders photorealistically or sustains 60 FPS. The options UI, lower-quality presets exposed to players, final art assets, hardware-specific tuning, UE5.4 compile, packaged build and real 4K performance profiling remain outstanding. Do not report 4K/60 as achieved until a representative gameplay build has been measured on the agreed reference PC.
