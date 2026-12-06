@@ -139,7 +139,20 @@ def make(entry):
         rod(name+"_UpperArm",(x,0,shoulder-.04*s),(side*(sw+.02*s),0,.56*H),limb,skin,"upperarm."+suf,P,limb*.82)
         uv(name+"_Elbow",(side*(sw+.02*s),0,.56*H),(limb*.9,)*3,skin,"forearm."+suf,P)
         rod(name+"_Forearm",(side*(sw+.02*s),0,.56*H),(side*(sw+.04*s),-.005*s,.43*H),limb*.8,skin,"forearm."+suf,P,limb*.58)
-        uv(name+"_Hand",(side*(sw+.04*s),-.005*s,.415*H),(.045*s,.035*s,.06*s),skin,"hand."+suf,P)
+        # Hand blockout: palm, four separated tapered fingers, knuckles, and an opposing thumb.
+        # All components share the hand bone for a stable first-pass rig; finger bones are a later rigging pass.
+        hx=side*(sw+.04*s); hz=.415*H
+        uv(name+"_Palm",(hx,-.012*s,hz),(.036*s,.025*s,.043*s),skin,"hand."+suf,P)
+        for fi,fx in enumerate((-.022,-.007,.008,.022)):
+            finger_x=hx+fx*s
+            finger_len=(.052,.061,.058,.047)[fi]*H/1.8
+            uv(name+"_Knuckle_"+suf+"_"+str(fi),(finger_x,-.031*s,hz-.027*s),(.009*s,.009*s,.010*s),skin,"hand."+suf,P)
+            rod(name+"_Finger_"+suf+"_"+str(fi),(finger_x,-.031*s,hz-.025*s),(finger_x+side*fx*.12,-.034*s,hz-.025*s-finger_len),.0085*s,skin,"hand."+suf,P,.0048*s)
+            uv(name+"_Fingertip_"+suf+"_"+str(fi),(finger_x+side*fx*.12,-.034*s,hz-.025*s-finger_len),(.0055*s,.006*s,.007*s),skin,"hand."+suf,P)
+        thumb_start=(hx-side*.027*s,-.018*s,hz+.004*s)
+        thumb_end=(hx-side*.061*s,-.035*s,hz-.035*s)
+        rod(name+"_Thumb_"+suf,thumb_start,thumb_end,.012*s,skin,"hand."+suf,P,.006*s)
+        uv(name+"_ThumbTip_"+suf,thumb_end,(.007*s,.007*s,.008*s),skin,"hand."+suf,P)
         lx=side*.09*b*s
         uv(name+"_Thigh",(lx,0,.39*H),(.085*b*s,.095*s,.16*s),skin,"thigh."+suf,P)
         uv(name+"_Knee",(lx,-.004*s,.27*H),(.065*s,.07*s,.065*s),skin,"calf."+suf,P)
@@ -159,6 +172,16 @@ def make(entry):
             uv(name+"_ShoulderPlate",(side*sw,-.012*s,shoulder+.012*s),(.10*b*s,.105*s,.065*s),armor,"upperarm."+suf,P)
             uv(name+"_KneeGuard",(side*.09*b*s,-.067*s,.27*H),(.062*s,.025*s,.055*s),accent,"calf."+suf,P)
         uv(name+"_Insignia",(0,-.13*s,chest+.025*s),(.055*s,.012*s,.045*s),accent,"chest",P)
+        # Layered torso/limb plates with visible overlap and articulated gaps.
+        for side in (-1,1):
+            suf="L" if side>0 else "R"
+            uv(name+"_ClaviclePlate_"+suf,(side*.105*s,-.112*s,shoulder-.025*s),(.092*s,.027*s,.035*s),metal,"chest",P)
+            uv(name+"_RibPlate_"+suf,(side*.145*s,-.092*s,waist+.045*s),(.045*s,.025*s,.085*s),armor,"spine",P)
+            uv(name+"_BicepShell_"+suf,(side*(sw+.005*s),-.012*s,shoulder-.075*s),(.073*s,.079*s,.085*s),metal,"upperarm."+suf,P)
+            uv(name+"_ForearmShell_"+suf,(side*(sw+.025*s),-.018*s,.495*H),(.058*s,.072*s,.105*s),armor,"forearm."+suf,P)
+            uv(name+"_ThighShell_"+suf,(side*.09*b*s,-.062*s,.385*H),(.075*s,.031*s,.105*s),metal,"thigh."+suf,P)
+            uv(name+"_ShinPlate_"+suf,(side*.09*b*s,-.060*s,.165*H),(.055*s,.027*s,.075*s),armor,"calf."+suf,P)
+            uv(name+"_BootToe_"+suf,(side*.09*b*s,-.135*s,.055*H),(.062*s,.035*s,.035*s),metal,"foot."+suf,P)
     # Role-specific armor creates readable silhouettes while preserving humanoid anatomy.
     if kind=="soldier_heavy":
         uv(name+"_Heavy_Collar",(0,-.02*s,shoulder+.075*s),(.22*s,.12*s,.075*s),metal,"chest",P)
