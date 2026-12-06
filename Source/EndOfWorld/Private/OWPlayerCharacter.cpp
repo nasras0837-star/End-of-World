@@ -79,10 +79,14 @@ void AOWPlayerCharacter::RestoreCampaignState(float SavedHealth,
             SavedClass, SavedSkills, SavedEquippedSkills);
 }
 
-void AOWPlayerCharacter::ActivateUpgradeSlot(int32 Slot)
+void AOWPlayerCharacter::ActivateUpgradeSlot1() { if (UpgradeComponent) UpgradeComponent->ActivateEquippedSkill(0); }
+void AOWPlayerCharacter::ActivateUpgradeSlot2() { if (UpgradeComponent) UpgradeComponent->ActivateEquippedSkill(1); }
+void AOWPlayerCharacter::ActivateUpgradeSlot3() { if (UpgradeComponent) UpgradeComponent->ActivateEquippedSkill(2); }
+void AOWPlayerCharacter::ActivateUpgradeSlot4() { if (UpgradeComponent) UpgradeComponent->ActivateEquippedSkill(3); }
+
+int32 AOWPlayerCharacter::AwardCampaignXP(int32 Amount, FName Reason)
 {
-    if (UpgradeComponent)
-        UpgradeComponent->ActivateEquippedSkill(Slot);
+    return UpgradeComponent ? UpgradeComponent->AwardExperience(Amount, Reason) : 0;
 }
 
 void AOWPlayerCharacter::HealFromUpgrade(float Amount)
@@ -155,10 +159,10 @@ void AOWPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
     PlayerInputComponent->BindAction("CoverPeek", IE_Released, this, &AOWPlayerCharacter::StopCoverPeek);
     PlayerInputComponent->BindAction("Aim", IE_Pressed, this, &AOWPlayerCharacter::StartAim);
     PlayerInputComponent->BindAction("Aim", IE_Released, this, &AOWPlayerCharacter::StopAim);
-    PlayerInputComponent->BindAction("SkillAbility1", IE_Pressed, this, [this]() { ActivateUpgradeSlot(0); });
-    PlayerInputComponent->BindAction("SkillAbility2", IE_Pressed, this, [this]() { ActivateUpgradeSlot(1); });
-    PlayerInputComponent->BindAction("SkillAbility3", IE_Pressed, this, [this]() { ActivateUpgradeSlot(2); });
-    PlayerInputComponent->BindAction("SkillAbility4", IE_Pressed, this, [this]() { ActivateUpgradeSlot(3); });
+    PlayerInputComponent->BindAction("SkillAbility1", IE_Pressed, this, &AOWPlayerCharacter::ActivateUpgradeSlot1);
+    PlayerInputComponent->BindAction("SkillAbility2", IE_Pressed, this, &AOWPlayerCharacter::ActivateUpgradeSlot2);
+    PlayerInputComponent->BindAction("SkillAbility3", IE_Pressed, this, &AOWPlayerCharacter::ActivateUpgradeSlot3);
+    PlayerInputComponent->BindAction("SkillAbility4", IE_Pressed, this, &AOWPlayerCharacter::ActivateUpgradeSlot4);
 }
 
 void AOWPlayerCharacter::MoveForward(float Value)
