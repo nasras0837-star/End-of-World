@@ -32,11 +32,14 @@ void AOWColossusBoss::ResetEncounter()
     if (UWorld* World = GetWorld())
     {
         World->GetTimerManager().ClearTimer(ExposureTimerHandle);
+        World->GetTimerManager().ClearTimer(AttackCycleTimerHandle);
     }
 
     CurrentHealth = FMath::Max(1.0f, MaxHealth);
     CurrentPhase = 1;
     DamageAppliedThisExposure = 0.0f;
+    LastAttackPatternId = NAME_None;
+    bAttackCycleInProgress = false;
     bEncounterActive = false;
     bWeakPointExposed = false;
     bIsDefeated = false;
@@ -47,7 +50,7 @@ void AOWColossusBoss::ResetEncounter()
 
 void AOWColossusBoss::ExposeWeakPoint(float ExposureSeconds)
 {
-    if (!bEncounterActive || bIsDefeated)
+    if (!bEncounterActive || bIsDefeated || bAttackCycleInProgress)
     {
         return;
     }
@@ -55,8 +58,10 @@ void AOWColossusBoss::ExposeWeakPoint(float ExposureSeconds)
     if (UWorld* World = GetWorld())
     {
         World->GetTimerManager().ClearTimer(ExposureTimerHandle);
+        World->GetTimerManager().ClearTimer(AttackCycleTimerHandle);
     }
 
+    bAttackCycleInProgress = false;
     DamageAppliedThisExposure = 0.0f;
     bWeakPointExposed = true;
     OnColossusWeakPointStateChanged(true);
@@ -72,15 +77,27 @@ void AOWColossusBoss::ExposeWeakPoint(float ExposureSeconds)
 
 void AOWColossusBoss::CloseWeakPoint()
 {
+    const bool bWasExposed = bWeakPointExposed;
     if (UWorld* World = GetWorld())
     {
         World->GetTimerManager().ClearTimer(ExposureTimerHandle);
     }
 
-    if (bWeakPointExposed)
+    if (bWasExposed)
     {
         bWeakPointExposed = false;
         OnColossusWeakPointStateChanged(false);
+
+        if (bEncounterActive && !bIsDefeated && !bAttackCycleInProgress)
+        {
+            bAttackCycleInProgress = true;
+            if (UWorld* World = GetWorld())
+            {
+                World->GetTimerManager().SetTimer(
+                    AttackCycleTimerHandle, this, &AOWColossusBoss::BeginNextAttackCycle,
+                    FMath::Max(0.1f, RecoveryDelayBeforeNextAttack), false);
+            }
+        }
     }
 }
 
@@ -97,6 +114,67 @@ void AOWColossusBoss::SignalAttackTelegraph(FName AttackId, float TelegraphSecon
         OnColossusAttackTelegraphNative.Broadcast(AttackId, SafeTelegraphSeconds);
         OnColossusAttackTelegraph(AttackId, SafeTelegraphSeconds);
     }
+}
+
+FName AOWColossusBoss::ChooseNextAttackPattern() const
+{
+    TArray<FName> AvailablePatterns;
+    for (const FName PatternId : AttackPatternIds)
+    {
+        if (!PatternId.IsNone() && PatternId != LastAttackPatternId)
+        {
+            AvailablePatterns.Add(PatternId);
+        }
+    }
+
+    if (AvailablePatterns.IsEmpty())
+    {
+        for (const FName PatternId : AttackPatternIds)
+        {
+            if (!PatternId.IsNone())
+            {
+                AvailablePatterns.Add(PatternId);
+            }
+        }
+    }
+
+    if (AvailablePatterns.IsEmpty())
+    {
+        return NAME_None;
+    }
+
+    return AvailablePatterns[FMath::RandRange(0, AvailablePatterns.Num() - 1)];
+}
+
+void AOWColossusBoss::BeginNextAttackCycle()
+{
+    if (!bEncounterActive || bIsDefeated || bWeakPointExposed || !bAttackCycleInProgress)
+    {
+        return;
+    }
+
+    const FName AttackId = ChooseNextAttackPattern();
+    if (AttackId.IsNone())
+    {
+        bAttackCycleInProgress = false;
+        UE_LOG(LogTemp, Error, TEXT("Colossus has no valid AttackPatternIds; next attack cycle was not started."));
+        return;
+    }
+
+    LastAttackPatternId = AttackId;
+    SignalAttackTelegraph(AttackId, 1.6f);
+    OnColossusAttackExecutionRequested(AttackId, CurrentPhase);
+}
+
+void AOWColossusBoss::CompleteAttackRecovery()
+{
+    if (!bEncounterActive || bIsDefeated || !bAttackCycleInProgress || bWeakPointExposed)
+    {
+        return;
+    }
+
+    bAttackCycleInProgress = false;
+    ExposeWeakPoint(NextWeakPointExposureSeconds);
 }
 
 float AOWColossusBoss::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent,
@@ -124,6 +202,11 @@ float AOWColossusBoss::TakeDamage(float DamageAmount, FDamageEvent const& Damage
     {
         bIsDefeated = true;
         bEncounterActive = false;
+        bAttackCycleInProgress = false;
+        if (UWorld* World = GetWorld())
+        {
+            World->GetTimerManager().ClearTimer(AttackCycleTimerHandle);
+        }
         GetCharacterMovement()->DisableMovement();
         SetActorEnableCollision(false);
         OnColossusDefeated.Broadcast(this);
