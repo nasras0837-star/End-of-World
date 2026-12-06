@@ -53,7 +53,7 @@ public:
     UFUNCTION(BlueprintPure, Category="Combat|Cover")
     bool IsPeekingFromCover() const { return bIsPeekingFromCover; }
     UFUNCTION(BlueprintPure, Category="Combat|Cover")
-    bool IsInHighCover() const { return IsValid(CurrentCoverPoint) && CurrentCoverPoint->bHighCover; }
+    bool IsInHighCover() const;
     UFUNCTION(BlueprintPure, Category="Player")
     bool IsSprinting() const { return bIsSprinting; }
     UFUNCTION(BlueprintPure, Category="Combat|Defense")
