@@ -28,6 +28,14 @@ def main():
                           unreal.Vector(0.0, 0.0, 0.0))
     arena = spawn_required(arena_class, "CHAPTER 1 - COMBAT ARENA BLOCKOUT",
                            unreal.Vector(17500.0, 0.0, 0.0))
+    cube = unreal.EditorAssetLibrary.load_asset("/Engine/BasicShapes/Cube")
+    if not cube:
+        raise RuntimeError("Could not load the engine cube for the combat arena floor")
+    arena_floor = spawn_required(unreal.StaticMeshActor, "CHAPTER 1 - COMBAT ARENA FLOOR",
+                                 unreal.Vector(17500.0, 0.0, -50.0))
+    arena_floor.static_mesh_component.set_static_mesh(cube)
+    arena_floor.set_actor_scale3d(unreal.Vector(80.0, 52.0, 1.0))
+    arena_floor.static_mesh_component.set_collision_profile_name("BlockAll")
     # The city actor contains a marker at the opening street entrance.
     # Match the marker's authored world location so Mike begins at the start of the route.
     player_start = spawn_required(unreal.PlayerStart, "MIKE - CHAPTER 1 OPENING",
@@ -47,6 +55,7 @@ def main():
     required = {
         "CHAPTER 1 - CITY TO TRANSIT GRAYBOX",
         "CHAPTER 1 - COMBAT ARENA BLOCKOUT",
+        "CHAPTER 1 - COMBAT ARENA FLOOR",
         "MIKE - CHAPTER 1 OPENING",
         "CHAPTER 1 - KEY LIGHT",
         "CHAPTER 1 - SKY LIGHT",
