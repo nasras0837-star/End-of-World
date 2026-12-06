@@ -189,3 +189,12 @@ Source and documentation inspection only. No UnrealBuildTool/UHT compile, Bluepr
 The actor resolves the placed `AOWChapterOneCombatArena` and uses its named front spawn markers. The first wave is a three-enemy Supreme infantry push from left, center and right approach lanes, with a short reinforcement telegraph and staggered spawns. The inherited `OnEncounterCompletedNative` delegate can be assigned to the `CityInvasion` stage in `AOWChapterOneMissionFlow`; the mission flow remains the single campaign progression authority. Do not also set a CampaignDirector/CampaignBeatId on this encounter.
 
 The actor uses the native `AOWSupremeInfantry` class by default. This is a gameplay/source prototype, not a finished visual encounter: enemy meshes, materials, animation, attack VFX/audio, squad response tuning, navmesh baking, objective HUD/VO and playtesting remain outstanding. The encounter is only placed when the editor map-generation script runs in UE5.4; no `.umap` is committed yet.
+
+
+## Auto-starting opening CityInvasion stage
+
+The first-contact encounter no longer owns a second overlap trigger. `AOWChapterOneOpeningEncounter` is now a mission-flow-controlled encounter director: it resolves the placed `AOWChapterOneCombatArena` as its spawn-marker source during `BeginPlay`, then waits for `AOWChapterOneMissionFlow` to call `StartEncounter`. This avoids two independent triggers racing to start the same wave.
+
+`AOWMissionObjectiveTrigger::ConfigureObjective` assigns the one-shot `CityInvasion_Start` objective ID. `AOWChapterOneMissionFlow::ConfigureOpeningCityInvasion` builds the initial `CityInvasion` stage with narrative purpose, success consequence, failure/recovery consequence and a 150 XP reward, and marks the flow for automatic startup. On `BeginPlay`, the flow binds stage delegates, disables inactive triggers, starts Chapter 1 and activates the first objective. The graybox map-generation script now places the campaign director, mission flow, objective trigger and opening encounter and connects them through this configuration function.
+
+This only wires the opening combat beat. The next `CivilianRescue` and `LethalAssembles` stages are not yet configured because the generated map still needs authored civilian actors/interactions and squad rally/assembly setup. The `.umap` must still be generated in UE5.4 and validated there; this source change is not a playtest result.
