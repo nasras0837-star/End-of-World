@@ -50,10 +50,18 @@ int32 UOWPlayerUpgradeComponent::AwardExperience(int32 Amount, FName Reason)
 
 bool UOWPlayerUpgradeComponent::SelectClass(EOWPlayerClass NewClass)
 {
-    if (SelectedClass == NewClass) return false;
+    if (!bClassSelectionAvailable || SelectedClass == NewClass) return false;
     SelectedClass = NewClass;
+    for (EOWPlayerSkill& EquippedSkill : EquippedSkillSlots)
+        if (EquippedSkill != EOWPlayerSkill::None && !IsSkillAvailableForClass(EquippedSkill))
+            EquippedSkill = EOWPlayerSkill::None;
     OnClassChanged(SelectedClass);
     return true;
+}
+
+void UOWPlayerUpgradeComponent::SetClassSelectionAvailable(bool bAvailable)
+{
+    bClassSelectionAvailable = bAvailable;
 }
 
 int32 UOWPlayerUpgradeComponent::GetSkillRequiredLevel(EOWPlayerSkill Skill) const
