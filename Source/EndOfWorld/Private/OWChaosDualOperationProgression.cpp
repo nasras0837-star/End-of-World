@@ -59,7 +59,13 @@ bool AOWChaosDualOperationProgression::RegisterHelEmitterDisabled(FName EmitterI
 
 bool AOWChaosDualOperationProgression::BeginHelChamber()
 {
-    return HelEmittersDisabled.Num() == 3 && CompleteBeat(HelChamber);
+    if (HelEmittersDisabled.Num() != 3 || !CompleteBeat(HelChamber))
+    {
+        return false;
+    }
+    OnBossEncounterStarted.Broadcast(HelChamber, 0);
+    OnHelBossEncounterStarted();
+    return true;
 }
 
 bool AOWChaosDualOperationProgression::NotifyHelDefeated()
@@ -108,7 +114,13 @@ bool AOWChaosDualOperationProgression::RegisterDeploymentLaneDisabled(FName Lane
 
 bool AOWChaosDualOperationProgression::BeginCruelChallenge()
 {
-    return DeploymentLanesDisabled.Num() == 2 && CompleteBeat(CruelsChallenge);
+    if (DeploymentLanesDisabled.Num() != 2 || !CompleteBeat(CruelsChallenge))
+    {
+        return false;
+    }
+    OnBossEncounterStarted.Broadcast(CruelsChallenge, 0);
+    OnCruelBossEncounterStarted();
+    return true;
 }
 
 bool AOWChaosDualOperationProgression::NotifyCruelDefeated()
