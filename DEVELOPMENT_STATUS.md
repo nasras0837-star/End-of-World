@@ -976,3 +976,10 @@ This is not a carrier model or a finished boss fight. The box is a temporary col
 Added `AOWHelicopterFireSupportObjective` and connected it to the Chapter 1 mission-flow framework after `ReachMarshall`. The objective requires the player to destroy every assigned `AOWSupremeAerialEnemy` aircraft before the beat completes. Aerial enemies now broadcast a native defeat event; the objective tracks required targets, ignores duplicate defeat notifications, reports remaining targets to Blueprint, and rejects an empty target list. Already-defeated assigned targets are reconciled when the run begins.
 
 This is a gameplay objective/progression implementation, not a complete helicopter vehicle sequence. The helicopter cabin, player/squad positions, flight path, aircraft placements, HUD markers, radio dialogue, animation, weapon presentation, sound/VFX, and convoy transition still require level/Blueprint authoring. No Unreal Engine 5.4 compile, editor validation, or playtest has been performed.
+
+
+## 2026-12-05 armored convoy route and ambush objective
+
+Added `AOWArmoredConvoyObjective`. The convoy must clear an ordered list of route checkpoints; each checkpoint requires the player to be within the configured radius and all assigned Supreme ground war machines and aerial enemies to be defeated. The objective tracks native defeat events, reconciles already-defeated assigned threats at route start, rejects out-of-order checkpoint calls, and completes only after the final checkpoint. Added native defeat delegates to `AOWSupremeWarMachine` and connected the objective to the Chapter 1 mission flow as the stage after `HelicopterFireSupport`.
+
+This is objective/progression logic, not a finished vehicle escort. Vehicle models, spline driving, vehicle health/damage, roadblocks, destruction, convoy AI, ambush presentation, and the transition to carrier approach remain to be authored. No Unreal Engine 5.4 compile, editor validation, or playtest has been performed.
