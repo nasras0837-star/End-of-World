@@ -1,9 +1,7 @@
 import unreal
 
 LEVEL_PATH = "/Game/Maps/UpgradeMenuTest"
-ARENA_CENTER = unreal.Vector(0.0, 0.0, 0.0)
 CUBE_PATH = "/Engine/BasicShapes/Cube"
-SPHERE_PATH = "/Engine/BasicShapes/Sphere"
 
 def spawn_mesh(mesh_asset, name, location, scale, material=None):
     actor = unreal.EditorLevelLibrary.spawn_actor_from_class(
@@ -22,10 +20,10 @@ def main():
     if not unreal.EditorLevelLibrary.new_level(LEVEL_PATH):
         raise RuntimeError("Could not create level at " + LEVEL_PATH)
 
+    unreal.EditorAssetLibrary.make_directory("/Game/Maps")
     cube = unreal.EditorAssetLibrary.load_asset(CUBE_PATH)
-    sphere = unreal.EditorAssetLibrary.load_asset(SPHERE_PATH)
-    if not cube or not sphere:
-        raise RuntimeError("UE basic shape assets could not be loaded")
+    if not cube:
+        raise RuntimeError("UE basic cube asset could not be loaded: " + CUBE_PATH)
 
     # A wide, collision-enabled platform with visible perimeter walls.
     spawn_mesh(cube, "TEST ARENA - FLOOR", unreal.Vector(0, 0, -60), unreal.Vector(60, 60, 1))
@@ -41,7 +39,7 @@ def main():
     # Three low cover blocks provide a simple movement/cover test lane.
     for index, x in enumerate([-1200.0, 0.0, 1200.0]):
         spawn_mesh(cube, "COVER BLOCK %02d" % (index + 1),
-                   unreal.Vector(x, 700, 55), unreal.Vector(3.0, 1.2, 1.1))
+                   unreal.Vector(x, 700, 45), unreal.Vector(3.0, 1.2, 1.1))
 
     # Lighting and a player start. The project's AOWGameMode selects AOWPlayerCharacter.
     light = unreal.EditorLevelLibrary.spawn_actor_from_class(
@@ -54,7 +52,7 @@ def main():
     sky.set_actor_label("TEST SKY LIGHT")
 
     player_start = unreal.EditorLevelLibrary.spawn_actor_from_class(
-        unreal.PlayerStart, unreal.Vector(0, -1500, 100), unreal.Rotator(0, 90, 0))
+        unreal.PlayerStart, unreal.Vector(0, -1500, 86), unreal.Rotator(0, 90, 0))
     player_start.set_actor_label("MIKE - TEST PLAYER START")
 
     # A NavMesh volume is included for future enemy/squad pathing checks.
@@ -70,6 +68,12 @@ def main():
         world_settings.set_editor_property("default_game_mode", game_mode_class)
     else:
         unreal.log_warning("OWGameMode class not loaded; project default GameMode remains in effect")
+
+    required_labels = {"TEST ARENA - FLOOR", "NORTH WALL", "SOUTH WALL", "EAST WALL", "WEST WALL", "COVER BLOCK 01", "COVER BLOCK 02", "COVER BLOCK 03", "TEST KEY LIGHT", "TEST SKY LIGHT", "MIKE - TEST PLAYER START", "TEST NAVMESH BOUNDS"}
+    actual_labels = {actor.get_actor_label() for actor in unreal.EditorLevelLibrary.get_all_level_actors()}
+    missing = sorted(required_labels - actual_labels)
+    if missing:
+        raise RuntimeError("Test map missing required actors: " + ", ".join(missing))
 
     if not unreal.EditorLevelLibrary.save_current_level():
         raise RuntimeError("Failed to save test level")
