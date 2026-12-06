@@ -138,6 +138,12 @@ public:
     UFUNCTION(BlueprintImplementableEvent, Category="Encounter")
     void OnEncounterCompleted();
 
+    UFUNCTION(BlueprintImplementableEvent, Category="Encounter|Spawn")
+    void OnEncounterSpawnFailed(FName WaveId, int32 SpawnIndex);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Encounter")
+    void OnEncounterAborted(FName WaveId, int32 SpawnIndex);
+
 protected:
     virtual void BeginPlay() override;
 
@@ -166,6 +172,9 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Encounter|Pacing", meta=(ClampMin="0.0"))
     float ReinforcementTelegraphLeadTime = 2.5f;
 
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Encounter|Pacing", meta=(ClampMin="0.0"))
+    float SpawnInterval = 0.65f;
+
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Encounter|Variety", meta=(ClampMin="0", ClampMax="6"))
     int32 MinimumSignatureDifferences = 2;
 
@@ -173,6 +182,8 @@ private:
     void BeginNextWave();
     void TelegraphCurrentWave();
     void SpawnCurrentWave();
+    void SpawnNextEnemy();
+    void AbortEncounter(FName WaveId, int32 SpawnIndex);
     void PollEncounterCompletion();
     int32 CountLivingEnemies() const;
     int32 CountSignatureDifferences(const FOWEncounterWave& A, const FOWEncounterWave& B) const;
@@ -185,4 +196,5 @@ private:
     bool bEncounterActive = false;
     FTimerHandle WaveTimer;
     FTimerHandle PollTimer;
+    FTimerHandle SpawnTimer;
 };
