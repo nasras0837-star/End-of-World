@@ -605,3 +605,11 @@ Static source review only. Unreal Header Tool, UnrealBuildTool, editor validatio
 Extended `FOWChapterOneMissionStage` with `bCompleteOnTrigger`. Simple reach-location stages can complete on overlap; rescue, squad assembly, defense, helicopter/convoy sequence, and aftermath stages can remain active until their authored Blueprint success condition calls `CompleteCurrentStage`. The flow now rejects manual completion before the active objective trigger has been reached. Updated the Chapter 1 integration guide with stage-by-stage completion modes and Blueprint responsibilities.
 
 This is a progression gate only; it does not itself implement civilian rescue AI, squad assembly, defense waves, helicopter/convoy gameplay or cinematics. Static source review only. No Unreal Header Tool, UnrealBuildTool, UE5.4 editor validation or gameplay test has been run.
+
+
+
+## 2026-12-05 Chapter 1 carrier boss progression binding
+
+Connected the existing `AOWInvasionCarrierBoss` to `AOWChapterOneMissionFlow`. The boss no longer begins attacking automatically at BeginPlay; the mission flow explicitly calls `StartBossEncounter` when the player reaches the assigned boss-stage trigger. The boss broadcasts a native defeat delegate, and the mission flow advances the `InvasionCarrierBoss` campaign beat only after that exact configured boss is defeated. A stage can reference either a standard infantry Encounter Director or the carrier boss actor.
+
+The boss remains a code prototype. Its actor currently has phase/weak-point health logic and attack telegraph/resolution hooks, but the full carrier mesh, collision/damageable hit zones, animated attacks, beam/salvo/shockwave VFX, actual reinforcement-drop spawning, arena presentation, sound and balance are not finished. No Unreal Engine compile, editor validation or gameplay test has been run.
