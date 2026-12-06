@@ -57,7 +57,7 @@ void AOWLethalSquadMember::SetTacticalOrder(EOWSquadTacticalOrder NewOrder, AAct
     TacticalOrder = NewOrder;
     TacticalTarget = NewTarget;
     TacticalWorldPosition = WorldPosition;
-    bHasTacticalWorldPosition = !WorldPosition.IsNearlyZero();
+    bHasTacticalWorldPosition = (NewOrder == EOWSquadTacticalOrder::Defend);
     if (NewOrder == EOWSquadTacticalOrder::PrecisionMark && IsValidCombatTarget(NewTarget))
     {
         CurrentTarget = NewTarget;
@@ -140,6 +140,18 @@ void AOWLethalSquadMember::UpdateSquadBehavior()
         return;
     }
     GetWorldTimerManager().ClearTimer(ReviveTimer);
+
+    if (TacticalOrder == EOWSquadTacticalOrder::Rescue && IsValid(TacticalTarget))
+    {
+        if (FVector::Dist(GetActorLocation(), TacticalTarget->GetActorLocation()) > 180.0f)
+            RequestMoveToActor(AI, TacticalTarget, 130.0f);
+        else
+        {
+            StopSquadMovement(AI);
+            OnSquadTacticalInteractionReached(TacticalOrder, TacticalTarget);
+        }
+        return;
+    }
 
     if (TacticalOrder == EOWSquadTacticalOrder::Defend && bHasTacticalWorldPosition)
     {
