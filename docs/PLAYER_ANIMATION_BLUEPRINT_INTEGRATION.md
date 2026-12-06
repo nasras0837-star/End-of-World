@@ -72,3 +72,35 @@ After assets and AnimBP are authored in Unreal Engine 5.4:
 - Run the complete Chapter 1 sequence with animation profiling enabled.
 
 No Unreal Engine compile, editor integration, animation preview, or gameplay test is claimed by this source addition.
+
+## New gameplay-to-animation and camera hooks
+
+The player now exposes Blueprint animation request events for:
+- Fire, with the selected weapon type.
+- Melee attack.
+- Directional dodge.
+- Weapon switch, with previous and next weapon types.
+- Aim start/stop.
+- Block start/stop.
+- Damage reaction, with applied damage.
+
+The player Animation Instance also publishes `bIsAiming`. Use this to drive a layered upper-body aim pose, weapon-specific aim offsets, and the transition between hip-fire and aimed fire. Use the action request events to play the correct montage; use montage sections and animation notifies for authored timing. The C++ fire/melee gameplay traces remain authoritative until montage-notify timing is deliberately integrated and tested.
+
+### Smooth over-the-shoulder aiming camera
+
+Aim is bound to Right Mouse Button and the gamepad left trigger. While held, the spring arm smoothly interpolates from the default shoulder distance to the closer aim distance, and camera FOV smoothly narrows. Releasing aim restores the default framing. Tune the exposed camera properties in the player Blueprint after checking shoulder visibility, weapon obstruction, and target readability. The camera transition is code-driven; it does not yet include dynamic shoulder swapping, camera collision polish, recoil camera impulses, or aim assist.
+
+### Supreme infantry animation bridge
+
+`UOWSupremeAnimInstance` publishes enemy movement speed/direction, vertical speed, falling state, attack telegraph state, execution state, health fraction, and combat role. Set it as the parent of the Supreme infantry Animation Blueprint. Use role to select melee-assault or ranged-suppressor locomotion/weapon layers. Use the telegraph state to play a readable attack wind-up, and use the existing `OnAttackResolved` event to select hit/miss recovery. Enemy damage and defeat now have Blueprint events for hit-reaction and death montages.
+
+### Blueprint wiring still required
+
+- Assign the player and Supreme Animation Blueprint parent classes to the corresponding skeletal mesh components.
+- Build locomotion Blend Spaces and state machines using the published state variables.
+- Bind each action request event to the correct montage and weapon layer.
+- Author animation notifies for footstep sounds, weapon handling, projectile release, melee impact and execution contact.
+- Ensure montage interruption, aim release, dodge, cover transitions and downed/death priorities behave consistently.
+- Use actual production skeletal meshes and retargeted motion-capture clips; do not treat placeholder blockout meshes as final assets.
+
+No animation clips or Animation Blueprint assets are included in this source change. No Unreal Engine 5.4 compile, editor preview or gameplay test has been performed.
