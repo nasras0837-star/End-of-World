@@ -419,3 +419,10 @@ Updated the procedural character generator so every Supreme category receives th
 Added separate upper and lower eyelid arc geometry around each eye in `Tools/Blender/generate_end_of_world_characters.py`. The eyelid forms use the character skin material and are attached to the head group, framing the sclera/iris/pupil geometry. Also corrected the Supreme-only mesh metadata scope so it no longer interrupts the shared export path for human, civilian and GENESIS roster entries. Supreme metadata records the pale-white skin and red-eye canon; non-Supreme palettes remain unchanged.
 
 **Source checks:** confirmed the Supreme metadata remains scoped inside the character builder, the human/non-Supreme blue starter iris and Supreme red iris branches remain present, upper/lower eyelid geometry anchors are present, and FBX export remains after the metadata block. Braces and parentheses are balanced. These are source-structure checks only—not a Python compile, Blender execution or visual review. Blender is unavailable here, so no `.blend`/`.fbx` output has been generated or inspected. No Unreal Engine 5.4 import, compile or gameplay test has been performed.
+
+
+## 2026-12-05 hair and armor material refinement
+
+Extended the procedural character generator with low-profile swept hair-lock geometry on the front/top of hair caps and tapered rear locks for long-hair variants. All added hair components are assigned to the head weight group. This is a silhouette/detail blockout and not a strand groom or final hair-card system. Refined the armor material branch with finer procedural surface noise, a stronger but restrained bump response, and a narrow noise-driven roughness variation to make the manufactured finish less uniform.
+
+**Verification and limitations:** source inspection confirms the swept and rear hair-lock generation branches and the armor roughness-ramp branch are present. These changes have not been executed in Blender, so geometry intersections, strand appearance, shader-node compatibility and rendered results are unverified. No finished groom, production PBR maps or Unreal Engine 5.4 import/visual test is claimed.
