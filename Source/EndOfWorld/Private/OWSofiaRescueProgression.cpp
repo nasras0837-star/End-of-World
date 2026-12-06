@@ -26,7 +26,21 @@ namespace
 void AOWSofiaRescueProgression::BeginPlay()
 {
     Super::BeginPlay();
-    if (!IsValid(CampaignDirector)) return;
+    if (IsValid(CampaignDirector))
+    {
+        CampaignDirector->OnBeatStarted.AddUniqueDynamic(this, &AOWSofiaRescueProgression::HandleCampaignBeatStarted);
+        RestoreProgressFromCampaign();
+    }
+}
+
+void AOWSofiaRescueProgression::HandleCampaignBeatStarted(int32 ChapterNumber, FName BeatId, int32 BeatIndex)
+{
+    if (ChapterNumber == 7) RestoreProgressFromCampaign();
+}
+
+void AOWSofiaRescueProgression::RestoreProgressFromCampaign()
+{
+    if (!IsValid(CampaignDirector) || CampaignDirector->GetCurrentChapterNumber() != 7) return;
     const TArray<FName> Completed = CampaignDirector->GetCompletedBeatIds();
     bBroodEncounterStarted = Completed.Contains(BroodEncounterBeat);
     bBroodDefeated = Completed.Contains(BroodDefeatedBeat);
