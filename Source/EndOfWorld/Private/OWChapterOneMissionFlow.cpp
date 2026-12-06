@@ -8,6 +8,7 @@
 #include "OWHoldTheLineObjective.h"
 #include "OWChapterOneBriefingSequence.h"
 #include "OWHelicopterFireSupportObjective.h"
+#include "OWArmoredConvoyObjective.h"
 #include "OWPlayerCharacter.h"
 #include "Kismet/GameplayStatics.h"
 AOWChapterOneMissionFlow::AOWChapterOneMissionFlow() { PrimaryActorTick.bCanEverTick = false; }
@@ -28,6 +29,7 @@ void AOWChapterOneMissionFlow::BeginPlay()
         if (IsValid(Stage.HoldTheLine)) Stage.HoldTheLine->OnDefenseCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleHoldTheLineCompleted);
         if (IsValid(Stage.MarshallBriefing)) Stage.MarshallBriefing->OnBriefingCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleMarshallBriefingCompleted);
         if (IsValid(Stage.HelicopterFireSupport)) Stage.HelicopterFireSupport->OnSupportRunCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleHelicopterSupportCompleted);
+        if (IsValid(Stage.ArmoredConvoy)) Stage.ArmoredConvoy->OnConvoyRouteCompleted.AddDynamic(this, &AOWChapterOneMissionFlow::HandleArmoredConvoyCompleted);
     }
     if (bStartAutomatically && !StartChapterOne())
     {
@@ -134,6 +136,24 @@ bool AOWChapterOneMissionFlow::ConfigureMarshallBriefingStage(AOWMissionObjectiv
     return true;
 }
 
+bool AOWChapterOneMissionFlow::ConfigureArmoredConvoyStage(AOWMissionObjectiveTrigger* InTrigger, AOWArmoredConvoyObjective* InConvoyObjective)
+{
+    if (!IsValid(InTrigger) || !IsValid(InConvoyObjective) || bFlowStarted || Stages.Num() != 6 ||
+        Stages[5].BeatId != FName(TEXT("HelicopterFireSupport"))) return false;
+    FOWChapterOneMissionStage ConvoyStage;
+    ConvoyStage.BeatId = TEXT("ArmoredConvoy");
+    ConvoyStage.ObjectiveTrigger = InTrigger;
+    ConvoyStage.ArmoredConvoy = InConvoyObjective;
+    ConvoyStage.ObjectiveText = FText::FromString(TEXT("Escort the armored convoy through the ambush corridor"));
+    ConvoyStage.StoryPurpose = FText::FromString(TEXT("The helicopter route is clear, but the ground evacuation convoy is pinned down by Supreme war machines and aerial attackers."));
+    ConvoyStage.SuccessConsequence = FText::FromString(TEXT("The convoy reaches the far checkpoint and the surviving vehicles clear the ambush corridor."));
+    ConvoyStage.FailureConsequence = FText::FromString(TEXT("The convoy holds position at each blocked checkpoint until LETHAL destroys the assigned ground and air threats."));
+    ConvoyStage.ExperienceReward = 400;
+    ConvoyStage.bCompleteOnTrigger = false;
+    Stages.Add(ConvoyStage);
+    return true;
+}
+
 bool AOWChapterOneMissionFlow::StartChapterOne()
 {
     if (bFlowStarted || !IsValid(CampaignDirector) || Stages.IsEmpty()) return false;
@@ -204,6 +224,13 @@ void AOWChapterOneMissionFlow::HandleObjectiveTriggered(FName ObjectiveId)
         bWaitingForEncounter = true;
         if (!Stage.HelicopterFireSupport->BeginSupportRun())
         { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 helicopter fire-support stage '%s' could not start."), *Stage.BeatId.ToString()); }
+        return;
+    }
+    if (IsValid(Stage.ArmoredConvoy))
+    {
+        bWaitingForEncounter = true;
+        if (!Stage.ArmoredConvoy->BeginConvoyRoute())
+        { bWaitingForEncounter = false; Stage.ObjectiveTrigger->ResetTrigger(); UE_LOG(LogTemp, Warning, TEXT("Chapter 1 armored convoy stage '%s' could not start."), *Stage.BeatId.ToString()); }
         return;
     }
     if (IsValid(Stage.HoldTheLine))
@@ -291,6 +318,13 @@ void AOWChapterOneMissionFlow::HandleHelicopterSupportCompleted(AOWHelicopterFir
 {
     if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
         Stages[CurrentStageIndex].HelicopterFireSupport == CompletedObjective)
+    { bWaitingForEncounter = false; CompleteCurrentStage(); }
+}
+
+void AOWChapterOneMissionFlow::HandleArmoredConvoyCompleted(AOWArmoredConvoyObjective* CompletedObjective)
+{
+    if (bFlowStarted && bWaitingForEncounter && Stages.IsValidIndex(CurrentStageIndex) &&
+        Stages[CurrentStageIndex].ArmoredConvoy == CompletedObjective)
     { bWaitingForEncounter = false; CompleteCurrentStage(); }
 }
 
