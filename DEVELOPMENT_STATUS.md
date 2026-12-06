@@ -901,3 +901,8 @@ Reworked the native UMG upgrade screen with a responsive 2560×1440 scale-to-fit
 ## 2026-12-05 Upgrade menu level-up presentation
 
 Added a centered native UMG level-up banner that animates scale and opacity for 2.4 seconds whenever the observed progression level increases. Added optional Blueprint-assignable USoundBase and Niagara system properties: the sound is played as a 2D UI cue and the Niagara effect is spawned at Mike's world position. Missing optional assets are skipped without preventing the banner. The project still requires authored sound/VFX assets and editor assignment. No Unreal compile, UMG visual inspection, packaged build, controller run or 4K/ultrawide test has been performed.
+
+
+## 2026-12-05 Gameplay level-up notification and focus correction
+
+Added a standalone UOWLevelUpNotificationWidget path invoked directly by AOWPlayerCharacter::AwardCampaignXP whenever one or more levels are gained, so the level-up presentation appears during ordinary gameplay even when the upgrade menu is closed. The notification supports a subclass-assigned sound and Niagara system, displays the final level reached by a multi-level award, and reuses an existing notification instance if another level-up occurs during its display. Upgrade-menu initial focus now skips disabled skill action buttons. These are source changes only; no UE5.4 compile, in-editor UMG validation, visual resolution inspection, packaged build, or controller playtest has been performed.
