@@ -23,6 +23,7 @@ bool AOWLethalAssemblyObjective::ConfigureRequiredMembers(const TArray<AOWLethal
         case 3: Member->SetRole(EOWLethalRole::SofiaPrecision); break;
         default: break;
         }
+        Member->SetAwaitingAssembly(true);
         RequiredMembers.Add(Member);
     }
     RequiredMemberCount = 4;
@@ -42,6 +43,7 @@ bool AOWLethalAssemblyObjective::BeginAssemblyObjective()
         }
     }
     bObjectiveStarted = true;
+    for (AOWLethalSquadMember* Member : RequiredMembers) if (IsValid(Member)) Member->SetAwaitingAssembly(false);
     SetActorTickEnabled(true);
     OnAssemblyObjectiveStarted(RequiredMemberCount);
     return true;
