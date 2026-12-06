@@ -15,3 +15,7 @@ The alliance is explicitly voluntary. The backend does not use mind control, coe
 Bind `OnNoraVoluntaryAllianceAccepted` to the authored alliance presentation and `OnNoraIntegratedIntoSquad` to squad roster/loadout activation. Other CHAOS commanders must not use this capture progression.
 
 Static source review only; no UE5.4 compile/UHT/editor/cinematic/squad playtest.
+
+## Checkpoint restoration
+
+On BeginPlay, Nora's defeated, captured, allied and integrated flags are reconstructed from completed campaign beats. A checkpoint resuming at `VoluntaryChoice` or `NewFormation` recognizes earlier requirements rather than forcing the player to repeat completed story beats. In-progress conversation milestones can be repeated if the checkpoint was saved before the conversation beat completed.
