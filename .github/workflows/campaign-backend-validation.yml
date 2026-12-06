@@ -23,3 +23,5 @@ jobs:
           python-version: "3.12"
       - name: Validate ten-chapter campaign backend
         run: python Tools/Validation/validate_campaign_backend.py
+      - name: Compile-check editor and validation Python scripts
+        run: python -m compileall -q Tools/Editor Tools/Validation
