@@ -11,11 +11,12 @@ Brood's fortified stronghold: wrecked industrial fortress assembled from alien a
 2. **The Stronghold** — Fight heavy infantry, flankers and close attackers. Disable fortification systems to open alternate routes.
 3. **Signs of Sofia** — Find evidence Sofia is alive. A short scene/contact confirms her presence without granting her knowledge she lacks.
 4. **The Arena** — Enter the boss chamber and visibly locate Sofia restrained behind a protected holding structure. Brood uses the arena to keep Mike away.
-5. **Brood, the Brute** — Heavy close-combat boss with brutal charges, ground impacts, grabs and destructible arena cover. He shifts position and threatens the holding structure, but attacks are readable and rescue progress is not unfairly reset.
+5. **Brood, the Brute** — Begin the heavy close-combat boss encounter with brutal charges, ground impacts, grabs and destructible arena cover. He shifts position and threatens the holding structure, but attacks are readable and rescue progress is not unfairly reset.
 6. **LETHAL's Opening** — Andre interrupts a heavy rush; Marcello targets exposed armor seams; Hank disables restraint power; Nora counters a Supreme technique. These actions support Mike, not defeat Brood automatically.
-7. **The Rescue** — Immediately after Brood is defeated, Mike and the team free Sofia in a visible cinematic/gameplay sequence. She rejoins LETHAL. Brood is not captured.
-8. **The Battlefield Conversation** — Brood reveals only what he plausibly knows about Supreme hierarchy, military culture and conquest motives. He may resist or deceive; he does not explain every secret.
-9. **Full Squad, New War** — Sofia returns to active squad play. All LETHAL members plus Nora are now allies. The next threat is Artemis.
+7. **Brood Defeated** — Mike completes the decisive sequence after the squad-created opening. Brood is defeated, not captured.
+8. **The Rescue** — Immediately after Brood's defeat, Mike and the team free Sofia in a visible cinematic/gameplay sequence. She rejoins LETHAL.
+9. **The Battlefield Conversation** — Brood reveals only what he plausibly knows about Supreme hierarchy, military culture and conquest motives. He may resist or deceive; he does not explain every secret.
+10. **Full Squad, New War** — Sofia returns to active squad play. All LETHAL members plus Nora are now allies. The next threat is Artemis.
 
 ## Boss mechanics
 Heavy telegraphed attacks, charge lanes, arena destruction, short punish windows and environmental repositioning. Rescue objective remains legible while pressure is active. No arbitrary invulnerability or damage sponge.
