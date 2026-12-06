@@ -44,6 +44,36 @@ namespace
     }
 }
 
+void AOWOblivionCampaignProgression::BeginPlay()
+{
+    Super::BeginPlay();
+    if (!IsValid(CampaignDirector)) return;
+    const TArray<FName> Completed = CampaignDirector->GetCompletedBeatIds();
+    bFinalOperationStarted = Completed.Contains(FinalOperationBeat);
+    bCommandRingBreached = Completed.Contains(BreakCommandRingBeat);
+    bCitadelReached = Completed.Contains(CitadelBeat);
+    bEncounterActivated = Completed.Contains(OblivionEncounterBeat);
+    bOblivionEscaped = Completed.Contains(OblivionEscapesBeat);
+    bFirstOneRevealed = Completed.Contains(FirstOneRevealedBeat);
+    bEpilogueComplete = Completed.Contains(WarBeyondEarthBeat);
+    if (Completed.Contains(DominionBeat))
+    {
+        DominionAnchors.Add(FName(TEXT("DominionAnchorNorth")));
+        DominionAnchors.Add(FName(TEXT("DominionAnchorSouth")));
+    }
+    if (Completed.Contains(TemporalRuptureBeat))
+    {
+        TemporalObjectives.Add(FName(TEXT("TemporalRouteStabilized")));
+        TemporalObjectives.Add(FName(TEXT("RealThreatIdentified")));
+    }
+    if (Completed.Contains(LastCommandBeat))
+    {
+        LastCommandActions.Add(FName(TEXT("SquadInterruption")));
+        LastCommandActions.Add(FName(TEXT("GenesisSecured")));
+        LastCommandActions.Add(FName(TEXT("MikeFinalSequence")));
+    }
+}
+
 AOWOblivionCampaignProgression::AOWOblivionCampaignProgression()
 {
     PrimaryActorTick.bCanEverTick = false;
