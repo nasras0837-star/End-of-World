@@ -255,3 +255,66 @@ The current player C++ prototype adds weapon-type enumeration and a selectable u
 ## Blood color and gore presentation
 
 Follow `docs/GORE_AND_BLOOD_PRESENTATION_STANDARD.md` for all combat and cinematic damage feedback. Supreme biological enemies bleed green; Mike Fate, every LETHAL member, civilians, and other human characters bleed red. Armor-only hits, misses, robots, and machines produce no biological blood. Blood effects must be hit-location aware, brief/readable, and must not obscure aiming or attack telegraphs. Provide Full, Reduced, and Off presentation settings without changing gameplay or damage. Gore intensity is selective; extreme gore is not the default result of ordinary gunfire.
+
+
+## Campaign-wide encounter identity matrix
+
+Every chapter must have its own combat language. The examples below are encounter design targets; they are not claims that these fights are already implemented.
+
+| Chapter | Distinct fight identity | Player decisions that drive the fight |
+|---|---|---|
+| 1 — The Day Earth Fell | Sudden urban invasion, rescue under pressure, shifting defense lanes, active helicopter support, armored convoy ambush, carrier set-piece | Move through collapsing streets, protect evacuation routes, reposition against flanks, choose firing lanes, interrupt carrier systems |
+| 2 — The Colossus | Giant creature threat across a changing military perimeter | Read charge/leap tells, use safe zones, expose weak points, manage supporting infantry while relocating |
+| 3 — War Machine | Adaptive autonomous weapons and factory machinery | Disable support systems, exploit production machinery, change weapon priorities as the machine changes modes |
+| 4 — The Dreadnought | Vertical assault through an enormous moving warship | Fight between exposed exterior and enclosed interior spaces, interrupt troop deployment, traverse shifting ship sections |
+| 5 — The Abomination | Pursuit and containment failure against an evolving hybrid | Read adaptation cues, use traps and containment systems, punish regeneration windows, avoid predictable attack loops |
+| 6 — The Queen | Precision duel against Nora with mobility and command pressure | Learn her attack rhythm, defend and counter, exploit arena control gaps; story outcome remains her voluntary alliance |
+| 7 — The Brute | Brood's weaponless physical assault with Sofia at risk | Avoid grabs and ground smashes, use spacing and destructible cover, create rescue windows without harming Sofia |
+| 8 — The Warrior | Artemis's advanced ranged/close-combat combinations around temporal relay infrastructure | Disrupt relay support, read weapon transitions, reposition around changing security routes |
+| 9 — The Torturer and The Executioner | Two separate boss encounters with different threat grammars | Hel and Cruel must have distinct attack language, arenas, counters and pacing; never combine them into one reskinned duel |
+| 10 — Oblivion | Final multi-phase confrontation against a ruler with overwhelming technology and power | Survive escalating but readable arena changes, identify temporary vulnerabilities, coordinate story-earned opportunities |
+
+### Encounter signature and anti-repeat tracking
+
+When the encounter director is implemented, every authored encounter should expose a compact signature containing:
+- Arena geometry family (street, interior, vertical, open perimeter, vehicle, ship, boss arena).
+- Primary objective (survive, rescue, escort, defend, disable, traverse, duel, escape).
+- Enemy role composition and approximate pressure distribution.
+- Threat direction (front, crossfire, elevated, flank, rear, mixed).
+- Major environmental mechanic (collapse, fire, electrical hazard, moving platform, machinery, vehicle, none).
+- Player movement demand (hold, push, retreat, traverse, climb, vehicle, circle/duel).
+- Squad contribution opportunity (suppress, flank, breach, precision mark, rescue, defend).
+
+The director should compare recent signatures and reject near-identical combinations in adjacent encounters. It should vary at least two major dimensions before reusing a familiar pattern. Story-critical boss mechanics are authored and deterministic; anti-repeat logic must never randomize away canon events or boss identity.
+
+### Dramatic pacing curve
+
+A chapter's action should breathe:
+1. **Hook:** a short, high-clarity encounter or threat reveal.
+2. **Learn:** introduce one new enemy behavior or combat mechanic in a readable situation.
+3. **Combine:** mix known roles and ask the player to prioritize threats.
+4. **Complicate:** change the arena, objective, elevation or threat direction.
+5. **Release:** offer traversal, rescue, dialogue, discovery or a short quiet beat.
+6. **Payoff:** deliver a distinctive elite/boss/set-piece encounter that tests what the chapter taught.
+7. **Aftermath:** give the player a clear victory state and a moment for character reaction; do not tack on filler waves.
+
+Not every chapter needs all seven beats in strict order, but long stretches of uninterrupted identical combat are not acceptable.
+
+### Encounter fairness and fun checklist
+
+- A new enemy mechanic is first demonstrated with enough space and feedback to understand it.
+- Every high-damage move has a recognizable tell, counterplay and recovery window.
+- Enemy attacks do not silently hit from outside the camera without warning.
+- Off-screen threats are signaled through teammate callouts, sound, indicators or visible movement.
+- Reinforcements have authored arrival routes and do not spawn inside the player's immediate view.
+- Combat objectives remain visible and understandable during explosions, smoke and effects.
+- Player movement and camera control remain responsive; cinematic finishers are brief and deliberate.
+- Enemy durability is tuned by role and vulnerability, not arbitrary damage sponges.
+- Difficulty scales pressure and coordination without changing canon or making attacks unavoidable.
+- Squadmates create useful opportunities but do not automatically win fights for the player.
+- A retry should teach the player something; deterministic major encounter beats remain learnable.
+- Mike and LETHAL retain unlimited ammunition. Do not use ammo starvation as a difficulty or pacing mechanic.
+
+### Playtest measures
+
+For each encounter, record completion rate, deaths/retries, encounter duration, time spent stationary, route diversity, enemy-role exposure, repeated signature similarity, attacks avoided/countered, squad actions used, objective failures, and player-reported excitement/clarity. A metric is a diagnostic, not a substitute for player feedback. Revise encounters that are technically beatable but feel confusing, passive, unfair or interchangeable.
