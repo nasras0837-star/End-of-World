@@ -396,3 +396,10 @@ Expanded `Tools/Blender/generate_end_of_world_characters.py` from one generic Su
 **Verification and limitations:** source inspection confirms all four roster entries and their role-specific geometry branches are present; delimiter counts are balanced. This is a source-level structural check only. Blender is not installed in this environment, so the generator was not executed and no `.blend` or `.fbx` assets were generated or inspected. These remain procedural base-mesh/blockout assets, not finished photorealistic enemies. No Unreal Engine 5.4 import, compile, visual review or gameplay test has been performed.
 
 A follow-up source change adds simple cheekbone, nose bridge/tip, lip and chin landmark geometry to the generated base meshes. These forms are intended to give artists a more useful facial blockout than a smooth head sphere; they are not a substitute for sculpted anatomy, topology, eyes/eyelids, facial rigging or skin shading.
+
+
+## 2026-12-05 procedural PBR character material foundation
+
+Enhanced the Blender character generator's material helper with separate skin, armor, hair and eye shader treatments. Skin receives restrained subsurface scattering and fine procedural bump; armor uses a more metallic response with subtle surface breakup; hair uses anisotropic response where supported; eyes receive a glossy coat and controlled emissive response. Principled BSDF socket lookups include alternate names for Blender 3.6/4.x.
+
+**Status and limitations:** this is procedural shader scaffolding, not finished scanned or hand-authored PBR texture work. Production texture maps, material calibration, scale validation, hair grooms, detailed sculpts and lighting review remain outstanding. Blender is not installed here, so no shader graph has been rendered or validated in Blender; no Unreal Engine 5.4 import or visual test has been performed.
