@@ -1,0 +1,76 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Blueprint/UserWidget.h"
+#include "OWPlayerUpgradeComponent.h"
+#include "OWUpgradeMenuWidget.generated.h"
+
+class UBorder;
+class UButton;
+class UProgressBar;
+class UScrollBox;
+class UTextBlock;
+class UVerticalBox;
+
+/**
+ * Native, runtime-built dark sci-fi class and skill-tree screen for Mike.
+ * Can be used directly or subclassed in UMG for project-specific artwork.
+ */
+UCLASS()
+class ENDOFWORLD_API UOWUpgradeMenuWidget : public UUserWidget
+{
+    GENERATED_BODY()
+
+public:
+    UFUNCTION(BlueprintCallable, Category="Progression|UI")
+    void InitializeForPlayer(UOWPlayerUpgradeComponent* InProgression);
+
+    UFUNCTION(BlueprintCallable, Category="Progression|UI")
+    void CloseMenu();
+
+protected:
+    virtual void NativeConstruct() override;
+
+private:
+    UPROPERTY(Transient)
+    TObjectPtr<UOWPlayerUpgradeComponent> Progression;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UVerticalBox> MainColumn;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UVerticalBox> SkillList;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UTextBlock> LevelText;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UTextBlock> XPText;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UTextBlock> SkillPointsText;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UTextBlock> ClassStatusText;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UTextBlock> SelectedSlotText;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UProgressBar> XPProgress;
+
+    int32 SelectedSlot = 0;
+
+    void BuildLayout();
+    void RefreshMenu();
+    void HandleSelectClass(EOWPlayerClass NewClass);
+    void HandleSelectSlot(int32 Slot);
+    void HandleSelectSkill(EOWPlayerSkill Skill);
+    UTextBlock* MakeText(const FString& Text, int32 Size, const FLinearColor& Color);
+    UButton* MakeButton(const FString& Label);
+    static FText GetClassName(EOWPlayerClass Class);
+    static FText GetClassDescription(EOWPlayerClass Class);
+    static FText GetSkillName(EOWPlayerSkill Skill);
+    static FText GetSkillDescription(EOWPlayerSkill Skill);
+    static bool IsPassiveSkill(EOWPlayerSkill Skill);
+};
