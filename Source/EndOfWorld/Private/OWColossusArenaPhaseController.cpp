@@ -11,6 +11,13 @@ AOWColossusArenaPhaseController::AOWColossusArenaPhaseController()
 void AOWColossusArenaPhaseController::BeginPlay()
 {
     Super::BeginPlay();
+
+    // Phase-gated routes/cover must begin in their pre-transition state.
+    SetActorsEnabled(PhaseTwoEnableActors, false);
+    SetActorsEnabled(PhaseThreeEnableActors, false);
+    SetActorsEnabled(PhaseTwoDisableActors, true);
+    SetActorsEnabled(PhaseThreeDisableActors, true);
+
     BindToColossus(ColossusBoss);
 }
 
