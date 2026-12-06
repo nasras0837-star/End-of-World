@@ -47,6 +47,9 @@ protected:
     void RequestCombatMoveToLocation(AAIController* AI, const FVector& Goal, float AcceptanceRadius);
     void StopCombatMovement(AAIController* AI);
     bool HasClearAttackLineToPlayer(const AActor* Player) const;
+    FVector GetAttackTraceStart(const AActor* Player) const;
+    AOWCoverPoint* FindBestEnemyCoverPoint(const AActor* Threat) const;
+    void ReleaseEnemyCover();
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Supreme|Combat")
     EOWSupremeCombatRole CombatRole = EOWSupremeCombatRole::MeleeAssault;
@@ -109,4 +112,6 @@ protected:
     TWeakObjectPtr<AActor> LastMoveActor;
     FVector LastMoveLocation = FVector::ZeroVector;
     bool bHasMoveRequest = false;
+    UPROPERTY(Transient)
+    TObjectPtr<AOWCoverPoint> CurrentCoverPoint;
 };
