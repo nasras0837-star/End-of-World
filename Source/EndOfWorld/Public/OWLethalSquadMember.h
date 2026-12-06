@@ -104,6 +104,7 @@ private:
     bool HasLineOfSightTo(const AActor* Target, const FVector& ObserverLocation) const;
     AOWCoverPoint* FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation) const;
     void ReleaseCurrentCover();
+    bool IsCurrentCoverSafeAgainst(const AActor* Threat) const;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Squad", meta=(AllowPrivateAccess="true"))
     EOWLethalRole SquadRole = EOWLethalRole::AndreBreacher;
@@ -146,6 +147,12 @@ private:
     TObjectPtr<AOWCoverPoint> CurrentCoverPoint;
 
     bool bCoverStateReported = false;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Cover", meta=(AllowPrivateAccess="true", ClampMin="100.0"))
+    float CoverPressureDistance = 520.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="LETHAL|Cover", meta=(AllowPrivateAccess="true", ClampMin="0.0"))
+    float MinimumMikeSeparationAtCover = 480.0f;
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> LastMoveActor;
