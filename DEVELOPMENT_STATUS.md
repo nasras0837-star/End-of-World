@@ -891,3 +891,8 @@ This is an implementation pass based on standard UMG focus navigation; actual co
 ### Controller navigation static verification
 
 Fetched the updated widget header/implementation, player menu-opening code, input mappings and documentation back from the development branch. All 13 targeted source-content checks passed: preview-key override, Escape/B/Menu close handling, focusable controls, safehouse-aware initial focus, fallback skill-slot focus, dynamic skill-action tracking, player focus handoff, Tab and gamepad Menu mappings, visible controller hints, and matching documentation. These checks confirm the expected code and mappings are present; they do not prove controller navigation works in a running Unreal build.
+
+
+## 2026-12-05 Mike upgrade menu visual interface pass
+
+Reworked the native UMG upgrade screen with a responsive 2560×1440 scale-to-fit design canvas, color-coded Vanguard/Phantom/Tactician/Survivor identity cards, distinct ability glyph plates, and a brief green pulse highlight for newly unlocked skills. This is native UMG symbol-based presentation, not final character portrait artwork or imported production icon textures. The layout is designed to scale across common aspect ratios, but no 4K/ultrawide visual inspection has been performed. Unreal Header Tool, UnrealBuildTool, UE5.4 editor, packaged build, controller playtest and gameplay validation remain outstanding.
