@@ -98,6 +98,33 @@ def rod(name,a,b,r,mat,bone,parts,r2=None):
     o=bpy.context.object; o.name=name; o.rotation_mode="QUATERNION"; o.rotation_quaternion=d.to_track_quat("Z","Y")
     o.data.materials.append(mat); parts.append((o,bone)); return o
 
+def validate_character_asset(mesh, rig, name, is_supreme):
+    """Fail fast on missing mesh, rig, skin metadata, or articulated hand controls."""
+    if mesh.type != "MESH" or len(mesh.data.vertices) == 0 or len(mesh.data.polygons) == 0:
+        raise RuntimeError(name + ": generated body mesh is empty or invalid")
+    if rig.type != "ARMATURE" or len(rig.data.bones) == 0:
+        raise RuntimeError(name + ": generated armature is missing")
+    if not any(mod.type == "ARMATURE" and mod.object == rig for mod in mesh.modifiers):
+        raise RuntimeError(name + ": body mesh is not bound to its armature")
+    required = {"root", "pelvis", "spine", "chest", "neck", "head"}
+    for side in ("L", "R"):
+        required.update({"upperarm."+side, "forearm."+side, "hand."+side,
+                         "thigh."+side, "calf."+side, "foot."+side, "thumb."+side})
+        required.update({"finger_"+str(i)+"."+side for i in range(4)})
+    missing_bones = sorted(required.difference({bone.name for bone in rig.data.bones}))
+    if missing_bones:
+        raise RuntimeError(name + ": missing rig bones: " + ", ".join(missing_bones))
+    missing_groups = sorted(required.difference({group.name for group in mesh.vertex_groups}))
+    if missing_groups:
+        raise RuntimeError(name + ": missing weighted vertex groups: " + ", ".join(missing_groups))
+    if is_supreme:
+        if mesh.get("supreme_biology") != "Pale white skin; red eyes":
+            raise RuntimeError(name + ": Supreme biology metadata is incorrect")
+    elif "supreme_biology" in mesh:
+        raise RuntimeError(name + ": non-Supreme character incorrectly tagged as Supreme")
+    return True
+
+
 def make(entry):
     name,gender,H,B,sk,ac,hi,hs,hc,kind=entry; s=H/1.8; b=B
     supreme_kinds=("supreme","boss","supreme_ruler","first","first_female","soldier","soldier_rifleman","soldier_heavy","soldier_flanker","soldier_specialist")
@@ -268,6 +295,7 @@ def make(entry):
         mesh["skin_palette"]=(.91,.89,.87,1)
         mesh["eye_iris_palette"]=(.92,.008,.018,1)
     mesh["production_stage"]="Rigged procedural base mesh; sculpt, retopo, facial rig, UV and texture polish required"
+    validate_character_asset(mesh,rig,name,is_supreme)
     bpy.ops.object.select_all(action="DESELECT"); rig.select_set(True); mesh.select_set(True); bpy.context.view_layer.objects.active=rig
     bpy.ops.export_scene.fbx(filepath=os.path.join(OUT,name+".fbx"),use_selection=True,object_types={"ARMATURE","MESH"},apply_unit_scale=True,add_leaf_bones=False,bake_anim=False)
 
