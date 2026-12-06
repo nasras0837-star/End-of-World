@@ -102,7 +102,7 @@ private:
     bool IsValidCombatTarget(const AActor* Target) const;
     float ScoreAutonomousCombatTarget(const AOWSupremeInfantry* Candidate, const AActor* Player) const;
     bool HasLineOfSightTo(const AActor* Target, const FVector& ObserverLocation) const;
-    AOWCoverPoint* FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation) const;
+    AOWCoverPoint* FindBestCoverPoint(const AActor* Threat, FVector& OutSafeLocation, const AOWCoverPoint* AvoidCover = nullptr) const;
     void ReleaseCurrentCover();
     bool IsCurrentCoverSafeAgainst(const AActor* Threat) const;
 
