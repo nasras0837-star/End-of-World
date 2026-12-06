@@ -27,10 +27,13 @@ AOWPlayerCharacter::AOWPlayerCharacter()
 
     UCharacterMovementComponent* Movement = GetCharacterMovement();
     Movement->bOrientRotationToMovement = true;
-    Movement->RotationRate = FRotator(0.0f, 620.0f, 0.0f);
+    Movement->RotationRate = FRotator(0.0f, 720.0f, 0.0f);
     Movement->MaxWalkSpeed = 500.0f;
-    Movement->BrakingDecelerationWalking = 1800.0f;
-    Movement->AirControl = 0.25f;
+    Movement->MaxAcceleration = 2200.0f;
+    Movement->BrakingDecelerationWalking = 2200.0f;
+    Movement->GroundFriction = 8.0f;
+    Movement->BrakingFrictionFactor = 2.0f;
+    Movement->AirControl = 0.35f;
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
@@ -474,29 +477,40 @@ void AOWPlayerCharacter::StopCoverPeek()
 
 void AOWPlayerCharacter::Dodge()
 {
-    if (bIsDowned || bIsKilled) return;
+    if (bIsDowned || bIsKilled || !bCanDodge || !GetCharacterMovement()) return;
     if (bIsInCover) ExitCover();
-    if (!bCanDodge || !GetCharacterMovement()) return;
 
     FVector Direction = GetLastMovementInputVector().GetSafeNormal();
     if (Direction.IsNearlyZero()) Direction = GetActorForwardVector();
 
+    StopFire();
+    StopBlock();
+    bIsSprinting = false;
+    if (GetCharacterMovement()) GetCharacterMovement()->MaxWalkSpeed = 500.0f;
     bCanDodge = false;
-    LaunchCharacter(Direction * DodgeStrength + FVector(0.0f, 0.0f, 120.0f), true, true);
+    LaunchCharacter(Direction * DodgeStrength + FVector(0.0f, 0.0f, 65.0f), true, true);
     GetWorldTimerManager().SetTimer(DodgeTimerHandle, this,
         &AOWPlayerCharacter::ResetDodge, DodgeCooldown, false);
 }
 
 void AOWPlayerCharacter::ResetDodge() { bCanDodge = true; }
 
-void AOWPlayerCharacter::StartBlock() { bIsBlocking = true; }
-void AOWPlayerCharacter::StopBlock() { bIsBlocking = false; }
+void AOWPlayerCharacter::StartBlock()
+{
+    if (bIsDowned || bIsKilled) return;
+    bIsBlocking = true;
+}
+
+void AOWPlayerCharacter::StopBlock()
+{
+    bIsBlocking = false;
+}
 
 void AOWPlayerCharacter::StartSprint()
 {
-    if (bIsDowned || bIsKilled) return;
+    if (bIsDowned || bIsKilled || bIsInCover || bIsBlocking || !GetCharacterMovement()) return;
     bIsSprinting = true;
-    GetCharacterMovement()->MaxWalkSpeed = 760.0f;
+    GetCharacterMovement()->MaxWalkSpeed = 680.0f;
 }
 
 void AOWPlayerCharacter::StopSprint()
@@ -525,6 +539,7 @@ void AOWPlayerCharacter::EnterDownedState()
     ExitCover();
     StopFire();
     StopBlock();
+    StopSprint();
     bIsDowned = true;
     CurrentHealth = 0.0f;
     ActiveReviver = nullptr;
