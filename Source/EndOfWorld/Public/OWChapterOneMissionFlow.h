@@ -8,6 +8,7 @@ class AOWCampaignDirector;
 class AOWMissionObjectiveTrigger;
 class AOWEncounterDirector;
 class AOWInvasionCarrierBoss;
+class AOWCivilianRescueObjective;
 
 USTRUCT(BlueprintType)
 struct FOWChapterOneMissionStage
@@ -25,6 +26,9 @@ struct FOWChapterOneMissionStage
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
     TObjectPtr<AOWInvasionCarrierBoss> CarrierBoss;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
+    TObjectPtr<AOWCivilianRescueObjective> CivilianRescue;
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Mission")
     FText ObjectiveText;
@@ -91,6 +95,9 @@ private:
 
     UFUNCTION()
     void HandleCarrierBossDefeated(AOWInvasionCarrierBoss* DefeatedBoss);
+
+    UFUNCTION()
+    void HandleCivilianRescueCompleted(AOWCivilianRescueObjective* CompletedObjective);
 
     int32 CurrentStageIndex = INDEX_NONE;
     bool bFlowStarted = false;
