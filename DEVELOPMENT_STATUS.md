@@ -309,3 +309,14 @@ This is an art-direction specification only. Finished photorealistic models, tex
 - Preserves all story canon and unlimited ammunition for Mike and LETHAL.
 - **Status:** design specification committed only. Difficulty settings, data-driven tuning, encounter director, telemetry, completed boss mechanics, and playtesting remain unimplemented/unverified. No Unreal Engine 5.4 compile or gameplay test has been performed.
 
+
+
+## 2026-12-05 original character and enemy identity standard
+
+Added `docs/ORIGINAL_CHARACTER_AND_ENEMY_DESIGN_STANDARD.md` to make originality a production requirement across LETHAL, CHAOS, Supreme infantry, Supreme leadership, civilians, and GENESIS representations.
+
+The standard explicitly rejects Gears of War-like enemy presentation and close imitation of any other franchise. It directs the team toward distinct silhouettes, original humanoid Supreme anatomy and precision-fabricated alien armor, individual commander identities, functional equipment, restrained materials/VFX, and photorealistic construction. It preserves established character canon, including Brood's unarmed brute combat, Artemis's distinct mobile build, Hel's specific head details, Cruel's long green hair, Nora's humanoid Queen identity, and Oblivion's approved silhouette.
+
+A required concept workflow now calls for multiple original explorations, black-silhouette reviews, roster differentiation, canon checks, and an originality review before production modeling.
+
+**Status:** art-direction and review standard only. No new finished character concepts, sculpts, textures, rigs, animations, or Unreal Engine assets were created by this documentation change. The procedural Blender base-mesh generator remains unexecuted in this environment. No UE5.4 compile, import, or visual test is claimed.
