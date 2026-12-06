@@ -1151,3 +1151,15 @@ Added `AOWSofiaRescueProgression`:
 - Brood remains defeated, not captured.
 
 The campaign director's Chapter 7 sequence now includes an explicit `BroodDefeated` beat between `LethalOpening` and `SofiaRescue`, matching the in-fight squad opening and immediate rescue continuity. No UE5.4 compile/UHT/editor/boss/rescue/cinematic test.
+
+
+## 2026-12-05 Chapter 8 Artemis relay network backend
+
+Added `AOWArtemisRelayObjective`:
+- Requires Chapter 8 / `RelayNetwork`.
+- Enforces three unique relay actions: defended control room, exposed climb node, timed traversal node.
+- Rejects duplicate, unknown and out-of-order relay signals.
+- Completes the exact campaign beat only after all three distinct nodes are disabled and the director accepts progression.
+- Provides Blueprint presentation hooks for the distinct spaces and route mechanics.
+
+The cliffside map, traversal platforms, Artemis duel and relay-collapse set piece remain to be authored and tested. No UE5.4 compile/UHT/editor/traversal test.
