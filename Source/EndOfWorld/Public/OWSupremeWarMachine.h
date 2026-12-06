@@ -93,6 +93,8 @@ private:
     bool bCanAttack = true;
     bool bDefeated = false;
     bool bHasMoveGoal = false;
+    bool bHasReportedMovementMode = false;
+    bool bLastRangedMode = false;
     FVector LastMoveGoal = FVector::ZeroVector;
     FTimerHandle BehaviorTimer;
     FTimerHandle AttackTimer;
