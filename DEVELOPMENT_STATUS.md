@@ -997,3 +997,10 @@ The actual carrier exterior, traversal environment, authored encounter waves/spa
 Added `AOWColossusBoss` as a Chapter 2 living-siege boss foundation. The encounter must be explicitly activated; the creature rejects damage while armored and only accepts damage during a timed weak-point exposure. Accepted damage closes the opening, health thresholds signal three combat phases, attack telegraphs and weak-point state are exposed to Blueprint presentation, and defeat disables the actor and broadcasts a progression event.
 
 This is not a finished boss fight. Creature mesh/rig, attack animations and collision windows, weak-point visuals, arena destruction, infantry support, squad actions, objective/HUD integration and level placement remain to be authored. Source-level review only; no Unreal Engine 5.4 compile, UHT, editor launch or gameplay test has been performed.
+
+
+## 2026-12-05 Chapter 2 — Colossus support-network gameplay
+
+Added `AOWColossusSupportEmitter` damageable actors and `AOWColossusSupportObjective`. The objective validates its configured boss/emitter references, starts the encounter, tracks unique emitter shutdowns, broadcasts remaining-target progress, and exposes the Colossus weak point only after every required emitter is disabled. The boss weak point then closes after the first accepted hit or its configured timer.
+
+The emitter actors use a Visibility-blocking damage volume and Blueprint presentation hooks. Level placement, emitter meshes/materials, HUD, attack animations, arena destruction, VFX/audio and encounter tuning remain authoring tasks. Static checks only; no Unreal Engine 5.4 compile, UHT, editor validation or gameplay test has been performed.
