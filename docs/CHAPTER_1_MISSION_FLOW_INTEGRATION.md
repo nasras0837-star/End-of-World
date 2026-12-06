@@ -86,3 +86,11 @@ The director's existing reinforcement telegraph event remains the hook for warni
 - `None`: clear the temporary tactical order and return to the normal follow/engage behavior.
 
 Use `ClearTacticalOrder` after the authored opportunity ends. Mike's downed/revive behavior takes priority over these temporary orders. Tactical target orders currently accept standard `AOWSupremeInfantry` enemies only; the Rescue order accepts an authored actor reference but does not itself rescue, escort, or change civilian state. Squad animation, cover selection, suppression accuracy effects on enemies, and line-of-sight-aware target prioritization remain separate production work.
+
+
+
+## Encounter spawn pacing and failure handling
+
+The encounter director now staggers each wave's enemy arrivals using the configurable `SpawnInterval` (default 0.65 seconds) rather than spawning every member of a wave in one frame. The existing `MaxAliveEnemies` cap remains enforced; when the cap is reached, the next spawn waits and retries while the completion poll continues tracking living enemies. Spawn markers are validated before the encounter starts, so a named marker requires a valid `SpawnMarkerSource` and a matching marker name.
+
+If an actor spawn fails or a marker cannot be resolved at runtime, the encounter stops instead of silently treating the missing enemy as defeated. Blueprint receives `OnEncounterSpawnFailed(WaveId, SpawnIndex)` and `OnEncounterAborted(WaveId, SpawnIndex)` for diagnostics and recovery UI. `ResetEncounter` clears wave, polling, and staggered-spawn timers and destroys any surviving encounter enemies. Tune SpawnInterval and the reinforcement telegraph lead time together so arrival cues precede each wave without making combat feel artificially paused.
