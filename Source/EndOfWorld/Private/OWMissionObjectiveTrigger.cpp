@@ -2,6 +2,7 @@
 
 #include "Components/BoxComponent.h"
 #include "OWPlayerCharacter.h"
+#include "OWCampaignDirector.h"
 
 AOWMissionObjectiveTrigger::AOWMissionObjectiveTrigger()
 {
@@ -30,6 +31,14 @@ void AOWMissionObjectiveTrigger::HandleBeginOverlap(
     }
 
     if (bPlayerOnly && !Cast<AOWPlayerCharacter>(OtherActor))
+    {
+        return;
+    }
+
+    // A configured campaign beat must be accepted before this one-shot trigger fires.
+    // This prevents an accidental early overlap from silently consuming the trigger.
+    if (CampaignDirector && !CampaignBeatId.IsNone() &&
+        !CampaignDirector->CompleteCurrentBeat(CampaignBeatId))
     {
         return;
     }
