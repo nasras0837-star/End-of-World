@@ -3,6 +3,7 @@
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Materials/MaterialInterface.h"
 
 AOWCityEnvironmentGenerator::AOWCityEnvironmentGenerator()
 {
@@ -30,15 +31,24 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
     const float StartX = -TotalLength * 0.5f + StreetTileLength * 0.5f;
 
     UHierarchicalInstancedStaticMeshComponent* Roads = CreateInstances(RoadTile, TEXT("GeneratedRoads"));
+    ApplyMaterialOverrides(Roads, RoadMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* Sidewalks = CreateInstances(SidewalkTile, TEXT("GeneratedSidewalks"));
+    ApplyMaterialOverrides(Sidewalks, SidewalkMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* Buildings = CreateInstances(BuildingModule, TEXT("GeneratedBuildings"));
+    ApplyMaterialOverrides(Buildings, BuildingMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* Storefronts = CreateInstances(StorefrontModule, TEXT("GeneratedStorefronts"));
+    ApplyMaterialOverrides(Storefronts, BuildingMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* Offices = CreateInstances(OfficeBuildingModule, TEXT("GeneratedOfficeBuildings"));
+    ApplyMaterialOverrides(Offices, BuildingMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* Residences = CreateInstances(ResidentialBuildingModule, TEXT("GeneratedResidentialBuildings"));
+    ApplyMaterialOverrides(Residences, BuildingMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* Rubble = CreateInstances(RubblePile, TEXT("GeneratedRubble"));
+    ApplyMaterialOverrides(Rubble, RubbleMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* Vehicles = CreateInstances(WreckedVehicle, TEXT("GeneratedVehicles"));
+    ApplyMaterialOverrides(Vehicles, VehicleMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* AlienStructures = CreateInstances(
         AlienLandingStructure, TEXT("GeneratedAlienStructures"));
+    ApplyMaterialOverrides(AlienStructures, AlienStructureMaterialOverrides);
     UHierarchicalInstancedStaticMeshComponent* StreetLights = CreateInstances(
         StreetLight, TEXT("GeneratedStreetLights"));
     UHierarchicalInstancedStaticMeshComponent* TrafficSignals = CreateInstances(
@@ -189,6 +199,25 @@ UHierarchicalInstancedStaticMeshComponent* AOWCityEnvironmentGenerator::CreateIn
     Component->RegisterComponent();
     GeneratedComponents.Add(Component);
     return Component;
+}
+
+void AOWCityEnvironmentGenerator::ApplyMaterialOverrides(
+    UHierarchicalInstancedStaticMeshComponent* Component,
+    const TArray<TObjectPtr<UMaterialInterface>>& Materials) const
+{
+    if (!IsValid(Component))
+    {
+        return;
+    }
+
+    const int32 MaterialCount = FMath::Min(Component->GetNumMaterials(), Materials.Num());
+    for (int32 MaterialIndex = 0; MaterialIndex < MaterialCount; ++MaterialIndex)
+    {
+        if (Materials[MaterialIndex])
+        {
+            Component->SetMaterial(MaterialIndex, Materials[MaterialIndex]);
+        }
+    }
 }
 
 void AOWCityEnvironmentGenerator::AddInstance(UHierarchicalInstancedStaticMeshComponent* Component,
