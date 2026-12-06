@@ -3,6 +3,7 @@ import unreal
 LEVEL_PATH = "/Game/Maps/ChapterOneGraybox"
 CITY_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneCityGraybox"
 ARENA_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneCombatArena"
+OPENING_ENCOUNTER_CLASS_PATH = "/Script/EndOfWorld.OWChapterOneOpeningEncounter"
 GAME_MODE_CLASS_PATH = "/Script/EndOfWorld.OWGameMode"
 
 def spawn_required(actor_class, label, location, rotation=unreal.Rotator(0.0, 0.0, 0.0)):
@@ -20,14 +21,17 @@ def main():
 
     city_class = unreal.load_class(None, CITY_CLASS_PATH)
     arena_class = unreal.load_class(None, ARENA_CLASS_PATH)
+    opening_encounter_class = unreal.load_class(None, OPENING_ENCOUNTER_CLASS_PATH)
     game_mode_class = unreal.load_class(None, GAME_MODE_CLASS_PATH)
-    if not city_class or not arena_class:
+    if not city_class or not arena_class or not opening_encounter_class:
         raise RuntimeError("Could not load Chapter 1 graybox C++ classes. Compile the EndOfWorldEditor target first.")
 
     city = spawn_required(city_class, "CHAPTER 1 - CITY TO TRANSIT GRAYBOX",
                           unreal.Vector(0.0, 0.0, 0.0))
     arena = spawn_required(arena_class, "CHAPTER 1 - COMBAT ARENA BLOCKOUT",
                            unreal.Vector(17500.0, 0.0, 0.0))
+    first_contact = spawn_required(opening_encounter_class, "CHAPTER 1 - FIRST SUPREME CONTACT",
+                                   unreal.Vector(12400.0, 0.0, 110.0))
     cube = unreal.EditorAssetLibrary.load_asset("/Engine/BasicShapes/Cube")
     if not cube:
         raise RuntimeError("Could not load the engine cube for the combat arena floor")
@@ -55,6 +59,7 @@ def main():
     required = {
         "CHAPTER 1 - CITY TO TRANSIT GRAYBOX",
         "CHAPTER 1 - COMBAT ARENA BLOCKOUT",
+        "CHAPTER 1 - FIRST SUPREME CONTACT",
         "CHAPTER 1 - COMBAT ARENA FLOOR",
         "MIKE - CHAPTER 1 OPENING",
         "CHAPTER 1 - KEY LIGHT",
@@ -69,8 +74,8 @@ def main():
     if not unreal.EditorLevelLibrary.save_current_level():
         raise RuntimeError("Failed to save Chapter 1 map")
     unreal.log("Saved Chapter 1 graybox map: " + LEVEL_PATH)
-    unreal.log("City street, impact corridor, transit rescue blockout and combat arena actors are present.")
-    unreal.log_warning("This map is a graybox integration shell. Mission-flow stages, enemies, civilians, vehicles, navmesh build and cinematic assets still require editor authoring and playtesting.")
+    unreal.log("City street, impact corridor, transit rescue blockout, combat arena and first-contact encounter actor are present.")
+    unreal.log_warning("The first-contact actor spawns one three-enemy Supreme infantry wave when Mike enters its trigger. Civilians, vehicles, navigation build, cinematic assets and encounter playtesting still require editor authoring and validation.")
 
 if __name__ == "__main__":
     main()
