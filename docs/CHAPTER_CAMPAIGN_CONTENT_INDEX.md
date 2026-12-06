@@ -15,6 +15,10 @@ The campaign is designed as one connected 15–20 hour single-player story, with
 9. [Chapter 9 — The Torturer and The Executioner](CHAPTER_9_THE_TORTURER_AND_THE_EXECUTIONER.md)
 10. [Chapter 10 — Oblivion](CHAPTER_10_OBLIVION.md)
 
+## Chapter 1 production sheets
+
+- [Chapter 1 Urban Invasion Graybox and Encounter Production Sheet](CHAPTER_1_URBAN_INVASION_GRAYBOX_AND_ENCOUNTER_SHEET.md) — connected zone layout, landmark anchors, graybox dimensions, ten encounter compositions, aerial enemy pacing, carrier staging, authoring checklist and acceptance tests.
+
 ## Campaign continuity checkpoints
 
 - Chapter 3: Brood ambushes LETHAL and kidnaps Sofia. Sofia is absent from active squad gameplay until Chapter 7.
