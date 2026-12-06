@@ -33,6 +33,23 @@ void AOWLethalSquadMember::EndPlay(const EEndPlayReason::Type EndPlayReason)
     Super::EndPlay(EndPlayReason);
 }
 
+void AOWLethalSquadMember::SetAwaitingAssembly(bool bAwaiting)
+{
+    bAwaitingAssembly = bAwaiting;
+    if (bAwaitingAssembly)
+    {
+        SquadCommand = EOWSquadCommand::HoldPosition;
+        CurrentTarget = nullptr;
+        GetWorldTimerManager().ClearTimer(FireTimer);
+    }
+    else
+    {
+        SquadCommand = EOWSquadCommand::FollowPlayer;
+        ExplicitTarget = nullptr;
+        bHasMoveRequest = false;
+    }
+}
+
 void AOWLethalSquadMember::SetRole(EOWLethalRole NewRole)
 {
     SquadRole = NewRole;
@@ -295,6 +312,7 @@ void AOWLethalSquadMember::StopSquadMovement(AAIController* AI)
 
 void AOWLethalSquadMember::UpdateSquadBehavior()
 {
+    if (bAwaitingAssembly) return;
     ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
     AAIController* AI = Cast<AAIController>(GetController());
     if (!IsValid(Player) || !AI) return;
