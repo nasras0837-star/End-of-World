@@ -65,7 +65,7 @@ def main():
                   "shared objective tracks target destruction and exact beat completion")
     ok &= require("RestoreProgress(SaveObject->ChapterIndex" in save_cpp,
                   "checkpoint loading restores the campaign director")
-    ok &= require("ChapterNumber > 10" in save_cpp,
+    ok &= require("SaveObject->ChapterIndex > 10" in save_cpp,
                   "save validation rejects chapters outside the ten-chapter campaign")
     ok &= require("BroodDefeated" in director,
                   "Chapter 7 separates encounter, squad opening and actual boss defeat")
