@@ -1235,3 +1235,11 @@ The code has not been compiled or exercised in Unreal Engine 5.4. The CI check v
 Added `Tools/Validation/test_chapter_one_map_builder.py`, which executes the Chapter 1 editor map-builder against a deterministic mocked Unreal Editor API. The test verifies the expected level path, required key actor labels, dedicated carrier-guard arena assignment, and all ten mission-stage configuration calls in approved order. GitHub Actions run #34 passed: the map-builder stub created 49 mocked actors and recorded all ten stage calls; campaign static validation and Python syntax compilation also passed.
 
 This test validates Python orchestration only. It does not emulate Unreal reflection, C++ class loading, actor/component registration, collision, navigation generation, level serialization, rendering, or gameplay. The script still must be run in the actual Unreal Engine 5.4 Editor, and the generated `.umap` must be inspected, compiled, navigated and playtested.
+
+## 2026-12-06 latest saved progress — Chapter 1 editor-script test
+
+Saved the Chapter 1 map-builder orchestration test and its documentation. The test uses a mocked Unreal Editor API and verifies the requested map path, required high-level actor labels, the carrier guard's dedicated arena assignment, and the ten mission-stage configuration calls in approved order. GitHub Actions run #36 passed on commit `ba4ebd071a0c6a01639af661a23ca208bb48a0c3`; the test reported 49 simulated actors and ten ordered mission stages.
+
+Latest development branch: `development/chapter-1-foundation`. Draft PR #1 remains open and unmerged: https://github.com/nasras0837-star/End-of-World/pull/1. No merge or default-branch changes were made.
+
+This saved milestone is still source and mocked-test progress only. The map builder has not been run in Unreal Engine 5.4; no verified `.umap`, UE C++/UHT build, packaged Windows build, production art/audio/animation integration, or actual gameplay playtest exists yet. Preserve this distinction in all future status reports.
