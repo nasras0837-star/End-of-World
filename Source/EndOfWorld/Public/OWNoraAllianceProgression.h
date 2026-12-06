@@ -48,6 +48,8 @@ public:
     int32 GetRemainingConversationMilestones() const;
 
 protected:
+    virtual void BeginPlay() override;
+
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="Chapter 6|Nora")
     TObjectPtr<AOWCampaignDirector> CampaignDirector;
 
