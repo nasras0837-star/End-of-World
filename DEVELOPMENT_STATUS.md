@@ -755,3 +755,12 @@ Generalized `AOWEncounterDirector` spawn classes and living-enemy tracking to `A
 Documentation: `docs/ALIEN_AND_CREATURE_ENEMY_ROSTER.md`.
 
 Static source checks only. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay playtest has been run. Production creature/Supreme models, animation, weapons/projectiles, VFX, sound, pack coordination and attacks against LETHAL remain outstanding.
+
+
+## 2026-12-05 Supreme robot and war-machine enemy roster
+
+Added `AOWSupremeWarMachine` with five machine profiles: Sentry Drone (fast light ranged hunter), Hunter Mech (mobile close-range combat mech), Siege Walker (slow heavy ranged platform), Juggernaut (durable close-range breakthrough machine), and Artillery Platform (super-heavy long-range siege unit). The base implements configurable health/damage/ranges/timing, AI pursuit or standoff, attack telegraph and resolution with line-of-sight/range rechecks, damage/defeat events and Blueprint movement-mode presentation events.
+
+The existing encounter director already accepts `TSubclassOf<ACharacter>` and tracks generic character enemies, so Blueprint children of this machine base can be mixed into Supreme and alien waves without a separate spawn system.
+
+Limits: no completed robot models, weapon projectiles, missiles, artillery shells, explosions, flying drone movement, multi-legged procedural locomotion, destructible armor/weak points, boss phases, squad coordination or attacks against LETHAL. Large-machine capsule/scale/nav-agent configuration requires Unreal authoring and testing. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay playtest has been run.
