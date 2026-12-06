@@ -28,6 +28,9 @@ public:
     bool IsSecured() const { return bSecured; }
 
     UFUNCTION(BlueprintCallable, Category="Evacuation")
+    void ActivateRescuePoint();
+
+    UFUNCTION(BlueprintCallable, Category="Evacuation")
     void ResetRescuePoint();
 
     UFUNCTION(BlueprintImplementableEvent, Category="Evacuation|Presentation")
