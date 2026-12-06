@@ -19,3 +19,7 @@ The boss fight must allow the four LETHAL support openings during combat before 
 Brood is defeated, not captured. Sofia is freed immediately afterward. The four squad actions create Mike's opportunity; they do not automatically defeat the boss.
 
 Static source review only; no UE5.4 compile/UHT/editor/boss/rescue/cinematic test.
+
+## Checkpoint restoration
+
+On BeginPlay, Brood encounter, defeat, Sofia rescue, conversation and full-squad flags are rebuilt from completed campaign beats. Brood's defeat gate checks that `LethalOpening` is in the director's completed-beat list, so a checkpoint at `BroodDefeated` does not require repeating the squad actions.
