@@ -38,7 +38,7 @@ def main():
     arena_floor = spawn_required(unreal.StaticMeshActor, "CHAPTER 1 - COMBAT ARENA FLOOR",
                                  unreal.Vector(17500.0, 0.0, -50.0))
     arena_floor.static_mesh_component.set_static_mesh(cube)
-    arena_floor.set_actor_scale3d(unreal.Vector(80.0, 52.0, 1.0))
+    arena_floor.set_actor_scale3d(unreal.Vector(90.0, 52.0, 1.0))
     arena_floor.static_mesh_component.set_collision_profile_name("BlockAll")
     # The city actor contains a marker at the opening street entrance.
     # Match the marker's authored world location so Mike begins at the start of the route.
