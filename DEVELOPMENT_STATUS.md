@@ -720,3 +720,12 @@ Added a cover-compromise API to `AOWCoverPoint`: Blueprint can mark a point comp
 LETHAL squad members now revalidate cover occlusion against the current threat. If the threat gains line of sight to the protected offset, the member abandons the unsafe point. Members also relocate when the selected threat closes inside configurable cover-pressure distance (default 520 units), and the abandoned point is excluded from the replacement search to prevent immediately reclaiming the same position. Cover scoring penalizes points too close to Mike and points too close to the threat; exclusive occupancy prevents teammates from stacking on one cover point. If no alternative is available, existing role-based combat positioning remains the fallback.
 
 Targeted static checks cover compromised-state API, candidate filtering, occlusion revalidation, close-pressure relocation, abandoned-point exclusion, Mike separation scoring, threat-distance scoring, exclusive occupancy reuse, and revive priority. This does not implement projectile suppression prediction, automatic destruction detection, full multi-agent path planning, or cover-animation assets. No Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation, or gameplay playtest has been run.
+
+
+## 2026-12-05 LETHAL coordinated cover advance
+
+Added autonomous cover-role coordination to the LETHAL cover selector. A squad member counts as settled support only when another LETHAL member has claimed a cover point and is physically within 180 units of its protected offset; support must also be within the configurable 2,200-unit radius of the active threat.
+
+Andre (Breacher) and Nora (Strategist) are forward-cover roles. Without nearby settled cover support, their candidate scoring discourages overly aggressive positions. Once support is established, they favor closer covered lanes. Other roles retain a more conservative threat-distance preference, helping form a supporting line rather than having every teammate rush forward. Occupancy, compromised-cover filtering, threat-facing alignment, occlusion checks, and close-threat penalties remain in force. Mike's downed/revive response still takes priority.
+
+This is heuristic role-based cover selection, not a synchronized leapfrog scheduler. It does not yet verify the support member's firing lane or force a designated rear guard. Added documentation for the role behavior and tuning values. Static checks only; no Unreal Header Tool, UnrealBuildTool, UE5.4 Editor, NavMesh validation or gameplay playtest has been run.
