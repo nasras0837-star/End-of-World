@@ -24,6 +24,7 @@ void UOWPlayerAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
         bIsPeekingFromCover = false;
         bIsInHighCover = false;
         bIsBlocking = false;
+        bIsAiming = false;
         bIsDowned = false;
         bIsKilled = false;
         LocomotionState = EOWLocomotionState::Idle;
@@ -45,6 +46,7 @@ void UOWPlayerAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
     bIsPeekingFromCover = Player->IsPeekingFromCover();
     bIsInHighCover = Player->IsInHighCover();
     bIsBlocking = Player->IsBlocking();
+    bIsAiming = Player->IsAiming();
 
     if (const UCharacterMovementComponent* Movement = Player->GetCharacterMovement())
     {
