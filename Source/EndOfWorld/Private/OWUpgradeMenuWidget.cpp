@@ -35,8 +35,19 @@ void UOWUpgradeMenuWidget::InitializeForPlayer(UOWPlayerUpgradeComponent* InProg
 void UOWUpgradeMenuWidget::NativeConstruct()
 {
     Super::NativeConstruct();
+    SetIsFocusable(true);
     BuildLayout();
     RefreshMenu();
+}
+
+FReply UOWUpgradeMenuWidget::NativeOnKeyDown(const FGeometry& InGeometry, const FKeyEvent& InKeyEvent)
+{
+    if (InKeyEvent.GetKey() == EKeys::Escape)
+    {
+        CloseMenu();
+        return FReply::Handled();
+    }
+    return Super::NativeOnKeyDown(InGeometry, InKeyEvent);
 }
 
 UTextBlock* UOWUpgradeMenuWidget::MakeText(const FString& Text, int32 Size, const FLinearColor& Color)
