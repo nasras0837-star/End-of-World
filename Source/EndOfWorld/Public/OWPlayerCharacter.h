@@ -25,6 +25,7 @@ enum class EOWNukeThermalWeapon : uint8
 class USpringArmComponent;
 class UCameraComponent;
 class AOWCoverPoint;
+class AOWLethalSquadMember;
 
 UCLASS()
 class ENDOFWORLD_API AOWPlayerCharacter : public ACharacter
@@ -42,6 +43,19 @@ public:
 
     UFUNCTION(BlueprintPure, Category="Campaign|Save")
     EOWWeaponType GetActiveWeaponForSave() const { return ActiveWeapon; }
+
+    UFUNCTION(BlueprintPure, Category="Player|Recovery")
+    bool IsDowned() const { return bIsDowned; }
+    UFUNCTION(BlueprintPure, Category="Player|Recovery")
+    bool IsKilled() const { return bIsKilled; }
+    UFUNCTION(BlueprintPure, Category="Player|Recovery")
+    int32 GetKnockdownCount() const { return KnockdownCount; }
+    UFUNCTION(BlueprintCallable, Category="Player|Recovery")
+    bool TryClaimReviver(AOWLethalSquadMember* SquadMember);
+    UFUNCTION(BlueprintCallable, Category="Player|Recovery")
+    void ReleaseReviver(AOWLethalSquadMember* SquadMember);
+    UFUNCTION(BlueprintCallable, Category="Player|Recovery")
+    bool CompleteSquadRevive(AOWLethalSquadMember* SquadMember);
 
     UFUNCTION(BlueprintCallable, Category="Campaign|Save")
     void RestoreCampaignState(float SavedHealth, const TArray<EOWWeaponType>& SavedWeapons,
@@ -238,6 +252,24 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Player")
     bool bIsSprinting = false;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Player|Recovery") bool bIsDowned = false;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Player|Recovery") bool bIsKilled = false;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Player|Recovery") int32 KnockdownCount = 0;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Player|Recovery") float ReviveHealth = 90.0f;
+    UPROPERTY(Transient) TObjectPtr<AOWLethalSquadMember> ActiveReviver;
+    FTimerHandle FinalDeathRespawnTimer;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="Player|Recovery") void OnMikeKnockedDown(int32 KnockdownNumber);
+    UFUNCTION(BlueprintImplementableEvent, Category="Player|Recovery") void OnSquadReviveStarted(AActor* RevivingMember);
+    UFUNCTION(BlueprintImplementableEvent, Category="Player|Recovery") void OnMikeRevived(int32 KnockdownNumber);
+    UFUNCTION(BlueprintImplementableEvent, Category="Player|Recovery") void OnMikeKilled();
+    UFUNCTION(BlueprintImplementableEvent, Category="Player|Recovery") void OnCheckpointRespawn(bool bSuccess);
+
+private:
+    void EnterDownedState();
+    void HandleFinalDeath();
+    void RespawnAtSavedCheckpoint();
 
     bool bCanDodge = true;
     FTimerHandle DodgeTimerHandle;
