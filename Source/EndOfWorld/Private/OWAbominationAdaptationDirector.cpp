@@ -5,11 +5,23 @@
 AOWAbominationAdaptationDirector::AOWAbominationAdaptationDirector()
 {
     PrimaryActorTick.bCanEverTick = false;
-    StrategyRules = {
-        { FName(TEXT("SustainedRangedFire")), 3, FName(TEXT("ArmoredApproach")) },
-        { FName(TEXT("RepeatedMelee")), 2, FName(TEXT("CounterLunge")) },
-        { FName(TEXT("ExplosivePressure")), 2, FName(TEXT("RapidDisplacement")) }
-    };
+    FOWAbominationStrategyRule RangedRule;
+    RangedRule.StrategyId = FName(TEXT("SustainedRangedFire"));
+    RangedRule.UsesBeforeAdaptation = 3;
+    RangedRule.AdaptationResponseId = FName(TEXT("ArmoredApproach"));
+    StrategyRules.Add(RangedRule);
+
+    FOWAbominationStrategyRule MeleeRule;
+    MeleeRule.StrategyId = FName(TEXT("RepeatedMelee"));
+    MeleeRule.UsesBeforeAdaptation = 2;
+    MeleeRule.AdaptationResponseId = FName(TEXT("CounterLunge"));
+    StrategyRules.Add(MeleeRule);
+
+    FOWAbominationStrategyRule ExplosiveRule;
+    ExplosiveRule.StrategyId = FName(TEXT("ExplosivePressure"));
+    ExplosiveRule.UsesBeforeAdaptation = 2;
+    ExplosiveRule.AdaptationResponseId = FName(TEXT("RapidDisplacement"));
+    StrategyRules.Add(ExplosiveRule);
 }
 
 bool AOWAbominationAdaptationDirector::BeginAdaptationTracking()
