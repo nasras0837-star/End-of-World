@@ -17,14 +17,14 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
     ClearGeneratedComponents();
 
     if (!RoadTile && !SidewalkTile && !BuildingModule && !RubblePile &&
-        !WreckedVehicle && !AlienLandingStructure)
+        !WreckedVehicle && !AlienLandingStructure && !StreetLight &&
+        !TrafficSignal && !UtilityPole && !StreetSign && !StreetFurniture)
     {
         return;
     }
 
     FRandomStream Random(RandomSeed);
     const float HalfStreet = StreetWidth * 0.5f;
-    const float BlockSpacing = StreetWidth + (SidewalkWidth * 2.0f) + BuildingDepth;
     const float TotalLength = StreetTileCount * StreetTileLength;
     const float StartX = -TotalLength * 0.5f + StreetTileLength * 0.5f;
 
@@ -35,6 +35,16 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
     UInstancedStaticMeshComponent* Vehicles = CreateInstances(WreckedVehicle, TEXT("GeneratedVehicles"));
     UInstancedStaticMeshComponent* AlienStructures = CreateInstances(
         AlienLandingStructure, TEXT("GeneratedAlienStructures"));
+    UInstancedStaticMeshComponent* StreetLights = CreateInstances(
+        StreetLight, TEXT("GeneratedStreetLights"));
+    UInstancedStaticMeshComponent* TrafficSignals = CreateInstances(
+        TrafficSignal, TEXT("GeneratedTrafficSignals"));
+    UInstancedStaticMeshComponent* UtilityPoles = CreateInstances(
+        UtilityPole, TEXT("GeneratedUtilityPoles"));
+    UInstancedStaticMeshComponent* StreetSigns = CreateInstances(
+        StreetSign, TEXT("GeneratedStreetSigns"));
+    UInstancedStaticMeshComponent* StreetProps = CreateInstances(
+        StreetFurniture, TEXT("GeneratedStreetFurniture"));
 
     for (int32 TileIndex = 0; TileIndex < StreetTileCount; ++TileIndex)
     {
@@ -45,6 +55,34 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
         {
             const float SidewalkY = Side * (HalfStreet + SidewalkWidth * 0.5f);
             AddInstance(Sidewalks, FVector(X, SidewalkY, 0.0f));
+
+            // Street furniture is placed at a deterministic cadence so the layout
+            // reads like a maintained city grid rather than random prop scatter.
+            const int32 LightSpacing = FMath::Max(1, StreetLightSpacingInTiles);
+            if (TileIndex % LightSpacing == 0)
+            {
+                const float LightY = Side * (HalfStreet + SidewalkWidth * 0.82f);
+                AddInstance(StreetLights, FVector(X, LightY, 0.0f),
+                    FRotator(0.0f, Side > 0.0f ? 180.0f : 0.0f, 0.0f));
+            }
+
+            const int32 PoleSpacing = FMath::Max(1, UtilityPoleSpacingInTiles);
+            if (TileIndex % PoleSpacing == 0)
+            {
+                const float PoleY = Side * (HalfStreet + SidewalkWidth + 100.0f);
+                AddInstance(UtilityPoles, FVector(X, PoleY, 0.0f),
+                    FRotator(0.0f, Random.FRandRange(-3.0f, 3.0f), 0.0f));
+            }
+
+            if (Random.FRand() < StreetFurnitureChance)
+            {
+                const float PropY = Side * (HalfStreet + SidewalkWidth * 0.55f);
+                AddInstance(StreetProps,
+                    FVector(X + Random.FRandRange(-StreetTileLength * 0.25f,
+                        StreetTileLength * 0.25f), PropY, 0.0f),
+                    FRotator(0.0f, Random.FRandRange(0.0f, 360.0f), 0.0f),
+                    FVector(Random.FRandRange(0.9f, 1.1f)));
+            }
 
             const bool bPlaceRubble = Random.FRand() < RubbleChance;
             if (bPlaceRubble)
@@ -64,6 +102,20 @@ void AOWCityEnvironmentGenerator::OnConstruction(const FTransform& Transform)
                     FRotator(0.0f, Random.FRandRange(-12.0f, 12.0f), 0.0f));
             }
         }
+    }
+
+    // Place traffic signals and street signs at both ends of the generated street.
+    // Mesh pivots should sit at ground level; adjust per-mesh offsets in a Blueprint
+    // child if the supplied production asset uses a different pivot convention.
+    for (const float Side : { -1.0f, 1.0f })
+    {
+        AddInstance(TrafficSignals,
+            FVector(StartX - StreetTileLength * 0.5f, Side * (HalfStreet - 120.0f), 0.0f),
+            FRotator(0.0f, Side > 0.0f ? 180.0f : 0.0f, 0.0f));
+        AddInstance(StreetSigns,
+            FVector(StartX + StreetTileLength * 0.5f,
+                Side * (HalfStreet + SidewalkWidth * 0.72f), 0.0f),
+            FRotator(0.0f, Side > 0.0f ? 180.0f : 0.0f, 0.0f));
     }
 
     for (int32 PairIndex = 0; PairIndex < BuildingPairsPerSide; ++PairIndex)
