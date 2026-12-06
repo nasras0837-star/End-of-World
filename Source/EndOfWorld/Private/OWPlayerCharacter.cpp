@@ -662,6 +662,7 @@ float AOWPlayerCharacter::TakeDamage(float DamageAmount, FDamageEvent const& Dam
 void AOWPlayerCharacter::EnterDownedState()
 {
     if (bIsDowned || bIsKilled) return;
+    if (IsValid(ActiveUpgradeMenu)) { ActiveUpgradeMenu->CloseMenu(); ActiveUpgradeMenu = nullptr; }
     ++KnockdownCount;
     ExitCover();
     StopFire();
