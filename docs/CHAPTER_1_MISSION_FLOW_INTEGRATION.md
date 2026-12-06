@@ -226,3 +226,12 @@ AOWHoldTheLineObjective is the first gameplay implementation of the evacuation-c
 The generated graybox map now places a HoldTheLine trigger and objective after the LETHAL assembly stage. The level's enemy-spawn/defeat Blueprints must call RegisterThreat(Actor) when an eligible hostile enters the defense encounter and UnregisterThreat(Actor) when it is defeated or removed. The objective also removes invalid actor references during its checks. It does not spawn enemies, identify hostile classes automatically, build a HUD, or create escalating waves; those remain level/encounter authoring responsibilities. Use a dedicated encounter director or Blueprint wave controller to produce the changing pressure required by the chapter design.
 
 This is a source-level objective and map-generator integration. The generator has not been run in Unreal Engine 5.4, the generated map is not committed, and no compile, editor validation, NavMesh build, or gameplay test has been performed.
+
+
+## Reach Marshall — briefing sequence handoff
+
+The Chapter 1 flow now supports a ReachMarshall stage through AOWChapterOneBriefingSequence. The objective trigger starts the sequence exactly once, and mission progression waits for the sequence's explicit CompleteBriefing() call. The Blueprint presentation event is the handoff point for the authored Marshall character, LETHAL staging, camera cuts, radio/face-to-face dialogue, subtitles, and any tactical map or briefing graphics. The sequence broadcasts completion only after the presentation Blueprint signals that the briefing has actually finished.
+
+The native actor does not fabricate dialogue, spawn a Marshall character, create cinematic cameras, or claim that a cutscene is already authored. Those are presentation responsibilities for a level/actor Blueprint. The intended story purpose is to let Mike report what happened at the evacuation corridor, let Marshall establish the wider military situation, and give LETHAL its next operational direction without revealing Todd's private GENESIS plans.
+
+The graybox map generator has not yet been updated to spawn this briefing actor/trigger. Add the actor and trigger to the generated level, then call ConfigureMarshallBriefingStage after ConfigureHoldTheLineStage. No Unreal Engine 5.4 compile, editor validation, cinematic capture, or playtest has been performed.
